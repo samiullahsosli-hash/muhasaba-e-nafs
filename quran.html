@@ -2,7 +2,7 @@
 <html lang="ur" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>القرآن الکریم — محاسبۂ زندگی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,26 +23,41 @@
       --border: rgba(200, 159, 65, 0.34); --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui);
+      min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent;
+      animation: pageFadeIn 0.28s ease-out;
+      transition: opacity 0.18s ease-out;
+    }
+    body.leaving { opacity: 0; }
     body.ltr-mode { font-family: var(--font-latin); }
+    @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
     .shell { max-width: 460px; margin: 0 auto; min-height: 100vh; padding: 8px 9px 24px; }
     .shell.reader-mode { height: 100vh; height: 100dvh; min-height: 0; padding: 4px 5px 5px; overflow: hidden; display: flex; flex-direction: column; }
+
     .view { display: none; }
-    .view.active { display: block; }
+    .view.active { display: block; animation: viewSmoothIn 0.28s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    #readerView.active { display: flex; flex-direction: column; flex: 1; min-height: 0; animation: viewSmoothIn 0.28s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    @keyframes viewSmoothIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .hero { background: linear-gradient(155deg, #083b24, #135f3d 58%, #0a432a); color: #fff; border: 1.8px solid var(--gold); border-radius: 18px; padding: 9px 11px 11px; box-shadow: var(--shadow); }
     .hero.riyaz-hero { background: linear-gradient(155deg, #134873, #2376b3); border-color: #8fd3f4; }
     .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .hero-grp { display: flex; align-items: center; gap: 5px; }
-    .pill { border: 1.2px solid rgba(247, 232, 191, 0.72); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 3px 10px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pill { border: 1.2px solid rgba(247, 232, 191, 0.72); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 3px 10px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: transform 0.14s ease, background 0.16s ease; }
+    .pill:active { transform: scale(0.95); }
     .pill.ic { padding: 3px 8px; font-family: var(--font-latin); }
     .hero-center { text-align: center; margin-top: 4px; }
     .hero-center h1 { margin: 0; font-family: var(--font-banner); font-size: 24px; line-height: 1.2; }
     .hero-center p { margin: 2px 0 0; font-size: 11.5px; color: #f7e8bf; }
 
     .edition-grid { margin-top: 12px; display: flex; flex-direction: column; gap: 11px; }
-    .ed-card { position: relative; border-radius: 20px; padding: 15px 14px; cursor: pointer; text-align: start; box-shadow: var(--shadow); overflow: hidden; transition: transform 0.14s ease; }
-    .ed-card:active { transform: scale(0.985); }
+    .ed-card { position: relative; border-radius: 20px; padding: 15px 14px; cursor: pointer; text-align: start; box-shadow: var(--shadow); overflow: hidden; transition: transform 0.18s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.18s ease; }
+    .ed-card:active { transform: scale(0.982); }
     .ed-card.mushaf { background: linear-gradient(145deg, #0b4a2e, #166844 65%, #0d5234); color: #fff; border: 2px solid var(--gold); }
     .ed-card.riyaz { background: linear-gradient(145deg, #134873, #2376b3 65%, #165485); color: #fff; border: 2px solid #8fd3f4; }
     .ed-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -53,52 +68,99 @@
     .ed-card.riyaz .ed-badge { background: var(--sky-soft); color: #0f446e; border: 1px solid #8fd3f4; }
 
     .stack-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
-    .choice-card { background: linear-gradient(155deg, #0c4f32, #156742); color: #fff; border: 1.5px solid var(--gold); border-radius: 15px; padding: 11px 13px; text-align: center; cursor: pointer; box-shadow: var(--shadow); }
+    .choice-card { background: linear-gradient(155deg, #0c4f32, #156742); color: #fff; border: 1.5px solid var(--gold); border-radius: 15px; padding: 11px 13px; text-align: center; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.16s ease; }
+    .choice-card:active { transform: scale(0.985); }
     .choice-card.riyaz-theme { background: linear-gradient(155deg, #134873, #2376b3); border-color: #8fd3f4; }
     .cc-title { font-size: 16px; font-weight: 700; }
     .cc-sub { font-size: 12px; color: #f7e8bf; margin-top: 2px; }
 
     .search-box { margin-top: 9px; width: 100%; border: 1.5px solid var(--gold); background: var(--surface); color: var(--ink); border-radius: 14px; padding: 9px 12px; font-family: var(--font-ui); font-size: 13.5px; outline: none; }
-    .toc-item { background: var(--surface); border: 1.2px solid var(--border); border-radius: 14px; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+    .toc-item { background: var(--surface); border: 1.2px solid var(--border); border-radius: 14px; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; transition: transform 0.14s ease, background 0.16s ease; }
+    .toc-item:active { transform: scale(0.988); background: var(--surface-soft); }
     .toc-pg { background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
     body.night .toc-pg, [data-theme="dark"] .toc-pg { color: #9de5be; }
     .toc-num { width: 30px; height: 30px; border-radius: 10px; background: var(--gold-soft); color: #7c580f; font-family: var(--font-latin); font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-    #readerView.active { display: flex; flex-direction: column; flex: 1; min-height: 0; }
     #readerView .hero { padding: 5px 8px; border-radius: 13px; flex-shrink: 0; }
     #readerView .hero-center { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 2px; }
     #readerView .hero-center h1 { font-size: 17px; }
     #readerView .hero-center p { font-size: 11px; margin: 0; }
 
     .meta-strip { margin-top: 4px; background: var(--surface); border: 1.2px solid var(--border); border-radius: 10px; padding: 4px 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 700; flex-shrink: 0; }
-    .page-frame { margin-top: 4px; flex: 1; min-height: 0; background: var(--surface); border: 1.5px solid var(--gold); border-radius: 11px; overflow: hidden; touch-action: none; position: relative; display: flex; align-items: center; justify-content: center; padding: 0; }
-    .page-frame.zoomed { overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; align-items: flex-start; justify-content: flex-start; }
-    .page-stage { position: relative; width: 100%; height: 100%; perspective: 1500px; }
-    .page-frame.zoomed .page-stage { height: auto; min-height: 100%; perspective: none; }
-    .page-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: scale(var(--fit-scale, 1.12)); transform-origin: center center; display: block; user-select: none; -webkit-user-drag: none; }
-    .page-frame.zoomed .page-img { position: relative; inset: auto; width: 100%; height: auto; object-fit: initial; transform: none; }
-    .flip-sheet { position: absolute; inset: 0; display: none; pointer-events: none; transform-origin: right center; backface-visibility: hidden; filter: drop-shadow(-8px 4px 12px rgba(10, 26, 18, 0.25)); }
+
+    /* Smooth GPU-accelerated zoom & interactive book-page stage */
+    .page-frame {
+      margin-top: 4px; flex: 1; min-height: 0; background: var(--surface);
+      border: 1.5px solid var(--gold); border-radius: 11px; overflow: hidden;
+      touch-action: none; position: relative; display: flex; align-items: center; justify-content: center;
+      user-select: none; -webkit-user-select: none;
+    }
+    .page-zoom-layer {
+      position: relative; width: 100%; height: 100%;
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .page-zoom-layer.smooth {
+      transition: transform 0.26s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .page-stage {
+      position: relative; width: 100%; height: 100%;
+      perspective: 1650px;
+      perspective-origin: center center;
+    }
+    .page-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain;
+      transform: scale(var(--fit-scale, 1.12));
+      transform-origin: center center;
+      display: block; user-select: none; -webkit-user-drag: none;
+      transition: opacity 0.26s ease-out;
+    }
+    .page-img.soft-loading { opacity: 0.25; }
+
+    .under-shade {
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background: linear-gradient(to left, rgba(12, 24, 18, 0.24), rgba(12, 24, 18, 0.05) 45%, transparent);
+      opacity: 0;
+    }
+    .flip-sheet {
+      position: absolute; inset: 0; z-index: 3; display: none; pointer-events: none;
+      transform-origin: right center;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
+      filter: drop-shadow(-10px 4px 16px rgba(10, 26, 18, 0.28));
+    }
     .flip-sheet.show { display: block; }
-    .flip-sheet img { width: 100%; height: 100%; object-fit: contain; transform: scale(var(--fit-scale, 1.12)); display: block; }
-    .flip-sheet.turn-next { animation: turnNext 0.38s cubic-bezier(0.24, 0.78, 0.32, 1) forwards; }
-    .flip-sheet.turn-prev { animation: turnPrev 0.38s cubic-bezier(0.22, 0.82, 0.34, 1) forwards; }
-    @keyframes turnNext { 0% { transform: rotateY(0deg); opacity: 1; } 78% { transform: rotateY(86deg); opacity: 0.72; } 100% { transform: rotateY(108deg); opacity: 0; } }
-    @keyframes turnPrev { 0% { transform: rotateY(104deg); opacity: 0.25; } 100% { transform: rotateY(0deg); opacity: 1; } }
-    body.night .page-img, body.night .flip-sheet img, [data-theme="dark"] .page-img, [data-theme="dark"] .flip-sheet img { filter: invert(0.9) hue-rotate(180deg) contrast(0.96); }
+    .flip-sheet img {
+      width: 100%; height: 100%; object-fit: contain;
+      transform: scale(var(--fit-scale, 1.12));
+      transform-origin: center center;
+      display: block; user-select: none; -webkit-user-drag: none;
+    }
+    .flip-shade {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to left, rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.14) 22%, rgba(0, 0, 0, 0.08) 65%, transparent);
+      opacity: 0;
+    }
+    body.night .page-img, body.night .flip-sheet img, [data-theme="dark"] .page-img, [data-theme="dark"] .flip-sheet img {
+      filter: invert(0.9) hue-rotate(180deg) contrast(0.96);
+    }
     .err-msg { position: relative; z-index: 5; margin: auto; padding: 18px; text-align: center; font-size: 12.5px; color: var(--muted); line-height: 1.8; }
 
     .reader-foot { margin-top: 4px; flex-shrink: 0; }
     .slider-row { display: flex; align-items: center; gap: 7px; font-family: var(--font-latin); font-size: 11px; color: var(--muted); }
     .slider-row input { flex: 1; accent-color: var(--gold); margin: 0; }
     .nav-row { margin-top: 3px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 5px; }
-    .nav-btn { border: 1.2px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 10px; padding: 5px 8px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .nav-btn { border: 1.2px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 10px; padding: 5px 8px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; transition: transform 0.14s ease, opacity 0.16s ease; }
+    .nav-btn:active:not(:disabled) { transform: scale(0.97); }
     .nav-btn.riyaz-btn { background: linear-gradient(135deg, var(--blue), var(--blue-2)); border-color: #8fd3f4; }
     .nav-btn:disabled { opacity: 0.42; }
     .pg-btn { border: 1.2px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.58); z-index: 160; align-items: center; justify-content: center; padding: 14px; }
-    .modal-bg.open { display: flex; }
-    .modal-box { width: 100%; max-width: 340px; background: var(--surface); color: var(--ink); border: 2px solid var(--gold); border-radius: 18px; padding: 14px; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32); }
+    .modal-bg { display: flex; opacity: 0; pointer-events: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.58); z-index: 160; align-items: center; justify-content: center; padding: 14px; transition: opacity 0.22s ease; }
+    .modal-bg.open { opacity: 1; pointer-events: auto; }
+    .modal-box { width: 100%; max-width: 340px; background: var(--surface); color: var(--ink); border: 2px solid var(--gold); border-radius: 18px; padding: 14px; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32); transform: scale(0.94); transition: transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    .modal-bg.open .modal-box { transform: scale(1); }
     .modal-box.riyaz-modal { border-color: #8fd3f4; }
     .m-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .m-head h3 { margin: 0; font-size: 16px; color: var(--green); }
@@ -209,10 +271,16 @@
       </div>
 
       <div class="page-frame" id="pageFrame">
-        <div class="page-stage" id="pageStage">
-          <img id="pageImg" class="page-img" alt="Quran Page" />
-          <div class="flip-sheet" id="flipSheet" aria-hidden="true"><img id="flipImg" alt="" /></div>
-          <div class="err-msg" id="errMsg" style="display:none;"></div>
+        <div class="page-zoom-layer" id="pageZoomLayer">
+          <div class="page-stage" id="pageStage">
+            <img id="pageImg" class="page-img" alt="Quran Page" />
+            <div class="under-shade" id="underShade" aria-hidden="true"></div>
+            <div class="flip-sheet" id="flipSheet" aria-hidden="true">
+              <img id="flipImg" alt="" />
+              <div class="flip-shade" id="flipShade"></div>
+            </div>
+            <div class="err-msg" id="errMsg" style="display:none;"></div>
+          </div>
         </div>
       </div>
 
@@ -250,7 +318,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Restricted strictly to Urdu, Arabic, and English as requested
     const QURAN_I18N = {
       ur: {
         back: '→ واپس', pickerSub: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • نسخہ منتخب کریں',
@@ -364,10 +431,83 @@
     const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1700); };
 
     let state = JSON.parse(localStorage.getItem('muhasaba_quran_v3') || 'null') || { night: false, edition: 'mushaf15', lastPage: { mushaf15: 1, riyaz: 1 }, bookmarks: { mushaf15: [], riyaz: [] } };
-    let reader = { page: 1, zoom: 100, tocType: 'juz', flipTimer: null, pendingSrc: null, navStack: [] };
+    let reader = { page: 1, tocType: 'juz', flipTimer: null, flipSeq: 0, pendingSrc: null, navStack: [] };
+    let zoom = { scale: 1, x: 0, y: 0 };
 
     const saveState = () => localStorage.setItem('muhasaba_quran_v3', JSON.stringify(state));
     const ed = () => EDITIONS[state.edition] || EDITIONS.mushaf15;
+    const pageSrc = (pg) => { const e = ed(); return `${e.folder}/p${pad(Math.min(e.total, Math.max(1, pg + (e.offset || 0))))}.${e.ext}`; };
+
+    // Preload nearby pages in memory so turning feels instant & silky
+    const preloadCache = new Map();
+    function preloadUrl(src) {
+      if (preloadCache.has(src)) return preloadCache.get(src);
+      const im = new Image();
+      im.decoding = 'async';
+      im.src = src;
+      preloadCache.set(src, im);
+      if (preloadCache.size > 14) {
+        const oldest = preloadCache.keys().next().value;
+        preloadCache.delete(oldest);
+      }
+      return im;
+    }
+    function preloadNeighbors(pg) {
+      const total = ed().total;
+      [pg + 1, pg - 1, pg + 2, pg - 2].forEach((p) => {
+        if (p >= 1 && p <= total) preloadUrl(pageSrc(p));
+      });
+    }
+    function decodeSrc(src) {
+      return new Promise((resolve) => {
+        const im = preloadUrl(src);
+        let settled = false;
+        const done = () => { if (!settled) { settled = true; clearTimeout(t); resolve(); } };
+        const t = setTimeout(done, 180);
+        if (im.complete && im.naturalWidth > 0) {
+          if (im.decode) im.decode().then(done).catch(done); else done();
+        } else {
+          im.addEventListener('load', () => { if (im.decode) im.decode().then(done).catch(done); else done(); }, { once: true });
+          im.addEventListener('error', done, { once: true });
+        }
+      });
+    }
+
+    // Smooth GPU-based Zoom & Pan
+    function clampPan(scale, x, y) {
+      if (scale <= 1.01) return { x: 0, y: 0 };
+      const rect = $('pageFrame').getBoundingClientRect();
+      const maxX = (rect.width * (scale - 1)) / 2;
+      const maxY = (rect.height * (scale - 1)) / 2;
+      return {
+        x: Math.max(-maxX, Math.min(maxX, x)),
+        y: Math.max(-maxY, Math.min(maxY, y))
+      };
+    }
+    function applyZoomTransform(smooth = false) {
+      const layer = $('pageZoomLayer');
+      layer.classList.toggle('smooth', smooth);
+      layer.style.transform = `translate3d(${zoom.x}px, ${zoom.y}px, 0) scale(${zoom.scale})`;
+      $('zoomLblBtn').textContent = `${Math.round(zoom.scale * 100)}%`;
+    }
+    function resetZoom(smooth = false) {
+      zoom.scale = 1; zoom.x = 0; zoom.y = 0;
+      applyZoomTransform(smooth);
+    }
+    function setZoom(pct, cx = null, cy = null, smooth = false) {
+      finishFlip();
+      const nextScale = Math.min(3, Math.max(1, pct / 100));
+      if (nextScale <= 1.01) { resetZoom(smooth); return; }
+      const rect = $('pageFrame').getBoundingClientRect();
+      const ox = (cx !== null ? cx - rect.left : rect.width / 2) - rect.width / 2;
+      const oy = (cy !== null ? cy - rect.top : rect.height / 2) - rect.height / 2;
+      const ratio = nextScale / zoom.scale;
+      const nx = ox - (ox - zoom.x) * ratio;
+      const ny = oy - (oy - zoom.y) * ratio;
+      const clamped = clampPan(nextScale, nx, ny);
+      zoom.scale = nextScale; zoom.x = clamped.x; zoom.y = clamped.y;
+      applyZoomTransform(smooth);
+    }
 
     function applyQuranLang() {
       const lang = getQuranLang();
@@ -409,7 +549,7 @@
 
       refreshMenu();
       if ($('tocView').classList.contains('active')) renderToc();
-      if ($('readerView').classList.contains('active')) renderReader();
+      if ($('readerView').classList.contains('active')) updateReaderMeta();
     }
 
     function applyNight() {
@@ -444,7 +584,10 @@
       if ($('jumpModal').classList.contains('open')) { $('jumpModal').classList.remove('open'); return; }
       const prevView = reader.navStack.pop();
       if (prevView) showView(prevView, false);
-      else window.location.href = 'index.html';
+      else {
+        document.body.classList.add('leaving');
+        setTimeout(() => { window.location.href = 'index.html'; }, 160);
+      }
     }
 
     const getJuzPage = (num) => Math.min(ed().total, (state.edition === 'riyaz' ? RIYAZ_JUZ_PAGES : MUSHAF_JUZ_PAGES)[num - 1] || 1);
@@ -482,60 +625,130 @@
       host.innerHTML = rows.map(([n, ur, en, ay]) => { const pg = getSurahPage(n); return `<div class="toc-item" data-jump="${pg}"><div><strong>${ur}</strong><div class="cc-sub" style="color:var(--muted)">${en} • ${ay} ${txt.ayatWord}</div></div><div style="display:flex;gap:6px;align-items:center;"><span class="toc-pg">${txt.pageWord} ${pg}</span><span class="toc-num">${n}</span></div></div>`; }).join('');
     }
 
-    const pageSrc = (pg) => { const e = ed(); return `${e.folder}/p${pad(Math.min(e.total, Math.max(1, pg + (e.offset || 0))))}.${e.ext}`; };
-    function finishFlip() { clearTimeout(reader.flipTimer); if (reader.pendingSrc) { $('pageImg').src = reader.pendingSrc; reader.pendingSrc = null; } const s = $('flipSheet'); s.classList.remove('show', 'turn-next', 'turn-prev'); s.style.transform = ''; }
-
-    function setZoom(z, cx = null, cy = null) {
-      finishFlip();
-      const clamped = Math.min(300, Math.max(100, Math.round(z))), frame = $('pageFrame'), stage = $('pageStage'), prev = reader.zoom;
-      if (clamped === prev) return;
-      const rect = frame.getBoundingClientRect(), rx = cx !== null ? cx - rect.left : rect.width / 2, ry = cy !== null ? cy - rect.top : rect.height / 2, ratio = clamped / prev;
-      reader.zoom = clamped;
-      const zoomed = clamped > 100;
-      frame.classList.toggle('zoomed', zoomed); stage.style.width = zoomed ? `${clamped}%` : '100%'; $('zoomLblBtn').textContent = `${clamped}%`;
-      if (zoomed) { frame.scrollLeft = Math.max(0, (frame.scrollLeft + rx) * ratio - rx); frame.scrollTop = Math.max(0, (frame.scrollTop + ry) * ratio - ry); }
-      else { frame.scrollLeft = 0; frame.scrollTop = 0; }
+    function finishFlip() {
+      clearTimeout(reader.flipTimer);
+      reader.flipSeq++;
+      if (reader.pendingSrc) {
+        $('pageImg').src = reader.pendingSrc;
+        reader.pendingSrc = null;
+      }
+      const s = $('flipSheet'), us = $('underShade'), fs = $('flipShade');
+      s.classList.remove('show');
+      s.style.transition = 'none';
+      s.style.transform = '';
+      s.style.opacity = '';
+      us.style.transition = 'none';
+      us.style.opacity = '0';
+      fs.style.transition = 'none';
+      fs.style.opacity = '0';
     }
 
-    function renderReader(dir = null, prevSrc = null) {
+    function updateReaderMeta() {
       applyEditionTheme();
       const txt = L(), e = ed();
       reader.page = Math.min(e.total, Math.max(1, reader.page));
-      state.lastPage[state.edition] = reader.page; saveState();
+      state.lastPage[state.edition] = reader.page;
+      saveState();
 
-      const juzNum = detectJuzByPage(reader.page), surah = detectSurahByPage(reader.page), src = pageSrc(reader.page);
+      const juzNum = detectJuzByPage(reader.page), surah = detectSurahByPage(reader.page);
       $('readerTitle').textContent = e.title;
       $('readerSub').textContent = `${surah[1]} • ${txt.juzWord} ${juzNum}`;
       $('metaSurah').textContent = surah[1];
       $('metaPage').textContent = `${txt.pageWord} ${reader.page} / ${e.total}`;
       $('metaJuz').textContent = `${txt.juzWord} ${juzNum}`;
 
-      $('pageSlider').max = e.total; $('pageSlider').value = reader.page; $('sliderMax').textContent = e.total;
+      $('pageSlider').max = e.total;
+      $('pageSlider').value = reader.page;
+      $('sliderMax').textContent = e.total;
       $('jumpReaderBtn').textContent = `${txt.pageWord} ${reader.page}`;
-      $('prevBtn').disabled = reader.page <= 1; $('nextBtn').disabled = reader.page >= e.total;
+      $('prevBtn').disabled = reader.page <= 1;
+      $('nextBtn').disabled = reader.page >= e.total;
       $('bmBtn').textContent = (state.bookmarks[state.edition] || []).includes(reader.page) ? '★' : '☆';
-
-      const img = $('pageImg'), sheet = $('flipSheet'), flipImg = $('flipImg');
-      $('errMsg').style.display = 'none'; img.style.display = 'block';
-      img.onerror = () => { finishFlip(); img.style.display = 'none'; $('errMsg').style.display = 'block'; $('errMsg').innerHTML = `${txt.loadErr}<br><strong dir="ltr">${src}</strong>`; };
-
-      if ((dir === 'next' || dir === 'prev') && prevSrc && prevSrc !== src && reader.zoom === 100) {
-        sheet.classList.remove('show', 'turn-next', 'turn-prev');
-        if (dir === 'next') { flipImg.src = prevSrc; img.src = src; sheet.classList.add('show'); void sheet.offsetWidth; sheet.classList.add('turn-next'); reader.pendingSrc = null; }
-        else { img.src = prevSrc; flipImg.src = src; sheet.classList.add('show'); void sheet.offsetWidth; sheet.classList.add('turn-prev'); reader.pendingSrc = src; }
-        reader.flipTimer = setTimeout(finishFlip, 390);
-      } else { img.src = src; }
-      $('pageFrame').scrollTop = 0; $('pageFrame').scrollLeft = 0;
+      preloadNeighbors(reader.page);
     }
 
-    function goPage(pg, dir = null) { finishFlip(); const prev = pageSrc(reader.page); reader.page = pg; reader.zoom = 100; $('pageFrame').classList.remove('zoomed'); $('pageStage').style.width = '100%'; $('zoomLblBtn').textContent = '100%'; renderReader(dir, prev); }
+    function renderReader(dir = null, prevSrc = null) {
+      updateReaderMeta();
+      const txt = L(), src = pageSrc(reader.page);
+      const img = $('pageImg'), sheet = $('flipSheet'), flipImg = $('flipImg'), us = $('underShade'), fs = $('flipShade');
+      $('errMsg').style.display = 'none';
+      img.style.display = 'block';
+      img.onerror = () => {
+        finishFlip();
+        img.style.display = 'none';
+        $('errMsg').style.display = 'block';
+        $('errMsg').innerHTML = `${txt.loadErr}<br><strong dir="ltr">${src}</strong>`;
+      };
+
+      if ((dir === 'next' || dir === 'prev') && prevSrc && prevSrc !== src && zoom.scale <= 1.01) {
+        const mySeq = ++reader.flipSeq;
+        decodeSrc(src).then(() => {
+          if (mySeq !== reader.flipSeq) return;
+          sheet.style.transition = 'none';
+          us.style.transition = 'none';
+          fs.style.transition = 'none';
+
+          if (dir === 'next') {
+            flipImg.src = prevSrc;
+            img.src = src;
+            sheet.style.transform = 'rotateY(0deg)';
+            sheet.style.opacity = '1';
+            us.style.opacity = '0.26';
+            fs.style.opacity = '0.06';
+            sheet.classList.add('show');
+            void sheet.offsetWidth;
+            sheet.style.transition = 'transform 0.56s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.42s ease-in 0.16s';
+            us.style.transition = 'opacity 0.52s ease-out';
+            fs.style.transition = 'opacity 0.52s ease-out';
+            sheet.style.transform = 'rotateY(112deg)';
+            sheet.style.opacity = '0';
+            us.style.opacity = '0';
+            fs.style.opacity = '0.32';
+            reader.pendingSrc = null;
+          } else {
+            img.src = prevSrc;
+            flipImg.src = src;
+            sheet.style.transform = 'rotateY(112deg)';
+            sheet.style.opacity = '0.15';
+            us.style.opacity = '0';
+            fs.style.opacity = '0.32';
+            sheet.classList.add('show');
+            void sheet.offsetWidth;
+            sheet.style.transition = 'transform 0.56s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.3s ease-out';
+            us.style.transition = 'opacity 0.52s ease-out';
+            fs.style.transition = 'opacity 0.52s ease-out';
+            sheet.style.transform = 'rotateY(0deg)';
+            sheet.style.opacity = '1';
+            us.style.opacity = '0.24';
+            fs.style.opacity = '0';
+            reader.pendingSrc = src;
+          }
+          reader.flipTimer = setTimeout(() => { if (mySeq === reader.flipSeq) finishFlip(); }, 580);
+        });
+      } else {
+        img.classList.add('soft-loading');
+        img.onload = () => img.classList.remove('soft-loading');
+        img.src = src;
+        if (img.complete && img.naturalWidth > 0) img.classList.remove('soft-loading');
+      }
+    }
+
+    function goPage(pg, dir = null) {
+      const clamped = Math.min(ed().total, Math.max(1, pg));
+      if (clamped === reader.page && dir) return;
+      finishFlip();
+      const prev = pageSrc(reader.page);
+      reader.page = clamped;
+      resetZoom(false);
+      renderReader(dir, prev);
+    }
 
     function openJumpModal() {
       const txt = L(), e = ed(); applyEditionTheme();
       $('jumpInput').max = e.total; $('jumpInput').value = reader.page; $('jumpInput').placeholder = txt.jumpPlaceholder(e.total);
       $('qStartBtn').dataset.qpage = 1; $('qMidBtn').dataset.qpage = Math.round(e.total / 2); $('qMidBtn').textContent = `${txt.mid} (${Math.round(e.total / 2)})`;
       $('qEndBtn').dataset.qpage = e.total; $('qEndBtn').textContent = `${txt.end} (${e.total})`;
-      $('jumpModal').classList.add('open'); setTimeout(() => $('jumpInput').focus(), 40);
+      $('jumpModal').classList.add('open'); setTimeout(() => $('jumpInput').focus(), 60);
     }
 
     function submitJump(val) {
@@ -543,49 +756,274 @@
       if (!n || n < 1 || n > e.total) return toast(L().badPage);
       $('jumpModal').classList.remove('open');
       if ($('readerView').classList.contains('active')) goPage(n);
-      else { reader.page = n; reader.zoom = 100; showView('readerView'); renderReader(); }
+      else { reader.page = n; resetZoom(false); showView('readerView'); renderReader(); }
     }
 
     ['nightPickerBtn', 'nightMenuBtn', 'nightTocBtn', 'nightReaderBtn'].forEach(id => $(id).addEventListener('click', () => { state.night = !state.night; saveState(); applyNight(); }));
     $('backHomeBtn').addEventListener('click', goBackOneStep);
     document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', goBackOneStep));
     document.querySelectorAll('[data-pick-edition]').forEach(c => c.addEventListener('click', () => { state.edition = c.dataset.pickEdition; saveState(); showView('menuView'); }));
-    $('resumeCard').addEventListener('click', () => { reader.page = state.lastPage[state.edition] || 1; reader.zoom = 100; showView('readerView'); renderReader(); });
+    $('resumeCard').addEventListener('click', () => { reader.page = state.lastPage[state.edition] || 1; resetZoom(false); showView('readerView'); renderReader(); });
     document.querySelectorAll('[data-open-toc]').forEach(c => c.addEventListener('click', () => { reader.tocType = c.dataset.openToc; $('tocSearch').value = ''; renderToc(); showView('tocView'); }));
     $('tocSearch').addEventListener('input', renderToc);
-    $('tocList').addEventListener('click', (e) => { const it = e.target.closest('[data-jump]'); if (!it) return; reader.page = parseInt(it.dataset.jump, 10) || 1; reader.zoom = 100; showView('readerView'); renderReader(); });
+    $('tocList').addEventListener('click', (e) => { const it = e.target.closest('[data-jump]'); if (!it) return; reader.page = parseInt(it.dataset.jump, 10) || 1; resetZoom(false); showView('readerView'); renderReader(); });
     $('jumpMenuCard').addEventListener('click', openJumpModal); $('jumpReaderBtn').addEventListener('click', openJumpModal);
     $('closeJumpBtn').addEventListener('click', () => $('jumpModal').classList.remove('open'));
     $('jumpGoBtn').addEventListener('click', () => submitJump($('jumpInput').value));
     $('jumpInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') submitJump($('jumpInput').value); });
     document.querySelectorAll('.q-chip').forEach(b => b.addEventListener('click', () => submitJump(b.dataset.qpage)));
     $('jumpModal').addEventListener('click', (e) => { if (e.target === $('jumpModal')) $('jumpModal').classList.remove('open'); });
-    $('prevBtn').addEventListener('click', () => goPage(reader.page - 1, 'prev')); $('nextBtn').addEventListener('click', () => goPage(reader.page + 1, 'next'));
+    $('prevBtn').addEventListener('click', () => goPage(reader.page - 1, 'prev'));
+    $('nextBtn').addEventListener('click', () => goPage(reader.page + 1, 'next'));
     $('pageSlider').addEventListener('input', (e) => goPage(parseInt(e.target.value, 10) || 1));
-    $('zoomInBtn').addEventListener('click', () => setZoom(reader.zoom + 25)); $('zoomOutBtn').addEventListener('click', () => setZoom(reader.zoom - 25)); $('zoomLblBtn').addEventListener('click', () => setZoom(100));
+    $('zoomInBtn').addEventListener('click', () => setZoom(zoom.scale * 100 + 35, null, null, true));
+    $('zoomOutBtn').addEventListener('click', () => setZoom(zoom.scale * 100 - 35, null, null, true));
+    $('zoomLblBtn').addEventListener('click', () => resetZoom(true));
 
     $('bmBtn').addEventListener('click', () => {
       const list = state.bookmarks[state.edition] || [], idx = list.indexOf(reader.page);
       if (idx > -1) { list.splice(idx, 1); toast(L().bmRemoved); } else { list.push(reader.page); toast(L().bmAdded); }
-      state.bookmarks[state.edition] = list; saveState(); renderReader();
+      state.bookmarks[state.edition] = list; saveState(); updateReaderMeta();
     });
 
+    // Interactive finger page-turn + smooth pinch-to-zoom + 1-finger pan when zoomed
     (() => {
       const frame = $('pageFrame');
-      let pinching = false, startDist = 0, startZoom = 100, swiping = false, sx = 0, sy = 0, dx = 0, moved = false, lastTap = 0;
+      const img = $('pageImg'), sheet = $('flipSheet'), flipImg = $('flipImg'), us = $('underShade'), fs = $('flipShade');
+
+      let mode = null; // 'pinch' | 'pan' | 'dragFlip'
+      let startDist = 1, startScale = 1, startMidX = 0, startMidY = 0, startPanX = 0, startPanY = 0;
+      let sx = 0, sy = 0, dx = 0, moved = false, dragStartTime = 0;
+      let dragDir = null, targetPage = 1, currentSrc = '', targetSrc = '', lastProgress = 0;
+      let lastTap = 0, pinchCooldown = 0;
+
+      function beginPan(touch) {
+        mode = 'pan';
+        sx = touch.clientX; sy = touch.clientY;
+        startPanX = zoom.x; startPanY = zoom.y;
+        $('pageZoomLayer').classList.remove('smooth');
+      }
+
       frame.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 2) { pinching = true; swiping = false; moved = true; startDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1; startZoom = reader.zoom; }
-        else if (e.touches.length === 1) { pinching = false; swiping = false; moved = false; dx = 0; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+        if (e.touches.length === 2) {
+          if (mode === 'dragFlip') {
+            // Cancel any in-progress drag flip cleanly before zooming
+            img.src = currentSrc || pageSrc(reader.page);
+            finishFlip();
+          }
+          mode = 'pinch';
+          moved = true;
+          const t0 = e.touches[0], t1 = e.touches[1];
+          startDist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY) || 1;
+          startScale = zoom.scale;
+          startMidX = (t0.clientX + t1.clientX) / 2;
+          startMidY = (t0.clientY + t1.clientY) / 2;
+          startPanX = zoom.x;
+          startPanY = zoom.y;
+          $('pageZoomLayer').classList.remove('smooth');
+          return;
+        }
+        if (e.touches.length === 1) {
+          moved = false; dx = 0; dragDir = null; lastProgress = 0;
+          sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+          dragStartTime = Date.now();
+          if (zoom.scale > 1.01) {
+            beginPan(e.touches[0]);
+          } else {
+            mode = null;
+          }
+        }
       }, { passive: true });
+
       frame.addEventListener('touchmove', (e) => {
-        if (pinching && e.touches.length === 2) { e.preventDefault(); const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); setZoom(startZoom * (dist / startDist), (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2); return; }
-        if (e.touches.length === 1 && reader.zoom === 100) { dx = e.touches[0].clientX - sx; const dy = e.touches[0].clientY - sy; if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true; if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiping = true; e.preventDefault(); } }
+        if (mode === 'pinch' && e.touches.length === 2) {
+          e.preventDefault();
+          const t0 = e.touches[0], t1 = e.touches[1];
+          const dist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY) || 1;
+          const curMidX = (t0.clientX + t1.clientX) / 2;
+          const curMidY = (t0.clientY + t1.clientY) / 2;
+          const rect = frame.getBoundingClientRect();
+          const startOx = startMidX - rect.left - rect.width / 2;
+          const startOy = startMidY - rect.top - rect.height / 2;
+          const curOx = curMidX - rect.left - rect.width / 2;
+          const curOy = curMidY - rect.top - rect.height / 2;
+
+          const newScale = Math.min(3, Math.max(1, startScale * (dist / startDist)));
+          const ratio = newScale / startScale;
+          const rawX = curOx - (startOx - startPanX) * ratio;
+          const rawY = curOy - (startOy - startPanY) * ratio;
+          const clamped = clampPan(newScale, rawX, rawY);
+          zoom.scale = newScale; zoom.x = clamped.x; zoom.y = clamped.y;
+          applyZoomTransform(false);
+          return;
+        }
+
+        if (e.touches.length !== 1) return;
+
+        if (mode === 'pan') {
+          e.preventDefault();
+          const cx = e.touches[0].clientX, cy = e.touches[0].clientY;
+          if (Math.abs(cx - sx) > 5 || Math.abs(cy - sy) > 5) moved = true;
+          const clamped = clampPan(zoom.scale, startPanX + (cx - sx), startPanY + (cy - sy));
+          zoom.x = clamped.x; zoom.y = clamped.y;
+          applyZoomTransform(false);
+          return;
+        }
+
+        // At 100% zoom: live interactive finger page flip (RTL book mechanics)
+        if (zoom.scale <= 1.01 && Date.now() - pinchCooldown > 220) {
+          dx = e.touches[0].clientX - sx;
+          const dy = e.touches[0].clientY - sy;
+          if (Math.abs(dx) > 7 || Math.abs(dy) > 7) moved = true;
+
+          if (!mode && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+            // Left -> Right (dx > 0) turns leaf forward to NEXT page in RTL Mushaf
+            if (dx > 0 && reader.page < ed().total) {
+              finishFlip();
+              mode = 'dragFlip';
+              dragDir = 'next';
+              targetPage = reader.page + 1;
+              currentSrc = pageSrc(reader.page);
+              targetSrc = pageSrc(targetPage);
+              flipImg.src = currentSrc;
+              img.src = targetSrc;
+              sheet.style.transition = 'none';
+              us.style.transition = 'none';
+              fs.style.transition = 'none';
+              sheet.classList.add('show');
+            } else if (dx < 0 && reader.page > 1) {
+              finishFlip();
+              mode = 'dragFlip';
+              dragDir = 'prev';
+              targetPage = reader.page - 1;
+              currentSrc = pageSrc(reader.page);
+              targetSrc = pageSrc(targetPage);
+              img.src = currentSrc;
+              flipImg.src = targetSrc;
+              sheet.style.transition = 'none';
+              us.style.transition = 'none';
+              fs.style.transition = 'none';
+              sheet.classList.add('show');
+            }
+          }
+
+          if (mode === 'dragFlip') {
+            e.preventDefault();
+            const fw = frame.clientWidth || 320;
+            const span = fw * 0.78;
+            const p = dragDir === 'next'
+              ? Math.min(1, Math.max(0, dx / span))
+              : Math.min(1, Math.max(0, -dx / span));
+            lastProgress = p;
+
+            if (dragDir === 'next') {
+              const angle = p * 112;
+              sheet.style.transform = `rotateY(${angle.toFixed(1)}deg)`;
+              sheet.style.opacity = p > 0.75 ? String(Math.max(0, 1 - (p - 0.75) * 4)) : '1';
+              us.style.opacity = String((0.28 * (1 - p)).toFixed(3));
+              fs.style.opacity = String((Math.sin(p * Math.PI) * 0.34).toFixed(3));
+            } else {
+              const angle = (1 - p) * 112;
+              sheet.style.transform = `rotateY(${angle.toFixed(1)}deg)`;
+              sheet.style.opacity = p < 0.2 ? String(Math.min(1, 0.2 + p * 4)) : '1';
+              us.style.opacity = String((0.28 * p).toFixed(3));
+              fs.style.opacity = String((Math.sin(p * Math.PI) * 0.34).toFixed(3));
+            }
+          }
+        }
       }, { passive: false });
-      frame.addEventListener('touchend', (e) => {
-        if (pinching) { if (e.touches.length < 2) pinching = false; return; }
-        if (swiping) { swiping = false; if (dx > 48 && reader.page < ed().total) goPage(reader.page + 1, 'prev'); else if (dx < -48 && reader.page > 1) goPage(reader.page - 1, 'next'); return; }
-        if (!moved && e.changedTouches.length === 1) { const now = Date.now(); if (now - lastTap < 280) { lastTap = 0; setZoom(reader.zoom > 110 ? 100 : 175, e.changedTouches[0].clientX, e.changedTouches[0].clientY); } else lastTap = now; }
-      }, { passive: true });
+
+      function endTouch(e) {
+        if (mode === 'pinch') {
+          pinchCooldown = Date.now();
+          if (e.touches.length === 1 && zoom.scale > 1.01) {
+            beginPan(e.touches[0]);
+            return;
+          }
+          if (zoom.scale <= 1.04) resetZoom(true);
+          mode = null;
+          return;
+        }
+
+        if (mode === 'pan') {
+          if (e.touches.length === 0) mode = null;
+          if (!moved && e.changedTouches.length === 1) handleDoubleTap(e.changedTouches[0]);
+          return;
+        }
+
+        if (mode === 'dragFlip') {
+          const elapsed = Math.max(1, Date.now() - dragStartTime);
+          const velocity = Math.abs(dx) / elapsed;
+          const shouldCommit = lastProgress > 0.22 || (Math.abs(dx) > 28 && velocity > 0.32);
+          const mySeq = ++reader.flipSeq;
+          const dir = dragDir;
+          const tgtPage = targetPage;
+          const tgtSrc = targetSrc;
+          const curSrc = currentSrc;
+          mode = null;
+
+          if (shouldCommit) {
+            sheet.style.transition = 'transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.3s ease-out';
+            us.style.transition = 'opacity 0.36s ease-out';
+            fs.style.transition = 'opacity 0.36s ease-out';
+
+            if (dir === 'next') {
+              sheet.style.transform = 'rotateY(112deg)';
+              sheet.style.opacity = '0';
+              us.style.opacity = '0';
+              fs.style.opacity = '0.28';
+              reader.pendingSrc = null;
+            } else {
+              sheet.style.transform = 'rotateY(0deg)';
+              sheet.style.opacity = '1';
+              us.style.opacity = '0.22';
+              fs.style.opacity = '0';
+              reader.pendingSrc = tgtSrc;
+            }
+            reader.page = tgtPage;
+            updateReaderMeta();
+            reader.flipTimer = setTimeout(() => { if (mySeq === reader.flipSeq) finishFlip(); }, 400);
+          } else {
+            sheet.style.transition = 'transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.24s ease-out';
+            us.style.transition = 'opacity 0.26s ease-out';
+            fs.style.transition = 'opacity 0.26s ease-out';
+
+            if (dir === 'next') {
+              sheet.style.transform = 'rotateY(0deg)';
+              sheet.style.opacity = '1';
+              us.style.opacity = '0.26';
+              fs.style.opacity = '0';
+              reader.pendingSrc = curSrc;
+            } else {
+              sheet.style.transform = 'rotateY(112deg)';
+              sheet.style.opacity = '0';
+              us.style.opacity = '0';
+              fs.style.opacity = '0';
+              reader.pendingSrc = null;
+            }
+            reader.flipTimer = setTimeout(() => { if (mySeq === reader.flipSeq) finishFlip(); }, 300);
+          }
+          return;
+        }
+
+        if (!moved && e.changedTouches.length === 1 && Date.now() - pinchCooldown > 250) {
+          handleDoubleTap(e.changedTouches[0]);
+        }
+      }
+
+      function handleDoubleTap(touch) {
+        const now = Date.now();
+        if (now - lastTap < 290) {
+          lastTap = 0;
+          if (zoom.scale > 1.1) resetZoom(true);
+          else setZoom(200, touch.clientX, touch.clientY, true);
+        } else {
+          lastTap = now;
+        }
+      }
+
+      frame.addEventListener('touchend', endTouch, { passive: true });
+      frame.addEventListener('touchcancel', endTouch, { passive: true });
     })();
 
     applyQuranLang();

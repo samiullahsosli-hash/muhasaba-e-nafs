@@ -24,11 +24,23 @@
     }
 
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.5; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui);
+      font-size: 14px; line-height: 1.5; min-height: 100vh; overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      animation: pageFadeIn 0.28s ease-out;
+      transition: opacity 0.2s ease-out, background 0.2s ease;
+    }
+    body.leaving { opacity: 0; }
     body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+    @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     .screen { display: none; max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 12px 10px 30px; }
-    .screen.active { display: block; }
+    .screen.active { display: block; animation: screenSmoothIn 0.3s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    @keyframes screenSmoothIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
     .auth-card { position: relative; background: var(--surface); border: 2px solid var(--gold); border-radius: 24px; padding: 16px 14px; box-shadow: var(--shadow); overflow: hidden; }
     .auth-hero { position: relative; background: linear-gradient(155deg, #094128, #14633f 55%, #0a462c); color: #fff; border-radius: 18px; padding: 16px 12px; text-align: center; border: 1.5px solid var(--gold); margin-bottom: 10px; overflow: hidden; }
@@ -39,25 +51,38 @@
 
     .purpose-box { background: linear-gradient(135deg, #0c4f32, #196e48); color: #fff; border: 1.5px solid var(--gold); border-radius: 16px; padding: 11px 12px; text-align: center; font-size: 13px; line-height: 1.7; margin-bottom: 10px; }
     .lang-grid-8 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 10px; }
-    .lang-pill { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 5px 4px; font-family: var(--font-ui); font-size: 12px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lang-pill { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 5px 4px; font-family: var(--font-ui); font-size: 12px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: transform 0.14s ease, background 0.18s ease; }
+    .lang-pill:active { transform: scale(0.95); }
     .lang-pill.active { background: var(--green); color: #fff7df; border-color: var(--gold); font-weight: 700; }
 
     .field-group { margin-bottom: 8px; }
     .field-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 3px; }
-    .field-input { width: 100%; border: 1.5px solid var(--border); border-radius: 11px; padding: 8px 10px; font-size: 14px; background: var(--surface); color: var(--ink); outline: none; font-family: var(--font-latin); }
+    .field-input { width: 100%; border: 1.5px solid var(--border); border-radius: 11px; padding: 8px 10px; font-size: 14px; background: var(--surface); color: var(--ink); outline: none; font-family: var(--font-latin); transition: border-color 0.18s ease; }
     .field-input:focus { border-color: var(--green); }
     .row-flex { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; font-size: 13px; }
 
     .backup-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 6px 0; }
-    .backup-pill { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 10px; padding: 6px 4px; font-family: var(--font-ui); font-size: 12px; cursor: pointer; }
+    .backup-pill { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 10px; padding: 6px 4px; font-family: var(--font-ui); font-size: 12px; cursor: pointer; transition: transform 0.14s ease, background 0.18s ease; }
+    .backup-pill:active { transform: scale(0.96); }
     .backup-pill.active { background: var(--green); color: #fff7df; border-color: var(--gold); font-weight: 700; }
 
-    .btn-green { width: 100%; border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 13px; padding: 9px 12px; font-family: var(--font-ui); font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 6px; }
-    .btn-gold { width: 100%; border: 1.5px solid #b58d2e; background: linear-gradient(180deg, #f3d77f, #cfa23e); color: #192620; border-radius: 13px; padding: 9px 12px; font-family: var(--font-ui); font-size: 13.5px; font-weight: 700; cursor: pointer; margin-top: 6px; }
-    .btn-ghost { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 3px 11px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-green { width: 100%; border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 13px; padding: 9px 12px; font-family: var(--font-ui); font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 6px; transition: transform 0.14s ease, opacity 0.18s ease; }
+    .btn-green:active { transform: scale(0.98); }
+    .btn-green:disabled { opacity: 0.65; cursor: wait; }
+    .btn-gold { width: 100%; border: 1.5px solid #b58d2e; background: linear-gradient(180deg, #f3d77f, #cfa23e); color: #192620; border-radius: 13px; padding: 9px 12px; font-family: var(--font-ui); font-size: 13.5px; font-weight: 700; cursor: pointer; margin-top: 6px; transition: transform 0.14s ease; }
+    .btn-gold:active { transform: scale(0.98); }
+    .btn-ghost { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 3px 11px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; transition: transform 0.14s ease; }
+    .btn-ghost:active { transform: scale(0.96); }
 
     .user-chip { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: center; background: var(--gold-tint); border: 1px solid var(--gold); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; margin-bottom: 10px; max-width: 100%; overflow-wrap: anywhere; }
-    .bio-btn { width: 74px; height: 74px; margin: 8px auto 4px; border-radius: 50%; border: 3px solid var(--gold); background: radial-gradient(circle, #fff3c7, #d9b65c); display: flex; align-items: center; justify-content: center; font-size: 34px; cursor: pointer; }
+    .bio-btn { width: 74px; height: 74px; margin: 10px auto 5px; border-radius: 50%; border: 3px solid var(--gold); background: radial-gradient(circle, #fff3c7, #d9b65c); display: flex; align-items: center; justify-content: center; font-size: 34px; cursor: pointer; transition: transform 0.16s ease, opacity 0.2s ease, box-shadow 0.2s ease; }
+    .bio-btn:active { transform: scale(0.93); }
+    .bio-btn.disabled { opacity: 0.45; }
+    .bio-btn.scanning { animation: bioPulse 1.1s infinite ease-in-out; }
+    @keyframes bioPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200, 159, 65, 0.55); transform: scale(1); }
+      50% { box-shadow: 0 0 0 12px rgba(200, 159, 65, 0); transform: scale(1.04); }
+    }
 
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #15231c; color: #fff7df; border: 1px solid var(--gold); padding: 6px 14px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 90; max-width: 90vw; text-align: center; }
     .toast.show { opacity: 1; }
@@ -178,11 +203,17 @@
         codeTitle: 'کوڈ کے ذریعے داخل ہوں', codeNote: 'آپ کی رپورٹ متعلقہ نگران تک محدود رہے گی۔', codeCircle: 'حلقہ نمبر', codePhone: 'فون نمبر',
         submitCode: 'داخل ہوں ←', goGeneral: 'عام استعمال', lockSub: 'دوبارہ داخلہ و تحفظ', circlePrefix: 'حلقہ',
         pwPh: 'پاس ورڈ درج کریں', pwUnlock: 'پاس ورڈ سے داخل ہوں', bioTitle: 'فنگر پرنٹ / بائیو میٹرک تصدیق',
-        bioHint: '🔒 فون کے لاک سے تصدیق لازمی ہے', switchAcc: '🔄 دوسرا اکاؤنٹ',
+        bioHint: '🔒 فنگر پرنٹ بٹن دبائیں یا پاس ورڈ استعمال کریں', switchAcc: '🔄 دوسرا اکاؤنٹ',
         roles: { developer: 'ڈیولپر', special_admin: 'خاص ایڈمن', general_admin: 'عام ایڈمن', special_user: 'خاص صارف', general_user: 'عام صارف' },
         errReq: 'نام اور پاس ورڈ درج کریں', regDone: 'رجسٹریشن مکمل ہو گئی', errCode: 'حلقہ، فون یا پاس ورڈ درست نہیں',
-        devOpen: 'ڈیولپر اکاؤنٹ کھل گیا', suspended: 'اکاؤنٹ موقوف ہے', welcome: 'خوش آمدید', wrongPw: 'غلط پاس ورڈ', bioOk: 'تصدیق کامیاب',
-        bioUnavailable: 'اس ڈیوائس پر فنگر پرنٹ تصدیق دستیاب نہیں', bioCancelled: 'فنگر پرنٹ تصدیق منسوخ ہوئی یا ناکام رہی'
+        devOpen: 'ڈیولپر اکاؤنٹ کھل گیا', suspended: 'اکاؤنٹ موقوف ہے', welcome: 'خوش آمدید', wrongPw: 'غلط پاس ورڈ', bioOk: 'فنگر پرنٹ تصدیق کامیاب',
+        bioUnavailable: 'اس ڈیوائس پر فنگر پرنٹ دستیاب نہیں، پاس ورڈ استعمال کریں',
+        bioCancelled: 'فنگر پرنٹ تصدیق منسوخ ہوئی — دوبارہ کوشش کریں یا بائیو میٹرک بند کر دیں',
+        bioEnrolling: 'براہِ کرم ایک بار فنگر پرنٹ کی تصدیق کریں...',
+        bioEnrolled: 'فنگر پرنٹ لاک محفوظ ہو گیا',
+        bioSetupHint: 'پہلی بار فنگر پرنٹ سیٹ کرنے کے لیے ایک بار پاس ورڈ سے داخل ہوں',
+        bioDisabledHint: 'اس اکاؤنٹ پر بائیو میٹرک بند ہے، پاس ورڈ درج کریں',
+        bioReadyHint: '✓ فنگر پرنٹ فعال ہے — دبا کر داخل ہوں'
       },
       ar: {
         pageTitle: 'الدخول والحماية', appTitle: 'محاسبة النفس', wSub: 'نظام المتابعة اليومية والأذكار',
@@ -193,11 +224,17 @@
         codeTitle: 'الدخول بالرمز', codeNote: 'تقريرك يبقى لدى المشرف المختص.', codeCircle: 'رقم الحلقة', codePhone: 'رقم الجوال',
         submitCode: 'دخول ←', goGeneral: 'الاستخدام العام', lockSub: 'إعادة الدخول والحماية', circlePrefix: 'الحلقة',
         pwPh: 'أدخل كلمة المرور', pwUnlock: 'الدخول بكلمة المرور', bioTitle: 'التحقق بالبصمة',
-        bioHint: '🔒 التحقق عبر قفل الهاتف مطلوب', switchAcc: '🔄 حساب آخر',
+        bioHint: '🔒 اضغط للبصمة أو استخدم كلمة المرور', switchAcc: '🔄 حساب آخر',
         roles: { developer: 'المطور', special_admin: 'مشرف خاص', general_admin: 'مشرف عام', special_user: 'مستخدم خاص', general_user: 'مستخدم عام' },
         errReq: 'أدخل الاسم وكلمة المرور', regDone: 'تم التسجيل', errCode: 'بيانات الدخول غير صحيحة',
-        devOpen: 'تم فتح حساب المطور', suspended: 'الحساب موقوف', welcome: 'أهلاً بك', wrongPw: 'كلمة مرور خاطئة', bioOk: 'تم التحقق',
-        bioUnavailable: 'التحقق الحيوي غير متاح على هذا الجهاز', bioCancelled: 'تم إلغاء التحقق الحيوي أو فشل'
+        devOpen: 'تم فتح حساب المطور', suspended: 'الحساب موقوف', welcome: 'أهلاً بك', wrongPw: 'كلمة مرور خاطئة', bioOk: 'تم التحقق بالبصمة',
+        bioUnavailable: 'البصمة غير متاحة على هذا الجهاز، استخدم كلمة المرور',
+        bioCancelled: 'تم إلغاء البصمة — حاول مجدداً أو أوقف القفل الحيوي',
+        bioEnrolling: 'يرجى تأكيد البصمة لمرة واحدة...',
+        bioEnrolled: 'تم تفعيل قفل البصمة',
+        bioSetupHint: 'أدخل كلمة المرور مرة واحدة لتفعيل البصمة',
+        bioDisabledHint: 'القفل الحيوي معطل، استخدم كلمة المرور',
+        bioReadyHint: '✓ البصمة مفعّلة — اضغط للدخول'
       },
       en: {
         pageTitle: 'Login & Lock', appTitle: 'Muhasaba-e-Nafs', wSub: 'Daily deeds, dhikr & self-accountability',
@@ -208,11 +245,17 @@
         codeTitle: 'Code Login', codeNote: 'Reports stay with your assigned supervisor.', codeCircle: 'Circle Number', codePhone: 'Phone Number',
         submitCode: 'Login →', goGeneral: 'General Mode', lockSub: 'Unlock & Verify', circlePrefix: 'Circle',
         pwPh: 'Enter password', pwUnlock: 'Unlock with Password', bioTitle: 'Fingerprint / Biometric',
-        bioHint: '🔒 Device lock verification required', switchAcc: '🔄 Switch Account',
+        bioHint: '🔒 Tap fingerprint or use password', switchAcc: '🔄 Switch Account',
         roles: { developer: 'Developer', special_admin: 'Special Admin', general_admin: 'General Admin', special_user: 'Special User', general_user: 'General User' },
         errReq: 'Name and password required', regDone: 'Registered', errCode: 'Invalid credentials',
-        devOpen: 'Developer account unlocked', suspended: 'Account suspended', welcome: 'Welcome', wrongPw: 'Wrong password', bioOk: 'Verified',
-        bioUnavailable: 'Biometric verification is not available on this device', bioCancelled: 'Biometric verification cancelled or failed'
+        devOpen: 'Developer account unlocked', suspended: 'Account suspended', welcome: 'Welcome', wrongPw: 'Wrong password', bioOk: 'Fingerprint verified',
+        bioUnavailable: 'Fingerprint is not available on this device, use password',
+        bioCancelled: 'Fingerprint cancelled — try again or uncheck biometric',
+        bioEnrolling: 'Please verify your fingerprint once to enable lock...',
+        bioEnrolled: 'Fingerprint lock enabled',
+        bioSetupHint: 'Enter your password once to activate fingerprint lock',
+        bioDisabledHint: 'Biometric is disabled for this account, use password',
+        bioReadyHint: '✓ Fingerprint ready — tap to unlock'
       },
       hi: {
         pageTitle: 'दाख़िला व तहफ़्फ़ुज़', appTitle: 'मुहासबा-ए-नफ़्स', wSub: 'रोज़मर्रा आमाल व अज़कार',
@@ -223,11 +266,17 @@
         codeTitle: 'कोड लॉगिन', codeNote: 'रिपोर्ट मुतअल्लिक़ा निगराँ तक रहेगी।', codeCircle: 'हल्क़ा नंबर', codePhone: 'फ़ोन नंबर',
         submitCode: 'दाख़िल हों →', goGeneral: 'आम इस्तेमाल', lockSub: 'दोबारा दाख़िला', circlePrefix: 'हल्क़ा',
         pwPh: 'पासवर्ड दर्ज करें', pwUnlock: 'पासवर्ड से खोलें', bioTitle: 'फ़िंगरप्रिंट तस्दीक़',
-        bioHint: '🔒 फ़ोन लॉक ज़रूरी है', switchAcc: '🔄 दूसरा अकाउंट',
+        bioHint: '🔒 फ़िंगरप्रिंट दबाएँ या पासवर्ड दर्ज करें', switchAcc: '🔄 दूसरा अकाउंट',
         roles: { developer: 'डेवलपर', special_admin: 'ख़ास एडमिन', general_admin: 'आम एडमिन', special_user: 'ख़ास यूज़र', general_user: 'आम यूज़र' },
         errReq: 'नाम व पासवर्ड ज़रूरी है', regDone: 'रजिस्ट्रेशन हो गया', errCode: 'ग़लत जानकारी',
         devOpen: 'डेवलपर अकाउंट खुला', suspended: 'अकाउंट मोक़ूफ़', welcome: 'ख़ुश आमदीद', wrongPw: 'ग़लत पासवर्ड', bioOk: 'तस्दीक़ मुकम्मल',
-        bioUnavailable: 'इस डिवाइस पर बायोमेट्रिक उपलब्ध नहीं है', bioCancelled: 'तस्दीक़ रद्द हुई या नाकाम रही'
+        bioUnavailable: 'इस डिवाइस पर फ़िंगरप्रिंट उपलब्ध नहीं है',
+        bioCancelled: 'तस्दीक़ रद्द हुई — फिर कोशिश करें या बायोमेट्रिक बंद करें',
+        bioEnrolling: 'एक बार फ़िंगरप्रिंट की तस्दीक़ करें...',
+        bioEnrolled: 'फ़िंगरप्रिंट लॉक सेव हो गया',
+        bioSetupHint: 'फ़िंगरप्रिंट सेट करने के लिए एक बार पासवर्ड से खोलें',
+        bioDisabledHint: 'बायोमेट्रिक बंद है, पासवर्ड दर्ज करें',
+        bioReadyHint: '✓ फ़िंगरप्रिंट चालू है — दबाकर खोलें'
       },
       kn: {
         pageTitle: 'ಲಾಗಿನ್ ಮತ್ತು ಲಾಕ್', appTitle: 'ಮುಹಾಸಬಾ-ಎ-ನಫ್ಸ್', wSub: 'ದೈನಂದಿನ ಆತ್ಮವಿಮರ್ಶೆ',
@@ -238,11 +287,13 @@
         codeTitle: 'ಕೋಡ್ ಲಾಗಿನ್', codeNote: 'ವರದಿ ನಾಯಕರಿಗೆ ಮಾತ್ರ.', codeCircle: 'ವಲಯ', codePhone: 'ಫೋನ್',
         submitCode: 'ಒಳಗೆ ಬನ್ನಿ →', goGeneral: 'ಸಾಮಾನ್ಯ', lockSub: 'ಮರು ಪ್ರವೇಶ', circlePrefix: 'ವಲಯ',
         pwPh: 'ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ', pwUnlock: 'ಪಾಸ್‌ವರ್ಡ್ ಮೂಲಕ ತೆರೆಯಿರಿ', bioTitle: 'ಬೆರಳಚ್ಚು ಪರಿಶೀಲನೆ',
-        bioHint: '🔒 ಫೋನ್ ಲಾಕ್ ಅಗತ್ಯ', switchAcc: '🔄 ಖಾತೆ ಬದಲಿಸಿ',
+        bioHint: '🔒 ಬೆರಳಚ್ಚು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ', switchAcc: '🔄 ಖಾತೆ ಬದಲಿಸಿ',
         roles: { developer: 'ಡೆವಲಪರ್', special_admin: 'ವಿಶೇಷ', general_admin: 'ಸಾಮಾನ್ಯ', special_user: 'ಬಳಕೆದಾರ', general_user: 'ಸಾಮಾನ್ಯ ಬಳಕೆದಾರ' },
         errReq: 'ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯ', regDone: 'ನೋಂದಣಿಯಾಗಿದೆ', errCode: 'ತಪ್ಪು ವಿವರ',
         devOpen: 'ಡೆವಲಪರ್ ತೆರೆದಿದೆ', suspended: 'ಖಾತೆ ಸ್ಥಗಿತ', welcome: 'ಸುಸ್ವಾಗತ', wrongPw: 'ತಪ್ಪು ಪಾಸ್‌ವರ್ಡ್', bioOk: 'ಯಶಸ್ವಿ',
-        bioUnavailable: 'ಈ ಸಾಧನದಲ್ಲಿ ಬಯೋಮೆಟ್ರಿಕ್ ಲಭ್ಯವಿಲ್ಲ', bioCancelled: 'ಪರಿಶೀಲನೆ ರದ್ದಾಗಿದೆ'
+        bioUnavailable: 'ಈ ಸಾಧನದಲ್ಲಿ ಬಯೋಮೆಟ್ರಿಕ್ ಲಭ್ಯವಿಲ್ಲ', bioCancelled: 'ಪರಿಶೀಲನೆ ರದ್ದಾಗಿದೆ',
+        bioEnrolling: 'ಒಮ್ಮೆ ಬೆರಳಚ್ಚು ದೃಢೀಕರಿಸಿ...', bioEnrolled: 'ಬೆರಳಚ್ಚು ಸಕ್ರಿಯಗೊಂಡಿದೆ',
+        bioSetupHint: 'ಬೆರಳಚ್ಚು ಹೊಂದಿಸಲು ಒಮ್ಮೆ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ', bioDisabledHint: 'ಬಯೋಮೆಟ್ರಿಕ್ ಆಫ್ ಆಗಿದೆ', bioReadyHint: '✓ ಬೆರಳಚ್ಚು ಸಿದ್ಧವಾಗಿದೆ'
       },
       ta: {
         pageTitle: 'நுழைவு & பூட்டு', appTitle: 'முஹாசபா-இ-நஃப்ஸ்', wSub: 'தினசரி சுயபரிசோதனை',
@@ -253,11 +304,13 @@
         codeTitle: 'குறியீடு நுழைவு', codeNote: 'அறிக்கை மேற்பார்வையாளருக்கு மட்டுமே.', codeCircle: 'வட்டம்', codePhone: 'தொலைபேசி',
         submitCode: 'நுழைக →', goGeneral: 'பொது', lockSub: 'மீண்டும் நுழைவு', circlePrefix: 'வட்டம்',
         pwPh: 'கடவுச்சொல் உள்ளிடவும்', pwUnlock: 'கடவுச்சொல்லால் திற', bioTitle: 'கைரேகை சரிபார்ப்பு',
-        bioHint: '🔒 ஃபோன் பூட்டு அவசியம்', switchAcc: '🔄 கணக்கு மாற்று',
+        bioHint: '🔒 கைரேகை அல்லது கடவுச்சொல் பயன்படுத்தவும்', switchAcc: '🔄 கணக்கு மாற்று',
         roles: { developer: 'உருவாக்குநர்', special_admin: 'சிறப்பு', general_admin: 'பொது', special_user: 'பயனர்', general_user: 'பொது பயனர்' },
         errReq: 'பெயர் மற்றும் கடவுச்சொல் தேவை', regDone: 'பதிவு முடிந்தது', errCode: 'தவறான விவரம்',
         devOpen: 'டெவலப்பர் திறந்தது', suspended: 'கணக்கு நிறுத்தம்', welcome: 'வருக', wrongPw: 'தவறான கடவுச்சொல்', bioOk: 'சரிபார்க்கப்பட்டது',
-        bioUnavailable: 'இந்தச் சாதனத்தில் பயோமெட்ரிக் இல்லை', bioCancelled: 'சரிபார்ப்பு ரத்து செய்யப்பட்டது'
+        bioUnavailable: 'இந்தச் சாதனத்தில் பயோமெட்ரிக் இல்லை', bioCancelled: 'சரிபார்ப்பு ரத்து செய்யப்பட்டது',
+        bioEnrolling: 'கைரேகையை ஒருமுறை உறுதிப்படுத்தவும்...', bioEnrolled: 'கைரேகை பூட்டு சேமிக்கப்பட்டது',
+        bioSetupHint: 'கைரேகையை இயக்க ஒருமுறை கடவுச்சொல் உள்ளிடவும்', bioDisabledHint: 'பயோமெட்ரிக் முடக்கப்பட்டுள்ளது', bioReadyHint: '✓ கைரேகை தயார்'
       },
       te: {
         pageTitle: 'లాగిన్ & లాక్', appTitle: 'ముహాసబా-ఎ-నఫ్స్', wSub: 'రోజువారీ ఆత్మపరిశీలన',
@@ -268,11 +321,13 @@
         codeTitle: 'కోడ్ లాగిన్', codeNote: 'నివేదిక పర్యవేక్షకుడికి మాత్రమే.', codeCircle: 'సర్కిల్', codePhone: 'ఫోన్',
         submitCode: 'ప్రవేశించండి →', goGeneral: 'సాధారణ', lockSub: 'తిరిగి ప్రవేశం', circlePrefix: 'సర్కిల్',
         pwPh: 'పాస్‌వర్డ్ నమోదు చేయండి', pwUnlock: 'పాస్‌వర్డ్‌తో తెరవండి', bioTitle: 'బయోమెట్రిక్ ధృవీకరణ',
-        bioHint: '🔒 ఫోన్ లాక్ అవసరం', switchAcc: '🔄 ఖాతా మార్చండి',
+        bioHint: '🔒 వేలిముద్ర లేదా పాస్‌వర్డ్ ఉపయోగించండి', switchAcc: '🔄 ఖాతా మార్చండి',
         roles: { developer: 'డెవలపర్', special_admin: 'ప్రత్యేక', general_admin: 'సాధారణ', special_user: 'వినియోగదారు', general_user: 'సాధారణ వినియోగదారు' },
         errReq: 'పేరు మరియు పాస్‌వర్డ్ అవసరం', regDone: 'నమోదైంది', errCode: 'తప్పు వివరాలు',
         devOpen: 'డెవలపర్ తెరచింది', suspended: 'నిలిపివేత', welcome: 'స్వాగతం', wrongPw: 'తప్పు పాస్‌వర్డ్', bioOk: 'ధృవీకరించబడింది',
-        bioUnavailable: 'ఈ పరికరంలో బయోమెట్రిక్ అందుబాటులో లేదు', bioCancelled: 'ధృవీకరణ రద్దు చేయబడింది'
+        bioUnavailable: 'ఈ పరికరంలో బయోమెట్రిక్ అందుబాటులో లేదు', bioCancelled: 'ధృవీకరణ రద్దు చేయబడింది',
+        bioEnrolling: 'ఒకసారి వేలిముద్ర ధృవీకరించండి...', bioEnrolled: 'బయోమెట్రిక్ లాక్ సిద్ధమైంది',
+        bioSetupHint: 'వేలిముద్ర సెట్ చేయడానికి ఒకసారి పాస్‌వర్డ్ ఇవ్వండి', bioDisabledHint: 'బయోమెట్రిక్ ఆఫ్‌లో ఉంది', bioReadyHint: '✓ వేలిముద్ర సిద్ధంగా ఉంది'
       },
       ml: {
         pageTitle: 'ലോഗിൻ & ലോക്ക്', appTitle: 'മുഹാസബ-എ-നഫ്സ്', wSub: 'ദൈനംദിന ആത്മപരിശോധന',
@@ -283,11 +338,13 @@
         codeTitle: 'കോഡ് ലോഗിൻ', codeNote: 'റിപ്പോർട്ട് സൂപ്പർവൈസർക്ക് മാത്രം.', codeCircle: 'സർക്കിൾ', codePhone: 'ഫോൺ',
         submitCode: 'പ്രവേശിക്കുക →', goGeneral: 'സാധാരണ', lockSub: 'വീണ്ടും പ്രവേശനം', circlePrefix: 'സർക്കിൾ',
         pwPh: 'പാസ്‌വേഡ് നൽകുക', pwUnlock: 'പാസ്‌വേഡ് ഉപയോഗിച്ച് തുറക്കുക', bioTitle: 'ബയോമെട്രിക് പരിശോധന',
-        bioHint: '🔒 ഫോൺ ലോക്ക് ആവശ്യമാണ്', switchAcc: '🔄 അക്കൗണ്ട് മാറ്റുക',
+        bioHint: '🔒 വിരലടയാളം അല്ലെങ്കിൽ പാസ്‌വേഡ് ഉപയോഗിക്കുക', switchAcc: '🔄 അക്കൗണ്ട് മാറ്റുക',
         roles: { developer: 'ഡെവലപ്പർ', special_admin: 'പ്രത്യേകം', general_admin: 'പൊതു', special_user: 'ഉപയോക്താവ്', general_user: 'സാധാരണ ഉപയോക്താവ്' },
         errReq: 'പേരും പാസ്‌വേഡും ആവശ്യമാണ്', regDone: 'രജിസ്റ്റർ ചെയ്തു', errCode: 'തെറ്റായ വിവരങ്ങൾ',
-        devOpen: 'ഡെവലപ്പർ തുറന്നു', suspended: 'നിർത്തിവച്ചു', welcome: 'സ്വാഗതം', wrongPw: 'തെറ്റായ പാസ്‌വേഡ്', bioOk: 'സ്ഥിരീകരിച്ചു',
-        bioUnavailable: 'ഈ ഉപകരണത്തിൽ ബയോമെട്രിക് ലഭ്യമല്ല', bioCancelled: 'പരിശോധന റദ്ദാക്കി'
+        devOpen: 'ഡെവലപ്പർ തുറന്നു', suspended: 'നിർത്തിവച്ചു', welcome: 'സ്వాగതം', wrongPw: 'തെറ്റായ പാസ്‌വേഡ്', bioOk: 'സ്ഥിരീകരിച്ചു',
+        bioUnavailable: 'ഈ ഉപകരണത്തിൽ ബയോമെട്രിക് ലഭ്യമല്ല', bioCancelled: 'പരിശോധന റദ്ദാക്കി',
+        bioEnrolling: 'ഒരിക്കൽ വിരലടയാളം സ്ഥിരീകരിക്കുക...', bioEnrolled: 'ബയോമെട്രിക് ലോക്ക് സജീവമായി',
+        bioSetupHint: 'വിരലടയാളം സജ്ജമാക്കാൻ ഒരിക്കൽ പാസ്‌വേഡ് നൽകുക', bioDisabledHint: 'ബയോമെട്രിക് ഓഫാണ്', bioReadyHint: '✓ വിരലടയാളം തയ്യാറാണ്'
       }
     };
 
@@ -296,14 +353,91 @@
       phone: '9606374870', circle: '12135', password: '960637', biometricAllowed: true
     };
 
+    const BIO_STORE_KEY = 'muhasaba_bio_creds_v1';
     const $ = (id) => document.getElementById(id);
     const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
     const L = () => LOCK_I18N[getLang()] || LOCK_I18N.ur;
-    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1900); };
-    const showScreen = (id) => { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); };
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200); };
+    const showScreen = (id) => {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      $(id).classList.add('active');
+      if (id === 'lockScreen') updateBioStatusUI();
+    };
+
+    // Base64URL helpers for WebAuthn credential IDs
+    function toBase64Url(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function fromBase64Url(str) {
+      const pad = '='.repeat((4 - (str.length % 4)) % 4);
+      const b64 = (str + pad).replace(/-/g, '+').replace(/_/g, '/');
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    const getUserKey = (u) => `${String(u?.circle || 'SELF').trim()}_${String(u?.phone || u?.name || 'user').trim()}`;
+    function loadBioCredMap() {
+      try { return JSON.parse(localStorage.getItem(BIO_STORE_KEY) || '{}') || {}; } catch { return {}; }
+    }
+    function getSavedCredId(u) {
+      if (u?.biometricCredId) return u.biometricCredId;
+      return loadBioCredMap()[getUserKey(u)] || null;
+    }
+    function saveCredId(u, credId) {
+      const map = loadBioCredMap();
+      map[getUserKey(u)] = credId;
+      localStorage.setItem(BIO_STORE_KEY, JSON.stringify(map));
+      u.biometricCredId = credId;
+    }
 
     let backupMode = 'later';
     let user = JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || 'null') || { ...DEV_ACCOUNT };
+    let platformBioReady = false;
+    let bioBusy = false;
+
+    async function detectPlatformBiometric() {
+      if (window.MuhasabaNativeBiometric && typeof window.MuhasabaNativeBiometric.verify === 'function') {
+        platformBioReady = true;
+        updateBioStatusUI();
+        return;
+      }
+      if (window.isSecureContext && window.PublicKeyCredential && navigator.credentials) {
+        try {
+          platformBioReady = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+        } catch {
+          platformBioReady = false;
+        }
+      } else {
+        platformBioReady = false;
+      }
+      updateBioStatusUI();
+    }
+
+    function updateBioStatusUI() {
+      const txt = L();
+      const btn = $('bioUnlockBtn');
+      const hint = $('bioHint');
+      if (!btn || !hint) return;
+      const hasCred = !!getSavedCredId(user) || !!(window.MuhasabaNativeBiometric?.verify);
+      if (!user.biometricAllowed) {
+        btn.classList.add('disabled');
+        hint.textContent = txt.bioDisabledHint;
+      } else if (!platformBioReady) {
+        btn.classList.add('disabled');
+        hint.textContent = txt.bioUnavailable;
+      } else if (hasCred) {
+        btn.classList.remove('disabled');
+        hint.textContent = txt.bioReadyHint;
+      } else {
+        btn.classList.remove('disabled');
+        hint.textContent = txt.bioSetupHint;
+      }
+    }
 
     function applyPrefs() {
       const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL.has(lang), txt = L();
@@ -332,7 +466,8 @@
       $('lockRoleLabel').textContent = txt.roles[user.role] || user.role;
       $('lockCircleLabel').textContent = `${txt.circlePrefix} ${user.circle}`;
       $('lockPwInput').placeholder = txt.pwPh; $('pwUnlockBtn').textContent = txt.pwUnlock;
-      $('bioTitle').textContent = txt.bioTitle; $('bioHint').textContent = txt.bioHint; $('switchAccBtn').textContent = txt.switchAcc;
+      $('bioTitle').textContent = txt.bioTitle; $('switchAccBtn').textContent = txt.switchAcc;
+      updateBioStatusUI();
     }
 
     function unlockAndEnter(targetUser, msg) {
@@ -342,42 +477,159 @@
       sessionStorage.setItem('muhasaba_unlocked', '1');
       window.MuhasabaFirebase?.syncCurrentUser?.(user);
       if (msg) toast(msg);
-      setTimeout(() => { window.location.replace('index.html'); }, msg ? 320 : 60);
+      setTimeout(() => {
+        document.body.classList.add('leaving');
+        setTimeout(() => { window.location.replace('index.html'); }, 180);
+      }, msg ? 340 : 40);
     }
 
-    async function tryBiometricUnlock() {
+    // One-time Biometric Enrollment (triggers device fingerprint / face / lock verification)
+    async function enrollBiometricOnce(targetUser) {
       const txt = L();
-      if (!user.biometricAllowed) return toast(txt.bioHint);
-
       const nativeBio = window.MuhasabaNativeBiometric;
       if (nativeBio && typeof nativeBio.verify === 'function') {
         try {
+          const ok = await nativeBio.verify();
+          if (ok) { targetUser.biometricCredId = 'native'; return 'ok'; }
+          return 'cancelled';
+        } catch { return 'cancelled'; }
+      }
+
+      if (!(window.isSecureContext && window.PublicKeyCredential && navigator.credentials && typeof navigator.credentials.create === 'function')) {
+        return 'unavailable';
+      }
+
+      try {
+        toast(txt.bioEnrolling);
+        const key = getUserKey(targetUser);
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const userIdBytes = new TextEncoder().encode(key).slice(0, 64);
+
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp: { name: 'Muhasaba-e-Nafs' },
+            user: {
+              id: userIdBytes,
+              name: targetUser.phone || key,
+              displayName: targetUser.name || 'User'
+            },
+            pubKeyCredParams: [
+              { type: 'public-key', alg: -7 },
+              { type: 'public-key', alg: -257 }
+            ],
+            authenticatorSelection: {
+              authenticatorAttachment: 'platform',
+              userVerification: 'required',
+              requireResidentKey: false,
+              residentKey: 'discouraged'
+            },
+            timeout: 60000,
+            attestation: 'none'
+          }
+        });
+
+        if (cred && cred.rawId) {
+          saveCredId(targetUser, toBase64Url(cred.rawId));
+          return 'ok';
+        }
+        return 'cancelled';
+      } catch (err) {
+        if (err && (err.name === 'NotSupportedError' || err.name === 'SecurityError')) return 'unavailable';
+        return 'cancelled';
+      }
+    }
+
+    // Verify saved fingerprint on Lock Screen
+    async function tryBiometricUnlock() {
+      if (bioBusy) return;
+      const txt = L();
+      if (!user.biometricAllowed) return toast(txt.bioDisabledHint);
+
+      const nativeBio = window.MuhasabaNativeBiometric;
+      if (nativeBio && typeof nativeBio.verify === 'function') {
+        bioBusy = true; $('bioUnlockBtn').classList.add('scanning');
+        try {
           const verified = await nativeBio.verify();
           if (verified) return unlockAndEnter(user, txt.bioOk);
-          return toast(txt.bioCancelled);
-        } catch (e) {
-          return toast(txt.bioCancelled);
-        }
+          toast(txt.bioCancelled);
+        } catch { toast(txt.bioCancelled); }
+        finally { bioBusy = false; $('bioUnlockBtn').classList.remove('scanning'); }
+        return;
       }
 
-      if (window.PublicKeyCredential && navigator.credentials && typeof navigator.credentials.get === 'function') {
-        try {
-          const challenge = crypto.getRandomValues(new Uint8Array(32));
-          const assertion = await navigator.credentials.get({
-            publicKey: {
-              challenge,
-              timeout: 60000,
-              userVerification: 'required'
-            }
-          });
-          if (assertion) return unlockAndEnter(user, txt.bioOk);
-          return toast(txt.bioCancelled);
-        } catch (e) {
-          return toast(txt.bioCancelled);
-        }
+      if (!(window.isSecureContext && window.PublicKeyCredential && navigator.credentials && typeof navigator.credentials.get === 'function') || !platformBioReady) {
+        return toast(txt.bioUnavailable);
       }
 
-      toast(txt.bioUnavailable);
+      const credId = getSavedCredId(user);
+      if (!credId) {
+        toast(txt.bioSetupHint);
+        $('lockPwInput').focus();
+        return;
+      }
+
+      bioBusy = true;
+      $('bioUnlockBtn').classList.add('scanning');
+      try {
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const assertion = await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            allowCredentials: [{
+              type: 'public-key',
+              id: fromBase64Url(credId),
+              transports: ['internal']
+            }],
+            timeout: 60000,
+            userVerification: 'required'
+          }
+        });
+        if (assertion) return unlockAndEnter(user, txt.bioOk);
+        toast(txt.bioCancelled);
+      } catch (err) {
+        if (err && err.name === 'InvalidStateError') {
+          const map = loadBioCredMap();
+          delete map[getUserKey(user)];
+          localStorage.setItem(BIO_STORE_KEY, JSON.stringify(map));
+          user.biometricCredId = null;
+          localStorage.setItem('muhasaba_active_user_v1', JSON.stringify(user));
+          updateBioStatusUI();
+          toast(txt.bioSetupHint);
+        } else {
+          toast(txt.bioCancelled);
+        }
+      } finally {
+        bioBusy = false;
+        $('bioUnlockBtn').classList.remove('scanning');
+      }
+    }
+
+    async function completeAuthWithOptionalBiometric(targetUser, successMsg, triggerBtn) {
+      if (bioBusy) return;
+      const txt = L();
+      if (targetUser.biometricAllowed) {
+        bioBusy = true;
+        if (triggerBtn) triggerBtn.disabled = true;
+        const res = await enrollBiometricOnce(targetUser);
+        bioBusy = false;
+        if (triggerBtn) triggerBtn.disabled = false;
+
+        if (res === 'ok') {
+          unlockAndEnter(targetUser, `${successMsg} • ${txt.bioEnrolled}`);
+          return;
+        }
+        if (res === 'unavailable') {
+          targetUser.biometricAllowed = false;
+          toast(txt.bioUnavailable);
+          setTimeout(() => unlockAndEnter(targetUser, successMsg), 700);
+          return;
+        }
+        // User cancelled fingerprint verification while biometric is ON
+        toast(txt.bioCancelled);
+        return;
+      }
+      unlockAndEnter(targetUser, successMsg);
     }
 
     document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => showScreen(b.dataset.goto)));
@@ -400,25 +652,53 @@
     $('completeRegBtn').addEventListener('click', () => {
       const name = $('regName').value.trim(), city = $('regCity').value.trim(), phone = $('regPhone').value.trim(), pw = $('regPw').value.trim();
       if (!name || !pw) return toast(L().errReq);
-      unlockAndEnter({ name, city, role: 'general_user', phone: phone || '0000000000', circle: 'SELF', password: pw, biometricAllowed: $('regBio').checked, backup: backupMode, email: $('regEmail').value.trim() }, L().regDone);
+      const newUser = {
+        name, city, role: 'general_user', phone: phone || '0000000000',
+        circle: 'SELF', password: pw, biometricAllowed: $('regBio').checked,
+        backup: backupMode, email: $('regEmail').value.trim()
+      };
+      completeAuthWithOptionalBiometric(newUser, L().regDone, $('completeRegBtn'));
     });
 
     function doCodeLogin() {
       const circle = $('codeCircle').value.trim(), phone = $('codePhone').value.trim(), pw = $('codePw').value.trim();
       if (!circle || !phone || !pw) return toast(L().errCode);
-      if (circle === DEV_ACCOUNT.circle && phone === DEV_ACCOUNT.phone && pw === DEV_ACCOUNT.password) return unlockAndEnter({ ...DEV_ACCOUNT, biometricAllowed: $('codeBio').checked }, L().devOpen);
+      if (circle === DEV_ACCOUNT.circle && phone === DEV_ACCOUNT.phone && pw === DEV_ACCOUNT.password) {
+        const devUser = { ...DEV_ACCOUNT, biometricAllowed: $('codeBio').checked };
+        return completeAuthWithOptionalBiometric(devUser, L().devOpen, $('submitCodeLoginBtn'));
+      }
       const members = JSON.parse(localStorage.getItem('muhasaba_members_v1') || '[]');
       const found = members.find(m => m.circle === circle && m.phone === phone && m.password === pw);
       if (!found) return toast(L().errCode);
       if (found.status === 'suspended') return toast(L().suspended);
-      unlockAndEnter({ id: found.id, name: found.name, city: found.city || '', role: found.role || 'special_user', phone: found.phone, circle: found.circle, password: found.password, biometricAllowed: $('codeBio').checked }, `${L().welcome} ${found.name}`);
+      const memberUser = {
+        id: found.id, name: found.name, city: found.city || '',
+        role: found.role || 'special_user', phone: found.phone,
+        circle: found.circle, password: found.password,
+        biometricAllowed: $('codeBio').checked
+      };
+      completeAuthWithOptionalBiometric(memberUser, `${L().welcome} ${found.name}`, $('submitCodeLoginBtn'));
     }
     $('submitCodeLoginBtn').addEventListener('click', doCodeLogin);
     $('codePw').addEventListener('keydown', (e) => { if (e.key === 'Enter') doCodeLogin(); });
 
-    function doPwUnlock() {
-      if ($('lockPwInput').value.trim() === String(user.password || '')) { $('lockPwInput').value = ''; unlockAndEnter(user, ''); }
-      else toast(L().wrongPw);
+    async function doPwUnlock() {
+      if (bioBusy) return;
+      if ($('lockPwInput').value.trim() !== String(user.password || '')) {
+        return toast(L().wrongPw);
+      }
+      $('lockPwInput').value = '';
+      // If biometric is enabled for this account but not enrolled yet on this device, enroll once smoothly
+      if (user.biometricAllowed && platformBioReady && !getSavedCredId(user)) {
+        bioBusy = true;
+        $('pwUnlockBtn').disabled = true;
+        const res = await enrollBiometricOnce(user);
+        bioBusy = false;
+        $('pwUnlockBtn').disabled = false;
+        unlockAndEnter(user, res === 'ok' ? L().bioEnrolled : '');
+        return;
+      }
+      unlockAndEnter(user, '');
     }
     $('pwUnlockBtn').addEventListener('click', doPwUnlock);
     $('lockPwInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') doPwUnlock(); });
@@ -427,6 +707,7 @@
     if (new URLSearchParams(location.search).get('view') === 'welcome') showScreen('welcomeScreen');
     else showScreen('lockScreen');
     applyPrefs();
+    detectPlatformBiometric();
     window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applyPrefs(); });
   </script>
   <script src="./firebase-config.js"></script>

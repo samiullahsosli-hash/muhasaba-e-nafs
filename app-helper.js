@@ -30,11 +30,145 @@
   const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
   const toAsc = (s) => String(s).replace(/[۰-۹٠-٩]/g, c => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(c) > -1 ? '۰۱۲۳۴۵۶۷۸۹'.indexOf(c) : '٠١٢٣٤٥٦٧٨٩'.indexOf(c)]);
 
-  /* ==================== 1. اسکرول پوزیشن محفوظ اور بحال رکھنا ==================== */
+  /* ==================== 0. نرم منتقلی + چاروں صفحات پر یکساں نیچے والا بار ==================== */
+  const smoothStyle = document.createElement('style');
+  smoothStyle.textContent = `
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: appVtOut 0.18s ease-out both; }
+    ::view-transition-new(root) { animation: appVtIn 0.24s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+    @keyframes appVtOut { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes appVtIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    html { -webkit-text-size-adjust: 100%; }
+    button, a { touch-action: manipulation; }
+    body {
+      transition: opacity 0.16s ease-out, background-color 0.2s ease, color 0.2s ease;
+    }
+    body.app-enter { animation: appPageSmoothIn 0.24s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    body.app-leaving, body.leaving { opacity: 0 !important; pointer-events: none; }
+    @keyframes appPageSmoothIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screen.active, .view.active {
+      animation: appViewSmoothIn 0.26s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    @keyframes appViewSmoothIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ہوم، ریکارڈ، پروفائل اور اباؤٹ پر بالکل یکساں Bottom Bar */
+    .bottom-nav-wrap {
+      position: fixed !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      display: flex !important;
+      justify-content: center !important;
+      pointer-events: none !important;
+      z-index: 50 !important;
+    }
+    .bottom-nav {
+      pointer-events: auto !important;
+      width: 100% !important;
+      max-width: 440px !important;
+      background: linear-gradient(180deg, var(--green-2, #196e48), var(--green, #0c4f32)) !important;
+      border-top: 2.5px solid var(--gold, #c89f41) !important;
+      border-radius: 18px 18px 0 0 !important;
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      padding: 8px 8px !important;
+      gap: 7px !important;
+      box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.16) !important;
+    }
+    .bottom-nav .nav-btn,
+    .bottom-nav a,
+    .bottom-nav button {
+      border: 1.5px solid rgba(247, 232, 191, 0.38) !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #e9f5ee !important;
+      font-family: var(--font-ui, 'Noto Naskh Arabic', 'Inter', sans-serif) !important;
+      font-size: 13.5px !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+      min-height: 40px !important;
+      padding: 7px 8px !important;
+      border-radius: 12px !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+      text-decoration: none !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.13s ease !important;
+    }
+    .bottom-nav .nav-btn:active,
+    .bottom-nav a:active,
+    .bottom-nav button:active {
+      transform: scale(0.96) !important;
+    }
+    .bottom-nav .nav-btn.active,
+    .bottom-nav a.active,
+    .bottom-nav button.active {
+      background: var(--surface, #fdfbf5) !important;
+      color: var(--green, #0c4f32) !important;
+      border-color: var(--gold, #c89f41) !important;
+      font-weight: 800 !important;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18) !important;
+    }
+    body:has(.bottom-nav) .screen {
+      padding-bottom: 88px !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  `;
+  document.head.appendChild(smoothStyle);
+  document.body.classList.add('app-enter');
+
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('app-leaving', 'leaving');
+  });
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    if (link.target === '_blank' || link.hasAttribute('download')) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
+    const rawHref = link.getAttribute('href') || '';
+    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) return;
+    try {
+      const dest = new URL(link.href, location.href);
+      if (dest.origin !== location.origin) return;
+      if (dest.pathname === location.pathname && dest.search === location.search) return;
+      e.preventDefault();
+      document.body.classList.add('app-leaving');
+      setTimeout(() => { location.href = dest.href; }, 135);
+    } catch {}
+  });
+
+  window.muhasabaNavigate = (url, replace = false) => {
+    document.body.classList.add('app-leaving');
+    setTimeout(() => {
+      if (replace) location.replace(url);
+      else location.href = url;
+    }, 135);
+  };
+
+  /* ==================== 1. بغیر جھٹکے اسکرول پوزیشن محفوظ اور بحال رکھنا ==================== */
   const pageName = location.pathname.split('/').pop() || 'index.html';
   const scrollKey = 'muhasaba_scroll_y_' + pageName;
   let savedListY = parseInt(sessionStorage.getItem(scrollKey) || '0', 10) || 0;
   const openMemberDirect = sessionStorage.getItem('muhasaba_open_member_id');
+
+  function instantScrollTo(y) {
+    try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
+    catch { window.scrollTo(0, y); }
+  }
 
   function canSaveCurrentScroll() {
     const mainScreen = document.getElementById('mainScreen');
@@ -51,7 +185,7 @@
     scrollTimer = setTimeout(() => {
       savedListY = window.scrollY;
       sessionStorage.setItem(scrollKey, String(savedListY));
-    }, 60);
+    }, 80);
   }, { passive: true });
 
   window.addEventListener('pagehide', () => {
@@ -59,20 +193,22 @@
   });
 
   if (!openMemberDirect && savedListY > 0) {
-    const restore = () => {
+    if ('scrollRestoration' in history) {
+      try { history.scrollRestoration = 'manual'; } catch {}
+    }
+    const restoreOnce = () => {
       const mainScreen = document.getElementById('mainScreen');
       if (mainScreen && !mainScreen.classList.contains('active')) return;
-      window.scrollTo(0, savedListY);
+      if (Math.abs(window.scrollY - savedListY) > 6) instantScrollTo(savedListY);
     };
-    requestAnimationFrame(restore);
-    setTimeout(restore, 90);
-    setTimeout(restore, 220);
+    restoreOnce();
+    requestAnimationFrame(restoreOnce);
   }
 
   const backListBtn = document.getElementById('backListBtn');
   if (backListBtn) {
     backListBtn.addEventListener('click', () => {
-      setTimeout(() => window.scrollTo(0, savedListY), 25);
+      requestAnimationFrame(() => instantScrollTo(savedListY));
     });
   }
 
@@ -88,8 +224,8 @@
   const dateInputs = [...document.querySelectorAll('input[type="date"]')];
   if (!dateInputs.length) return;
 
-  const style = document.createElement('style');
-  style.textContent = `
+  const calStyle = document.createElement('style');
+  calStyle.textContent = `
     .hd-trigger {
       width: 100%;
       border: 1.5px solid rgba(200, 159, 65, 0.55);
@@ -104,6 +240,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      transition: transform 0.14s ease, border-color 0.18s ease;
     }
     .hd-trigger:active { transform: scale(0.985); }
     .hd-trig-text { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
@@ -112,7 +249,9 @@
     .hd-trig-ic { font-size: 16px; flex-shrink: 0; }
 
     .hd-modal-bg {
-      display: none;
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
       position: fixed;
       inset: 0;
       background: rgba(10, 24, 18, 0.58);
@@ -121,8 +260,9 @@
       align-items: center;
       justify-content: center;
       padding: 12px;
+      transition: opacity 0.22s ease;
     }
-    .hd-modal-bg.open { display: flex; }
+    .hd-modal-bg.open { opacity: 1; pointer-events: auto; }
     .hd-modal-box {
       width: 100%;
       max-width: 390px;
@@ -133,7 +273,10 @@
       overflow: hidden;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
       font-family: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      transform: scale(0.94);
+      transition: transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1);
     }
+    .hd-modal-bg.open .hd-modal-box { transform: scale(1); }
     .hd-head {
       background: linear-gradient(155deg, #083b24, #146340);
       color: #fff;
@@ -155,7 +298,9 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.14s ease;
     }
+    .hd-nav:active { transform: scale(0.95); }
     .hd-mid { text-align: center; flex: 1; }
     .hd-m-greg { font-size: 15px; font-weight: 700; }
     .hd-m-hijri { font-size: 11.5px; color: #f7e8bf; margin-top: 1px; }
@@ -179,7 +324,9 @@
       justify-content: center;
       cursor: pointer;
       padding: 2px;
+      transition: transform 0.12s ease, background 0.16s ease;
     }
+    .hd-cell:active { transform: scale(0.93); }
     .hd-cell.today { border: 2px solid var(--green, #0c4f32); background: var(--green-tint, #edf7f1); }
     .hd-cell.sel { background: linear-gradient(155deg, #0c4f32, #176b45); color: #fff; border-color: var(--gold, #c89f41); }
     .hd-cg { font-family: 'Inter', sans-serif; font-size: 13.5px; font-weight: 700; line-height: 1.1; }
@@ -197,10 +344,12 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.14s ease;
     }
+    .hd-fbtn:active { transform: scale(0.97); }
     .hd-fbtn.g { background: #0c4f32; color: #fff7df; border-color: var(--gold, #c89f41); }
   `;
-  document.head.appendChild(style);
+  document.head.appendChild(calStyle);
 
   function getHijri(d) {
     const txt = L();

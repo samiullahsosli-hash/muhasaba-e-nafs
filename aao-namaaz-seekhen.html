@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>آؤ نماز سیکھیں — محاسبۂ زندگی</title>
+  <title>تصحیحِ نماز — محاسبۂ زندگی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -27,6 +27,17 @@
       --font-ui: 'Noto Naskh Arabic', 'Inter', sans-serif;
       --font-latin: 'Inter', sans-serif;
     }
+    [data-theme="dark"] {
+      --bg: #0f1a15;
+      --surface: #17261f;
+      --surface-soft: #20342a;
+      --ink: #eef4ef;
+      --muted: #a6bbb0;
+      --green-soft: #1d3b2c;
+      --gold-soft: #2e2a1d;
+      --border: rgba(200, 159, 65, 0.34);
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -35,10 +46,16 @@
       font-family: var(--font-ui);
       min-height: 100vh;
       -webkit-tap-highlight-color: transparent;
+      animation: pageIn 0.25s ease-out;
+      transition: opacity 0.16s ease-out, background 0.2s ease;
     }
+    body.leaving { opacity: 0; }
+    @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
     .shell { max-width: 480px; margin: 0 auto; min-height: 100vh; padding: 8px 10px 28px; }
     .view { display: none; }
-    .view.active { display: block; }
+    .view.active { display: block; animation: viewIn 0.26s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     .hero {
       background: linear-gradient(155deg, #083b24, #135f3d 58%, #0a432a);
@@ -51,19 +68,21 @@
       position: relative;
       overflow: hidden;
     }
-    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; z-index: 2; }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; position: relative; z-index: 2; flex-wrap: wrap; }
     .pill {
       border: 1.3px solid rgba(247, 232, 191, 0.8);
       background: rgba(255, 255, 255, 0.14);
       color: #fff7df;
       border-radius: 999px;
-      padding: 4px 12px;
+      padding: 4px 11px;
       font-family: var(--font-ui);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.14s ease;
     }
+    .pill:active { transform: scale(0.95); }
     .pill.gold { background: linear-gradient(135deg, #f3e0ab, #d9b153); color: #2b2109; border-color: #fff4cf; }
     .hero-center { text-align: center; margin-top: 6px; position: relative; z-index: 2; }
     .hero-center h1 { margin: 0; font-family: var(--font-banner); font-size: 28px; line-height: 1.25; }
@@ -71,17 +90,20 @@
 
     .prog-card { margin-top: 10px; background: var(--surface); color: var(--ink); border-radius: 14px; padding: 8px 12px; position: relative; z-index: 2; }
     .prog-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: 5px; }
+    [data-theme="dark"] .prog-head { color: #9de5be; }
     .prog-track { height: 8px; background: #e8e1ce; border-radius: 999px; overflow: hidden; }
     .prog-fill { height: 100%; background: linear-gradient(90deg, #0c4f32, #c89f41); border-radius: 999px; transition: width 0.3s ease; }
 
     .guide-card { background: var(--surface); border: 1.5px solid #2e8b57; border-radius: 18px; padding: 12px; margin-bottom: 11px; box-shadow: var(--shadow); }
     .guide-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
     .g-badge { background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
-    .mini-btn { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    [data-theme="dark"] .g-badge { color: #9de5be; }
+    .mini-btn { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 4px 10px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; }
     .ayah-box { background: #eaf2ee; border: 1px solid rgba(12,79,50,0.16); border-radius: 14px; padding: 12px 10px; text-align: center; font-family: var(--font-banner); font-size: 22px; line-height: 1.85; color: #0b2e1e; }
+    [data-theme="dark"] .ayah-box { background: #1d3528; color: #eaf7ef; }
     .guide-tr { text-align: center; font-size: 13.5px; font-weight: 600; line-height: 1.85; margin: 8px 2px 0; color: var(--ink); }
 
-    /* 3 Cards per row with soft tinted colors */
+    /* 3x3 Category Grid */
     .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .cat-card {
       background: linear-gradient(180deg, #fffdf8, #f7f3e8);
@@ -92,101 +114,128 @@
       text-align: center;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.12s ease;
+      transition: transform 0.14s ease;
     }
-    .cat-card:active { transform: scale(0.98); }
+    [data-theme="dark"] .cat-card { background: var(--surface) !important; }
+    .cat-card:active { transform: scale(0.97); }
     .cat-tools { display: flex; justify-content: space-between; margin-bottom: 4px; }
     .ic-btn { width: 24px; height: 24px; border-radius: 7px; border: 1px solid #e2dac4; background: #fff; color: #52645b; font-size: 11.5px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .ic-btn.del { color: var(--danger); background: var(--danger-soft); border-color: #fecdca; }
     .cat-ico { width: 38px; height: 38px; margin: 0 auto 5px; border-radius: 11px; background: #f4efe3; display: flex; align-items: center; justify-content: center; font-size: 20px; }
     .cat-title { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
     .cat-sub { font-family: var(--font-latin); font-size: 9.5px; color: var(--muted); margin: 2px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cat-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: var(--font-latin); font-size: 10.5px; font-weight: 700; border: 1.2px solid var(--c-accent, var(--green)); background: #fff; color: var(--ink); }
+    .cat-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: var(--font-latin); font-size: 10.5px; font-weight: 700; border: 1.2px solid var(--c-accent, var(--green)); background: var(--surface); color: var(--ink); }
     .cat-pill.done { background: var(--green); color: #fff; border-color: var(--green); }
 
-    .cert-banner { margin-top: 12px; background: linear-gradient(145deg, #0c4f32, #176b45); color: #fff; border: 1.8px solid var(--gold); border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; box-shadow: var(--shadow); }
+    .cert-banner { margin-top: 12px; background: linear-gradient(145deg, #0c4f32, #176b45); color: #fff; border: 1.8px solid var(--gold); border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.14s ease; }
+    .cert-banner:active { transform: scale(0.985); }
     .cb-count { background: #fdf4dc; color: #6e4e0a; border-radius: 999px; padding: 4px 10px; font-family: var(--font-latin); font-size: 12px; font-weight: 700; white-space: nowrap; }
 
-    .bot-actions { margin-top: 9px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .bot-actions { margin-top: 9px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
     .dash-btn { border: 1.5px dashed var(--gold); background: var(--surface); color: var(--green); border-radius: 14px; padding: 9px 6px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    [data-theme="dark"] .dash-btn { color: #e8cf86; }
 
     .done-banner { background: linear-gradient(145deg, #0c4f32, #186e48); color: #fff; border: 1.5px solid var(--gold); border-radius: 16px; padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .lesson-card { background: var(--surface); border: 1.3px solid #dfd6bf; border-radius: 16px; padding: 10px 11px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; box-shadow: var(--shadow); }
+    .lesson-card { background: var(--surface); border: 1.3px solid #dfd6bf; border-radius: 16px; padding: 10px 11px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.13s ease; }
+    .lesson-card:active { transform: scale(0.988); }
     .l-right { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
     .l-num { width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: #fff; font-family: var(--font-latin); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .l-title { font-size: 16px; font-weight: 700; color: var(--ink); }
-    .l-sub { font-family: var(--font-latin); font-size: 11.5px; color: var(--muted); }
+    .l-title { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .l-sub { font-family: var(--font-latin); font-size: 11px; color: var(--muted); }
+    .l-admin-tools { display: flex; gap: 4px; margin-top: 4px; }
 
-    /* Bold & clear signature box */
     .sig-box {
-      width: 128px; min-height: 52px; border: 1.6px solid var(--gold); background: #fffdf8;
+      width: 116px; min-height: 52px; border: 1.6px solid var(--gold); background: #fffdf8;
       border-radius: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px; flex-shrink: 0;
     }
-    .sig-box img { max-width: 100%; max-height: 34px; object-fit: contain; }
-    .sig-box span { font-size: 11.5px; color: var(--green); font-weight: 700; text-align: center; line-height: 1.25; }
-    .sig-box.empty span { color: #2b3a32; font-size: 12px; font-weight: 700; }
+    .sig-box img { max-width: 100%; max-height: 32px; object-fit: contain; }
+    .sig-box span { font-size: 11px; color: var(--green); font-weight: 700; text-align: center; line-height: 1.25; }
+    .sig-box.empty span { color: #2b3a32; font-size: 11.5px; font-weight: 700; }
 
     .ctrl-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 6px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 9px; }
     .seg-grp { display: flex; gap: 4px; background: var(--surface-soft); padding: 3px; border-radius: 999px; }
     .seg-btn { border: 0; background: transparent; color: var(--ink); border-radius: 999px; padding: 4px 10px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
     .seg-btn.active { background: var(--green); color: #fff; }
+
     .content-card { background: var(--surface); border: 1.3px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 11px; box-shadow: var(--shadow); }
-    .c-arabic { background: #eaf2ee; border: 1px solid rgba(12,79,50,0.18); border-radius: 12px; padding: 12px; text-align: center; font-family: var(--font-banner); font-size: 24px; line-height: 1.9; color: #0c3322; margin-bottom: 10px; }
-    .c-body { font-size: 16.5px; font-weight: 600; line-height: 2; color: var(--ink); white-space: pre-line; }
-    .c-body.roman { direction: ltr; text-align: left; font-family: var(--font-latin); font-size: 15px; line-height: 1.8; }
+    .c-arabic { background: #eaf2ee; border: 1px solid rgba(12,79,50,0.18); border-radius: 12px; padding: 14px 12px; text-align: center; font-family: var(--font-banner); font-size: 24px; line-height: 2.05; color: #0c3322; margin-bottom: 10px; white-space: pre-line; direction: rtl; }
+    [data-theme="dark"] .c-arabic { background: #1d3528; color: #eef8f1; }
+
+    /* Optional Translation Toggle Box */
+    .tr-wrap { margin-bottom: 10px; text-align: center; }
+    .tr-toggle-btn {
+      border: 1.2px solid var(--gold); background: var(--gold-soft); color: #6e4e0a;
+      border-radius: 999px; padding: 5px 15px; font-family: var(--font-ui);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; transition: transform 0.14s ease;
+    }
+    [data-theme="dark"] .tr-toggle-btn { color: #f3d789; }
+    .tr-toggle-btn:active { transform: scale(0.96); }
+    .tr-box {
+      display: none; margin-top: 8px; background: var(--surface-soft); border: 1.2px dashed var(--gold);
+      border-radius: 12px; padding: 10px 12px; text-align: right; font-size: 14.5px; line-height: 1.95; color: var(--ink); white-space: pre-line;
+    }
+    .tr-box.open { display: block; animation: viewIn 0.2s ease-out; }
+
+    .c-body { font-size: 15.5px; font-weight: 600; line-height: 2; color: var(--ink); white-space: pre-line; }
+    .c-body.roman { direction: ltr; text-align: left; font-family: var(--font-latin); font-size: 14.5px; line-height: 1.8; }
 
     .sig-card { background: #fdf8eb; border: 1.6px solid var(--gold); border-radius: 18px; padding: 13px; box-shadow: var(--shadow); }
+    [data-theme="dark"] .sig-card { background: var(--surface); }
     .sig-card h3 { margin: 0; text-align: center; color: var(--green); font-size: 18px; font-weight: 700; }
+    [data-theme="dark"] .sig-card h3 { color: #9de5be; }
     .sig-card p.hint { margin: 3px 0 10px; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--muted); }
-    .fld-lbl { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
-    .txt-inp, .txt-area { width: 100%; border: 1.3px solid var(--border); background: #fff; color: var(--ink); border-radius: 11px; padding: 9px 11px; font-family: var(--font-ui); font-size: 15px; font-weight: 600; outline: none; margin-bottom: 10px; }
+    .fld-lbl { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+    .txt-inp, .txt-area { width: 100%; border: 1.3px solid var(--border); background: #fff; color: #15231c; border-radius: 11px; padding: 8px 10px; font-family: var(--font-ui); font-size: 14px; font-weight: 600; outline: none; margin-bottom: 9px; }
     .canvas-wrap { position: relative; border: 1.5px dashed #b99746; background: #fff; border-radius: 14px; overflow: hidden; height: 150px; touch-action: none; }
     canvas#sigCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
-    .clr-btn { position: absolute; top: 8px; right: 8px; border: 1px solid #d7cfba; background: #f8f5ec; color: var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .clr-btn { position: absolute; top: 8px; right: 8px; border: 1px solid #d7cfba; background: #f8f5ec; color: #15231c; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .sig-status { margin-top: 9px; background: var(--green-soft); color: var(--green); border-radius: 10px; padding: 8px 10px; font-size: 13px; font-weight: 700; text-align: center; }
 
-    /* 3-button rows */
     .sig-actions, .ci-btns { margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .btn-primary { border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 12px; padding: 9px 6px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
     .btn-secondary { border: 1.2px solid var(--border); background: var(--gold-soft); color: #6e4e0a; border-radius: 12px; padding: 9px 6px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
     .btn-danger { border: 1.2px solid #fecdca; background: var(--danger-soft); color: var(--danger); border-radius: 12px; padding: 9px 6px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
 
     .cert-item { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 13px; margin-bottom: 10px; box-shadow: var(--shadow); }
-    .cert-item.locked { opacity: 0.78; background: #f4f1ea; }
+    .cert-item.locked { opacity: 0.78; background: var(--surface-soft); }
     .ci-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .status-tag { border-radius: 999px; padding: 2px 10px; font-size: 11.5px; font-weight: 700; background: var(--green); color: #fff; }
     .status-tag.wait { background: #e8e1ce; color: #52645b; }
 
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.65); z-index: 200; align-items: center; justify-content: center; padding: 12px; overflow-y: auto; }
-    .modal-bg.open { display: flex; }
-    .modal-box { width: 100%; max-width: 410px; background: var(--surface); border: 2px solid var(--gold); border-radius: 20px; padding: 15px; box-shadow: 0 20px 40px rgba(0,0,0,0.35); max-height: 92vh; overflow-y: auto; }
+    .modal-bg { display: flex; opacity: 0; pointer-events: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.65); z-index: 200; align-items: center; justify-content: center; padding: 12px; overflow-y: auto; transition: opacity 0.2s ease; }
+    .modal-bg.open { opacity: 1; pointer-events: auto; }
+    .modal-box { width: 100%; max-width: 420px; background: var(--surface); border: 2px solid var(--gold); border-radius: 20px; padding: 15px; box-shadow: 0 20px 40px rgba(0,0,0,0.35); max-height: 92vh; overflow-y: auto; transform: scale(0.95); transition: transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    .modal-bg.open .modal-box { transform: scale(1); }
     .m-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .m-head h3 { margin: 0; color: var(--green); font-size: 17px; }
+    [data-theme="dark"] .m-head h3 { color: #9de5be; }
 
     .cert-lang-bar { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
     .cert-frame { background: #fcf7e9; border: 4px double #b58d34; outline: 2px solid #0c4f32; outline-offset: -8px; border-radius: 12px; padding: 20px 16px 16px; text-align: center; color: #16241d; }
     .cf-arch { border-top: 8px solid #0c4f32; border-radius: 50% 50% 0 0 / 26px 26px 0 0; margin: -20px -16px 10px; height: 22px; }
     .cf-bismillah { font-family: var(--font-banner); font-size: 18px; color: #0c4f32; }
-    .cf-title { font-family: var(--font-banner); font-size: 26px; color: #9c7420; margin: 4px 0 2px; }
+    .cf-title { font-family: var(--font-banner); font-size: 25px; color: #9c7420; margin: 4px 0 2px; }
     .cf-sub { font-size: 13px; font-weight: 700; color: #1f2f27; margin-bottom: 10px; }
     .cf-lead { font-size: 13px; color: #394b42; margin: 4px 0; }
     .cf-name { display: inline-block; margin: 6px auto 10px; padding: 6px 24px; background: linear-gradient(90deg, #e8d39a, #fdf4dc, #e8d39a); border-top: 1.5px solid #b58d34; border-bottom: 1.5px solid #b58d34; border-radius: 999px; font-family: var(--font-banner); font-size: 22px; font-weight: 700; color: #0a2e1e; }
     .cf-body { font-size: 13.5px; line-height: 1.9; margin: 6px 4px 10px; }
     .cf-dua { font-size: 12.5px; color: #0c4f32; font-weight: 700; margin-bottom: 12px; }
-    .cf-sigs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 6px; margin-top: 12px; }
+    .cf-sigs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 6px; margin-top: 10px; }
     .cf-sig-col { text-align: center; font-size: 11px; }
-    .cf-sig-col img { max-height: 36px; max-width: 100%; display: block; margin: 2px auto; }
+    .cf-sig-img { max-height: 40px; max-width: 110px; display: block; margin: 2px auto 3px; object-fit: contain; mix-blend-mode: multiply; }
     .cf-sig-title { font-weight: 700; color: #0c4f32; border-bottom: 1px solid #c89f41; padding-bottom: 2px; margin-bottom: 3px; }
     .cf-stamp { width: 62px; height: 62px; border: 2px dashed #0c4f32; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; color: #0c4f32; background: rgba(12,79,50,0.06); transform: rotate(-10deg); }
     .cf-id { margin-top: 12px; font-family: var(--font-latin); font-size: 10.5px; font-weight: 700; color: #7c580f; }
     .cert-frame.en-mode { direction: ltr; font-family: var(--font-latin); }
 
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); border-radius: 999px; padding: 6px 14px; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 300; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); border-radius: 999px; padding: 6px 14px; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 300; max-width: 90vw; text-align: center; }
     .toast.show { opacity: 1; }
-    .admin-only { display: none; }
-    body.is-admin .admin-only { display: initial; }
-    .admin-only-flex { display: none; }
-    body.is-admin .admin-only-flex { display: flex; }
+    .admin-only { display: none !important; }
+    body.is-admin .admin-only { display: inline-flex !important; align-items: center; justify-content: center; }
+    .admin-only-block { display: none !important; }
+    body.is-admin .admin-only-block { display: block !important; }
+    .admin-only-flex { display: none !important; }
+    body.is-admin .admin-only-flex { display: flex !important; }
 
     @media print {
       body * { visibility: hidden; }
@@ -195,25 +244,26 @@
     }
   </style>
 </head>
-<body class="is-admin">
+<body>
   <div class="shell">
     <!-- 1. Home View -->
     <section class="view active" id="homeView">
       <header class="hero">
         <div class="hero-top">
-          <button type="button" class="pill" data-back>→ واپس</button>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="pill" id="roleToggleBtn">ایڈمن / ڈیولپر ✓</button>
+          <button type="button" class="pill" data-back id="uiBackBtn">→ واپس</button>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="pill" id="roleToggleBtn" style="display:none;">ڈیولپر موڈ ✓</button>
+            <button type="button" class="pill gold admin-only" id="openUiEditBtn">⚙️ عبارات و بٹن</button>
             <button type="button" class="pill gold admin-only" id="openAddCatTop">+ نیا خانہ</button>
           </div>
         </div>
         <div class="hero-center">
-          <h1>آؤ نماز سیکھیں</h1>
-          <p>AAO NAMAAZ SEEKHEN</p>
+          <h1 id="uiAppTitle">تصحیحِ نماز</h1>
+          <p id="uiAppSub">TASHEEH-E-NAMAAZ • مکمل نصاب و عملی مشق</p>
         </div>
         <div class="prog-card">
           <div class="prog-head">
-            <span id="overallText">مجموعی پیش رفت: 0 / 45 مکمل</span>
+            <span id="overallText">مجموعی پیش رفت: 0 / 66 مکمل</span>
             <span id="overallPct" style="font-family:var(--font-latin)">0%</span>
           </div>
           <div class="prog-track"><div class="prog-fill" id="overallFill" style="width:0%"></div></div>
@@ -222,7 +272,7 @@
 
       <div class="guide-card">
         <div class="guide-top">
-          <span class="g-badge">✦ مقصد اور رہنمائی</span>
+          <span class="g-badge" id="uiGuideBadge">✦ مقصد اور رہنمائی</span>
           <button type="button" class="mini-btn" id="guideFontBtn">Aa فونٹ</button>
         </div>
         <div class="ayah-box" id="guideAyah">حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ وَقُومُوا لِلَّهِ قَانِتِينَ</div>
@@ -235,16 +285,17 @@
         <div style="display:flex;align-items:center;gap:10px;">
           <div style="font-size:28px;">🏆</div>
           <div>
-            <h3 style="margin:0;font-size:16px;">میری سندیں (تکمیلی اسناد)</h3>
-            <p style="margin:2px 0 0;font-size:11.5px;color:#f7e8bf;">مکمل ہونے والے ہر خانے کی الگ سند دیکھیں، PDF بنائیں یا پرنٹ کریں</p>
+            <h3 style="margin:0;font-size:16px;" id="uiCertBannerTitle">میری سندیں (تکمیلی اسناد)</h3>
+            <p style="margin:2px 0 0;font-size:11.5px;color:#f7e8bf;" id="uiCertBannerSub">مکمل ہونے والے ہر خانے کی الگ سند دیکھیں، PDF بنائیں یا پرنٹ کریں</p>
           </div>
         </div>
-        <span class="cb-count" id="certCountBadge">0 / 6</span>
+        <span class="cb-count" id="certCountBadge">0 / 9</span>
       </div>
 
       <div class="bot-actions">
         <button type="button" class="dash-btn admin-only" id="openAddCatBot">+ نیا خانہ</button>
         <button type="button" class="dash-btn admin-only" id="openTemplatesBtn">📜 سند مضامین</button>
+        <button type="button" class="dash-btn admin-only" id="openUiEditBot">⚙️ عبارات و بٹن</button>
         <button type="button" class="dash-btn" id="openCertsBotBtn">🏆 میری سندیں</button>
       </div>
     </section>
@@ -254,7 +305,10 @@
       <header class="hero">
         <div class="hero-top">
           <button type="button" class="pill" data-back>→ واپس</button>
-          <button type="button" class="pill gold admin-only" id="addLessonBtn">+ نیا سبق</button>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="pill admin-only" id="editCurrentCatBtn">✎ خانہ ترمیم</button>
+            <button type="button" class="pill gold admin-only" id="addLessonBtn">+ نیا سبق</button>
+          </div>
         </div>
         <div class="hero-center">
           <h1 id="catViewTitle">نماز کی ترکیب</h1>
@@ -276,7 +330,10 @@
       <header class="hero">
         <div class="hero-top">
           <button type="button" class="pill" data-back>→ واپس</button>
-          <span class="pill" id="lessonCatTag">سبق</span>
+          <div style="display:flex;gap:5px;align-items:center;">
+            <button type="button" class="pill gold admin-only" id="editCurrentLessonBtn">✎ سبق ترمیم</button>
+            <span class="pill" id="lessonCatTag">سبق</span>
+          </div>
         </div>
         <div class="hero-center">
           <h1 id="lessonTitle">صف بندی</h1>
@@ -298,13 +355,17 @@
 
       <div class="content-card">
         <div class="c-arabic" id="lessonArabic" style="display:none;"></div>
+        <div class="tr-wrap" id="lessonTrWrap" style="display:none;">
+          <button type="button" class="tr-toggle-btn" id="lessonTrToggle">ترجمہ دیکھیں ▼</button>
+          <div class="tr-box" id="lessonTrBox"></div>
+        </div>
         <div class="c-body" id="lessonBody"></div>
       </div>
 
       <div class="sig-card">
-        <h3>✎ دستخطِ معلم اور تصدیق</h3>
-        <p class="hint">سبق سنانے کے بعد استاذ / مفتی صاحب کا واضح نام لکھ کر انگلی سے دستخط کروائیں</p>
-        <label class="fld-lbl" for="muftiInput">استاذ / مفتی صاحب کا واضح نام</label>
+        <h3 id="uiSigHeading">✎ دستخطِ معلم اور تصدیق</h3>
+        <p class="hint" id="uiSigHint">سبق سنانے کے بعد استاذ / مفتی صاحب کا واضح نام لکھ کر انگلی سے دستخط کروائیں</p>
+        <label class="fld-lbl" for="muftiInput" id="uiMuftiLabel">استاذ / مفتی صاحب کا واضح نام</label>
         <input type="text" class="txt-inp" id="muftiInput" placeholder="مثلاً: مفتی سمیع اللہ سوسلی" />
         <label class="fld-lbl">انگلی سے دستخط کریں</label>
         <div class="canvas-wrap">
@@ -329,7 +390,7 @@
         </div>
         <div class="hero-center">
           <h1>میری سندیں</h1>
-          <p>آؤ نماز سیکھیں • تکمیلی اسناد</p>
+          <p id="uiCertsPageSub">تصحیحِ نماز • تکمیلی اسناد</p>
         </div>
       </header>
       <div id="certsList"></div>
@@ -343,7 +404,7 @@
         </div>
         <div class="hero-center">
           <h1>سندوں کے مضامین</h1>
-          <p>ایڈمن / ڈیولپر ترمیم</p>
+          <p>ڈیولپر / ایڈمن مکمل ترمیم (اردو، عربی، انگریزی)</p>
         </div>
       </header>
       <div class="guide-card" style="font-size:12.5px;">
@@ -353,27 +414,93 @@
     </section>
   </div>
 
-  <!-- Add Category Modal -->
-  <div class="modal-bg" id="addCatModal">
+  <!-- Add / Edit Category Modal -->
+  <div class="modal-bg" id="catModal">
     <div class="modal-box">
       <div class="m-head">
-        <h3>+ نیا خانہ شامل کریں</h3>
-        <button type="button" class="ic-btn" data-close="addCatModal">✕</button>
+        <h3 id="catModalTitle">+ نیا خانہ شامل کریں</h3>
+        <button type="button" class="ic-btn" data-close="catModal">✕</button>
       </div>
-      <label class="fld-lbl">خانے کا اردو عنوان</label>
-      <input type="text" class="txt-inp" id="newCatTitle" placeholder="مثلاً: نمازِ جنازہ" />
+      <label class="fld-lbl">خانے کا اردو عنوان *</label>
+      <input type="text" class="txt-inp" id="catTitleInp" placeholder="مثلاً: نمازِ جنازہ" />
       <label class="fld-lbl">رومن / انگریزی نام</label>
-      <input type="text" class="txt-inp" id="newCatSub" placeholder="Namaz e Janazah" />
+      <input type="text" class="txt-inp" id="catSubInp" placeholder="Namaz e Janazah" />
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div><label class="fld-lbl">آئیکن</label><input type="text" class="txt-inp" id="newCatIcon" value="🕌" /></div>
-        <div><label class="fld-lbl">رنگ</label><input type="color" class="txt-inp" id="newCatColor" value="#0c4f32" style="height:40px;padding:3px;" /></div>
+        <div><label class="fld-lbl">آئیکن</label><input type="text" class="txt-inp" id="catIconInp" value="🕌" /></div>
+        <div><label class="fld-lbl">رنگ</label><input type="color" class="txt-inp" id="catColorInp" value="#0c4f32" style="height:40px;padding:3px;" /></div>
       </div>
       <label class="fld-lbl">سند کا مضمون (اردو)</label>
-      <textarea class="txt-area" id="newCatTpl" rows="3"></textarea>
+      <textarea class="txt-area" id="catTplUrInp" rows="2"></textarea>
+      <label class="fld-lbl">سند کا مضمون (العربية)</label>
+      <textarea class="txt-area" id="catTplArInp" rows="2"></textarea>
+      <label class="fld-lbl">Certificate Text (English)</label>
+      <textarea class="txt-area" id="catTplEnInp" rows="2" dir="ltr"></textarea>
       <div class="sig-actions" style="grid-template-columns:1fr 1fr;">
-        <button type="button" class="btn-primary" id="saveNewCatBtn">محفوظ کریں</button>
-        <button type="button" class="btn-danger" data-close="addCatModal">منسوخ</button>
+        <button type="button" class="btn-primary" id="saveCatBtn">محفوظ کریں</button>
+        <button type="button" class="btn-danger" data-close="catModal">منسوخ</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Lesson Modal -->
+  <div class="modal-bg" id="lessonModal">
+    <div class="modal-box">
+      <div class="m-head">
+        <h3 id="lessonModalTitle">+ نیا سبق شامل کریں</h3>
+        <button type="button" class="ic-btn" data-close="lessonModal">✕</button>
+      </div>
+      <label class="fld-lbl">سبق کا عنوان (اردو) *</label>
+      <input type="text" class="txt-inp" id="lTitleInp" placeholder="مثلاً: اذان کے کلمات" />
+      <label class="fld-lbl">رومن / انگریزی ذیلی عنوان</label>
+      <input type="text" class="txt-inp" id="lSubInp" placeholder="Azan ke Kalimat" />
+      <label class="fld-lbl">مکمل عربی متن (اگر ہو)</label>
+      <textarea class="txt-area" id="lArInp" rows="4" style="font-family:var(--font-banner);font-size:17px;"></textarea>
+      <label class="fld-lbl">اردو ترجمہ (اختیاری بٹن میں ظاہر ہوگا)</label>
+      <textarea class="txt-area" id="lTrInp" rows="3"></textarea>
+      <label class="fld-lbl">مسائل، طریقہ اور رہنمائی (اردو) *</label>
+      <textarea class="txt-area" id="lUrInp" rows="4"></textarea>
+      <label class="fld-lbl">Roman Urdu (اختیاری)</label>
+      <textarea class="txt-area" id="lRoInp" rows="3" dir="ltr"></textarea>
+      <div class="sig-actions" style="grid-template-columns:1fr 1fr;">
+        <button type="button" class="btn-primary" id="saveLessonBtn">محفوظ کریں</button>
+        <button type="button" class="btn-secondary" data-close="lessonModal">منسوخ</button>
+      </div>
+      <button type="button" class="btn-danger" id="deleteLessonModalBtn" style="width:100%;margin-top:8px;display:none;">🗑 یہ سبق حذف کریں</button>
+    </div>
+  </div>
+
+  <!-- Developer Full UI & Labels Editor Modal -->
+  <div class="modal-bg" id="uiEditModal">
+    <div class="modal-box">
+      <div class="m-head">
+        <h3>⚙️ عبارات، بٹن اور سند کی ترمیم</h3>
+        <button type="button" class="ic-btn" data-close="uiEditModal">✕</button>
+      </div>
+      <label class="fld-lbl">مرکزی عنوان (ہیڈنگ)</label>
+      <input type="text" class="txt-inp" id="uAppTitle" />
+      <label class="fld-lbl">ذیلی سطر (Subtitle)</label>
+      <input type="text" class="txt-inp" id="uAppSub" />
+      <label class="fld-lbl">آیتِ رہنمائی (عربی)</label>
+      <textarea class="txt-area" id="uGuideAyah" rows="2"></textarea>
+      <label class="fld-lbl">آیت کا ترجمہ</label>
+      <textarea class="txt-area" id="uGuideTr" rows="2"></textarea>
+      <label class="fld-lbl">ترجمہ بٹن (کھولنے کا نام)</label>
+      <input type="text" class="txt-inp" id="uShowTrBtn" />
+      <label class="fld-lbl">ترجمہ بٹن (بند کرنے کا نام)</label>
+      <input type="text" class="txt-inp" id="uHideTrBtn" />
+      <label class="fld-lbl">سند بینر کا عنوان</label>
+      <input type="text" class="txt-inp" id="uCertBannerTitle" />
+      <label class="fld-lbl">سند پر مرکزی نگران / ڈیولپر کا عہدہ (اردو)</label>
+      <input type="text" class="txt-inp" id="uCertDevLbl" />
+      <label class="fld-lbl">سند پر شعبہ / نام (اردو)</label>
+      <input type="text" class="txt-inp" id="uCertDevName" />
+      <label class="fld-lbl">سند کی دعا (اردو)</label>
+      <textarea class="txt-area" id="uCertDua" rows="2"></textarea>
+      <div class="sig-actions" style="grid-template-columns:1fr 1fr;">
+        <button type="button" class="btn-primary" id="saveUiBtn">محفوظ کریں</button>
+        <button type="button" class="btn-secondary" data-close="uiEditModal">بند کریں</button>
+      </div>
+      <button type="button" class="btn-danger" id="resetCurriculumBtn" style="width:100%;margin-top:8px;">↺ تمام عبارات و نصاب ڈیفالٹ پر بحال کریں</button>
     </div>
   </div>
 
@@ -403,12 +530,13 @@
           <div class="cf-sigs">
             <div class="cf-sig-col">
               <div class="cf-sig-title" id="cfTeacherLbl">نگران و معلم</div>
-              <img id="cfTeacherSig" alt="" style="display:none;" />
+              <img id="cfTeacherSig" class="cf-sig-img" alt="دستخطِ معلم" style="display:none;" />
               <div id="cfTeacherName" style="font-weight:700;">مفتی سمیع اللہ سوسلی</div>
             </div>
             <div class="cf-stamp" id="cfStamp">تصدیق شدہ</div>
             <div class="cf-sig-col">
               <div class="cf-sig-title" id="cfDevLbl">مرکزی نگران و ڈیولپر</div>
+              <img id="cfDevSig" class="cf-sig-img" src="./dev-signature.png" alt="دستخطِ مرکزی نگران" onerror="this.style.display='none'" />
               <div id="cfDevName" style="font-weight:700;">شعبۂ محاسبہ</div>
               <div id="cfDate" style="font-size:10px;color:#52645b;"></div>
             </div>
@@ -425,6 +553,21 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const DEFAULT_UI = {
+      appTitle: 'تصحیحِ نماز',
+      appSub: 'TASHEEH-E-NAMAAZ • مکمل نصاب و عملی مشق',
+      guideBadge: '✦ مقصد اور رہنمائی',
+      guideAyah: 'حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ وَقُومُوا لِلَّهِ قَانِتِينَ',
+      guideTr: 'تمام نمازوں کا پورا خیال رکھو اور (خاص طور پر) بیچ کی نماز کا، اور اللہ کے سامنے باادب فرمانبردار بن کر کھڑے ہوا کرو۔ (سورۃ البقرۃ)',
+      showTrBtn: 'ترجمہ دیکھیں ▼',
+      hideTrBtn: 'ترجمہ چھپائیں ▲',
+      certBannerTitle: 'میری سندیں (تکمیلی اسناد)',
+      certBannerSub: 'مکمل ہونے والے ہر خانے کی الگ سند دیکھیں، PDF بنائیں یا پرنٹ کریں',
+      certDevLblUr: 'مرکزی نگران و ڈیولپر',
+      certDevNameUr: 'شعبۂ محاسبہ',
+      certDuaUr: 'اللہ تعالیٰ ان کے علم و عمل میں برکت، استقامت اور اخلاص عطا فرمائے۔ آمین۔'
+    };
+
     const DEFAULT_CATEGORIES = [
       {
         id: 'tarkeeb', title: 'نماز کی ترکیب', sub: 'Namaz Ka Tariqa', icon: '🕌', color: '#0c4f32',
@@ -434,15 +577,15 @@
           en: 'This certifies that {NAME} has successfully completed the practical demonstration of all {COUNT} postures of "Namaz Ka Tariqa".'
         },
         lessons: [
-          { id: 't1', title: 'صف بندی', sub: 'Safbandi', ar: '', ur: 'دونوں پاؤں کے درمیان چار انگل کا فاصلہ رکھ کر قبلہ رخ سیدھے کھڑے ہونا اور جماعت میں کندھے سے کندھا اور ایڑی سے ایڑی ملا کر صف سیدھی کرنا۔', ro: 'Donon pa\'un ke darmiyaan chaar ungliyon ka fasila rakh kar qiblah rukh seedhe khade hona.' },
-          { id: 't2', title: 'تکبیرِ تحریمہ', sub: 'Takbeer e Tahreema', ar: 'اَللّٰهُ اَكْبَرُ', ur: 'ترجمہ: اللہ سب سے بڑا ہے۔ (مرد کانوں تک اور عورتیں کندھوں تک دوپٹے کے اندر ہاتھ اٹھائیں۔)', ro: 'Tarjuma: Allah sab se bada hai.' },
-          { id: 't3', title: 'قیام', sub: 'Qiyaam', ar: '', ur: 'سیدھا کھڑا ہو کر ناف کے نیچے (عورتیں سینے پر) داہنے ہاتھ کی ہتھیلی بائیں ہاتھ کی پشت پر رکھ کر ہاتھ باندھیں۔', ro: 'Seedha khada ho kar naaf ke neeche (auraten seene par) haath baandhen.' },
-          { id: 't4', title: 'رکوع', sub: 'Rukoo\'', ar: '', ur: 'اللہ اکبر کہہ کر جھکیں۔ مرد گھٹنوں کو پکڑیں اور عورتیں ہلکا جھک کر ہاتھ گھٹنوں پر رکھ دیں۔', ro: 'Allahu Akbar keh kar jhuken.' },
-          { id: 't5', title: 'قومہ', sub: 'Qaumah', ar: '', ur: 'رکوع سے سمع اللہ لمن حمدہ کہتے ہوئے اطمینان کے ساتھ سیدھا کھڑا ہونا۔', ro: 'Rukoo\' se uth kar seedha khada hona.' },
-          { id: 't6', title: 'سجدہ', sub: 'Sajdah', ar: '', ur: 'پہلے گھٹنے، پھر ہاتھ، پھر ناک اور پیشانی زمین پر رکھیں۔ عورتیں سمیٹ کر اور کلائیاں زمین پر رکھ کر سجدہ کریں۔', ro: 'Pehle ghutne, phir haath, phir naak aur peshani zameen par rakhen.' },
-          { id: 't7', title: 'جلسہ', sub: 'Jalsa', ar: '', ur: 'دونوں سجدوں کے درمیان اطمینان سے سیدھا بیٹھنا۔', ro: 'Donon sajdon ke darmiyaan itminaan se baithna.' },
-          { id: 't8', title: 'قعدہ', sub: 'Qa\'dah', ar: '', ur: 'مرد دایاں پاؤں کھڑا اور بایاں بچھا کر، عورتیں دونوں پاؤں دائیں طرف نکال کر بیٹھیں۔', ro: 'Qa\'dah me itminaan se baithna.' },
-          { id: 't9', title: 'سلام', sub: 'Salaam', ar: 'اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ', ur: 'پہلے دائیں اور پھر بائیں طرف منہ پھیر کر السلام علیکم ورحمۃ اللہ کہنا۔', ro: 'Da\'en aur ba\'en taraf salaam phairna.' }
+          { id: 't1', title: 'صف بندی', sub: 'Safbandi', ar: '', tr: '', ur: 'دونوں پاؤں کے درمیان چار انگل کا فاصلہ رکھ کر قبلہ رخ سیدھے کھڑے ہونا اور جماعت میں کندھے سے کندھا اور ایڑی سے ایڑی ملا کر صف سیدھی کرنا۔ نظریں سجدہ کی جگہ رکھیں۔', ro: 'Donon pa\'un ke darmiyaan chaar ungliyon ka fasila rakh kar qiblah rukh seedhe khade hona aur jamaat me kandhe se kandha mila kar saf seedhi karna.' },
+          { id: 't2', title: 'تکبیرِ تحریمہ', sub: 'Takbeer e Tahreema', ar: 'اَللّٰهُ اَكْبَرُ', tr: 'اللہ سب سے بڑا ہے۔', ur: 'دل میں نماز کی نیت کر کے مرد کانوں کی لو تک اور عورتیں کندھوں تک دوپٹے کے اندر ہاتھ اٹھائیں، انگلیاں قبلہ رخ کھلی رکھیں اور تکبیر کہہ کر ہاتھ باندھ لیں۔', ro: 'Niyat kar ke mard kaanon tak aur auraten kandhon tak haath utha kar Allahu Akbar kahen.' },
+          { id: 't3', title: 'قیام', sub: 'Qiyaam', ar: '', tr: '', ur: 'سیدھا کھڑا ہو کر مرد ناف کے نیچے داہنے ہاتھ کی ہتھیلی بائیں ہاتھ کی پشت پر رکھیں اور چھنگلیا و انگوٹھے سے گٹے کا حلقہ بنائیں۔ عورتیں سینے پر داہنا ہاتھ بائیں ہاتھ کی پشت پر رکھ دیں۔', ro: 'Seedha khada ho kar mard naaf ke neeche aur auraten seene par haath baandhen.' },
+          { id: 't4', title: 'رکوع', sub: 'Rukoo\'', ar: 'سُبْحَانَ رَبِّيَ الْعَظِيْمِ', tr: 'پاک ہے میرا پروردگار بڑی عظمت والا۔', ur: 'اللہ اکبر کہہ کر جھکیں۔ مرد انگلیاں کشادہ کر کے گھٹنوں کو مضبوطی سے پکڑیں، کمر اور سر سیدھے رکھیں۔ عورتیں ہلکا جھک کر انگلیاں ملا کر گھٹنوں پر رکھ دیں۔', ro: 'Allahu Akbar keh kar jhuken; mard ghutnon ko pakden aur kamar seedhi rakhen, auraten halka jhuk kar haath ghutnon par rakh den.' },
+          { id: 't5', title: 'قومہ', sub: 'Qaumah', ar: 'سَمِعَ اللّٰهُ لِمَنْ حَمِدَهٗ • رَبَّنَا وَلَكَ الْحَمْدُ', tr: 'اللہ نے اس کی بات سن لی جس نے اس کی تعریف کی۔ اے ہمارے رب! تمام تعریفیں آپ ہی کے لیے ہیں۔', ur: 'رکوع سے تسمیع کہتے ہوئے اطمینان کے ساتھ بالکل سیدھا کھڑا ہونا اور تحمید پڑھنا۔ قومہ میں ایک تسبیح کی مقدار ٹھہرنا واجب ہے۔', ro: 'Rukoo\' se uth kar itminaan ke saath bilkul seedha khada hona.' },
+          { id: 't6', title: 'سجدہ', sub: 'Sajdah', ar: 'سُبْحَانَ رَبِّيَ الْاَعْلٰى', tr: 'پاک ہے میرا پروردگار سب سے بلند۔', ur: 'پہلے گھٹنے، پھر ہاتھ، پھر ناک کی ہڈی اور پیشانی زمین پر رکھیں۔ مرد بازو پہلوؤں سے اور پیٹ رانوں سے جدا رکھیں۔ عورتیں سمٹ کر اور کلائیاں زمین پر بچھا کر سجدہ کریں۔', ro: 'Pehle ghutne, phir haath, phir naak aur peshani zameen par rakhen.' },
+          { id: 't7', title: 'جلسہ', sub: 'Jalsa', ar: 'اَللّٰهُمَّ اغْفِرْ لِيْ وَارْحَمْنِيْ وَاهْدِنِيْ وَعَافِنِيْ وَارْزُقْنِيْ', tr: 'اے اللہ! میری مغفرت فرما، مجھ پر رحم فرما، مجھے ہدایت دے، عافیت عطا فرما اور مجھے رزق دے۔', ur: 'دونوں سجدوں کے درمیان اطمینان کے ساتھ سیدھا بیٹھنا۔ ہاتھ رانوں پر گھٹنوں کے قریب رکھیں۔', ro: 'Donon sajdon ke darmiyaan itminaan se seedha baithna.' },
+          { id: 't8', title: 'قعدہ', sub: 'Qa\'dah', ar: '', tr: '', ur: 'مرد بایاں پاؤں بچھا کر اس پر بیٹھیں اور دایاں پاؤں کھڑا رکھیں جس کی انگلیاں قبلہ رخ ہوں۔ عورتیں دونوں پاؤں دائیں جانب نکال کر بائیں سرین پر بیٹھیں۔', ro: 'Mard ba\'yan pa\'un bicha kar aur da\'yan khada rakh kar, auraten donon pa\'un da\'en taraf nikaal kar baithen.' },
+          { id: 't9', title: 'سلام', sub: 'Salaam', ar: 'اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ', tr: 'تم پر سلامتی ہو اور اللہ کی رحمت ہو۔', ur: 'پہلے دائیں کندھے کی طرف اور پھر بائیں کندھے کی طرف منہ پھیر کر سلام کہنا اور اس میں فرشتوں اور نمازیوں کی نیت کرنا۔', ro: 'Pehle da\'en aur phir ba\'en taraf chehra phair kar salaam kehna.' }
         ]
       },
       {
@@ -453,13 +596,13 @@
           en: 'This certifies that {NAME} has accurately recited all {COUNT} phrases of "Kalimat e Namaz".'
         },
         lessons: [
-          { id: 'k1', title: 'تکبیرِ تحریمہ', sub: 'Takbeer e Tahreemah', ar: 'اَللّٰهُ اَكْبَرُ', ur: 'ترجمہ: اللہ سب سے بڑا ہے۔', ro: 'Allah sab se bada hai.' },
-          { id: 'k2', title: 'رکوع کی تسبیح', sub: 'Rukoo\' ki Tasbeeh', ar: 'سُبْحَانَ رَبِّيَ الْعَظِيْمِ', ur: 'رکوع میں کم از کم تین مرتبہ پڑھیں۔', ro: 'Rukoo\' me kam az kam teen baar padhen.' },
-          { id: 'k3', title: 'تسمیع', sub: 'Tasmee\'', ar: 'سَمِعَ اللّٰهُ لِمَنْ حَمِدَهٗ', ur: 'رکوع سے اٹھتے وقت پڑھیں۔', ro: 'Rukoo\' se uthte waqt padhen.' },
-          { id: 'k4', title: 'تحمید (قومہ کی دعا)', sub: 'Tahmeed', ar: 'رَبَّنَا وَلَكَ الْحَمْدُ', ur: 'ترجمہ: اے ہمارے رب! تمام تعریفیں آپ ہی کے لیے ہیں۔', ro: 'Rabbana wa lakal hamd.' },
-          { id: 'k5', title: 'سجدے کی تسبیح', sub: 'Sajdah ki Tasbeeh', ar: 'سُبْحَانَ رَبِّيَ الْاَعْلٰى', ur: 'سجدے میں کم از کم تین مرتبہ پڑھیں۔', ro: 'Sajde me kam az kam teen baar padhen.' },
-          { id: 'k6', title: 'جلسے کی تسبیح', sub: 'Jalsa ki Tasbeeh', ar: 'اَللّٰهُمَّ اغْفِرْ لِيْ وَارْحَمْنِيْ وَاهْدِنِيْ وَعَافِنِيْ وَارْزُقْنِيْ', ur: 'دونوں سجدوں کے درمیان یہ دعا پڑھنا مسنون ہے۔', ro: 'Donon sajdon ke darmiyaan ye dua padhen.' },
-          { id: 'k7', title: 'سلام', sub: 'Salaam', ar: 'اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ', ur: 'دائیں اور بائیں جانب سلام پھیر کر نماز مکمل کریں۔', ro: 'Salaam phair kar namaz mukammal karen.' }
+          { id: 'k1', title: 'تکبیرِ تحریمہ', sub: 'Takbeer e Tahreemah', ar: 'اَللّٰهُ اَكْبَرُ', tr: 'اللہ سب سے بڑا ہے۔', ur: 'نماز شروع کرنے کے لیے یہ تکبیر فرض ہے۔ «اللہ» کی لام کو پر پڑھیں اور «اکبر» کے با پر کھینچنے سے بچیں۔', ro: 'Namaz shuru karne ke liye ye takbeer farz hai.' },
+          { id: 'k2', title: 'رکوع کی تسبیح', sub: 'Rukoo\' ki Tasbeeh', ar: 'سُبْحَانَ رَبِّيَ الْعَظِيْمِ', tr: 'پاک ہے میرا پروردگار بڑی عظمت والا۔', ur: 'رکوع میں اطمینان کے ساتھ کم از کم تین مرتبہ (یا پانچ یا سات طاق عدد میں) پڑھنا سنت ہے۔', ro: 'Rukoo\' me kam az kam teen baar padhna sunnat hai.' },
+          { id: 'k3', title: 'تسمیع', sub: 'Tasmee\'', ar: 'سَمِعَ اللّٰهُ لِمَنْ حَمِدَهٗ', tr: 'اللہ نے اس کی بات سن لی جس نے اس کی تعریف کی۔', ur: 'امام اور منفرد رکوع سے اٹھتے وقت پڑھیں؛ مقتدی صرف «رَبَّنَا وَلَكَ الْحَمْدُ» کہے۔', ro: 'Imam aur munfarid rukoo\' se uthte waqt ye padhen.' },
+          { id: 'k4', title: 'تحمید (قومہ کی دعا)', sub: 'Tahmeed', ar: 'اَللّٰهُمَّ رَبَّنَا وَلَكَ الْحَمْدُ', tr: 'اے اللہ! اے ہمارے رب! تمام تعریفیں آپ ہی کے لیے ہیں۔', ur: 'رکوع سے سیدھا کھڑے ہو کر پڑھیں۔ مقتدی کے لیے یہی پڑھنا مسنون ہے۔', ro: 'Rukoo\' se seedha khade ho kar padhen.' },
+          { id: 'k5', title: 'سجدے کی تسبیح', sub: 'Sajdah ki Tasbeeh', ar: 'سُبْحَانَ رَبِّيَ الْاَعْلٰى', tr: 'پاک ہے میرا پروردگار سب سے بلند۔', ur: 'سجدے میں کم از کم تین مرتبہ ٹھہر ٹھہر کر پڑھنا سنت ہے۔', ro: 'Sajde me kam az kam teen baar padhna sunnat hai.' },
+          { id: 'k6', title: 'جلسے کی دعا', sub: 'Jalsa ki Dua', ar: 'اَللّٰهُمَّ اغْفِرْ لِيْ وَارْحَمْنِيْ وَاهْدِنِيْ وَعَافِنِيْ وَارْزُقْنِيْ', tr: 'اے اللہ! میری مغفرت فرما، مجھ پر رحم فرما، مجھے ہدایت دے، عافیت عطا فرما اور مجھے رزق دے۔', ur: 'دونوں سجدوں کے درمیان اطمینان سے بیٹھ کر یہ دعا یا کم از کم «رَبِّ اغْفِرْ لِيْ» پڑھنا مسنون ہے۔', ro: 'Donon sajdon ke darmiyaan ye dua padhna masnoon hai.' },
+          { id: 'k7', title: 'سلام', sub: 'Salaam', ar: 'اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ', tr: 'تم پر سلامتی ہو اور اللہ کی رحمت ہو۔', ur: 'قعدۂ اخیرہ میں دعا کے بعد پہلے دائیں اور پھر بائیں جانب سلام پھیر کر نماز مکمل کریں۔', ro: 'Da\'en aur ba\'en jaanib salaam phair kar namaz mukammal karen.' }
         ]
       },
       {
@@ -470,13 +613,55 @@
           en: 'This certifies that {NAME} has memorized all {COUNT} supplications of "Namaz ki Duaen".'
         },
         lessons: [
-          { id: 'd1', title: 'ثنا', sub: 'Sana', ar: 'سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَا اِلٰهَ غَيْرُكَ', ur: 'ترجمہ: اے اللہ! تو پاک ہے اپنی تعریف کے ساتھ۔', ro: 'Subhanaka Allahumma wa bihamdika.' },
-          { id: 'd2', title: 'تعوذ', sub: 'Ta\'awwuz', ar: 'اَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطٰنِ الرَّجِيْمِ', ur: 'ترجمہ: میں پناہ مانگتا ہوں اللہ کی شیطان مردود سے۔', ro: 'A\'oozu billahi minash shaitaanir rajeem.' },
-          { id: 'd3', title: 'تسمیہ', sub: 'Tasmiyah', ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ', ur: 'ترجمہ: اللہ کے نام سے شروع۔', ro: 'Bismillahir rahmaanir raheem.' },
-          { id: 'd4', title: 'التحیات', sub: 'Attahiyyat', ar: 'اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ...', ur: 'قعدے میں التحیات پڑھنا واجب ہے۔', ro: 'Qa\'dah me Attahiyyat padhna wajib hai.' },
-          { id: 'd5', title: 'درودِ ابراہیمی', sub: 'Darood e Ibrahimi', ar: 'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ...', ur: 'قعدۂ اخیرہ میں درود شریف پڑھنا سنت ہے۔', ro: 'Darood shareef padhna sunnat hai.' },
-          { id: 'd6', title: 'دعائے ماثورہ', sub: 'Dua e Masoorah', ar: 'اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيْرًا...', ur: 'درود شریف کے بعد سلام سے پہلے پڑھیں۔', ro: 'Dua e masoorah padhen.' },
-          { id: 'd7', title: 'دعائے قنوت', sub: 'Dua e Qunoot', ar: 'اَللّٰهُمَّ اِنَّا نَسْتَعِيْنُكَ وَنَسْتَغْفِرُكَ...', ur: 'نمازِ وتر کی تیسری رکعت میں پڑھیں۔', ro: 'Namaz e witr me dua e qunoot padhen.' }
+          {
+            id: 'd1', title: 'ثنا', sub: 'Sana',
+            ar: 'سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَآ اِلٰهَ غَيْرُكَ ۝',
+            tr: 'اے اللہ! تو اپنی تعریف کے ساتھ پاک ہے، تیرا نام بابرکت ہے، تیری شان بہت بلند ہے اور تیرے سوا کوئی معبود نہیں۔',
+            ur: 'تکبیرِ تحریمہ کے بعد ہاتھ باندھ کر آہستہ آواز سے ثنا پڑھنا سنت ہے۔',
+            ro: 'Subhanaka Allahumma wa bihamdika wa tabarakasmuka wa ta\'ala jadduka wa la ilaha ghairuk.'
+          },
+          {
+            id: 'd2', title: 'تعوذ', sub: 'Ta\'awwuz',
+            ar: 'اَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطٰنِ الرَّجِيْمِ ۝',
+            tr: 'میں شیطان مردود سے اللہ کی پناہ مانگتا ہوں۔',
+            ur: 'پہلی رکعت میں ثنا کے بعد اور قراءت سے پہلے تعوذ پڑھنا سنت ہے۔',
+            ro: 'A\'oozu billahi minash shaitaanir rajeem.'
+          },
+          {
+            id: 'd3', title: 'تسمیہ', sub: 'Tasmiyah',
+            ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝',
+            tr: 'اللہ کے نام سے شروع جو بڑا مہربان نہایت رحم والا ہے۔',
+            ur: 'ہر رکعت میں سورۃ الفاتحہ سے پہلے آہستہ آواز میں تسمیہ پڑھنا سنت ہے۔',
+            ro: 'Bismillahir rahmaanir raheem.'
+          },
+          {
+            id: 'd4', title: 'التحیات (تشہد)', sub: 'Attahiyyat',
+            ar: 'اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ ط\nاَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ ط\nاَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصّٰلِحِيْنَ ط\nاَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ ۝',
+            tr: 'تمام قولی، بدنی اور مالی عبادتیں اللہ ہی کے لیے ہیں۔ اے نبی! آپ پر سلام ہو اور اللہ کی رحمت اور اس کی برکتیں ہوں۔ ہم پر اور اللہ کے تمام نیک بندوں پر سلام ہو۔ میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں اور میں گواہی دیتا ہوں کہ حضرت محمد ﷺ اللہ کے بندے اور اس کے رسول ہیں۔',
+            ur: 'ہر قعدے (اولیٰ و اخیرہ) میں التحیات پڑھنا واجب ہے۔ «اَشْهَدُ اَنْ لَّآ اِلٰهَ» پر شہادت کی انگلی اٹھائیں اور «اِلَّا اللّٰهُ» پر جھکا دیں۔',
+            ro: 'Attahiyyatu lillahi was-salawatu wat-tayyibat. Assalamu alaika ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. Assalamu alaina wa ala ibadillahis-salihin. Ash-hadu an la ilaha illallahu wa ash-hadu anna Muhammadan abduhu wa rasuluh.'
+          },
+          {
+            id: 'd5', title: 'درودِ ابراہیمی', sub: 'Darood e Ibrahimi',
+            ar: 'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيْمَ وَعَلٰى اٰلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَّجِيْدٌ ۝\nاَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيْمَ وَعَلٰى اٰلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَّجِيْدٌ ۝',
+            tr: 'اے اللہ! حضرت محمد ﷺ پر اور حضرت محمد ﷺ کی آل پر رحمت نازل فرما جس طرح تو نے حضرت ابراہیمؑ اور حضرت ابراہیمؑ کی آل پر رحمت نازل فرمائی، بے شک تو قابلِ تعریف اور بزرگی والا ہے۔ اے اللہ! حضرت محمد ﷺ پر اور حضرت محمد ﷺ کی آل پر برکت نازل فرما جس طرح تو نے حضرت ابراہیمؑ اور حضرت ابراہیمؑ کی آل پر برکت نازل فرمائی، بے شک تو قابلِ تعریف اور بزرگی والا ہے۔',
+            ur: 'قعدۂ اخیرہ میں التحیات کے بعد درودِ ابراہیمی پڑھنا سنتِ مؤکدہ ہے۔',
+            ro: 'Allahumma salli ala Muhammadin wa ala aali Muhammadin kama sallaita ala Ibrahima wa ala aali Ibrahima innaka hameedum majeed. Allahumma barik ala Muhammadin wa ala aali Muhammadin kama barakta ala Ibrahima wa ala aali Ibrahima innaka hameedum majeed.'
+          },
+          {
+            id: 'd6', title: 'دعائے ماثورہ', sub: 'Dua e Masoorah',
+            ar: 'اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيْرًا وَّلَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْٓ اِنَّكَ اَنْتَ الْغَفُوْرُ الرَّحِيْمُ ۝',
+            tr: 'اے اللہ! بے شک میں نے اپنی جان پر بہت زیادہ ظلم کیا ہے اور تیرے سوا گناہوں کو کوئی معاف نہیں کر سکتا، پس تو اپنی خاص بخشش سے مجھے معاف فرما دے اور مجھ پر رحم فرما، بے شک تو ہی بڑا بخشنے والا نہایت رحم والا ہے۔',
+            ur: 'قعدۂ اخیرہ میں درودِ ابراہیمی کے بعد سلام پھیرنے سے پہلے یہ دعا (یا رَبَّنَا اٰتِنَا فِی الدُّنْیَا...) پڑھنا سنت ہے۔',
+            ro: 'Allahumma inni zalamtu nafsi zulman kathiran wa la yaghfiruz-zunuba illa anta faghfir li maghfiratam min indika warhamni innaka antal ghafoorur raheem.'
+          },
+          {
+            id: 'd7', title: 'دعائے قنوت', sub: 'Dua e Qunoot',
+            ar: 'اَللّٰهُمَّ اِنَّا نَسْتَعِيْنُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِيْ عَلَيْكَ الْخَيْرَ وَنَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَّفْجُرُكَ ۝\nاَللّٰهُمَّ اِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّيْ وَنَسْجُدُ وَاِلَيْكَ نَسْعٰى وَنَحْفِدُ وَنَرْجُوْ رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ اِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ ۝',
+            tr: 'اے اللہ! ہم تجھ سے مدد مانگتے ہیں اور تجھ سے معافی مانگتے ہیں اور تجھ پر ایمان لاتے ہیں اور تجھ پر بھروسا کرتے ہیں اور تیری بہترین تعریف کرتے ہیں اور تیرا شکر ادا کرتے ہیں اور تیری ناشکری نہیں کرتے، اور ہم الگ کرتے اور چھوڑتے ہیں ہر اس شخص کو جو تیری نافرمانی کرے۔ اے اللہ! ہم تیری ہی عبادت کرتے ہیں اور تیرے ہی لیے نماز پڑھتے اور سجدہ کرتے ہیں اور تیری ہی طرف دوڑتے اور جھپٹتے ہیں اور تیری رحمت کے امیدوار ہیں اور تیرے عذاب سے ڈرتے ہیں، بے شک تیرا عذاب کافروں کو پہنچنے والا ہے۔',
+            ur: 'نمازِ وتر کی تیسری رکعت میں قراءت کے بعد کانوں تک ہاتھ اٹھا کر تکبیر کہیں، پھر ہاتھ باندھ کر دعائے قنوت پڑھنا واجب ہے۔',
+            ro: 'Allahumma inna nasta\'eenuka wa nastaghfiruka wa nu\'minu bika wa natawakkalu alaika wa nuthni alaikal khair wa nashkuruka wa la nakfuruka wa nakhla\'u wa natruku may-yafjuruk. Allahumma iyyaka na\'budu wa laka nusalli wa nasjudu wa ilaika nas\'aa wa nahfidu wa narju rahmataka wa nakhsha azabaka inna azabaka bil-kuffari mulhiq.'
+          }
         ]
       },
       {
@@ -487,17 +672,83 @@
           en: 'This certifies that {NAME} has recited all {COUNT} surahs of "Namaz ki Suraten".'
         },
         lessons: [
-          { id: 's1', title: 'سورۃ الفاتحہ', sub: 'Al Fatihah', ar: 'سُوْرَةُ الْفَاتِحَةِ', ur: 'تجوید کے ساتھ مکمل سورۃ الفاتحہ سنائیں۔', ro: 'Surah Al-Fatihah.' },
-          { id: 's2', title: 'سورۃ الفیل', sub: 'Al Feel', ar: 'سُوْرَةُ الْفِيْلِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Feel.' },
-          { id: 's3', title: 'سورۃ قریش', sub: 'Quraish', ar: 'سُوْرَةُ قُرَيْشٍ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Quraish.' },
-          { id: 's4', title: 'سورۃ الماعون', sub: 'Al Ma\'oon', ar: 'سُوْرَةُ الْمَاعُوْنِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Ma\'oon.' },
-          { id: 's5', title: 'سورۃ النصر', sub: 'An Nasr', ar: 'سُوْرَةُ النَّصْرِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah An-Nasr.' },
-          { id: 's6', title: 'سورۃ المسد', sub: 'Al Masad', ar: 'سُوْرَةُ الْمَسَدِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Masad.' },
-          { id: 's7', title: 'سورۃ الاخلاص', sub: 'Al Ikhlaas', ar: 'سُوْرَةُ الْاِخْلَاصِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Ikhlaas.' },
-          { id: 's8', title: 'سورۃ الکوثر', sub: 'Al Kousar', ar: 'سُوْرَةُ الْكَوْثَرِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Kousar.' },
-          { id: 's9', title: 'سورۃ العصر', sub: 'Al Asr', ar: 'سُوْرَةُ الْعَصْرِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Asr.' },
-          { id: 's10', title: 'سورۃ الفلق', sub: 'Al Falaq', ar: 'سُوْرَةُ الْفَلَقِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Falaq.' },
-          { id: 's11', title: 'سورۃ الناس', sub: 'An Naas', ar: 'سُوْرَةُ النَّاسِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah An-Naas.' }
+          {
+            id: 's1', title: 'سورۃ الفاتحہ', sub: 'Al Fatihah',
+            ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝\nاَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۝ الرَّحْمٰنِ الرَّحِيْمِ ۝ مٰلِكِ يَوْمِ الدِّيْنِ ۝ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۝ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝ صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ ۝',
+            tr: 'اللہ کے نام سے شروع جو بڑا مہربان نہایت رحم والا ہے۔ سب تعریفیں اللہ ہی کے لیے ہیں جو تمام جہانوں کا پالنے والا ہے، بڑا مہربان نہایت رحم والا ہے، بدلے کے دن کا مالک ہے۔ ہم تیری ہی عبادت کرتے ہیں اور تجھ ہی سے مدد مانگتے ہیں۔ ہمیں سیدھا راستہ دکھا، ان لوگوں کا راستہ جن پر تو نے انعام فرمایا، نہ کہ ان کا جن پر غضب ہوا اور نہ گمراہوں کا۔',
+            ur: 'تجوید اور صحیح مخارج کے ساتھ مکمل سورۃ الفاتحہ سنائیں۔ حروفِ حَلقی (ح، ع، غ) اور «ضاد» کی ادائیگی پر خاص توجہ دیں۔ آخر میں آہستہ «آمین» کہیں۔',
+            ro: 'Tajweed aur sahih makharij ke saath mukammal Surah Al-Fatihah sunayen.'
+          },
+          {
+            id: 's2', title: 'سورۃ الفیل', sub: 'Al Feel',
+            ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝\nاَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِاَصْحٰبِ الْفِيْلِ ۝ اَلَمْ يَجْعَلْ كَيْدَهُمْ فِيْ تَضْلِيْلٍ ۝ وَّاَرْسَلَ عَلَيْهِمْ طَيْرًا اَبَابِيْلَ ۝ تَرْمِيْهِمْ بِحِجَارَةٍ مِّنْ سِجِّيْلٍ ۝ فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُوْلٍ ۝',
+            tr: 'کیا آپ نے نہیں دیکھا کہ آپ کے رب نے ہاتھی والوں کے ساتھ کیا معاملہ کیا؟ کیا اس نے ان کی چال کو برباد نہیں کر دیا؟ اور ان پر جھنڈ کے جھنڈ پرندے بھیجے جو ان پر پکی مٹی کی کنکریاں پھینکتے تھے، پس انہیں کھائے ہوئے بھوسے کی طرح کر دیا۔',
+            ur: 'تجوید اور ادغام و اخفاء کی رعایت کے ساتھ مکمل سورت سنائیں۔',
+            ro: 'Tajweed ke saath mukammal Surah Al-Feel sunayen.'
+          },
+          {
+            id: 's3', title: 'سورۃ قریش', sub: 'Quraish',
+            ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝\nلِاِيْلٰفِ قُرَيْشٍ ۝ اٖلٰفِهِمْ رِحْلَةَ الشِّتَآءِ وَالصَّيْفِ ۝ فَلْيَعْبُدُوْا رَبَّ هٰذَا الْبَيْتِ ۝ الَّذِيْٓ اَطْعَمَهُمْ مِّنْ جُوْعٍ وَّاٰمَنَهُمْ مِّنْ خَوْفٍ ۝',
+            tr: 'قریش کو مانوس کرنے کے باعث، یعنی انہیں سردی اور گرمی کے سفر سے مانوس کرنے کے باعث، پس انہیں چاہیے کہ اس گھر (کعبہ) کے رب کی عبادت کریں جس نے انہیں بھوک میں کھانا کھلایا اور خوف سے امن بخشا۔',
+            ur: 'مدّات، قلقلة (اَطْعَمَهُمْ) اور غنّہ کی ادائیگی کے ساتھ سنائیں۔',
+            ro: 'Tajweed aur qalqalah ki ri\'ayat ke saath mukammal Surah Quraish sunayen.'
+          },
+          {
+            id: 's4', title: 'سورۃ الماعون', sub: 'Al Ma\'oon',
+            ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝\nاَرَءَيْتَ الَّذِيْ يُكَذِّبُ بِالدِّيْنِ ۝ فَذٰلِكَ الَّذِيْ يَدُعُّ الْيَتِيْمَ ۝ وَلَا يَحُضُّ عَلٰى طَعَامِ الْمِسْكِيْنِ ۝ فَوَيْلٌ لِّلْمُصَلِّيْنَ ۝ الَّذِيْنَ هُمْ عَنْ صَلَاتِهِمْ سَاهُوْنَ ۝ الَّذِيْنَ هُمْ يُرَآءُوْنَ ۝ وَيَمْنَعُوْنَ الْمَاعُوْنَ ۝',
+            tr: 'کیا آپ نے اس شخص کو دیکھا جو جزا و سزا کے دن کو جھٹلاتا ہے؟ تو وہی ہے جو یتیم کو دھکے دیتا ہے اور مسکین کو کھانا کھلانے کی ترغیب نہیں دیتا۔ پس ہلاکت ہے ان نمازیوں کے لیے جو اپنی نماز سے غافل ہیں، جو دکھاوا کرتے ہیں اور برتنے کی معمولی چیزیں بھی دینے سے روکتے ہیں۔',
+            ur: 'تجوید، مدّ (يُرَآءُوْنَ) اور «عَنْ صَلَاتِهِمْ» میں اخفاء کی رعایت کے ساتھ سنائیں۔',
+            ro: 'Tajweed ke saath mukammal Surah Al-Ma\'oon sunayen.'
+          },
+          {
+            id: 's5', title: 'سورۃ النصر', sub: 'An Nasr',
+            ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝\nاِذَا جَآءَ نَصْرُ اللّٰهِ وَالْفَتْحُ ۝ وَرَاَيْتَ النَّاسَ يَدْخُلُوْنَ فِيْ دِيْنِ اللّٰهِ اَفْوَاجًا ۝ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ط اِنَّهٗ كَانَ تَوَّابًا ۝',
+            tr: 'جب اللہ کی مدد اور فتح آ جائے اور آپ لوگوں کو دیکھ لیں کہ وہ اللہ کے دین میں فوج در فوج داخل ہو رہے ہیں، تو اپنے رب کی تعریف کے ساتھ پاکی بیان کیجیے اور اس سے بخشش مانگیے، بے شک وہ بڑا توبہ قبول کرنے والا ہے۔',
+            ur: '«جَآءَ» میں مدّ متصل اور «يَدْخُلُوْنَ» میں دال پر قلقلة کا خیال رکھتے ہوئے سنائیں۔',
+            ro: 'Tajweed ke saath mukammal Surah An-Nasr sunayen.'
+          },
+          {
+            id: 's6', title: 'سورۃ المسد', sub: 'Al Masad',
+            ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝\nتَبَّتْ يَدَآ اَبِيْ لَهَبٍ وَّتَبَّ ۝ مَآ اَغْنٰى عَنْهُ مَالُهٗ وَمَا كَسَبَ ۝ سَيَصْلٰى نَارًا ذَاتَ لَهَبٍ ۝ وَّامْرَاَتُهٗ حَمَّالَةَ الْحَطَبِ ۝ فِيْ جِيْدِهَا حَبْلٌ مِّنْ مَّسَدٍ ۝',
+            tr: 'ابولہب کے دونوں ہاتھ ٹوٹ گئے اور وہ خود ہلاک ہو گیا۔ نہ اس کا مال اس کے کام آیا اور نہ جو اس نے کمایا۔ عنقریب وہ بھڑکتی ہوئی آگ میں داخل ہوگا، اور اس کی بیوی بھی جو لکڑیاں (کانٹے) اٹھانے والی ہے، اس کی گردن میں مونج کی بٹی ہوئی رسی ہوگی۔',
+            ur: 'آیات کے آخر میں قلقلة (ب، د) اور «حَمَّالَةَ» کے میم مشدد پر غنّہ کے ساتھ سنائیں۔',
+            ro: 'Tajweed aur qalqalah ke saath mukammal Surah Al-Masad sunayen.'
+          },
+          {
+            id: 's7', title: 'سورۃ الاخلاص', sub: 'Al Ikhlaas',
+            ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝\nقُلْ هُوَ اللّٰهُ اَحَدٌ ۝ اَللّٰهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۝ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ ۝',
+            tr: 'آپ کہہ دیجیے کہ وہ اللہ ایک ہے۔ اللہ بے نیاز ہے۔ نہ اس نے کسی کو جنا اور نہ وہ جنا گیا، اور کوئی اس کا ہمسر نہیں۔',
+            ur: '«اَحَدٌ»، «الصَّمَدُ»، «يَلِدْ»، «يُوْلَدْ» میں دال پر قلقلة اور «كُفُوًا» میں فا کے پیش پر خاص توجہ دیں۔',
+            ro: 'Tajweed ke saath mukammal Surah Al-Ikhlaas sunayen.'
+          },
+          {
+            id: 's8', title: 'سورۃ الکوثر', sub: 'Al Kousar',
+            ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝\nاِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ ۝',
+            tr: 'بے شک ہم نے آپ کو کوثر (خیرِ کثیر) عطا فرمائی، پس آپ اپنے رب کے لیے نماز پڑھیے اور قربانی کیجیے۔ بے شک آپ کا دشمن ہی بے نام و نشان ہے۔',
+            ur: 'نون مشدد پر غنّہ، «ثاء» کی نرمی اور «الْاَبْتَرُ» میں با پر قلقلة کے ساتھ سنائیں۔',
+            ro: 'Tajweed ke saath mukammal Surah Al-Kousar sunayen.'
+          },
+          {
+            id: 's9', title: 'سورۃ العصر', sub: 'Al Asr',
+            ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝\nوَالْعَصْرِ ۝ اِنَّ الْاِنْسَانَ لَفِيْ خُسْرٍ ۝ اِلَّا الَّذِيْنَ اٰمَنُوْا وَعَمِلُوا الصّٰلِحٰتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ ۝',
+            tr: 'زمانے کی قسم! بے شک انسان گھاٹے میں ہے، سوائے ان لوگوں کے جو ایمان لائے اور نیک اعمال کیے اور ایک دوسرے کو حق کی تلقین کی اور ایک دوسرے کو صبر کی وصیت کی۔',
+            ur: '«الْاِنْسَانَ» میں اخفاء، «صاد» کو پر اور «بِالصَّبْرِ» میں با پر قلقلة کے ساتھ سنائیں۔',
+            ro: 'Tajweed ke saath mukammal Surah Al-Asr sunayen.'
+          },
+          {
+            id: 's10', title: 'سورۃ الفلق', sub: 'Al Falaq',
+            ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝\nقُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ۝',
+            tr: 'آپ کہہ دیجیے کہ میں صبح کے رب کی پناہ مانگتا ہوں، ہر اس چیز کے شر سے جو اس نے پیدا کی، اور اندھیری رات کے شر سے جب وہ چھا جائے، اور گرہوں میں پھونک مارنے والیوں کے شر سے، اور حسد کرنے والے کے شر سے جب وہ حسد کرے۔',
+            ur: 'قاف، با اور دال پر وقف کی حالت میں واضح قلقلة کے ساتھ مکمل سورت سنائیں۔',
+            ro: 'Tajweed ke saath mukammal Surah Al-Falaq sunayen.'
+          },
+          {
+            id: 's11', title: 'سورۃ الناس', sub: 'An Naas',
+            ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝\nقُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ اِلٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ ۝',
+            tr: 'آپ کہہ دیجیے کہ میں تمام انسانوں کے رب، انسانوں کے بادشاہ، انسانوں کے معبود کی پناہ مانگتا ہوں، پیچھے ہٹ جانے والے وسوسہ ڈالنے والے کے شر سے، جو لوگوں کے سینوں میں وسوسے ڈالتا ہے، خواہ وہ جنات میں سے ہو یا انسانوں میں سے۔',
+            ur: 'نون مشدد پر غنّہ اور «مِنْ شَرِّ» میں اخفاء کی رعایت کے ساتھ سنائیں۔',
+            ro: 'Tajweed ke saath mukammal Surah An-Naas sunayen.'
+          }
         ]
       },
       {
@@ -508,11 +759,11 @@
           en: 'This certifies that {NAME} has completed all {COUNT} stages of "Namaz ki Amali Mashq".'
         },
         lessons: [
-          { id: 'a1', title: 'دو رکعت نفل کا طریقہ', sub: 'Do raka\'at nafil', ar: '', ur: 'دونوں رکعتوں میں فاتحہ اور سورت ملا کر مکمل نماز ادا کریں۔', ro: 'Do raka\'at nafil ka tariqa.' },
-          { id: 'a2', title: 'چار رکعت سنت کا طریقہ', sub: 'Chaar rakaat sunnat', ar: '', ur: 'چاروں رکعتوں میں فاتحہ کے ساتھ سورت واجب ہے۔ دو رکعت کے بعد قعدۂ اولیٰ میں صرف التحیات پڑھ کر اٹھیں۔', ro: 'Chaar raka\'at sunnat ka tariqa.' },
-          { id: 'a3', title: 'انفرادی فرض نماز کا طریقہ', sub: 'Infiradi farz namaz', ar: '', ur: 'پہلی دو میں فاتحہ و سورت، تیسری و چوتھی میں صرف فاتحہ پڑھیں۔', ro: 'Infiradi farz namaz.' },
-          { id: 'a4', title: 'باجماعت فرض نماز کا طریقہ', sub: 'Ba jama\'at farz', ar: '', ur: 'امام کی اقتدا میں قراءت کے وقت خاموش رہیں۔', ro: 'Ba jama\'at farz.' },
-          { id: 'a5', title: 'وتر کا طریقہ', sub: 'Witr ka tariqa', ar: '', ur: 'تیسری رکعت میں تکبیر کہہ کر دعائے قنوت پڑھیں۔', ro: 'Witr ka tariqa.' }
+          { id: 'a1', title: 'دو رکعت نفل / سنت کا طریقہ', sub: 'Do raka\'at nafil', ar: '', tr: '', ur: 'پہلی رکعت میں ثنا، تعوذ، تسمیہ، فاتحہ اور سورت پڑھ کر رکوع و سجدہ کریں۔ دوسری رکعت میں تسمیہ، فاتحہ اور سورت پڑھ کر رکوع و سجدہ کے بعد قعدہ میں التحیات، درودِ ابراہیمی اور دعائے ماثورہ پڑھ کر سلام پھیر دیں۔', ro: 'Donon raka\'aton me Fatihah aur surat mila kar mukammal namaz ada karen.' },
+          { id: 'a2', title: 'چار رکعت سنت کا طریقہ', sub: 'Chaar rakaat sunnat', ar: '', tr: '', ur: 'چاروں رکعتوں میں فاتحہ کے ساتھ سورت ملانا واجب ہے۔ دو رکعت کے بعد قعدۂ اولیٰ میں صرف التحیات پڑھ کر «اللہ اکبر» کہتے ہوئے کھڑے ہوں۔ (سنتِ غیر مؤکدہ مثلاً عصر و عشاء کی پہلی چار سنتوں کے قعدۂ اولیٰ میں درود و دعا اور تیسری کے شروع میں ثنا و تعوذ پڑھنا مستحب ہے۔)', ro: 'Chaaron raka\'aton me Fatihah ke saath surat wajib hai; qa\'dah oola me sirf Attahiyyat padh kar uthen.' },
+          { id: 'a3', title: 'انفرادی فرض نماز کا طریقہ', sub: 'Infiradi farz namaz', ar: '', tr: '', ur: 'پہلی دو رکعتوں میں فاتحہ کے ساتھ سورت ملانا واجب ہے، جبکہ تیسری اور چوتھی رکعت میں صرف سورۃ الفاتحہ پڑھنا سنت ہے (سورت نہیں ملائیں گے)۔', ro: 'Pehli do raka\'at me Fatihah wa surat, teesri aur chauthi me sirf Fatihah padhen.' },
+          { id: 'a4', title: 'باجماعت فرض نماز کا طریقہ', sub: 'Ba jama\'at farz', ar: '', tr: '', ur: 'امام کے پیچھے پہلی رکعت میں ثنا پڑھ کر خاموش ہو جائیں؛ مقتدی کسی بھی رکعت میں قراءت نہیں کرے گا۔ رکوع، سجدے، قعدہ اور سلام میں امام کی پیروی کرے اور امام سے سبقت نہ کرے۔', ro: 'Imam ki iqtida me qira\'at ke waqt khamosh rahen aur tamam arkaan me imam ki pairwi karen.' },
+          { id: 'a5', title: 'وتر کا طریقہ', sub: 'Witr ka tariqa', ar: '', tr: '', ur: 'وتر تین رکعت ایک سلام سے واجب ہیں۔ تینوں رکعتوں میں فاتحہ کے ساتھ سورت ملانا واجب ہے۔ تیسری رکعت میں سورت کے بعد کانوں تک ہاتھ اٹھا کر «اللہ اکبر» کہیں، پھر ہاتھ باندھ کر دعائے قنوت پڑھیں اور رکوع میں جائیں۔', ro: 'Witr teen raka\'at wajib hain; teesri me qira\'at ke baad takbeer keh kar dua-e-qunoot padhen.' }
         ]
       },
       {
@@ -523,12 +774,173 @@
           en: 'This certifies that {NAME} has completed all {COUNT} chapters of "Masail wa Ahkaam".'
         },
         lessons: [
-          { id: 'm1', title: 'فرائضِ غسل', sub: 'Faraiz e ghusl', ar: '', ur: '1) کلی کرنا 2) ناک میں پانی ڈالنا 3) پورے بدن پر پانی بہانا۔', ro: 'Ghusl me teen farz hain.' },
-          { id: 'm2', title: 'فرائضِ وضو', sub: 'Faraiz e wazu', ar: '', ur: '1) چہرہ دھونا 2) کہنیوں سمیت ہاتھ دھونا 3) مسح 4) ٹخنوں سمیت پاؤں دھونا۔', ro: 'Wazu me chaar farz hain.' },
-          { id: 'm3', title: 'شرائطِ نماز', sub: 'Shara\'it e namaz', ar: '', ur: 'پاکی، وقت، ستر، قبلہ رخ، نیت (سات شرائط)۔', ro: 'Shara\'it e namaz.' },
-          { id: 'm4', title: 'فرائضِ نماز', sub: 'Fara\'iz e namaz', ar: '', ur: 'تکبیرِ تحریمہ، قیام، قراءت، رکوع، سجدے، قعدۂ اخیرہ (چھ فرائض)۔', ro: 'Fara\'iz e namaz.' },
-          { id: 'm5', title: 'واجباتِ نماز (۱۴)', sub: 'Wajibaat e namaz', ar: '', ur: 'چودہ واجبات؛ بھولے سے چھوٹ جائیں تو سجدۂ سہو لازم ہے۔', ro: 'Wajibaat e namaz chaudah hain.' },
-          { id: 'm6', title: 'نماز کی ۵۱ سنتیں اور عورتوں کی نماز کا فرق', sub: 'Sunan e namaz', ar: '', ur: 'قیام (11)، قراءت (8)، رکوع (8)، سجدہ (12)، قعدہ (13) اور عورتوں کی نماز کے احکام۔', ro: 'Sunan e namaz aur auraton ki namaz ka faraq.' }
+          { id: 'm1', title: 'فرائضِ غسل', sub: 'Faraiz e ghusl', ar: '', tr: '', ur: 'غسل میں تین فرض ہیں:\n1) منہ بھر کر کلی کرنا۔\n2) ناک کی نرم ہڈی تک پانی پہنچانا۔\n3) پورے بدن پر اس طرح پانی بہانا کہ بال برابر جگہ بھی خشک نہ رہے۔', ro: 'Ghusl me teen farz hain: kulli karna, naak me paani daalna, aur poore badan par paani bahana.' },
+          { id: 'm2', title: 'فرائضِ وضو', sub: 'Faraiz e wazu', ar: '', tr: '', ur: 'وضو میں چار فرض ہیں:\n1) پورا چہرہ دھونا (پیشانی کے بالوں سے ٹھوڑی کے نیچے تک اور ایک کان کی لو سے دوسرے کان کی لو تک)۔\n2) دونوں ہاتھ کہنیوں سمیت دھونا۔\n3) چوتھائی سر کا مسح کرنا۔\n4) دونوں پاؤں ٹخنوں سمیت دھونا۔', ro: 'Wazu me chaar farz hain: chehra dhona, kohniyon samet haath dhona, chauthai sar ka masah, aur takhnon samet pa\'un dhona.' },
+          { id: 'm3', title: 'شرائطِ نماز', sub: 'Shara\'it e namaz', ar: '', tr: '', ur: 'نماز کے باہر سات فرائض (شرائط) ہیں:\n1) بدن کا پاک ہونا۔\n2) کپڑوں کا پاک ہونا۔\n3) نماز کی جگہ کا پاک ہونا۔\n4) سترِ عورت کا ڈھانپنا۔\n5) نماز کا وقت ہونا۔\n6) قبلہ رخ ہونا۔\n7) نماز کی نیت کرنا۔', ro: 'Namaz ki saat shara\'it hain: badan, kapde aur jagah ki paaki, satr, waqt, qiblah aur niyat.' },
+          { id: 'm4', title: 'فرائضِ نماز', sub: 'Fara\'iz e namaz', ar: '', tr: '', ur: 'نماز کے اندر چھ فرائض (ارکان) ہیں:\n1) تکبیرِ تحریمہ۔\n2) قیام (کھڑا ہونا)۔\n3) قراءت (قرآن پڑھنا)۔\n4) رکوع۔\n5) دونوں سجدے۔\n6) قعدۂ اخیرہ بقدرِ تشہد۔\nان میں سے کوئی ایک بھی رہ جائے تو نماز نہیں ہوتی۔', ro: 'Namaz ke andar chhe fara\'iz hain: takbeer-e-tahreema, qiyaam, qira\'at, rukoo\', sajde aur qa\'dah akheerah.' },
+          { id: 'm5', title: 'واجباتِ نماز (۱۴)', sub: 'Wajibaat e namaz', ar: '', tr: '', ur: '1) سورۃ الفاتحہ پڑھنا 2) فرضوں کی پہلی دو اور نفل/سنن/وتر کی ہر رکعت میں سورت ملانا 3) فاتحہ کو سورت سے پہلے پڑھنا 4) فرض کی پہلی دو رکعتوں کو قراءت کے لیے متعین کرنا 5) تعدیلِ ارکان (اطمینان سے ادا کرنا) 6) قعدۂ اولیٰ 7) ہر قعدے میں تشہد پڑھنا 8) قعدۂ اولیٰ کے بعد فوراً تیسری کے لیے اٹھنا 9) لفظِ «السلام» سے نکلنا 10) وتر میں قنوت اور اس کی تکبیر 11) عیدین کی چھ زائد تکبیریں 12) جہری نمازوں میں جہر اور سری میں سر 13) ہر فرض و واجب کی ترتیب 14) امام کی پیروی۔\n(بھولے سے کوئی واجب چھوٹ جائے تو آخر میں سجدۂ سہو واجب ہے۔)', ro: 'Wajibaat-e-namaz chaudah hain; bhool se chhoot jayen to sajdah sahw wajib hota hai.' },
+          { id: 'm6', title: 'نماز کی سنتیں اور عورتوں کی نماز کا فرق', sub: 'Sunan e namaz', ar: '', tr: '', ur: 'نماز کی اہم سنتیں: تکبیرِ تحریمہ کے وقت ہاتھ اٹھانا، ہاتھ باندھنا، ثنا، تعوذ، تسمیہ، آمین آہستہ کہنا، رکوع و سجدے کی تین تسبیحات، انتقال کی تکبیرات، درود شریف اور دعائے ماثورہ۔\nعورتوں کی نماز کا فرق: تکبیرِ تحریمہ میں ہاتھ کندھوں تک دوپٹے کے اندر اٹھائیں، سینے پر ہاتھ باندھیں، رکوع میں ہلکا جھکیں، سجدہ میں خوب سمٹ کر اور کلائیاں زمین پر بچھا کر سجدہ کریں، اور قعدے میں دونوں پاؤں دائیں جانب نکال کر بیٹھیں۔', ro: 'Namaz ki sunnaten aur auraton ki namaz me simat kar ada karne ke masail.' }
+        ]
+      },
+      {
+        id: 'azan', title: 'اذان و اقامت', sub: 'Azan & Iqamah', icon: '📢', color: '#0284c7',
+        tpl: {
+          ur: 'تصدیق کی جاتی ہے کہ محترم {NAME} صاحب نے «اذان و اقامت» کے تمام {COUNT} اسباق، کلمات، آداب اور مسائل کامیابی سے مکمل کر لیے ہیں۔',
+          ar: 'يُشهد بأن المكرم {NAME} قد أتمّ بنجاح جميع دروس «الأذان والإقامة» البالغ عددها {COUNT} باللفظ الصحيح والآداب المسنونة.',
+          en: 'This certifies that {NAME} has successfully completed all {COUNT} lessons of "Azan & Iqamah".'
+        },
+        lessons: [
+          {
+            id: 'az1', title: 'اذان کے کلمات اور ترجمہ', sub: 'Azan ke Kalimat',
+            ar: 'اَللّٰهُ اَكْبَرُ ۝ اَللّٰهُ اَكْبَرُ ۝ اَللّٰهُ اَكْبَرُ ۝ اَللّٰهُ اَكْبَرُ ۝\nاَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ ۝ اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ ۝\nاَشْهَدُ اَنَّ مُحَمَّدًا رَّسُوْلُ اللّٰهِ ۝ اَشْهَدُ اَنَّ مُحَمَّدًا رَّسُوْلُ اللّٰهِ ۝\nحَيَّ عَلَى الصَّلَاةِ ۝ حَيَّ عَلَى الصَّلَاةِ ۝\nحَيَّ عَلَى الْفَلَاحِ ۝ حَيَّ عَلَى الْفَلَاحِ ۝\n(فجر کی اذان میں اضافہ: اَلصَّلَاةُ خَيْرٌ مِّنَ النَّوْمِ ۝ اَلصَّلَاةُ خَيْرٌ مِّنَ النَّوْمِ ۝)\nاَللّٰهُ اَكْبَرُ ۝ اَللّٰهُ اَكْبَرُ ۝ لَآ اِلٰهَ اِلَّا اللّٰهُ ۝',
+            tr: 'اللہ سب سے بڑا ہے (چار بار)۔ میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں (دو بار)۔ میں گواہی دیتا ہوں کہ محمد ﷺ اللہ کے رسول ہیں (دو بار)۔ آؤ نماز کی طرف (دو بار)۔ آؤ کامیابی کی طرف (دو بار)۔ [فجر میں: نماز نیند سے بہتر ہے (دو بار)۔] اللہ سب سے بڑا ہے (دو بار)۔ اللہ کے سوا کوئی معبود نہیں (ایک بار)۔',
+            ur: 'اذان کے کلمات ٹھہر ٹھہر کر واضح اور بلند آواز سے کہنا سنت ہے۔ فجر کی اذان میں «حَيَّ عَلَى الْفَلَاحِ» کے بعد دو مرتبہ «اَلصَّلَاةُ خَيْرٌ مِّنَ النَّوْمِ» کا اضافہ کیا جاتا ہے۔ الفاظ میں لحن (غلط کھینچنا مثلاً «آللہ» یا «اکبار») سے بچنا ضروری ہے۔',
+            ro: 'Azan ke mukammal kalimat thehar thehar kar aur sahih talaffuz ke saath kehna sunnat hai; Fajr me "As-salatu khairum minan-nawm" do baar izafa hota hai.'
+          },
+          {
+            id: 'az2', title: 'اقامت کے کلمات', sub: 'Iqamah ke Kalimat',
+            ar: 'اَللّٰهُ اَكْبَرُ اَللّٰهُ اَكْبَرُ ۝ اَللّٰهُ اَكْبَرُ اَللّٰهُ اَكْبَرُ ۝\nاَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ ۝ اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ ۝\nاَشْهَدُ اَنَّ مُحَمَّدًا رَّسُوْلُ اللّٰهِ ۝ اَشْهَدُ اَنَّ مُحَمَّدًا رَّسُوْلُ اللّٰهِ ۝\nحَيَّ عَلَى الصَّلَاةِ ۝ حَيَّ عَلَى الصَّلَاةِ ۝\nحَيَّ عَلَى الْفَلَاحِ ۝ حَيَّ عَلَى الْفَلَاحِ ۝\nقَدْ قَامَتِ الصَّلَاةُ ۝ قَدْ قَامَتِ الصَّلَاةُ ۝\nاَللّٰهُ اَكْبَرُ اَللّٰهُ اَكْبَرُ ۝ لَآ اِلٰهَ اِلَّا اللّٰهُ ۝',
+            tr: 'اقامت کے الفاظ وہی اذان والے ہیں، صرف «حَيَّ عَلَى الْفَلَاحِ» کے بعد دو مرتبہ «قَدْ قَامَتِ الصَّلَاةُ» (بے شک نماز کھڑی ہو گئی) بڑھایا جاتا ہے۔',
+            ur: 'اذان اور اقامت میں دو بنیادی فرق ہیں:\n1) اقامت میں «حَيَّ عَلَى الْفَلَاحِ» کے بعد دو بار «قَدْ قَامَتِ الصَّلَاةُ» کہا جاتا ہے، اور فجر کی اقامت میں «الصلاۃ خیر من النوم» نہیں ہوتا۔\n2) اذان ٹھہر ٹھہر کر (ترسیل سے) اور اقامت نسبتاً جلدی (حدر سے) کہی جاتی ہے، اور اقامت میں کانوں میں انگلیاں نہیں رکھی جاتیں۔',
+            ro: 'Iqamah me Hayya alal-falah ke baad "Qad qamatis-salah" do martaba badhaya jata hai aur ise qadre jaldi kaha jata hai.'
+          },
+          {
+            id: 'az3', title: 'اذان کا جواب دینے کا طریقہ', sub: 'Azan ka Jawab',
+            ar: 'حَيَّ عَلَى الصَّلَاةِ / الْفَلَاحِ کا جواب: لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ ۝\nفجر کے اضافے کا جواب: صَدَقْتَ وَبَرَرْتَ ۝',
+            tr: 'نیکی کرنے کی طاقت اور برائی سے بچنے کی ہمت اللہ ہی کی توفیق سے ہے۔ (فجر میں:) تو نے سچ کہا اور نیکی کی بات کہی۔',
+            ur: 'جب مؤذن اذان دے تو سننے والے کے لیے زبان سے جواب دینا مستحب ہے:\n• مؤذن جو کلمہ کہے وہی دہرانا چاہیے۔\n• «حَيَّ عَلَى الصَّلَاةِ» اور «حَيَّ عَلَى الْفَلَاحِ» کے جواب میں «لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ» کہیں۔\n• فجر میں «اَلصَّلَاةُ خَيْرٌ مِّنَ النَّوْمِ» کے جواب میں «صَدَقْتَ وَبَرَرْتَ» کہیں۔\n• اقامت میں «قَدْ قَامَتِ الصَّلَاةُ» کے جواب میں «اَقَامَهَا اللّٰهُ وَاَدَامَهَا» کہنا بہتر ہے۔',
+            ro: 'Mu\'azzin ke kalimat dohrana aur Hayya alas-salah / alal-falah par La hawla wala quwwata illa billah kehna masnoon hai.'
+          },
+          {
+            id: 'az4', title: 'اذان کے بعد کا درود اور دعا', sub: 'Azan ke Baad ki Dua',
+            ar: 'اَللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّآمَّةِ وَالصَّلَاةِ الْقَآئِمَةِ اٰتِ مُحَمَّدًا الْوَسِيْلَةَ وَالْفَضِيْلَةَ وَابْعَثْهُ مَقَامًا مَّحْمُوْدًا الَّذِيْ وَعَدْتَّهٗ ۝',
+            tr: 'اے اللہ! اس کامل پکار اور قائم ہونے والی نماز کے مالک! حضرت محمد ﷺ کو وسیلہ (جنت کا اعلیٰ ترین درجہ) اور فضیلت عطا فرما، اور انہیں اس مقامِ محمود پر فائز فرما جس کا تو نے ان سے وعدہ فرمایا ہے۔',
+            ur: 'اذان ختم ہونے کے بعد پہلے درود شریف (درودِ ابراہیمی) پڑھیں، پھر یہ مسنون دعا پڑھیں۔ حدیث شریف میں ہے کہ جو شخص اذان کے بعد یہ دعا پڑھے اس کے لیے قیامت کے دن نبی کریم ﷺ کی شفاعت حلال ہو جاتی ہے۔ اذان اور اقامت کے درمیان دعا رد نہیں کی جاتی۔',
+            ro: 'Azan ke baad pehle darood shareef aur phir "Allahumma rabba hazihid-da\'watit-tammah..." padhen.'
+          },
+          {
+            id: 'az5', title: 'اذان و اقامت کے آداب اور سنتیں', sub: 'Azan ke Aadab wa Sunan', ar: '', tr: '',
+            ur: '1) اذان اور اقامت باوضو ہو کر کہنا سنت ہے (بلا وضو اقامت مکروہ ہے)۔\n2) قبلہ رخ سیدھا کھڑا ہونا۔\n3) اذان کے وقت دونوں شہادت کی انگلیاں کانوں کے سوراخ میں رکھنا۔\n4) «حَيَّ عَلَى الصَّلَاةِ» کہتے وقت صرف چہرہ دائیں طرف اور «حَيَّ عَلَى الْفَلَاحِ» پر بائیں طرف پھیرنا (سینہ اور پاؤں قبلہ ہی کی طرف رہیں)۔\n5) اذان کے بعد جماعت کے لیے اتنا وقفہ کرنا کہ نمازی وضو کر کے حاضر ہو سکیں (سوائے مغرب کے کہ اس میں مختصر وقفہ ہو)۔',
+            ro: 'Ba-wazu, qiblah rukh khada hona, kaanon me ungliyan rakhna aur Hayya alas-salah / alal-falah par chehra da\'en ba\'en ghumana.'
+          },
+          {
+            id: 'az6', title: 'اذان و اقامت کے ضروری مسائل', sub: 'Azan ke Zaroori Masail', ar: '', tr: '',
+            ur: '• اذان کے دوران دنیاوی بات چیت، لین دین اور یہاں تک کہ تلاوتِ قرآن بھی روک کر اذان کا جواب دینا چاہیے۔\n• اقامت کے وقت مقتدی کب کھڑے ہوں؟ جب مکبّر «حَيَّ عَلَى الْفَلَاحِ» پر پہنچے تو امام اور مقتدی کھڑے ہو جائیں؛ اگر امام پہلے سے مصلیٰ پر موجود ہو تو اقامت شروع ہوتے ہی کھڑا ہونا بھی درست ہے، البتہ «حی علی الفلاح» پر کھڑا ہونا اولیٰ ہے۔\n• جس شخص نے اذان دی ہو، اقامت کہنے کا زیادہ حق اسی کا ہے (الا یہ کہ وہ خود اجازت دے)۔\n• وقت داخل ہونے سے پہلے اذان دینا درست نہیں، وقت ہونے پر دوبارہ دینی ہوگی۔\n• سفر میں یا اکیلے نماز پڑھتے وقت بھی اذان و اقامت کہہ لینا افضل ہے۔',
+            ro: 'Azan ke dauran baat-cheet se bachna, Hayya alal-falah par saf ke liye khada hona, aur waqt se pehle azan na dena.'
+          },
+          {
+            id: 'az7', title: 'عملی مشق (اذان و اقامت)', sub: 'Azan & Iqamah Practice', ar: '', tr: '',
+            ur: 'معلمِ محترم کے سامنے درج ذیل نکات کی رعایت کے ساتھ مکمل اذان اور اقامت سنائیں:\n1) «اَللّٰهُ اَكْبَرُ» میں الف کو نہ کھینچیں اور دو تکبیروں کو ایک سانس میں ملا کر وقف کریں۔\n2) «اَشْهَدُ» میں شین کی صفیر اور «اِلَّا اللّٰهُ» میں لام کو پر ادا کریں۔\n3) «حَيَّ عَلَى الصَّلَاةِ» اور «حَيَّ عَلَى الْفَلَاحِ» میں چہرہ دائیں بائیں گھما کر «حاء» کو حلق کے درمیان سے صاف نکالیں۔\n4) اقامت میں ٹھہراؤ کے بجائے روانی (حدر) رکھیں اور «قَدْ قَامَتِ الصَّلَاةُ» واضح ادا کریں۔',
+            ro: 'Mu\'allim ke saamne sahih makharij, thehrao aur aadab ke saath mukammal azan aur iqamah sunayen.'
+          }
+        ]
+      },
+      {
+        id: 'janazah', title: 'نمازِ جنازہ', sub: 'Namaz e Janazah', icon: '🤲', color: '#475569',
+        tpl: {
+          ur: 'تصدیق کی جاتی ہے کہ محترم {NAME} صاحب نے «نمازِ جنازہ» کے تمام {COUNT} اسباق، تینوں مسنون دعائیں اور ضروری مسائل کامیابی سے مکمل کر لیے ہیں۔',
+          ar: 'يُشهد بأن المكرم {NAME} قد أتمّ بنجاح جميع دروس «صلاة الجنازة» وأدعيتها المسنونة البالغ عددها {COUNT}.',
+          en: 'This certifies that {NAME} has successfully completed all {COUNT} lessons and supplications of "Namaz e Janazah".'
+        },
+        lessons: [
+          {
+            id: 'j1', title: 'فرائض، نیت اور صف بندی', sub: 'Fara\'iz, Niyat & Safbandi', ar: '', tr: '',
+            ur: 'نمازِ جنازہ فرضِ کفایہ ہے۔ اس میں صرف دو فرض ہیں:\n1) چار مرتبہ تکبیر کہنا۔\n2) قیام (کھڑے ہو کر پڑھنا)۔\nاس میں رکوع اور سجدہ نہیں ہوتا، البتہ وضو، ستر، قبلہ رخ ہونا اور طہارت ضروری ہیں۔\n• نیت: دل میں یہ نیت کریں کہ اللہ کے لیے نمازِ جنازہ، ثنا اللہ کے لیے، درود نبی ﷺ کے لیے، دعا اس میت کے لیے، پیچھے اس امام کے۔\n• امام کے کھڑے ہونے کی جگہ: مرد ہو یا عورت، امام میت کے سینے کے بالمقابل کھڑا ہو۔\n• صف بندی: نمازِ جنازہ میں طاق صفیں (تین، پانچ یا سات) بنانا مستحب ہے؛ حدیث میں ہے کہ جس میت پر تین صفیں نماز پڑھیں اس کی مغفرت واجب ہو جاتی ہے۔',
+            ro: 'Namaz-e-Janazah me do farz hain: chaar takbeeren aur qiyaam. Teen taaq safen banana mustahab hai.'
+          },
+          {
+            id: 'j2', title: 'مکمل عملی طریقہ', sub: 'Mukammal Amali Tariqa',
+            ar: 'تکبیرِ اولیٰ کے بعد ثنا:\nسُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَجَلَّ ثَنَآؤُكَ وَلَآ اِلٰهَ غَيْرُكَ ۝',
+            tr: 'اے اللہ! تو اپنی تعریف کے ساتھ پاک ہے، تیرا نام بابرکت ہے، تیری شان بلند ہے، تیری تعریف بزرگ ہے اور تیرے سوا کوئی معبود نہیں۔',
+            ur: 'چار تکبیروں کی مکمل ترتیب:\n1) پہلی تکبیر: کانوں تک ہاتھ اٹھا کر «اللہ اکبر» کہیں اور ناف کے نیچے ہاتھ باندھ کر ثنا پڑھیں (جنازہ میں «وَجَلَّ ثَنَآؤُكَ» کا اضافہ مستحب ہے)۔\n2) دوسری تکبیر: ہاتھ اٹھائے بغیر «اللہ اکبر» کہیں اور درودِ ابراہیمی پڑھیں۔\n3) تیسری تکبیر: ہاتھ اٹھائے بغیر «اللہ اکبر» کہیں اور میت کے حسبِ حال (بالغ، نابالغ لڑکا یا لڑکی کی) دعا پڑھیں۔\n4) چوتھی تکبیر: ہاتھ اٹھائے بغیر «اللہ اکبر» کہیں، پھر پہلے دائیں اور پھر بائیں سلام پھیر دیں۔ (چوتھی تکبیر کے بعد ہاتھ چھوڑ کر یا سلام کے ساتھ ہاتھ چھوڑنا دونوں درست ہیں۔)',
+            ro: 'Pehli takbeer par haath utha kar sana (ma\'a wa jalla thana\'uka), doosri par darood-e-ibrahimi, teesri par mayyit ki dua, aur chauthi takbeer ke baad salaam phairen.'
+          },
+          {
+            id: 'j3', title: 'بالغ مرد اور عورت کی دعا', sub: 'Baligh Mard wa Aurat ki Dua',
+            ar: 'اَللّٰهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا وَشَاهِدِنَا وَغَآئِبِنَا وَصَغِيْرِنَا وَكَبِيْرِنَا وَذَكَرِنَا وَاُنْثَانَا ۝\nاَللّٰهُمَّ مَنْ اَحْيَيْتَهٗ مِنَّا فَاَحْيِهٖ عَلَى الْاِسْلَامِ وَمَنْ تَوَفَّيْتَهٗ مِنَّا فَتَوَفَّهٗ عَلَى الْاِيْمَانِ ۝',
+            tr: 'اے اللہ! ہمارے زندوں اور ہمارے مُردوں، ہمارے حاضروں اور ہمارے غائبوں، ہمارے چھوٹوں اور ہمارے بڑوں، اور ہمارے مردوں اور ہماری عورتوں سب کی مغفرت فرما۔ اے اللہ! ہم میں سے جسے تو زندہ رکھے اسے اسلام پر زندہ رکھ اور ہم میں سے جسے تو وفات دے اسے ایمان پر وفات دے۔',
+            ur: 'تیسری تکبیر کے بعد بالغ مرد اور بالغ عورت دونوں کے جنازے میں یہی مسنون دعا پڑھی جاتی ہے۔ اس کے الفاظ عام ہیں اس لیے مرد و عورت کے لیے کوئی تبدیلی نہیں کی جاتی۔',
+            ro: 'Allahummaghfir li-hayyina wa mayyitina wa shahidina wa gha\'ibina wa sagheerina wa kabeerina wa zakarina wa unsana. Allahumma man ahyaitahu minna fa-ahyihi alal-Islam wa man tawaffaitahu minna fa-tawaffahu alal-Iman.'
+          },
+          {
+            id: 'j4', title: 'نابالغ لڑکے کی دعا', sub: 'Nabaligh Ladke ki Dua',
+            ar: 'اَللّٰهُمَّ اجْعَلْهُ لَنَا فَرَطًا وَّاجْعَلْهُ لَنَا اَجْرًا وَّذُخْرًا وَّاجْعَلْهُ لَنَا شَافِعًا وَّمُشَفَّعًا ۝',
+            tr: 'اے اللہ! اس بچے کو ہمارے لیے آگے جا کر سامان تیار کرنے والا بنا، اور اسے ہمارے لیے اجر و ثواب اور آخرت کا ذخیرہ بنا، اور اسے ہمارے حق میں سفارش کرنے والا اور وہ جس کی سفارش قبول ہو، بنا دے۔',
+            ur: 'نابالغ لڑکا (اور اسی طرح مجنون جو پیدائشی غیر عاقل ہو) گناہوں سے معصوم ہوتا ہے، اس لیے اس کے لیے مغفرت کی نہیں بلکہ والدین اور مسلمانوں کے حق میں اجر اور شفاعت کی یہ دعا پڑھی جاتی ہے۔',
+            ro: 'Allahummaj\'alhu lana faratan waj\'alhu lana ajran wa zukhran waj\'alhu lana shafi\'an wa mushaffa\'a.'
+          },
+          {
+            id: 'j5', title: 'نابالغ لڑکی کی دعا', sub: 'Nabaligh Ladki ki Dua',
+            ar: 'اَللّٰهُمَّ اجْعَلْهَا لَنَا فَرَطًا وَّاجْعَلْهَا لَنَا اَجْرًا وَّذُخْرًا وَّاجْعَلْهَا لَنَا شَافِعَةً وَّمُشَفَّعَةً ۝',
+            tr: 'اے اللہ! اس بچی کو ہمارے لیے آگے جا کر سامان تیار کرنے والی بنا، اور اسے ہمارے لیے اجر و ثواب اور آخرت کا ذخیرہ بنا، اور اسے ہمارے حق میں سفارش کرنے والی اور وہ جس کی سفارش قبول ہو، بنا دے۔',
+            ur: 'لڑکے اور لڑکی کی دعا میں صرف مؤنث کی ضمیروں کا فرق ہے:\n• «اِجْعَلْهُ» کی جگہ «اِجْعَلْهَا» (تینوں جگہ)۔\n• «شَافِعًا وَّمُشَفَّعًا» کی جگہ «شَافِعَةً وَّمُشَفَّعَةً»۔',
+            ro: 'Allahummaj\'alha lana faratan waj\'alha lana ajran wa zukhran waj\'alha lana shafi\'atan wa mushaffa\'ah.'
+          },
+          {
+            id: 'j6', title: 'نمازِ جنازہ کے اہم مسائل', sub: 'Janazah ke Aham Masail',
+            ar: 'دعا یاد نہ ہونے پر متبادل دعا:\nرَبَّنَآ اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَّفِي الْاٰخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ ۝',
+            tr: 'اے ہمارے رب! ہمیں دنیا میں بھی بھلائی عطا فرما اور آخرت میں بھی بھلائی عطا فرما اور ہمیں آگ کے عذاب سے بچا لے۔',
+            ur: '• مسبوق (جس کی ایک یا چند تکبیریں چھوٹ جائیں): اگر امام ایک یا دو تکبیریں کہہ چکا ہو تو آنے والا فوراً تکبیر کہہ کر شریک ہو جائے (بعض حضرات اگلی تکبیر کے انتظار کی رائے دیتے ہیں، اور فوراً شامل ہو جانا مفتیٰ بہ قول ہے)۔ امام کے سلام کے بعد اگر جنازہ ابھی رکھا ہو تو جتنی تکبیریں چھوٹی ہیں وہ صرف «اللہ اکبر» کہہ کر پوری کر لے اور سلام پھیر دے؛ اور اگر جنازہ اٹھنے کا اندیشہ نہ ہو تو درمیان میں مختصر دعا بھی پڑھ لے۔\n• اگر جنازے کی مسنون دعا یاد نہ ہو تو «رَبَّنَا اٰتِنَا...» یا «اَللّٰهُمَّ اغْفِرْ لِلْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ» پڑھ لے۔\n• جوتے پہن کر جنازہ پڑھنا: اگر جوتے اور زمین دونوں پاک ہوں تو جائز ہے، لیکن اگر جوتوں کی پاکی میں شبہ ہو تو جوتے اتار کر ان کے اوپر کھڑے ہو جائیں۔\n• تیمم: اگر وضو کرنے میں جنازہ فوت ہونے کا پورا اندیشہ ہو تو تیمم کر کے نمازِ جنازہ پڑھنا جائز ہے۔',
+            ro: 'Masbooq apni chhooti hui takbeeren imam ke salaam ke baad poori kare; dua yaad na hone par Rabbana aatina padh sakte hain.'
+          }
+        ]
+      },
+      {
+        id: 'makhsoos', title: 'مخصوص نمازیں', sub: 'Special Prayers', icon: '🌙', color: '#be185d',
+        tpl: {
+          ur: 'تصدیق کی جاتی ہے کہ محترم {NAME} صاحب نے «مخصوص نمازیں» کے تمام {COUNT} اسباق (جمعہ، عیدین، قصر، وتر، تراویح، مریض/سواری اور نوافل) کامیابی سے مکمل کر لیے ہیں۔',
+          ar: 'يُشهد بأن المكرم {NAME} قد أتمّ بنجاح جميع دروس «الصلوات الخاصة» البالغ عددها {COUNT}.',
+          en: 'This certifies that {NAME} has successfully completed all {COUNT} lessons of "Special Prayers".'
+        },
+        lessons: [
+          {
+            id: 'sp1', title: 'نمازِ جمعہ', sub: 'Namaz e Jumu\'ah', ar: '', tr: '',
+            ur: 'نمازِ جمعہ کی کل 14 رکعتیں ہیں:\n1) خطبے سے پہلے 4 رکعت سنتِ مؤکدہ۔\n2) دو خطبوں کے بعد 2 رکعت فرض (امام کے پیچھے بلند قراءت کے ساتھ)۔\n3) فرض کے بعد 4 رکعت سنتِ مؤکدہ اور پھر 2 رکعت سنتِ مؤکدہ۔\n4) آخر میں 2 رکعت نفل (مستحب)۔\n• آداب: غسل کرنا، صاف کپڑے پہننا، خوشبو لگانا، مسواک، سورۃ الکہف کی تلاوت، کثرتِ درود اور مسجد جلدی پہنچنا۔\n• خطبہ کے احکام: خطبہ شروع ہونے کے بعد سنتیں پڑھنا، بات چیت کرنا، موبائل دیکھنا یا کسی کو خاموش کرانا بھی مکروہِ تحریمی ہے؛ بالکل خاموشی اور توجہ سے خطبہ سنیں۔',
+            ro: 'Jumu\'ah me 4 sunnat-e-muakkadah, 2 farz, phir 4 sunnat, 2 sunnat aur 2 nafil hain. Khutbe ke dauran bilkul khamosh rehna wajib hai.'
+          },
+          {
+            id: 'sp2', title: 'نمازِ عیدین', sub: 'Namaz e Eidain',
+            ar: 'تکبیراتِ تشریق (عید الاضحیٰ):\nاَللّٰهُ اَكْبَرُ اَللّٰهُ اَكْبَرُ لَآ اِلٰهَ اِلَّا اللّٰهُ وَاللّٰهُ اَكْبَرُ اَللّٰهُ اَكْبَرُ وَلِلّٰهِ الْحَمْدُ ۝',
+            tr: 'اللہ سب سے بڑا ہے، اللہ سب سے بڑا ہے، اللہ کے سوا کوئی معبود نہیں، اللہ سب سے بڑا ہے، اللہ سب سے بڑا ہے اور تمام تعریفیں اللہ ہی کے لیے ہیں۔',
+            ur: 'عید الفطر اور عید الاضحیٰ کی نماز دو رکعت واجب ہے جس میں چھ زائد تکبیرات ہیں:\n• پہلی رکعت: تکبیرِ تحریمہ کہہ کر ہاتھ باندھیں اور ثنا پڑھیں۔ پھر قراءت سے پہلے تین زائد تکبیریں کہیں: پہلی دو میں کانوں تک ہاتھ اٹھا کر نیچے چھوڑ دیں، اور تیسری زائد تکبیر پر ہاتھ اٹھا کر ناف کے نیچے باندھ لیں۔ پھر امام قراءت کر کے رکوع و سجدہ کرائے گا۔\n• دوسری رکعت: امام پہلے فاتحہ اور سورت پڑھے گا، پھر رکوع سے پہلے تین زائد تکبیریں کہے گا: تینوں میں کانوں تک ہاتھ اٹھا کر نیچے چھوڑ دیں، اور چوتھی تکبیر (رکوع کی) پر ہاتھ اٹھائے بغیر رکوع میں چلے جائیں۔\n• نماز کے بعد دو خطبے سننا واجب ہے۔\n• عید الاضحیٰ میں 9 ذی الحجہ کی فجر سے 13 ذی الحجہ کی عصر تک ہر فرض نماز کے بعد ایک مرتبہ تکبیرِ تشریق کہنا واجب ہے۔',
+            ro: 'Eid ki do raka\'at wajib me chhe za\'id takbeeren hain: pehli me qira\'at se pehle 3 (teesri par haath baandhen), doosri me qira\'at ke baad 3 (teeno par chhod den, chauthi par rukoo\').'
+          },
+          {
+            id: 'sp3', title: 'مسافر کی نماز (قصر)', sub: 'Musafir ki Namaz (Qasr)', ar: '', tr: '',
+            ur: '• مسافتِ سفر: جو شخص اپنے شہر کی آبادی سے کم از کم 48 شرعی میل (تقریباً 77.25 کلومیٹر) دور جانے کی نیت سے نکلے، وہ شرعی مسافر ہے۔\n• قیام کی مدت: اگر منزل پر 15 دن سے کم ٹھہرنے کی نیت ہو تو قصر کرے گا؛ اور اگر ایک ہی بستی/شہر میں 15 دن یا اس سے زیادہ ٹھہرنے کی نیت ہو تو وہاں پہنچتے ہی مقیم ہو جائے گا اور پوری نماز پڑھے گا۔\n• کن نمازوں میں قصر ہے؟ صرف چار رکعت والی فرض نمازوں (ظہر، عصر، عشاء) میں قصر واجب ہے، یعنی چار کے بجائے دو رکعت پڑھیں۔ فجر (2)، مغرب (3) اور وتر (3) میں قصر نہیں ہے۔\n• مقیم امام کے پیچھے: اگر مسافر مقیم امام کے پیچھے چار رکعت والی نماز میں شریک ہو تو پوری چار رکعت پڑھے گا۔\n• سنتیں: سفر میں جلدی یا پریشانی ہو تو سنتیں (فجر کی سنت کے سوا) چھوڑنے کی گنجائش ہے، اور اطمینان ہو تو پوری پڑھ لینا افضل ہے۔',
+            ro: '77.25 km safar aur 15 din se kam qiyaam par Zohr, Asr aur Isha ke farz 2 raka\'at (qasr) wajib hain; muqeem imam ke peeche poori chaar padhni hogi.'
+          },
+          {
+            id: 'sp4', title: 'نمازِ وتر اور دعائے قنوت', sub: 'Namaz e Witr & Qunoot',
+            ar: 'دعائے قنوت یاد نہ ہو تو:\nرَبَّنَآ اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَّفِي الْاٰخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ ۝\nیا تین بار: اَللّٰهُمَّ اغْفِرْ لِيْ ۝',
+            tr: 'اے ہمارے رب! ہمیں دنیا میں بھی بھلائی دے اور آخرت میں بھی بھلائی دے اور ہمیں آگ کے عذاب سے بچا لے۔ (یا: اے اللہ! میری مغفرت فرما۔)',
+            ur: '• نمازِ وتر 3 رکعت واجب ہے جس کا وقت عشاء کے بعد سے صبحِ صادق تک ہے۔ اگر تہجد میں اٹھنے کا پختہ یقین ہو تو وتر آخرِ شب میں پڑھنا افضل ہے، ورنہ عشاء کے ساتھ پڑھ کر سوئیں۔\n• تیسری رکعت میں سورت کے بعد کانوں تک ہاتھ اٹھا کر تکبیر کہیں، پھر ہاتھ باندھ کر دعائے قنوت پڑھیں۔\n• اگر دعائے قنوت پڑھنا بھول کر رکوع میں چلے جائیں تو واپس نہ لوٹیں بلکہ آخر میں سجدۂ سہو کر لیں۔\n• رمضان میں وتر جماعت سے پڑھنا سنت ہے، اور اس میں مقتدی بھی آہستہ دعائے قنوت پڑھے گا۔',
+            ro: 'Witr 3 raka\'at wajib hain; qunoot bhool kar rukoo\' me chale jayen to wapas na lauten balki sajdah sahw karen.'
+          },
+          {
+            id: 'sp5', title: 'نمازِ تراویح', sub: 'Namaz e Taraweeh',
+            ar: 'تسبیحِ تراویح:\nسُبْحَانَ ذِي الْمُلْكِ وَالْمَلَكُوْتِ سُبْحَانَ ذِي الْعِزَّةِ وَالْعَظَمَةِ وَالْهَيْبَةِ وَالْقُدْرَةِ وَالْكِبْرِيَآءِ وَالْجَبَرُوْتِ ۝\nسُبْحَانَ الْمَلِكِ الْحَيِّ الَّذِيْ لَا يَنَامُ وَلَا يَمُوْتُ سُبُّوْحٌ قُدُّوْسٌ رَبُّنَا وَرَبُّ الْمَلٰئِكَةِ وَالرُّوْحِ ۝\nاَللّٰهُمَّ اَجِرْنَا مِنَ النَّارِ يَا مُجِيْرُ يَا مُجِيْرُ يَا مُجِيْرُ ۝',
+            tr: 'پاک ہے وہ ذات جو ملک اور آسمانوں کی بادشاہت والی ہے، پاک ہے وہ ذات جو عزت، عظمت، ہیبت، قدرت، بڑائی اور دبدبے والی ہے۔ پاک ہے وہ زندہ بادشاہ جو نہ سوتا ہے نہ مرتا ہے، نہایت پاک اور مقدس ہے ہمارا رب اور فرشتوں اور روح (جبریلؑ) کا رب۔ اے اللہ! ہمیں جہنم کی آگ سے پناہ دے، اے پناہ دینے والے!',
+            ur: '• رمضان المبارک میں 20 رکعت تراویح دو دو رکعت کر کے پڑھنا مرد و عورت دونوں کے لیے سنتِ مؤکدہ ہے، اور تراویح میں کم از کم ایک مرتبہ پورا قرآن سننا/پڑھنا سنت ہے۔\n• ہر چار رکعت (ترویحہ) کے بعد تھوڑی دیر آرام سے بیٹھنا اور ذکر، استغفار یا تسبیحِ تراویح پڑھنا مستحب ہے۔\n• عشاء کے فرض پڑھے بغیر تراویح درست نہیں؛ اگر کوئی دیر سے آئے تو پہلے عشاء کے فرض و سنت پڑھے پھر تراویح میں شامل ہو۔',
+            ro: 'Ramazan me 20 raka\'at Taraweeh do-do raka\'at kar ke sunnat-e-muakkadah hai; har chaar raka\'at ke baad thoda aaram aur tasbeeh-e-taraweeh mustahab hai.'
+          },
+          {
+            id: 'sp6', title: 'مریض اور سواری کی نماز', sub: 'Mareez & Sawari ki Namaz', ar: '', tr: '',
+            ur: '• مریض کی نماز: جو شخص کھڑے ہونے پر قادر نہ ہو یا کھڑے ہونے سے مرض بڑھنے کا قوی اندیشہ ہو تو بیٹھ کر رکوع و سجدے کے ساتھ نماز پڑھے۔ اگر سجدہ زمین پر نہ کر سکے تو بیٹھ کر (یا کرسی پر) اشارے سے پڑھے، اور سجدے کا اشارہ رکوع کے اشارے سے زیادہ جھکا ہوا ہو۔ اگر بیٹھنا بھی ممکن نہ ہو تو لیٹ کر (قبلہ کی طرف پاؤں کر کے اور سر کے نیچے تکیہ رکھ کر) سر کے اشارے سے نماز ادا کرے۔\n• ٹرین، بس یا ہوائی جہاز میں نماز: اگر فرض نماز کا وقت ختم ہونے کا خوف ہو اور اترنا ممکن نہ ہو تو ٹرین وغیرہ میں قبلہ رخ کھڑے ہو کر (یا کھڑا ہونا ممکن نہ ہو تو سیٹ پر بیٹھ کر) وقت کے اندر نماز ادا کر لے؛ اور اگر قبلہ رخ یا قیام/سجدہ فوت ہو جائے تو احتیاطاً منزل پر پہنچ کر اعادہ کر لینا بہتر ہے۔ البتہ نفل نماز سواری پر جدھر رخ ہو بیٹھ کر اشارے سے پڑھنا بالاتفاق جائز ہے۔',
+            ro: 'Khade hone ki taqat na ho to baith kar, aur sajdah na kar sake to ishare se (sajdah me rukoo\' se zyada jhuk kar) namaz padhen.'
+          },
+          {
+            id: 'sp7', title: 'اہم مسنون نوافل', sub: 'Aham Masnoon Nawafil', ar: '', tr: '',
+            ur: '1) تہجد: عشاء کے بعد سو کر رات کے آخری حصے میں 2 سے 8 (یا 12) رکعت۔ فرضوں کے بعد سب سے افضل نماز ہے۔\n2) اشراق: سورج طلوع ہو کر ایک نیزہ بلند ہونے (تقریباً 15 سے 20 منٹ بعد) 2 یا 4 رکعت۔ فجر کے بعد ذکر میں بیٹھ کر اشراق پڑھنے پر کامل حج و عمرہ کا ثواب ملتا ہے۔\n3) چاشت (ضحیٰ): سورج خوب چڑھنے سے زوال سے پہلے تک 2 سے 8 (یا 12) رکعت۔\n4) اوابین: مغرب کی دو سنتوں کے بعد 6 رکعت (دو دو کر کے)۔\n5) تحیۃ الوضو: وضو کے بعد اعضاء خشک ہونے سے پہلے 2 رکعت۔\n6) تحیۃ المسجد: مسجد میں داخل ہو کر بیٹھنے سے پہلے 2 رکعت (مکروہ اوقات کے سوا)۔',
+            ro: 'Tahajjud, Ishraq, Chasht, Awwabeen, Tahiyyatul-Wazu aur Tahiyyatul-Masjid ke auqaat aur raka\'at.'
+          },
+          {
+            id: 'sp8', title: 'حاجت اور خاص مواقع کی نمازیں', sub: 'Istikhara, Hajat, Taubah & Tasbeeh',
+            ar: 'دعائے استخارہ:\nاَللّٰهُمَّ اِنِّيْٓ اَسْتَخِيْرُكَ بِعِلْمِكَ وَاَسْتَقْدِرُكَ بِقُدْرَتِكَ وَاَسْئَلُكَ مِنْ فَضْلِكَ الْعَظِيْمِ فَاِنَّكَ تَقْدِرُ وَلَآ اَقْدِرُ وَتَعْلَمُ وَلَآ اَعْلَمُ وَاَنْتَ عَلَّامُ الْغُيُوْبِ ۝\nاَللّٰهُمَّ اِنْ كُنْتَ تَعْلَمُ اَنَّ هٰذَا الْاَمْرَ خَيْرٌ لِّيْ فِيْ دِيْنِيْ وَمَعَاشِيْ وَعَاقِبَةِ اَمْرِيْ فَاقْدُرْهُ لِيْ وَيَسِّرْهُ لِيْ ثُمَّ بَارِكْ لِيْ فِيْهِ وَاِنْ كُنْتَ تَعْلَمُ اَنَّ هٰذَا الْاَمْرَ شَرٌّ لِّيْ فِيْ دِيْنِيْ وَمَعَاشِيْ وَعَاقِبَةِ اَمْرِيْ فَاصْرِفْهُ عَنِّيْ وَاصْرِفْنِيْ عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ اَرْضِنِيْ بِهٖ ۝',
+            tr: 'اے اللہ! میں تجھ سے تیرے علم کی بدولت خیر طلب کرتا ہوں، اور تیری قدرت کی بدولت تجھ سے طاقت مانگتا ہوں، اور تجھ سے تیرا عظیم فضل مانگتا ہوں؛ کیونکہ تو قدرت رکھتا ہے اور میں قدرت نہیں رکھتا، تو جانتا ہے اور میں نہیں جانتا اور تو غیب کی تمام باتوں کو خوب جاننے والا ہے۔ اے اللہ! اگر تیرے علم میں یہ کام میرے دین، میری دنیا اور میرے انجامِ کار کے حق میں بہتر ہے تو اسے میرے لیے مقدر فرما دے، میرے لیے آسان کر دے اور اس میں برکت عطا فرما؛ اور اگر تیرے علم میں یہ کام میرے دین، دنیا اور انجامِ کار کے حق میں برا ہے تو اسے مجھ سے پھیر دے اور مجھے اس سے پھیر دے، اور میرے لیے جہاں کہیں خیر ہو وہ مقدر فرما دے، پھر مجھے اس پر راضی کر دے۔',
+            ur: '1) نمازِ استخارہ: دو رکعت نفل پڑھ کر یہ دعا پڑھیں اور «هٰذَا الْاَمْرَ» پر اپنے کام کا دھیان رکھیں۔ دل جس طرف مطمئن ہو وہی اختیار کریں (سات دن تک دہرانا بھی مستحب ہے)۔\n2) نمازِ حاجت: اچھی طرح وضو کر کے دو رکعت نفل پڑھیں، پھر حمد و ثنا اور درود شریف کے بعد اللہ سے اپنی جائز حاجت مانگیں۔\n3) نمازِ توبہ: کسی گناہ کے سرزد ہونے پر وضو کر کے دو رکعت نفل پڑھیں اور سچے دل سے استغفار و توبہ کریں۔\n4) صلوٰۃ التسبیح: چار رکعت نفل جس میں کل 300 مرتبہ تیسرا کلمہ (سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَآ اِلٰهَ اِلَّا اللّٰهُ وَاللّٰهُ اَكْبَرُ) پڑھا جاتا ہے—ہر رکعت میں 75 بار (ثنا کے بعد 15، قراءت کے بعد 10، رکوع میں 10، قومہ میں 10، پہلے سجدے میں 10، جلسہ میں 10، دوسرے سجدے میں 10)۔',
+            ro: 'Namaz-e-Istikhara (2 raka\'at aur dua), Namaz-e-Hajat, Namaz-e-Taubah aur Salat-ut-Tasbeeh (4 raka\'at me 300 baar teesra kalimah).'
+          }
         ]
       }
     ];
@@ -540,32 +952,88 @@
     };
 
     const $ = (id) => document.getElementById(id);
-    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1600); };
+    const clone = (x) => JSON.parse(JSON.stringify(x));
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1700); };
 
-    const STORE_KEY = 'muhasaba_namaz_v2';
-    let state = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
-      categories: DEFAULT_CATEGORIES,
-      sigs: {},
-      muftiDefault: 'مفتی سمیع اللہ سوسلی',
-      lang: 'ur',
-      fontPct: 105,
-      isAdmin: true
-    };
-    let nav = { stack: [], scrollMap: {}, catId: null, lessonId: null, certCatId: null, certLang: 'ur' };
+    function getActiveAccount() {
+      try {
+        return JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || localStorage.getItem('muhasaba_user') || 'null');
+      } catch { return null; }
+    }
+    const activeAcc = getActiveAccount();
+    const isDevOrSpecialAdmin = !activeAcc || activeAcc.role === 'developer' || activeAcc.role === 'special_admin';
+
+    const STORE_KEY = 'muhasaba_namaz_v3';
+    function initState() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch {}
+      if (saved && Array.isArray(saved.categories) && saved.categories.length) {
+        saved.ui = { ...DEFAULT_UI, ...(saved.ui || {}) };
+        return saved;
+      }
+      // Migrate previous signatures seamlessly from v2 so nothing is lost
+      let oldV2 = null;
+      try { oldV2 = JSON.parse(localStorage.getItem('muhasaba_namaz_v2') || 'null'); } catch {}
+      const cats = clone(DEFAULT_CATEGORIES);
+      if (oldV2 && Array.isArray(oldV2.categories)) {
+        const defIds = new Set(cats.map(c => c.id));
+        oldV2.categories.forEach(oc => {
+          if (!defIds.has(oc.id)) cats.push(oc);
+        });
+      }
+      const fresh = {
+        categories: cats,
+        sigs: (oldV2 && oldV2.sigs) ? oldV2.sigs : {},
+        muftiDefault: (oldV2 && oldV2.muftiDefault) ? oldV2.muftiDefault : 'مفتی سمیع اللہ سوسلی',
+        lang: (oldV2 && oldV2.lang) ? oldV2.lang : 'ur',
+        fontPct: (oldV2 && oldV2.fontPct) ? oldV2.fontPct : 105,
+        isAdmin: isDevOrSpecialAdmin,
+        ui: clone(DEFAULT_UI)
+      };
+      localStorage.setItem(STORE_KEY, JSON.stringify(fresh));
+      return fresh;
+    }
+
+    let state = initState();
+    let nav = { stack: [], scrollMap: {}, catId: null, lessonId: null, certCatId: null, certLang: 'ur', editingCatId: null, editingLessonId: null };
 
     const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
     const getCat = (id) => state.categories.find(c => c.id === id);
     const getUserName = () => {
       try {
-        const u = JSON.parse(localStorage.getItem('muhasaba_user') || localStorage.getItem('currentUser') || 'null');
+        const u = getActiveAccount();
         if (u && (u.name || u.fullName)) return u.name || u.fullName;
         return localStorage.getItem('userName') || 'محمد عبد اللہ';
       } catch { return 'محمد عبد اللہ'; }
     };
 
+    function applyTheme() {
+      const theme = localStorage.getItem('muhasaba_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+
+    function applyUiLabels() {
+      const u = { ...DEFAULT_UI, ...(state.ui || {}) };
+      document.title = `${u.appTitle} — محاسبۂ زندگی`;
+      $('uiAppTitle').textContent = u.appTitle;
+      $('uiAppSub').textContent = u.appSub;
+      $('uiGuideBadge').textContent = u.guideBadge;
+      $('guideAyah').textContent = u.guideAyah;
+      $('guideTr').textContent = u.guideTr;
+      $('uiCertBannerTitle').textContent = u.certBannerTitle;
+      $('uiCertBannerSub').textContent = u.certBannerSub;
+      $('uiCertsPageSub').textContent = `${u.appTitle} • تکمیلی اسناد`;
+    }
+
     function applyAdminRole() {
-      document.body.classList.toggle('is-admin', !!state.isAdmin);
-      $('roleToggleBtn').textContent = state.isAdmin ? 'ایڈمن / ڈیولپر ✓' : 'صارف موڈ';
+      const allowed = isDevOrSpecialAdmin && !!state.isAdmin;
+      document.body.classList.toggle('is-admin', allowed);
+      if (isDevOrSpecialAdmin) {
+        $('roleToggleBtn').style.display = 'inline-flex';
+        $('roleToggleBtn').textContent = state.isAdmin ? 'ڈیولپر موڈ ✓' : 'صارف منظر';
+      } else {
+        $('roleToggleBtn').style.display = 'none';
+      }
     }
 
     function showView(id, push = true) {
@@ -585,21 +1053,25 @@
         if (prev === 'homeView') renderHome();
         showView(prev, false);
       } else {
-        window.location.href = 'index.html';
+        document.body.classList.add('leaving');
+        setTimeout(() => { window.location.href = 'index.html'; }, 140);
       }
     }
 
     document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', goBack));
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).classList.remove('open')));
+    document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); }));
 
     $('roleToggleBtn').addEventListener('click', () => {
+      if (!isDevOrSpecialAdmin) return;
       state.isAdmin = !state.isAdmin;
       save();
       applyAdminRole();
-      toast(state.isAdmin ? 'ایڈمن / ڈیولپر موڈ فعال' : 'صارف موڈ فعال');
+      toast(state.isAdmin ? 'ڈیولپر ترمیمی موڈ فعال' : 'عام صارف منظر فعال');
     });
 
     function renderHome() {
+      applyUiLabels();
       let total = 0, done = 0, doneCats = 0;
       const grid = $('catGrid');
       grid.innerHTML = '';
@@ -615,8 +1087,8 @@
         card.style.background = `linear-gradient(180deg, #ffffff 0%, ${accent}14 100%)`;
         card.innerHTML = `
           <div class="cat-tools admin-only-flex">
-            <button type="button" class="ic-btn del" data-del-cat="${c.id}">🗑</button>
-            <span class="ic-btn">✎</span>
+            <button type="button" class="ic-btn del" data-del-cat="${c.id}" title="حذف">🗑</button>
+            <button type="button" class="ic-btn" data-edit-cat="${c.id}" title="ترمیم">✎</button>
           </div>
           <div class="cat-ico" style="background:${accent}1f;">${c.icon || '🕌'}</div>
           <div class="cat-title">${c.title}</div>
@@ -624,12 +1096,19 @@
           <span class="cat-pill ${cTotal && cDone === cTotal ? 'done' : ''}">${cTotal && cDone === cTotal ? '✓ ' : ''}${cDone} / ${cTotal}</span>
         `;
         card.addEventListener('click', (e) => {
-          if (e.target.closest('[data-del-cat]')) {
+          const delBtn = e.target.closest('[data-del-cat]');
+          if (delBtn) {
             e.stopPropagation();
             if (confirm(`کیا آپ «${c.title}» حذف کرنا چاہتے ہیں؟`)) {
               state.categories = state.categories.filter(x => x.id !== c.id);
-              save(); renderHome();
+              save(); renderHome(); toast('خانہ حذف ہو گیا');
             }
+            return;
+          }
+          const editBtn = e.target.closest('[data-edit-cat]');
+          if (editBtn) {
+            e.stopPropagation();
+            openCatModal(c.id);
             return;
           }
           nav.catId = c.id;
@@ -649,7 +1128,7 @@
       const c = getCat(nav.catId);
       if (!c) return;
       $('catViewTitle').textContent = c.title;
-      $('catViewSub').textContent = `${c.sub} • ${c.lessons.length} اسباق`;
+      $('catViewSub').textContent = `${c.sub || ''} • ${c.lessons.length} اسباق`;
       const doneCount = c.lessons.filter(l => !!state.sigs[l.id]).length;
       $('catDoneBanner').style.display = (c.lessons.length > 0 && doneCount === c.lessons.length) ? 'flex' : 'none';
       const list = $('lessonList');
@@ -661,16 +1140,32 @@
         row.innerHTML = `
           <div class="l-right">
             <span class="l-num">${i + 1}</span>
-            <div>
+            <div style="min-width:0;">
               <div class="l-title">${l.title}</div>
               <div class="l-sub">${l.sub || ''}</div>
+              <div class="l-admin-tools admin-only-flex">
+                <button type="button" class="ic-btn" data-edit-lesson="${l.id}" title="ترمیم">✎</button>
+                <button type="button" class="ic-btn del" data-del-lesson="${l.id}" title="حذف">🗑</button>
+              </div>
             </div>
           </div>
           <div class="sig-box ${sig ? '' : 'empty'}">
             ${sig ? `<img src="${sig.img}" alt="دستخط"><span>✓ ${sig.mufti}</span>` : `<span>دستخط کریں</span>`}
           </div>
         `;
-        row.addEventListener('click', () => {
+        row.addEventListener('click', (e) => {
+          const eb = e.target.closest('[data-edit-lesson]');
+          if (eb) { e.stopPropagation(); openLessonModal(l.id); return; }
+          const db = e.target.closest('[data-del-lesson]');
+          if (db) {
+            e.stopPropagation();
+            if (confirm(`کیا آپ سبق «${l.title}» حذف کرنا چاہتے ہیں؟`)) {
+              c.lessons = c.lessons.filter(x => x.id !== l.id);
+              delete state.sigs[l.id];
+              save(); renderCatView(); renderHome(); toast('سبق حذف ہو گیا');
+            }
+            return;
+          }
           nav.lessonId = l.id;
           renderLessonView();
           showView('lessonView');
@@ -712,7 +1207,9 @@
       const body = $('lessonBody');
       body.classList.toggle('roman', state.lang === 'ro');
       body.textContent = state.lang === 'ro' ? (l.ro || l.ur) : l.ur;
-      body.style.fontSize = `${Math.round(16.5 * (state.fontPct / 100))}px`;
+      body.style.fontSize = `${Math.round(15.5 * (state.fontPct / 100))}px`;
+      $('lessonArabic').style.fontSize = `${Math.round(23.5 * (state.fontPct / 100))}px`;
+      $('lessonTrBox').style.fontSize = `${Math.round(14.5 * (state.fontPct / 100))}px`;
       $('fPct').textContent = `${state.fontPct}%`;
     }
 
@@ -720,11 +1217,27 @@
       const c = getCat(nav.catId);
       const l = c?.lessons.find(x => x.id === nav.lessonId);
       if (!l) return;
+      const u = { ...DEFAULT_UI, ...(state.ui || {}) };
       $('lessonCatTag').textContent = c.title;
       $('lessonTitle').textContent = l.title;
       $('lessonSub').textContent = l.sub || '';
-      if (l.ar) { $('lessonArabic').style.display = 'block'; $('lessonArabic').textContent = l.ar; }
-      else $('lessonArabic').style.display = 'none';
+      if (l.ar && l.ar.trim()) {
+        $('lessonArabic').style.display = 'block';
+        $('lessonArabic').textContent = l.ar;
+      } else {
+        $('lessonArabic').style.display = 'none';
+      }
+
+      const trWrap = $('lessonTrWrap'), trBox = $('lessonTrBox'), trBtn = $('lessonTrToggle');
+      trBox.classList.remove('open');
+      if (l.tr && l.tr.trim()) {
+        trWrap.style.display = 'block';
+        trBox.textContent = l.tr;
+        trBtn.textContent = u.showTrBtn;
+      } else {
+        trWrap.style.display = 'none';
+      }
+
       applyLessonBody();
 
       const sig = state.sigs[l.id];
@@ -747,6 +1260,12 @@
         $('delSigBtn').disabled = true;
       }
     }
+
+    $('lessonTrToggle').addEventListener('click', () => {
+      const u = { ...DEFAULT_UI, ...(state.ui || {}) };
+      const isOpen = $('lessonTrBox').classList.toggle('open');
+      $('lessonTrToggle').textContent = isOpen ? u.hideTrBtn : u.showTrBtn;
+    });
 
     $('saveSigBtn').addEventListener('click', () => {
       if (!hasStroke) return toast('پہلے انگلی سے دستخط کریں');
@@ -773,13 +1292,176 @@
     $('fPlusBtn').addEventListener('click', () => { state.fontPct = Math.min(150, state.fontPct + 10); save(); applyLessonBody(); });
     $('fMinusBtn').addEventListener('click', () => { state.fontPct = Math.max(85, state.fontPct - 10); save(); applyLessonBody(); });
 
+    /* ---------- Category Add / Edit ---------- */
+    function openCatModal(editId = null) {
+      nav.editingCatId = editId;
+      const c = editId ? getCat(editId) : null;
+      $('catModalTitle').textContent = c ? `✎ ترمیم: ${c.title}` : '+ نیا خانہ شامل کریں';
+      $('catTitleInp').value = c ? c.title : '';
+      $('catSubInp').value = c ? (c.sub || '') : '';
+      $('catIconInp').value = c ? (c.icon || '🕌') : '🕌';
+      $('catColorInp').value = c ? (c.color || '#0c4f32') : '#0c4f32';
+      $('catTplUrInp').value = c?.tpl?.ur || '';
+      $('catTplArInp').value = c?.tpl?.ar || '';
+      $('catTplEnInp').value = c?.tpl?.en || '';
+      $('catModal').classList.add('open');
+    }
+
+    $('openAddCatTop').addEventListener('click', () => openCatModal(null));
+    $('openAddCatBot').addEventListener('click', () => openCatModal(null));
+    $('editCurrentCatBtn').addEventListener('click', () => openCatModal(nav.catId));
+
+    $('saveCatBtn').addEventListener('click', () => {
+      const title = $('catTitleInp').value.trim();
+      if (!title) return toast('خانے کا عنوان درج کریں');
+      const sub = $('catSubInp').value.trim() || title;
+      const icon = $('catIconInp').value.trim() || '🕌';
+      const color = $('catColorInp').value || '#0c4f32';
+      const tplUr = $('catTplUrInp').value.trim() || `تصدیق کی جاتی ہے کہ محترم {NAME} صاحب نے «${title}» کے تمام {COUNT} اسباق مکمل کر لیے ہیں۔`;
+      const tplAr = $('catTplArInp').value.trim() || `يُشهد بأن المكرم {NAME} قد أتمّ جميع دروس «${title}» البالغ عددها {COUNT}.`;
+      const tplEn = $('catTplEnInp').value.trim() || `This certifies that {NAME} has completed all {COUNT} lessons of "${sub}".`;
+
+      if (nav.editingCatId) {
+        const c = getCat(nav.editingCatId);
+        if (c) {
+          c.title = title; c.sub = sub; c.icon = icon; c.color = color;
+          c.tpl = { ur: tplUr, ar: tplAr, en: tplEn };
+        }
+        toast('خانہ اپڈیٹ ہو گیا');
+      } else {
+        const id = 'c' + Date.now();
+        state.categories.push({
+          id, title, sub, icon, color,
+          tpl: { ur: tplUr, ar: tplAr, en: tplEn },
+          lessons: [{ id: id + '_l1', title: 'پہلا سبق', sub: 'Lesson 1', ar: '', tr: '', ur: 'یہاں سبق کا متن اور مسائل لکھیں۔', ro: 'Yahan sabaq ka matan likhen.' }]
+        });
+        toast('نیا خانہ شامل ہو گیا');
+      }
+      save();
+      $('catModal').classList.remove('open');
+      renderHome();
+      if ($('catView').classList.contains('active')) renderCatView();
+    });
+
+    /* ---------- Lesson Add / Edit / Delete ---------- */
+    function openLessonModal(editLessonId = null) {
+      const c = getCat(nav.catId);
+      if (!c) return;
+      nav.editingLessonId = editLessonId;
+      const l = editLessonId ? c.lessons.find(x => x.id === editLessonId) : null;
+      $('lessonModalTitle').textContent = l ? `✎ ترمیم: ${l.title}` : `+ نیا سبق (${c.title})`;
+      $('lTitleInp').value = l ? l.title : '';
+      $('lSubInp').value = l ? (l.sub || '') : '';
+      $('lArInp').value = l ? (l.ar || '') : '';
+      $('lTrInp').value = l ? (l.tr || '') : '';
+      $('lUrInp').value = l ? (l.ur || '') : '';
+      $('lRoInp').value = l ? (l.ro || '') : '';
+      $('deleteLessonModalBtn').style.display = l ? 'block' : 'none';
+      $('lessonModal').classList.add('open');
+    }
+
+    $('addLessonBtn').addEventListener('click', () => openLessonModal(null));
+    $('editCurrentLessonBtn').addEventListener('click', () => openLessonModal(nav.lessonId));
+
+    $('saveLessonBtn').addEventListener('click', () => {
+      const c = getCat(nav.catId);
+      if (!c) return;
+      const title = $('lTitleInp').value.trim();
+      if (!title) return toast('سبق کا عنوان درج کریں');
+      const payload = {
+        title,
+        sub: $('lSubInp').value.trim(),
+        ar: $('lArInp').value.trim(),
+        tr: $('lTrInp').value.trim(),
+        ur: $('lUrInp').value.trim(),
+        ro: $('lRoInp').value.trim()
+      };
+      if (nav.editingLessonId) {
+        const l = c.lessons.find(x => x.id === nav.editingLessonId);
+        if (l) Object.assign(l, payload);
+        toast('سبق اپڈیٹ ہو گیا');
+      } else {
+        c.lessons.push({ id: `${c.id}_l_${Date.now()}`, ...payload });
+        toast('نیا سبق شامل ہو گیا');
+      }
+      save();
+      $('lessonModal').classList.remove('open');
+      renderHome();
+      renderCatView();
+      if ($('lessonView').classList.contains('active')) renderLessonView();
+    });
+
+    $('deleteLessonModalBtn').addEventListener('click', () => {
+      const c = getCat(nav.catId);
+      if (!c || !nav.editingLessonId) return;
+      if (!confirm('کیا آپ واقعی یہ سبق حذف کرنا چاہتے ہیں؟')) return;
+      c.lessons = c.lessons.filter(x => x.id !== nav.editingLessonId);
+      delete state.sigs[nav.editingLessonId];
+      save();
+      $('lessonModal').classList.remove('open');
+      renderHome();
+      toast('سبق حذف ہو گیا');
+      if ($('lessonView').classList.contains('active')) goBack();
+      else renderCatView();
+    });
+
+    /* ---------- Developer UI Labels & Text Editor ---------- */
+    function openUiEditModal() {
+      const u = { ...DEFAULT_UI, ...(state.ui || {}) };
+      $('uAppTitle').value = u.appTitle;
+      $('uAppSub').value = u.appSub;
+      $('uGuideAyah').value = u.guideAyah;
+      $('uGuideTr').value = u.guideTr;
+      $('uShowTrBtn').value = u.showTrBtn;
+      $('uHideTrBtn').value = u.hideTrBtn;
+      $('uCertBannerTitle').value = u.certBannerTitle;
+      $('uCertDevLbl').value = u.certDevLblUr;
+      $('uCertDevName').value = u.certDevNameUr;
+      $('uCertDua').value = u.certDuaUr;
+      $('uiEditModal').classList.add('open');
+    }
+    $('openUiEditBtn').addEventListener('click', openUiEditModal);
+    $('openUiEditBot').addEventListener('click', openUiEditModal);
+
+    $('saveUiBtn').addEventListener('click', () => {
+      state.ui = {
+        ...DEFAULT_UI,
+        ...(state.ui || {}),
+        appTitle: $('uAppTitle').value.trim() || DEFAULT_UI.appTitle,
+        appSub: $('uAppSub').value.trim() || DEFAULT_UI.appSub,
+        guideAyah: $('uGuideAyah').value.trim() || DEFAULT_UI.guideAyah,
+        guideTr: $('uGuideTr').value.trim() || DEFAULT_UI.guideTr,
+        showTrBtn: $('uShowTrBtn').value.trim() || DEFAULT_UI.showTrBtn,
+        hideTrBtn: $('uHideTrBtn').value.trim() || DEFAULT_UI.hideTrBtn,
+        certBannerTitle: $('uCertBannerTitle').value.trim() || DEFAULT_UI.certBannerTitle,
+        certDevLblUr: $('uCertDevLbl').value.trim() || DEFAULT_UI.certDevLblUr,
+        certDevNameUr: $('uCertDevName').value.trim() || DEFAULT_UI.certDevNameUr,
+        certDuaUr: $('uCertDua').value.trim() || DEFAULT_UI.certDuaUr
+      };
+      save();
+      applyUiLabels();
+      $('uiEditModal').classList.remove('open');
+      toast('تمام عبارات محفوظ ہو گئیں');
+    });
+
+    $('resetCurriculumBtn').addEventListener('click', () => {
+      if (!confirm('کیا آپ تمام اسباق اور عبارات کو اصل ڈیفالٹ حالت پر بحال کرنا چاہتے ہیں؟ (آپ کے محفوظ دستخط باقی رہیں گے)')) return;
+      state.categories = clone(DEFAULT_CATEGORIES);
+      state.ui = clone(DEFAULT_UI);
+      save();
+      $('uiEditModal').classList.remove('open');
+      renderHome();
+      toast('نصاب و عبارات بحال ہو گئیں');
+    });
+
+    /* ---------- Certificates ---------- */
     function renderCertsView() {
       const host = $('certsList');
       host.innerHTML = '';
       state.categories.forEach(c => {
         const done = c.lessons.filter(l => !!state.sigs[l.id]).length;
         const complete = c.lessons.length > 0 && done === c.lessons.length;
-        const lastSig = complete ? state.sigs[c.lessons[0].id] : null;
+        const lastSig = complete ? c.lessons.map(l => state.sigs[l.id]).filter(Boolean).pop() : null;
         const div = document.createElement('div');
         div.className = `cert-item ${complete ? '' : 'locked'}`;
         div.innerHTML = `
@@ -804,23 +1486,35 @@
       const c = getCat(nav.certCatId);
       if (!c) return;
       const lang = nav.certLang;
+      const u = { ...DEFAULT_UI, ...(state.ui || {}) };
       const t = CERT_TEXTS[lang];
       const frame = $('certFrame');
       frame.classList.toggle('en-mode', lang === 'en');
       frame.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
       document.querySelectorAll('[data-clang]').forEach(b => b.classList.toggle('active', b.dataset.clang === lang));
+
       const student = getUserName();
-      const firstSig = c.lessons.map(l => state.sigs[l.id]).find(Boolean);
+      const lastSig = c.lessons.map(l => state.sigs[l.id]).filter(Boolean).pop();
       const rawTpl = (c.tpl && c.tpl[lang]) || (c.tpl && c.tpl.ur) || `${student} — ${c.title}`;
-      $('cfTitle').textContent = t.title; $('cfSub').textContent = t.sub; $('cfLead').textContent = t.lead;
+
+      $('cfTitle').textContent = t.title;
+      $('cfSub').textContent = t.sub;
+      $('cfLead').textContent = t.lead;
       $('cfStudentName').textContent = student;
       $('cfBody').textContent = rawTpl.replace(/\{NAME\}/g, student).replace(/\{COUNT\}/g, c.lessons.length);
-      $('cfDua').textContent = t.dua; $('cfTeacherLbl').textContent = t.teacherLbl; $('cfDevLbl').textContent = t.devLbl;
-      $('cfDevName').textContent = t.devName; $('cfStamp').textContent = t.stamp;
-      $('cfTeacherName').textContent = firstSig?.mufti || state.muftiDefault;
-      $('cfDate').textContent = firstSig?.date || '';
-      if (firstSig?.img) { $('cfTeacherSig').src = firstSig.img; $('cfTeacherSig').style.display = 'block'; }
+      $('cfDua').textContent = lang === 'ur' ? u.certDuaUr : t.dua;
+      $('cfTeacherLbl').textContent = t.teacherLbl;
+      $('cfDevLbl').textContent = lang === 'ur' ? u.certDevLblUr : t.devLbl;
+      $('cfDevName').textContent = lang === 'ur' ? u.certDevNameUr : t.devName;
+      $('cfStamp').textContent = t.stamp;
+      $('cfTeacherName').textContent = lastSig?.mufti || state.muftiDefault;
+      $('cfDate').textContent = lastSig?.date || new Date().toLocaleDateString('ur-PK', { year: 'numeric', month: 'long', day: 'numeric' });
+
+      if (lastSig?.img) { $('cfTeacherSig').src = lastSig.img; $('cfTeacherSig').style.display = 'block'; }
       else $('cfTeacherSig').style.display = 'none';
+
+      $('cfDevSig').style.display = 'block';
+      $('cfDevSig').src = './dev-signature.png';
       $('cfId').textContent = `ID: MZ-${c.id.toUpperCase()}-${c.lessons.length}`;
     }
 
@@ -829,10 +1523,11 @@
       const oc = e.target.closest('[data-open-cert]');
       if (oc) return openCertModal(oc.dataset.openCert);
       const sc = e.target.closest('[data-share-cert]');
-      if (sc) { const c = getCat(sc.dataset.shareCert); navigator.clipboard?.writeText(`سندِ تکمیل: ${c.title} — ${getUserName()}`); toast('سند کاپی ہو گئی'); }
+      if (sc) { const c = getCat(sc.dataset.shareCert); navigator.clipboard?.writeText(`سندِ تکمیل (${state.ui?.appTitle || 'تصحیحِ نماز'}): ${c.title} — ${getUserName()}`); toast('سند کاپی ہو گئی'); }
     });
     $('openCatCertBtn').addEventListener('click', () => openCertModal(nav.catId));
 
+    /* ---------- 3-Language Templates View ---------- */
     function renderTemplatesView() {
       const host = $('templatesList');
       host.innerHTML = '';
@@ -840,9 +1535,13 @@
         const box = document.createElement('div');
         box.className = 'content-card';
         box.innerHTML = `
-          <div style="font-weight:700;margin-bottom:6px;">${c.icon} ${c.title}</div>
+          <div style="font-weight:700;margin-bottom:6px;color:var(--green);">${c.icon} ${c.title}</div>
           <label class="fld-lbl">اردو مضمون</label>
           <textarea class="txt-area" rows="2" data-tpl-ur="${c.id}">${(c.tpl && c.tpl.ur) || ''}</textarea>
+          <label class="fld-lbl">عربی مضمون (العربية)</label>
+          <textarea class="txt-area" rows="2" data-tpl-ar="${c.id}">${(c.tpl && c.tpl.ar) || ''}</textarea>
+          <label class="fld-lbl">English Text</label>
+          <textarea class="txt-area" rows="2" dir="ltr" data-tpl-en="${c.id}">${(c.tpl && c.tpl.en) || ''}</textarea>
           <button type="button" class="btn-primary" style="width:100%;" data-save-tpl="${c.id}">محفوظ کریں</button>
         `;
         host.appendChild(box);
@@ -852,24 +1551,12 @@
       const b = e.target.closest('[data-save-tpl]');
       if (!b) return;
       const c = getCat(b.dataset.saveTpl);
-      c.tpl = c.tpl || {};
-      c.tpl.ur = document.querySelector(`[data-tpl-ur="${c.id}"]`).value.trim();
-      save(); toast('مضمون محفوظ ہو گیا');
-    });
-
-    $('openAddCatTop').addEventListener('click', () => $('addCatModal').classList.add('open'));
-    $('openAddCatBot').addEventListener('click', () => $('addCatModal').classList.add('open'));
-    $('saveNewCatBtn').addEventListener('click', () => {
-      const title = $('newCatTitle').value.trim();
-      if (!title) return toast('عنوان درج کریں');
-      const id = 'c' + Date.now();
-      state.categories.push({
-        id, title, sub: $('newCatSub').value.trim() || title,
-        icon: $('newCatIcon').value.trim() || '🕌', color: $('newCatColor').value || '#0c4f32',
-        tpl: { ur: $('newCatTpl').value.trim() || `تصدیق کی جاتی ہے کہ محترم {NAME} صاحب نے «${title}» کے تمام {COUNT} اسباق مکمل کر لیے ہیں۔` },
-        lessons: [{ id: id + '_l1', title: 'پہلا سبق', sub: 'Lesson 1', ar: '', ur: 'یہاں سبق کا متن لکھیں۔', ro: 'Yahan sabaq ka matan likhen.' }]
-      });
-      save(); $('addCatModal').classList.remove('open'); renderHome(); toast('نیا خانہ شامل ہو گیا');
+      c.tpl = {
+        ur: document.querySelector(`[data-tpl-ur="${c.id}"]`).value.trim(),
+        ar: document.querySelector(`[data-tpl-ar="${c.id}"]`).value.trim(),
+        en: document.querySelector(`[data-tpl-en="${c.id}"]`).value.trim()
+      };
+      save(); toast('تینوں زبانوں کے مضامین محفوظ ہو گئے');
     });
 
     $('openCertsBtn').addEventListener('click', () => { renderCertsView(); showView('certsView'); });
@@ -881,8 +1568,13 @@
       save(); $('guideAyah').style.fontSize = `${Math.round(22 * (state.fontPct / 100))}px`; toast(`فونٹ: ${state.fontPct}%`);
     });
 
+    applyTheme();
     applyAdminRole();
     renderHome();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_theme') applyTheme(); });
   </script>
+  <script src="app-helper.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
 </body>
 </html>
