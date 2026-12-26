@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="محاسبۂ زندگی آئکن">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1ea76a" />
+      <stop offset="65%" stop-color="#15915b" />
+      <stop offset="100%" stop-color="#239964" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3da8a" />
+      <stop offset="55%" stop-color="#c89f41" />
+      <stop offset="100%" stop-color="#9a741f" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#bgGrad)" />
+  <rect x="22" y="22" width="468" height="468" rx="98" fill="none" stroke="url(#goldGrad)" stroke-width="10" opacity="0.9" />
+  <path d="M96 404 V224 C96 142 168 96 256 96 C344 96 416 142 416 224 V404" fill="none" stroke="#f7e8bf" stroke-width="5" opacity="0.25" />
+  <path d="M276 118 A44 44 0 1 0 306 184 A36 36 0 1 1 276 118 Z" fill="url(#goldGrad)" />
+
+  <path d="M256 226 C216 202 158 206 116 226 V378 C158 358 216 360 256 386 C296 360 354 358 396 378 V226 C354 206 296 202 256 226 Z" fill="#fdfbf5" stroke="url(#goldGrad)" stroke-width="8" stroke-linejoin="round" />
+  <line x1="256" y1="226" x2="256" y2="386" stroke="#0a7748" stroke-width="7" />
+
+  <line x1="146" y1="264" x2="226" y2="256" stroke="#0c4f32" stroke-width="7" stroke-linecap="round" opacity="0.65" />
+  <line x1="146" y1="296" x2="226" y2="288" stroke="#42be88" stroke-width="7" stroke-linecap="round" opacity="0.65" />
+  <line x1="146" y1="328" x2="206" y2="322" stroke="#0e8250" stroke-width="7" stroke-linecap="round" opacity="0.45" />
+
+  <line x1="286" y1="256" x2="366" y2="264" stroke="#0c4f32" stroke-width="7" stroke-linecap="round" opacity="0.65" />
+  <line x1="286" y1="288" x2="366" y2="296" stroke="#0c4f32" stroke-width="7" stroke-linecap="round" opacity="0.65" />
+  <line x1="306" y1="322" x2="366" y2="328" stroke="#08854f" stroke-width="7" stroke-linecap="round" opacity="0.45" />
+</svg>

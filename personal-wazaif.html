@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ذاتی وظائف — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #ffffff; --surface-soft: #f7f3e8; --ink: #15241c; --muted: #5a6b62;
+      --green: #0c4f32; --green-2: #176b45; --green-soft: #e6f5ec; --gold: #c89f41;
+      --gold-dark: #8c6412; --gold-soft: #fdf4dc; --red: #b82924; --red-soft: #fdeceb;
+      --border: rgba(200, 159, 65, 0.42); --shadow: 0 5px 15px rgba(12, 79, 50, 0.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      --font-ar: 'Noto Naskh Arabic', 'Amiri', serif;
+      --font-latin: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif;
+    }
+
+    body.night, [data-theme="dark"] {
+      --bg: #0f1a15; --surface: #17261f; --surface-soft: #20342a; --ink: #eef4ef; --muted: #a6bbb0;
+      --green-soft: #1d3b2c; --gold-soft: #2e2a1d; --gold-dark: #e6c675;
+      --border: rgba(200, 159, 65, 0.34); --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.5; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; transition: background 0.2s, color 0.2s; }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+    .shell { max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 9px 10px 40px; }
+
+    .hero { position: relative; background: linear-gradient(155deg, #083b24 0%, #135f3d 58%, #0a432a 100%); color: #fff; padding: 12px 11px 14px; border: 2px solid var(--gold); border-radius: 22px; box-shadow: 0 8px 18px rgba(8, 59, 36, 0.22); overflow: hidden; }
+    .hero-arch { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .hero-grp { display: flex; align-items: center; gap: 5px; }
+    .pill-top { border: 1.5px solid rgba(247, 232, 191, 0.72); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 4px 11px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pill-top.light { background: var(--surface); color: var(--green); border-color: var(--gold); }
+    .pill-top.ic { padding: 4px 9px; font-family: var(--font-latin); }
+    .hero-center { position: relative; z-index: 2; text-align: center; margin-top: 6px; }
+    .hero-center h1 { margin: 0; font-family: var(--font-banner); font-size: 24px; line-height: 1.25; color: #fff; }
+    .hero-center p { margin: 2px 0 0; font-size: 12px; color: #f7e8bf; }
+
+    .summary-bar { margin-top: 10px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 15px; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: var(--shadow); font-size: 12.5px; font-weight: 700; }
+    .sum-badge { background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 2px 10px; font-size: 11.5px; white-space: nowrap; }
+    body.night .sum-badge, [data-theme="dark"] .sum-badge { color: #9de5be; }
+
+    .list { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+    .w-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 13px; box-shadow: var(--shadow); transition: border-color 0.2s; }
+    .w-card.done { border-color: #1f8a55; background: linear-gradient(180deg, var(--surface), var(--green-soft)); }
+    .wc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .wc-title { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--green); line-height: 1.45; overflow-wrap: anywhere; }
+    body.night .wc-title, [data-theme="dark"] .wc-title { color: #9de5be; }
+    .wc-time { display: inline-block; margin-top: 2px; background: var(--gold-soft); color: var(--gold-dark); border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 700; }
+    .wc-acts { display: flex; gap: 5px; flex-shrink: 0; }
+    .sm-chip { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 2px 9px; font-family: var(--font-ui); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    .wc-text { font-family: var(--font-ar); font-size: 20px; line-height: 1.95; text-align: center; color: var(--ink); padding: 6px 4px; white-space: pre-line; direction: rtl; overflow-wrap: anywhere; }
+    .wc-note { background: var(--surface-soft); border-inline-start: 3px solid var(--gold); border-radius: 10px; padding: 6px 10px; margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.65; overflow-wrap: anywhere; }
+
+    .prog-track { height: 7px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; margin-top: 9px; border: 1px solid var(--border); }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--gold)); width: 0%; transition: width 0.2s ease; }
+
+    .wc-foot { margin-top: 10px; display: flex; align-items: center; gap: 7px; }
+    .cnt-btn { flex: 1; border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 999px; padding: 8px 14px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cnt-btn.done { background: var(--green-soft); color: var(--green); border-color: #1f8a55; }
+    body.night .cnt-btn.done, [data-theme="dark"] .cnt-btn.done { color: #9de5be; }
+    .rst-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-soft); color: var(--muted); font-size: 15px; cursor: pointer; flex-shrink: 0; }
+
+    .empty-box { margin-top: 12px; background: var(--surface); border: 1.5px dashed var(--gold); border-radius: 18px; padding: 28px 16px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.9; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.62); backdrop-filter: blur(2px); z-index: 150; align-items: center; justify-content: center; padding: 12px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 405px; max-height: 88vh; overflow-y: auto; background: var(--surface); color: var(--ink); border: 2px solid var(--gold); border-radius: 20px; padding: 14px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36); }
+    .m-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+    .m-head h3 { margin: 0; font-size: 16px; color: var(--green); }
+    .x-btn { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 14px; cursor: pointer; }
+    .f-group { margin-bottom: 9px; }
+    .f-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 3px; }
+    .f-inp, .f-ta, .f-sel { width: 100%; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 11px; padding: 8px 10px; font-family: var(--font-ui); font-size: 13px; outline: none; }
+    .f-inp:focus, .f-ta:focus { border-color: var(--green); }
+    .m-btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+    .m-pri { border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 12px; padding: 9px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .m-sec { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 12px; padding: 9px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .m-del { width: 100%; margin-top: 7px; border: 1px solid rgba(184, 41, 36, 0.35); background: var(--red-soft); color: var(--red); border-radius: 11px; padding: 8px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); padding: 6px 15px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 260; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <svg class="hero-arch" viewBox="0 0 440 135" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M10,132 L10,56 Q220,-20 430,56 L430,132 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+      </svg>
+      <div class="hero-top">
+        <button type="button" class="pill-top" id="backHomeBtn">→ واپس</button>
+        <div class="hero-grp">
+          <button type="button" class="pill-top ic" id="nightToggleBtn" title="Night">🌙</button>
+          <button type="button" class="pill-top light" id="addWazifaBtn">+ نیا وظیفہ</button>
+        </div>
+      </div>
+      <div class="hero-center">
+        <h1 id="pageTitle">ذاتی وظائف</h1>
+        <p id="pageSub">اپنے روزمرہ کے وظائف اور معمولات خود شامل کریں</p>
+      </div>
+    </header>
+
+    <div class="summary-bar" id="summaryBar">
+      <span id="sumLabel">آج کی کارکردگی</span>
+      <span class="sum-badge" id="sumBadge"></span>
+    </div>
+
+    <div class="list" id="wazifaList"></div>
+  </div>
+
+  <div class="modal-bg" id="wazifaModal">
+    <div class="modal-box">
+      <div class="m-head">
+        <h3 id="modalTitle">+ نیا ذاتی وظیفہ</h3>
+        <button type="button" class="x-btn" id="closeModalBtn">✕</button>
+      </div>
+      <div class="f-group"><label class="f-label" for="wTitleInp" id="lblTitle">وظیفے کا نام *</label><input type="text" id="wTitleInp" class="f-inp" /></div>
+      <div class="f-group"><label class="f-label" for="wTextInp" id="lblText">دعا / ذکر کا متن</label><textarea id="wTextInp" class="f-ta" rows="3" data-sacred="true"></textarea></div>
+      <div class="f-group">
+        <label class="f-label" for="wTimeInp" id="lblTime">وقت</label>
+        <select id="wTimeInp" class="f-sel"></select>
+      </div>
+      <div class="f-group"><label class="f-label" for="wTargetInp" id="lblTarget">روزانہ کی تعداد</label><input type="number" id="wTargetInp" class="f-inp" value="100" min="1" max="10000" /></div>
+      <div class="f-group"><label class="f-label" for="wNoteInp" id="lblNote">مختصر نوٹ</label><input type="text" id="wNoteInp" class="f-inp" /></div>
+      <div class="m-btn-row">
+        <button type="button" class="m-pri" id="saveBtn">محفوظ کریں</button>
+        <button type="button" class="m-sec" id="cancelBtn">منسوخ</button>
+      </div>
+      <button type="button" class="m-del" id="deleteBtn" style="display:none;">🗑️ حذف کریں</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en', 'hi', 'kn', 'ta', 'te', 'ml'];
+    const RTL = new Set(['ur', 'ar']);
+
+    const PW_I18N = {
+      ur: {
+        pageTitle: 'ذاتی وظائف', pageSub: 'اپنے روزمرہ کے وظائف اور معمولات خود شامل کریں',
+        backBtn: '→ واپس', addBtn: '+ نیا وظیفہ', sumLabel: 'آج کی کارکردگی',
+        summaryBadge: (done, total) => `${done} / ${total} مکمل`,
+        editChip: '✏️ ترمیم', doneBtn: (c, t) => `✓ مکمل (${c} / ${t})`, incBtn: (c, t) => `+ پڑھ لیا (${c} / ${t})`,
+        empty: 'ابھی کوئی ذاتی وظیفہ شامل نہیں کیا گیا۔', addFirst: '+ پہلا وظیفہ شامل کریں',
+        modalAdd: '+ نیا ذاتی وظیفہ', modalEdit: '✏️ وظیفے میں ترمیم',
+        lblTitle: 'وظیفے کا نام *', lblText: 'دعا / ذکر کا متن', lblTime: 'وقت', lblTarget: 'روزانہ کی تعداد', lblNote: 'مختصر نوٹ',
+        saveBtn: 'محفوظ کریں', cancelBtn: 'منسوخ', deleteBtn: '🗑️ حذف کریں',
+        times: ['کسی بھی وقت', 'فجر کے بعد', 'صبح و شام', 'ہر نماز کے بعد', 'سونے سے پہلے', 'تہجد کے وقت'],
+        needTitle: 'وظیفے کا نام درج کریں', savedToast: 'وظیفہ محفوظ ہو گیا', deletedToast: 'وظیفہ حذف ہو گیا', doneToast: 'ما شاء اللہ! مکمل ہو گیا'
+      },
+      ar: {
+        pageTitle: 'الأوراد الشخصية', pageSub: 'أضف أورادك وأذكارك اليومية',
+        backBtn: '→ رجوع', addBtn: '+ ورد جديد', sumLabel: 'إنجاز اليوم',
+        summaryBadge: (done, total) => `${done} / ${total} مكتمل`,
+        editChip: '✏️ تعديل', doneBtn: (c, t) => `✓ مكتمل (${c} / ${t})`, incBtn: (c, t) => `+ قراءة (${c} / ${t})`,
+        empty: 'لم يتم إضافة أي ورد شخصي بعد.', addFirst: '+ أضف أول ورد',
+        modalAdd: '+ ورد شخصي جديد', modalEdit: '✏️ تعديل الورد',
+        lblTitle: 'اسم الورد *', lblText: 'نص الذكر أو الدعاء', lblTime: 'الوقت', lblTarget: 'العدد اليومي', lblNote: 'ملاحظة مختصرة',
+        saveBtn: 'حفظ', cancelBtn: 'إلغاء', deleteBtn: '🗑️ حذف',
+        times: ['أي وقت', 'بعد الفجر', 'صباحاً ومساءً', 'بعد كل صلاة', 'قبل النوم', 'وقت التهجد'],
+        needTitle: 'أدخل اسم الورد', savedToast: 'تم حفظ الورد', deletedToast: 'تم حذف الورد', doneToast: 'ما شاء الله! اكتمل'
+      },
+      en: {
+        pageTitle: 'Personal Wazaif', pageSub: 'Add and track your own daily adhkar',
+        backBtn: '← Back', addBtn: '+ Add Wazifa', sumLabel: "Today's Progress",
+        summaryBadge: (done, total) => `${done} / ${total} Done`,
+        editChip: '✏️ Edit', doneBtn: (c, t) => `✓ Done (${c} / ${t})`, incBtn: (c, t) => `+ Count (${c} / ${t})`,
+        empty: 'No personal wazaif added yet.', addFirst: '+ Add First Wazifa',
+        modalAdd: '+ New Personal Wazifa', modalEdit: '✏️ Edit Wazifa',
+        lblTitle: 'Wazifa Name *', lblText: 'Dua / Dhikr Text', lblTime: 'Time', lblTarget: 'Daily Target', lblNote: 'Short Note',
+        saveBtn: 'Save', cancelBtn: 'Cancel', deleteBtn: '🗑️ Delete',
+        times: ['Anytime', 'After Fajr', 'Morning & Evening', 'After Salah', 'Before Sleep', 'Tahajjud'],
+        needTitle: 'Enter a wazifa name', savedToast: 'Wazifa saved', deletedToast: 'Wazifa deleted', doneToast: 'MashaAllah! Completed'
+      },
+      hi: {
+        pageTitle: 'निजी वज़ाइफ़', pageSub: 'अपने रोज़मर्रा के वज़ाइफ़ शामिल करें',
+        backBtn: '← वापस', addBtn: '+ नया वज़ीफ़ा', sumLabel: 'आज की कारकर्दगी',
+        summaryBadge: (done, total) => `${done} / ${total} मुकम्मल`,
+        editChip: '✏️ तरमीम', doneBtn: (c, t) => `✓ मुकम्मल (${c} / ${t})`, incBtn: (c, t) => `+ पढ़ा (${c} / ${t})`,
+        empty: 'कोई निजी वज़ीफ़ा नहीं है।', addFirst: '+ पहला वज़ीफ़ा जोड़ें',
+        modalAdd: '+ नया निजी वज़ीफ़ा', modalEdit: '✏️ तरमीम',
+        lblTitle: 'वज़ीफ़े का नाम *', lblText: 'दुआ / ज़िक्र का मत्न', lblTime: 'वक़्त', lblTarget: 'रोज़ाना तादाद', lblNote: 'मुख़्तसर नोट',
+        saveBtn: 'सहेजें', cancelBtn: 'रद्द करें', deleteBtn: '🗑️ हटाएँ',
+        times: ['किसी भी वक़्त', 'फ़ज्र के बाद', 'सुबह व शाम', 'हर नमाज़ के बाद', 'सोने से पहले', 'तहज्जुद'],
+        needTitle: 'वज़ीफ़े का नाम लिखें', savedToast: 'सहेजा गया', deletedToast: 'हटाया गया', doneToast: 'माशाअल्लाह! मुकम्मल'
+      },
+      kn: {
+        pageTitle: 'ವೈಯಕ್ತಿಕ ವಝೀಫಾ', pageSub: 'ನಿಮ್ಮ ದೈನಂದಿನ ಧಿಕ್ರ್ ಸೇರಿಸಿ',
+        backBtn: '← ಹಿಂದೆ', addBtn: '+ ಹೊಸ ವಝೀಫಾ', sumLabel: 'ಇಂದಿನ ಪ್ರಗತಿ',
+        summaryBadge: (done, total) => `${done} / ${total} ಪೂರ್ಣ`,
+        editChip: '✏️ ತಿದ್ದು', doneBtn: (c, t) => `✓ ಪೂರ್ಣ (${c} / ${t})`, incBtn: (c, t) => `+ ಓದಿದೆ (${c} / ${t})`,
+        empty: 'ಯಾವುದೇ ವಝೀಫಾ ಇಲ್ಲ.', addFirst: '+ ಮೊದಲ ವಝೀಫಾ',
+        modalAdd: '+ ಹೊಸ ವಝೀಫಾ', modalEdit: '✏️ ತಿದ್ದು',
+        lblTitle: 'ಹೆಸರು *', lblText: 'ದುಆ / ಧಿಕ್ರ್', lblTime: 'ಸಮಯ', lblTarget: 'ದೈನಂದಿನ ಗುರಿ', lblNote: 'ಟಿಪ್ಪಣಿ',
+        saveBtn: 'ಉಳಿಸಿ', cancelBtn: 'ರದ್ದು', deleteBtn: '🗑️ ಅಳಿಸಿ',
+        times: ['ಯಾವಾಗಲಾದರೂ', 'ಫಜ್ರ್ ನಂತರ', 'ಬೆಳಿಗ್ಗೆ ಮತ್ತು ಸಂಜೆ', 'ನಮಾಝ್ ನಂತರ', 'ಮಲಗುವ ಮೊದಲು', 'ತಹಜ್ಜುದ್'],
+        needTitle: 'ಹೆಸರು ನಮೂದಿಸಿ', savedToast: 'ಉಳಿಸಲಾಗಿದೆ', deletedToast: 'ಅಳಿಸಲಾಗಿದೆ', doneToast: 'ಮಾಶಾ ಅಲ್ಲಾಹ್!'
+      },
+      ta: {
+        pageTitle: 'தனிப்பட்ட வஸாயிஃப்', pageSub: 'உங்கள் தினசரி திக்ர் சேர்க்கவும்',
+        backBtn: '← திரும்ப', addBtn: '+ புதியது', sumLabel: 'இன்றைய முன்னேற்றம்',
+        summaryBadge: (done, total) => `${done} / ${total} முடிந்தது`,
+        editChip: '✏️ திருத்து', doneBtn: (c, t) => `✓ முடிந்தது (${c} / ${t})`, incBtn: (c, t) => `+ எண்ணிக்கை (${c} / ${t})`,
+        empty: 'எதுவும் சேர்க்கப்படவில்லை.', addFirst: '+ முதலில் சேர்க்கவும்',
+        modalAdd: '+ புதியது', modalEdit: '✏️ திருத்து',
+        lblTitle: 'பெயர் *', lblText: 'துஆ / திக்ர்', lblTime: 'நேரம்', lblTarget: 'தினசரி இலக்கு', lblNote: 'குறிப்பு',
+        saveBtn: 'சேமி', cancelBtn: 'ரத்து', deleteBtn: '🗑️ நீக்கு',
+        times: ['எப்போதும்', 'ஃபஜ்ருக்குப் பின்', 'காலை & மாலை', 'தொழுகைக்குப் பின்', 'உறங்கும் முன்', 'தஹஜ்ஜுத்'],
+        needTitle: 'பெயர் உள்ளிடவும்', savedToast: 'சேமிக்கப்பட்டது', deletedToast: 'நீக்கப்பட்டது', doneToast: 'மாஷா அல்லாஹ்!'
+      },
+      te: {
+        pageTitle: 'వ్యక్తిగత వజాయిఫ్', pageSub: 'మీ రోజువారీ జిక్ర్ చేర్చండి',
+        backBtn: '← వెనక్కి', addBtn: '+ కొత్తది', sumLabel: 'నేటి పురోగతి',
+        summaryBadge: (done, total) => `${done} / ${total} పూర్తి`,
+        editChip: '✏️ మార్చు', doneBtn: (c, t) => `✓ పూర్తి (${c} / ${t})`, incBtn: (c, t) => `+ లెక్కింపు (${c} / ${t})`,
+        empty: 'ఇంకా ఏమీ చేర్చలేదు.', addFirst: '+ మొదటిది చేర్చండి',
+        modalAdd: '+ కొత్తది', modalEdit: '✏️ మార్చు',
+        lblTitle: 'పేరు *', lblText: 'దుఆ / జిక్ర్', lblTime: 'సమయం', lblTarget: 'రోజువారీ లక్ష్యం', lblNote: 'గమనిక',
+        saveBtn: 'సేవ్', cancelBtn: 'రద్దు', deleteBtn: '🗑️ తొలగించు',
+        times: ['ఎప్పుడైనా', 'ఫజర్ తర్వాత', 'ఉదయం & సాయంత్రం', 'నమాజ్ తర్వాత', 'నిద్ర ముందు', 'తహజ్జుద్'],
+        needTitle: 'పేరు నమోదు చేయండి', savedToast: 'సేవ్ చేయబడింది', deletedToast: 'తొలగించబడింది', doneToast: 'మాషా అల్లాహ్!'
+      },
+      ml: {
+        pageTitle: 'വ്യക്തിഗത വസായിഫ്', pageSub: 'ദൈനംദിന ദിക്ർ ചേർക്കുക',
+        backBtn: '← തിരികെ', addBtn: '+ പുതിയത്', sumLabel: 'ഇന്നത്തെ പുരോഗതി',
+        summaryBadge: (done, total) => `${done} / ${total} പൂർത്തി`,
+        editChip: '✏️ തിരുത്തുക', doneBtn: (c, t) => `✓ പൂർത്തി (${c} / ${t})`, incBtn: (c, t) => `+ എണ്ണം (${c} / ${t})`,
+        empty: 'ഒന്നും ചേർത്തിട്ടില്ല.', addFirst: '+ ആദ്യത്തേത് ചേർക്കുക',
+        modalAdd: '+ പുതിയത്', modalEdit: '✏️ തിരുത്തുക',
+        lblTitle: 'പേര് *', lblText: 'ദുആ / ദിക്ർ', lblTime: 'സമയം', lblTarget: 'ദൈനംദിന ലക്ഷ്യം', lblNote: 'കുറിപ്പ്',
+        saveBtn: 'സേവ്', cancelBtn: 'റദ്ദാക്കുക', deleteBtn: '🗑️ നീക്കം',
+        times: ['ഏത് സമയത്തും', 'ഫജ്റിന് ശേഷം', 'രാവിലെയും വൈകുന്നേരവും', 'നമസ്കാര ശേഷം', 'ഉറങ്ങുന്നതിന് മുമ്പ്', 'തഹജ്ജുദ്'],
+        needTitle: 'പേര് നൽകുക', savedToast: 'സേവ് ചെയ്തു', deletedToast: 'നീക്കം ചെയ്തു', doneToast: 'മാഷാ അല്ലാഹ്!'
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => PW_I18N[getLang()] || PW_I18N.ur;
+    const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800); };
+
+    const todayKey = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+    let prefs = JSON.parse(localStorage.getItem('muhasaba_wazaif_prefs_v1') || '{}');
+    let items = JSON.parse(localStorage.getItem('muhasaba_personal_wazaif_v1') || '[]');
+    let counts = JSON.parse(localStorage.getItem(`muhasaba_personal_wazaif_counts_${todayKey}`) || '{}');
+    let editingId = null;
+
+    function applyPersonalWazaifLang() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL.has(lang), txt = L();
+      const isNight = !!prefs.night || theme === 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.body.classList.toggle('night', isNight);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('nightToggleBtn').textContent = isNight ? '☀️' : '🌙';
+      $('backHomeBtn').textContent = txt.backBtn; $('addWazifaBtn').textContent = txt.addBtn;
+      $('pageTitle').textContent = txt.pageTitle; $('pageSub').textContent = txt.pageSub;
+      $('sumLabel').textContent = txt.sumLabel;
+      $('lblTitle').textContent = txt.lblTitle; $('lblText').textContent = txt.lblText;
+      $('lblTime').textContent = txt.lblTime; $('lblTarget').textContent = txt.lblTarget; $('lblNote').textContent = txt.lblNote;
+      $('saveBtn').textContent = txt.saveBtn; $('cancelBtn').textContent = txt.cancelBtn; $('deleteBtn').textContent = txt.deleteBtn;
+
+      const curTime = $('wTimeInp').value;
+      $('wTimeInp').innerHTML = txt.times.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+      if (curTime) $('wTimeInp').value = curTime;
+      render();
+    }
+
+    const saveItems = () => localStorage.setItem('muhasaba_personal_wazaif_v1', JSON.stringify(items));
+    const saveCounts = () => {
+      localStorage.setItem(`muhasaba_personal_wazaif_counts_${todayKey}`, JSON.stringify(counts));
+      const doneTotal = items.filter(x => (counts[x.id] || 0) >= Math.max(1, x.target || 1)).length;
+      window.MuhasabaFirebase?.publishEntryFeed?.(todayKey, { personalWazaifDone: doneTotal, personalWazaifTotal: items.length });
+    };
+
+    function render() {
+      const txt = L();
+      const doneTotal = items.filter(x => (counts[x.id] || 0) >= Math.max(1, x.target || 1)).length;
+      $('sumBadge').textContent = txt.summaryBadge(toUr(doneTotal), toUr(items.length));
+
+      const host = $('wazifaList');
+      if (!items.length) {
+        host.innerHTML = `<div class="empty-box">${txt.empty}<div style="margin-top:12px;"><button type="button" class="m-pri" style="width:auto;padding:8px 20px;" onclick="openModal(null)">${txt.addFirst}</button></div></div>`;
+        return;
+      }
+
+      host.innerHTML = items.map(item => {
+        const target = Math.max(1, parseInt(item.target, 10) || 1), cur = counts[item.id] || 0, pct = Math.min(100, Math.round((cur / target) * 100)), isDone = cur >= target;
+        return `<article class="w-card ${isDone ? 'done' : ''}"><div class="wc-head"><div><h3 class="wc-title">${esc(item.title)}</h3><span class="wc-time">${esc(item.time || txt.times[0])}</span></div><div class="wc-acts"><button type="button" class="sm-chip" data-edit="${esc(item.id)}">${txt.editChip}</button></div></div>${item.text ? `<div class="wc-text" data-sacred="true">${esc(item.text)}</div>` : ''}${item.note ? `<div class="wc-note">${esc(item.note)}</div>` : ''}<div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div><div class="wc-foot"><button type="button" class="cnt-btn ${isDone ? 'done' : ''}" data-inc="${esc(item.id)}" data-target="${target}">${isDone ? txt.doneBtn(toUr(cur), toUr(target)) : txt.incBtn(toUr(cur), toUr(target))}</button><button type="button" class="rst-btn" data-rst="${esc(item.id)}">↺</button></div></article>`;
+      }).join('');
+    }
+
+    function openModal(obj = null) {
+      const txt = L(); editingId = obj ? obj.id : null;
+      $('modalTitle').textContent = obj ? txt.modalEdit : txt.modalAdd;
+      $('wTitleInp').value = obj ? obj.title : ''; $('wTextInp').value = obj ? (obj.text || '') : '';
+      $('wTimeInp').value = obj ? (obj.time || txt.times[0]) : txt.times[0];
+      $('wTargetInp').value = obj ? (obj.target || 100) : 100; $('wNoteInp').value = obj ? (obj.note || '') : '';
+      $('deleteBtn').style.display = obj ? 'block' : 'none'; $('wazifaModal').classList.add('open');
+    }
+
+    $('nightToggleBtn').addEventListener('click', () => { prefs.night = !prefs.night; localStorage.setItem('muhasaba_wazaif_prefs_v1', JSON.stringify(prefs)); applyPersonalWazaifLang(); });
+    $('addWazifaBtn').addEventListener('click', () => openModal(null));
+    $('closeModalBtn').addEventListener('click', () => $('wazifaModal').classList.remove('open'));
+    $('cancelBtn').addEventListener('click', () => $('wazifaModal').classList.remove('open'));
+
+    $('saveBtn').addEventListener('click', () => {
+      const txt = L(), title = $('wTitleInp').value.trim(); if (!title) return toast(txt.needTitle);
+      const obj = { id: editingId || ('pw_' + Date.now()), title, text: $('wTextInp').value.trim(), time: $('wTimeInp').value, target: Math.max(1, parseInt($('wTargetInp').value, 10) || 1), note: $('wNoteInp').value.trim() };
+      if (editingId) { const idx = items.findIndex(x => x.id === editingId); if (idx > -1) items[idx] = obj; } else items.unshift(obj);
+      saveItems(); $('wazifaModal').classList.remove('open'); render(); toast(txt.savedToast);
+    });
+
+    $('deleteBtn').addEventListener('click', () => { if (!editingId) return; items = items.filter(x => x.id !== editingId); saveItems(); $('wazifaModal').classList.remove('open'); render(); toast(L().deletedToast); });
+
+    $('wazifaList').addEventListener('click', (e) => {
+      const inc = e.target.closest('[data-inc]'); if (inc) { const id = inc.dataset.inc, target = parseInt(inc.dataset.target, 10) || 1; counts[id] = (counts[id] || 0) + 1; saveCounts(); if (counts[id] === target) toast(L().doneToast); render(); return; }
+      const rst = e.target.closest('[data-rst]'); if (rst) { counts[rst.dataset.rst] = 0; saveCounts(); render(); return; }
+      const ed = e.target.closest('[data-edit]'); if (ed) { const item = items.find(x => x.id === ed.dataset.edit); if (item) openModal(item); }
+    });
+
+    $('backHomeBtn').addEventListener('click', () => { window.location.href = 'index.html'; });
+
+    applyPersonalWazaifLang();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applyPersonalWazaifLang(); });
+  </script>
+  <script src="app-helper.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

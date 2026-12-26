@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آؤ نماز سیکھیں — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4efe3;
+      --surface: #fdfbf5;
+      --surface-soft: #efe9d8;
+      --ink: #15231c;
+      --muted: #52645b;
+      --green: #0c4f32;
+      --green-2: #176b45;
+      --green-soft: #e6f5ec;
+      --gold: #c89f41;
+      --gold-soft: #fdf4dc;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --border: rgba(200, 159, 65, 0.45);
+      --shadow: 0 5px 15px rgba(12, 79, 50, 0.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .shell { max-width: 480px; margin: 0 auto; min-height: 100vh; padding: 8px 10px 28px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .hero {
+      background: linear-gradient(155deg, #083b24, #135f3d 58%, #0a432a);
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 0 0 24px 24px;
+      margin: -8px -10px 10px;
+      padding: 12px 12px 14px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; z-index: 2; }
+    .pill {
+      border: 1.3px solid rgba(247, 232, 191, 0.8);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff7df;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.gold { background: linear-gradient(135deg, #f3e0ab, #d9b153); color: #2b2109; border-color: #fff4cf; }
+    .hero-center { text-align: center; margin-top: 6px; position: relative; z-index: 2; }
+    .hero-center h1 { margin: 0; font-family: var(--font-banner); font-size: 28px; line-height: 1.25; }
+    .hero-center p { margin: 2px 0 0; font-size: 12px; color: #f7e8bf; }
+
+    .prog-card { margin-top: 10px; background: var(--surface); color: var(--ink); border-radius: 14px; padding: 8px 12px; position: relative; z-index: 2; }
+    .prog-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: 5px; }
+    .prog-track { height: 8px; background: #e8e1ce; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #0c4f32, #c89f41); border-radius: 999px; transition: width 0.3s ease; }
+
+    .guide-card { background: var(--surface); border: 1.5px solid #2e8b57; border-radius: 18px; padding: 12px; margin-bottom: 11px; box-shadow: var(--shadow); }
+    .guide-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+    .g-badge { background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
+    .mini-btn { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .ayah-box { background: #eaf2ee; border: 1px solid rgba(12,79,50,0.16); border-radius: 14px; padding: 12px 10px; text-align: center; font-family: var(--font-banner); font-size: 22px; line-height: 1.85; color: #0b2e1e; }
+    .guide-tr { text-align: center; font-size: 13.5px; font-weight: 600; line-height: 1.85; margin: 8px 2px 0; color: var(--ink); }
+
+    /* 3 Cards per row with soft tinted colors */
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .cat-card {
+      background: linear-gradient(180deg, #fffdf8, #f7f3e8);
+      border: 1.5px solid var(--c-accent, var(--border));
+      border-bottom: 4px solid var(--c-accent, var(--green));
+      border-radius: 16px;
+      padding: 8px 6px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease;
+    }
+    .cat-card:active { transform: scale(0.98); }
+    .cat-tools { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .ic-btn { width: 24px; height: 24px; border-radius: 7px; border: 1px solid #e2dac4; background: #fff; color: #52645b; font-size: 11.5px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .ic-btn.del { color: var(--danger); background: var(--danger-soft); border-color: #fecdca; }
+    .cat-ico { width: 38px; height: 38px; margin: 0 auto 5px; border-radius: 11px; background: #f4efe3; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .cat-title { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .cat-sub { font-family: var(--font-latin); font-size: 9.5px; color: var(--muted); margin: 2px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cat-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: var(--font-latin); font-size: 10.5px; font-weight: 700; border: 1.2px solid var(--c-accent, var(--green)); background: #fff; color: var(--ink); }
+    .cat-pill.done { background: var(--green); color: #fff; border-color: var(--green); }
+
+    .cert-banner { margin-top: 12px; background: linear-gradient(145deg, #0c4f32, #176b45); color: #fff; border: 1.8px solid var(--gold); border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; box-shadow: var(--shadow); }
+    .cb-count { background: #fdf4dc; color: #6e4e0a; border-radius: 999px; padding: 4px 10px; font-family: var(--font-latin); font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+    .bot-actions { margin-top: 9px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .dash-btn { border: 1.5px dashed var(--gold); background: var(--surface); color: var(--green); border-radius: 14px; padding: 9px 6px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+
+    .done-banner { background: linear-gradient(145deg, #0c4f32, #186e48); color: #fff; border: 1.5px solid var(--gold); border-radius: 16px; padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .lesson-card { background: var(--surface); border: 1.3px solid #dfd6bf; border-radius: 16px; padding: 10px 11px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; box-shadow: var(--shadow); }
+    .l-right { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
+    .l-num { width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: #fff; font-family: var(--font-latin); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .l-title { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .l-sub { font-family: var(--font-latin); font-size: 11.5px; color: var(--muted); }
+
+    /* Bold & clear signature box */
+    .sig-box {
+      width: 128px; min-height: 52px; border: 1.6px solid var(--gold); background: #fffdf8;
+      border-radius: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px; flex-shrink: 0;
+    }
+    .sig-box img { max-width: 100%; max-height: 34px; object-fit: contain; }
+    .sig-box span { font-size: 11.5px; color: var(--green); font-weight: 700; text-align: center; line-height: 1.25; }
+    .sig-box.empty span { color: #2b3a32; font-size: 12px; font-weight: 700; }
+
+    .ctrl-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 6px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 9px; }
+    .seg-grp { display: flex; gap: 4px; background: var(--surface-soft); padding: 3px; border-radius: 999px; }
+    .seg-btn { border: 0; background: transparent; color: var(--ink); border-radius: 999px; padding: 4px 10px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .seg-btn.active { background: var(--green); color: #fff; }
+    .content-card { background: var(--surface); border: 1.3px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 11px; box-shadow: var(--shadow); }
+    .c-arabic { background: #eaf2ee; border: 1px solid rgba(12,79,50,0.18); border-radius: 12px; padding: 12px; text-align: center; font-family: var(--font-banner); font-size: 24px; line-height: 1.9; color: #0c3322; margin-bottom: 10px; }
+    .c-body { font-size: 16.5px; font-weight: 600; line-height: 2; color: var(--ink); white-space: pre-line; }
+    .c-body.roman { direction: ltr; text-align: left; font-family: var(--font-latin); font-size: 15px; line-height: 1.8; }
+
+    .sig-card { background: #fdf8eb; border: 1.6px solid var(--gold); border-radius: 18px; padding: 13px; box-shadow: var(--shadow); }
+    .sig-card h3 { margin: 0; text-align: center; color: var(--green); font-size: 18px; font-weight: 700; }
+    .sig-card p.hint { margin: 3px 0 10px; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .fld-lbl { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+    .txt-inp, .txt-area { width: 100%; border: 1.3px solid var(--border); background: #fff; color: var(--ink); border-radius: 11px; padding: 9px 11px; font-family: var(--font-ui); font-size: 15px; font-weight: 600; outline: none; margin-bottom: 10px; }
+    .canvas-wrap { position: relative; border: 1.5px dashed #b99746; background: #fff; border-radius: 14px; overflow: hidden; height: 150px; touch-action: none; }
+    canvas#sigCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+    .clr-btn { position: absolute; top: 8px; right: 8px; border: 1px solid #d7cfba; background: #f8f5ec; color: var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .sig-status { margin-top: 9px; background: var(--green-soft); color: var(--green); border-radius: 10px; padding: 8px 10px; font-size: 13px; font-weight: 700; text-align: center; }
+
+    /* 3-button rows */
+    .sig-actions, .ci-btns { margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .btn-primary { border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 12px; padding: 9px 6px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { border: 1.2px solid var(--border); background: var(--gold-soft); color: #6e4e0a; border-radius: 12px; padding: 9px 6px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-danger { border: 1.2px solid #fecdca; background: var(--danger-soft); color: var(--danger); border-radius: 12px; padding: 9px 6px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+
+    .cert-item { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 13px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .cert-item.locked { opacity: 0.78; background: #f4f1ea; }
+    .ci-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .status-tag { border-radius: 999px; padding: 2px 10px; font-size: 11.5px; font-weight: 700; background: var(--green); color: #fff; }
+    .status-tag.wait { background: #e8e1ce; color: #52645b; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.65); z-index: 200; align-items: center; justify-content: center; padding: 12px; overflow-y: auto; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 410px; background: var(--surface); border: 2px solid var(--gold); border-radius: 20px; padding: 15px; box-shadow: 0 20px 40px rgba(0,0,0,0.35); max-height: 92vh; overflow-y: auto; }
+    .m-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .m-head h3 { margin: 0; color: var(--green); font-size: 17px; }
+
+    .cert-lang-bar { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
+    .cert-frame { background: #fcf7e9; border: 4px double #b58d34; outline: 2px solid #0c4f32; outline-offset: -8px; border-radius: 12px; padding: 20px 16px 16px; text-align: center; color: #16241d; }
+    .cf-arch { border-top: 8px solid #0c4f32; border-radius: 50% 50% 0 0 / 26px 26px 0 0; margin: -20px -16px 10px; height: 22px; }
+    .cf-bismillah { font-family: var(--font-banner); font-size: 18px; color: #0c4f32; }
+    .cf-title { font-family: var(--font-banner); font-size: 26px; color: #9c7420; margin: 4px 0 2px; }
+    .cf-sub { font-size: 13px; font-weight: 700; color: #1f2f27; margin-bottom: 10px; }
+    .cf-lead { font-size: 13px; color: #394b42; margin: 4px 0; }
+    .cf-name { display: inline-block; margin: 6px auto 10px; padding: 6px 24px; background: linear-gradient(90deg, #e8d39a, #fdf4dc, #e8d39a); border-top: 1.5px solid #b58d34; border-bottom: 1.5px solid #b58d34; border-radius: 999px; font-family: var(--font-banner); font-size: 22px; font-weight: 700; color: #0a2e1e; }
+    .cf-body { font-size: 13.5px; line-height: 1.9; margin: 6px 4px 10px; }
+    .cf-dua { font-size: 12.5px; color: #0c4f32; font-weight: 700; margin-bottom: 12px; }
+    .cf-sigs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 6px; margin-top: 12px; }
+    .cf-sig-col { text-align: center; font-size: 11px; }
+    .cf-sig-col img { max-height: 36px; max-width: 100%; display: block; margin: 2px auto; }
+    .cf-sig-title { font-weight: 700; color: #0c4f32; border-bottom: 1px solid #c89f41; padding-bottom: 2px; margin-bottom: 3px; }
+    .cf-stamp { width: 62px; height: 62px; border: 2px dashed #0c4f32; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; color: #0c4f32; background: rgba(12,79,50,0.06); transform: rotate(-10deg); }
+    .cf-id { margin-top: 12px; font-family: var(--font-latin); font-size: 10.5px; font-weight: 700; color: #7c580f; }
+    .cert-frame.en-mode { direction: ltr; font-family: var(--font-latin); }
+
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); border-radius: 999px; padding: 6px 14px; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 300; }
+    .toast.show { opacity: 1; }
+    .admin-only { display: none; }
+    body.is-admin .admin-only { display: initial; }
+    .admin-only-flex { display: none; }
+    body.is-admin .admin-only-flex { display: flex; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certPrintArea, #certPrintArea * { visibility: visible; }
+      #certPrintArea { position: fixed; inset: 0; width: 100%; background: #fff; padding: 20px; }
+    }
+  </style>
+</head>
+<body class="is-admin">
+  <div class="shell">
+    <!-- 1. Home View -->
+    <section class="view active" id="homeView">
+      <header class="hero">
+        <div class="hero-top">
+          <button type="button" class="pill" data-back>→ واپس</button>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="pill" id="roleToggleBtn">ایڈمن / ڈیولپر ✓</button>
+            <button type="button" class="pill gold admin-only" id="openAddCatTop">+ نیا خانہ</button>
+          </div>
+        </div>
+        <div class="hero-center">
+          <h1>آؤ نماز سیکھیں</h1>
+          <p>AAO NAMAAZ SEEKHEN</p>
+        </div>
+        <div class="prog-card">
+          <div class="prog-head">
+            <span id="overallText">مجموعی پیش رفت: 0 / 45 مکمل</span>
+            <span id="overallPct" style="font-family:var(--font-latin)">0%</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="overallFill" style="width:0%"></div></div>
+        </div>
+      </header>
+
+      <div class="guide-card">
+        <div class="guide-top">
+          <span class="g-badge">✦ مقصد اور رہنمائی</span>
+          <button type="button" class="mini-btn" id="guideFontBtn">Aa فونٹ</button>
+        </div>
+        <div class="ayah-box" id="guideAyah">حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ وَقُومُوا لِلَّهِ قَانِتِينَ</div>
+        <p class="guide-tr" id="guideTr">تمام نمازوں کا پورا خیال رکھو اور (خاص طور پر) بیچ کی نماز کا، اور اللہ کے سامنے باادب فرمانبردار بن کر کھڑے ہوا کرو۔ (سورۃ البقرۃ)</p>
+      </div>
+
+      <div class="cat-grid" id="catGrid"></div>
+
+      <div class="cert-banner" id="openCertsBtn">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="font-size:28px;">🏆</div>
+          <div>
+            <h3 style="margin:0;font-size:16px;">میری سندیں (تکمیلی اسناد)</h3>
+            <p style="margin:2px 0 0;font-size:11.5px;color:#f7e8bf;">مکمل ہونے والے ہر خانے کی الگ سند دیکھیں، PDF بنائیں یا پرنٹ کریں</p>
+          </div>
+        </div>
+        <span class="cb-count" id="certCountBadge">0 / 6</span>
+      </div>
+
+      <div class="bot-actions">
+        <button type="button" class="dash-btn admin-only" id="openAddCatBot">+ نیا خانہ</button>
+        <button type="button" class="dash-btn admin-only" id="openTemplatesBtn">📜 سند مضامین</button>
+        <button type="button" class="dash-btn" id="openCertsBotBtn">🏆 میری سندیں</button>
+      </div>
+    </section>
+
+    <!-- 2. Category Lessons View -->
+    <section class="view" id="catView">
+      <header class="hero">
+        <div class="hero-top">
+          <button type="button" class="pill" data-back>→ واپس</button>
+          <button type="button" class="pill gold admin-only" id="addLessonBtn">+ نیا سبق</button>
+        </div>
+        <div class="hero-center">
+          <h1 id="catViewTitle">نماز کی ترکیب</h1>
+          <p id="catViewSub">عملی مشق اور تصدیق</p>
+        </div>
+      </header>
+      <div id="catDoneBanner" class="done-banner" style="display:none;">
+        <div>
+          <h4 style="margin:0;font-size:14px;">ماشاء اللہ! یہ خانہ مکمل ہو گیا</h4>
+          <p style="margin:2px 0 0;font-size:11px;color:#f7e8bf;">سند دیکھنے، پرنٹ یا PDF نکالنے کے لیے یہاں کلک کریں</p>
+        </div>
+        <button type="button" class="pill gold" id="openCatCertBtn">سند کھولیں</button>
+      </div>
+      <div id="lessonList"></div>
+    </section>
+
+    <!-- 3. Lesson Detail & Signature View -->
+    <section class="view" id="lessonView">
+      <header class="hero">
+        <div class="hero-top">
+          <button type="button" class="pill" data-back>→ واپس</button>
+          <span class="pill" id="lessonCatTag">سبق</span>
+        </div>
+        <div class="hero-center">
+          <h1 id="lessonTitle">صف بندی</h1>
+          <p id="lessonSub">Safbandi</p>
+        </div>
+      </header>
+
+      <div class="ctrl-bar">
+        <div class="seg-grp">
+          <button type="button" class="seg-btn active" id="langUrBtn">اردو</button>
+          <button type="button" class="seg-btn" id="langRoBtn">رومن اردو</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <button type="button" class="mini-btn" id="fMinusBtn">−A</button>
+          <span id="fPct" style="font-family:var(--font-latin);font-size:11px;font-weight:700;">105%</span>
+          <button type="button" class="mini-btn" id="fPlusBtn">+A</button>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="c-arabic" id="lessonArabic" style="display:none;"></div>
+        <div class="c-body" id="lessonBody"></div>
+      </div>
+
+      <div class="sig-card">
+        <h3>✎ دستخطِ معلم اور تصدیق</h3>
+        <p class="hint">سبق سنانے کے بعد استاذ / مفتی صاحب کا واضح نام لکھ کر انگلی سے دستخط کروائیں</p>
+        <label class="fld-lbl" for="muftiInput">استاذ / مفتی صاحب کا واضح نام</label>
+        <input type="text" class="txt-inp" id="muftiInput" placeholder="مثلاً: مفتی سمیع اللہ سوسلی" />
+        <label class="fld-lbl">انگلی سے دستخط کریں</label>
+        <div class="canvas-wrap">
+          <canvas id="sigCanvas"></canvas>
+          <button type="button" class="clr-btn" id="clearSigBtn">↺ صاف کریں</button>
+        </div>
+        <div class="sig-status" id="sigStatus" style="display:none;"></div>
+        <div class="sig-actions">
+          <button type="button" class="btn-primary" id="saveSigBtn">محفوظ کریں</button>
+          <button type="button" class="btn-secondary" id="clearSigActBtn">صاف کریں</button>
+          <button type="button" class="btn-danger" id="delSigBtn">ڈیلیٹ کریں</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. My Certificates View -->
+    <section class="view" id="certsView">
+      <header class="hero">
+        <div class="hero-top">
+          <button type="button" class="pill" data-back>→ واپس</button>
+          <button type="button" class="pill gold admin-only" id="goTplFromCerts">سند مضامین</button>
+        </div>
+        <div class="hero-center">
+          <h1>میری سندیں</h1>
+          <p>آؤ نماز سیکھیں • تکمیلی اسناد</p>
+        </div>
+      </header>
+      <div id="certsList"></div>
+    </section>
+
+    <!-- 5. Certificate Templates View (Admin / Dev only) -->
+    <section class="view" id="templatesView">
+      <header class="hero">
+        <div class="hero-top">
+          <button type="button" class="pill" data-back>→ واپس</button>
+        </div>
+        <div class="hero-center">
+          <h1>سندوں کے مضامین</h1>
+          <p>ایڈمن / ڈیولپر ترمیم</p>
+        </div>
+      </header>
+      <div class="guide-card" style="font-size:12.5px;">
+        <strong>💡 رہنمائی:</strong> مضمون میں <code>{NAME}</code> کی جگہ لاگ ان صارف کا نام اور <code>{COUNT}</code> کی جگہ کل اسباق کی تعداد خودکار لگ جائے گی۔
+      </div>
+      <div id="templatesList"></div>
+    </section>
+  </div>
+
+  <!-- Add Category Modal -->
+  <div class="modal-bg" id="addCatModal">
+    <div class="modal-box">
+      <div class="m-head">
+        <h3>+ نیا خانہ شامل کریں</h3>
+        <button type="button" class="ic-btn" data-close="addCatModal">✕</button>
+      </div>
+      <label class="fld-lbl">خانے کا اردو عنوان</label>
+      <input type="text" class="txt-inp" id="newCatTitle" placeholder="مثلاً: نمازِ جنازہ" />
+      <label class="fld-lbl">رومن / انگریزی نام</label>
+      <input type="text" class="txt-inp" id="newCatSub" placeholder="Namaz e Janazah" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div><label class="fld-lbl">آئیکن</label><input type="text" class="txt-inp" id="newCatIcon" value="🕌" /></div>
+        <div><label class="fld-lbl">رنگ</label><input type="color" class="txt-inp" id="newCatColor" value="#0c4f32" style="height:40px;padding:3px;" /></div>
+      </div>
+      <label class="fld-lbl">سند کا مضمون (اردو)</label>
+      <textarea class="txt-area" id="newCatTpl" rows="3"></textarea>
+      <div class="sig-actions" style="grid-template-columns:1fr 1fr;">
+        <button type="button" class="btn-primary" id="saveNewCatBtn">محفوظ کریں</button>
+        <button type="button" class="btn-danger" data-close="addCatModal">منسوخ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Viewer Modal (3 Languages) -->
+  <div class="modal-bg" id="certModal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="m-head">
+        <h3>سندِ تکمیل</h3>
+        <button type="button" class="ic-btn" data-close="certModal">✕</button>
+      </div>
+      <div class="cert-lang-bar">
+        <button type="button" class="seg-btn active" data-clang="ur">اردو</button>
+        <button type="button" class="seg-btn" data-clang="ar">العربية</button>
+        <button type="button" class="seg-btn" data-clang="en">English</button>
+      </div>
+      <div id="certPrintArea">
+        <div class="cert-frame" id="certFrame">
+          <div class="cf-arch"></div>
+          <div class="cf-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div style="font-size:28px;margin:2px 0;">📖</div>
+          <div class="cf-title" id="cfTitle">سندِ تکمیل و امتیازی کارکردگی</div>
+          <div class="cf-sub" id="cfSub">محاسبۂ زندگی — شعبۂ اصلاحِ نفس و تربیت</div>
+          <div class="cf-lead" id="cfLead">تصدیق کی جاتی ہے کہ محترم / فاضل</div>
+          <div class="cf-name" id="cfStudentName">محمد عبد اللہ</div>
+          <div class="cf-body" id="cfBody"></div>
+          <div class="cf-dua" id="cfDua">اللہ تعالیٰ ان کے علم و عمل میں برکت، استقامت اور اخلاص عطا فرمائے۔ آمین۔</div>
+          <div class="cf-sigs">
+            <div class="cf-sig-col">
+              <div class="cf-sig-title" id="cfTeacherLbl">نگران و معلم</div>
+              <img id="cfTeacherSig" alt="" style="display:none;" />
+              <div id="cfTeacherName" style="font-weight:700;">مفتی سمیع اللہ سوسلی</div>
+            </div>
+            <div class="cf-stamp" id="cfStamp">تصدیق شدہ</div>
+            <div class="cf-sig-col">
+              <div class="cf-sig-title" id="cfDevLbl">مرکزی نگران و ڈیولپر</div>
+              <div id="cfDevName" style="font-weight:700;">شعبۂ محاسبہ</div>
+              <div id="cfDate" style="font-size:10px;color:#52645b;"></div>
+            </div>
+          </div>
+          <div class="cf-id" id="cfId">ID: 12135</div>
+        </div>
+      </div>
+      <div class="sig-actions" style="grid-template-columns:1fr;">
+        <button type="button" class="btn-primary" onclick="window.print()">🖨 پرنٹ / PDF محفوظ کریں</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_CATEGORIES = [
+      {
+        id: 'tarkeeb', title: 'نماز کی ترکیب', sub: 'Namaz Ka Tariqa', icon: '🕌', color: '#0c4f32',
+        tpl: {
+          ur: 'تصدیق کی جاتی ہے کہ محترم {NAME} صاحب نے «نماز کی ترکیب» کے تمام {COUNT} ظاہری اعمال کی عملی مشق معلم محترم کے سامنے کامیابی سے مکمل کر لی ہے۔',
+          ar: 'يُشهد بأن المكرم {NAME} قد أتمّ بنجاح التطبيق العملي لجميع أعمال «صفة الصلاة» البالغ عددها {COUNT} أمام المعلم الفاضل.',
+          en: 'This certifies that {NAME} has successfully completed the practical demonstration of all {COUNT} postures of "Namaz Ka Tariqa".'
+        },
+        lessons: [
+          { id: 't1', title: 'صف بندی', sub: 'Safbandi', ar: '', ur: 'دونوں پاؤں کے درمیان چار انگل کا فاصلہ رکھ کر قبلہ رخ سیدھے کھڑے ہونا اور جماعت میں کندھے سے کندھا اور ایڑی سے ایڑی ملا کر صف سیدھی کرنا۔', ro: 'Donon pa\'un ke darmiyaan chaar ungliyon ka fasila rakh kar qiblah rukh seedhe khade hona.' },
+          { id: 't2', title: 'تکبیرِ تحریمہ', sub: 'Takbeer e Tahreema', ar: 'اَللّٰهُ اَكْبَرُ', ur: 'ترجمہ: اللہ سب سے بڑا ہے۔ (مرد کانوں تک اور عورتیں کندھوں تک دوپٹے کے اندر ہاتھ اٹھائیں۔)', ro: 'Tarjuma: Allah sab se bada hai.' },
+          { id: 't3', title: 'قیام', sub: 'Qiyaam', ar: '', ur: 'سیدھا کھڑا ہو کر ناف کے نیچے (عورتیں سینے پر) داہنے ہاتھ کی ہتھیلی بائیں ہاتھ کی پشت پر رکھ کر ہاتھ باندھیں۔', ro: 'Seedha khada ho kar naaf ke neeche (auraten seene par) haath baandhen.' },
+          { id: 't4', title: 'رکوع', sub: 'Rukoo\'', ar: '', ur: 'اللہ اکبر کہہ کر جھکیں۔ مرد گھٹنوں کو پکڑیں اور عورتیں ہلکا جھک کر ہاتھ گھٹنوں پر رکھ دیں۔', ro: 'Allahu Akbar keh kar jhuken.' },
+          { id: 't5', title: 'قومہ', sub: 'Qaumah', ar: '', ur: 'رکوع سے سمع اللہ لمن حمدہ کہتے ہوئے اطمینان کے ساتھ سیدھا کھڑا ہونا۔', ro: 'Rukoo\' se uth kar seedha khada hona.' },
+          { id: 't6', title: 'سجدہ', sub: 'Sajdah', ar: '', ur: 'پہلے گھٹنے، پھر ہاتھ، پھر ناک اور پیشانی زمین پر رکھیں۔ عورتیں سمیٹ کر اور کلائیاں زمین پر رکھ کر سجدہ کریں۔', ro: 'Pehle ghutne, phir haath, phir naak aur peshani zameen par rakhen.' },
+          { id: 't7', title: 'جلسہ', sub: 'Jalsa', ar: '', ur: 'دونوں سجدوں کے درمیان اطمینان سے سیدھا بیٹھنا۔', ro: 'Donon sajdon ke darmiyaan itminaan se baithna.' },
+          { id: 't8', title: 'قعدہ', sub: 'Qa\'dah', ar: '', ur: 'مرد دایاں پاؤں کھڑا اور بایاں بچھا کر، عورتیں دونوں پاؤں دائیں طرف نکال کر بیٹھیں۔', ro: 'Qa\'dah me itminaan se baithna.' },
+          { id: 't9', title: 'سلام', sub: 'Salaam', ar: 'اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ', ur: 'پہلے دائیں اور پھر بائیں طرف منہ پھیر کر السلام علیکم ورحمۃ اللہ کہنا۔', ro: 'Da\'en aur ba\'en taraf salaam phairna.' }
+        ]
+      },
+      {
+        id: 'kalimat', title: 'کلماتِ نماز', sub: 'Kalimat e Namaz', icon: '📿', color: '#2563eb',
+        tpl: {
+          ur: 'تصدیق کی جاتی ہے کہ محترم {NAME} صاحب نے «کلماتِ نماز» کے تمام {COUNT} کلمات و تسبیحات صحیح تلفظ کے ساتھ مکمل کر لیے ہیں۔',
+          ar: 'يُشهد بأن المكرم {NAME} قد أتمّ تسميع جميع «كلمات الصلاة والتسبيحات» البالغ عددها {COUNT}.',
+          en: 'This certifies that {NAME} has accurately recited all {COUNT} phrases of "Kalimat e Namaz".'
+        },
+        lessons: [
+          { id: 'k1', title: 'تکبیرِ تحریمہ', sub: 'Takbeer e Tahreemah', ar: 'اَللّٰهُ اَكْبَرُ', ur: 'ترجمہ: اللہ سب سے بڑا ہے۔', ro: 'Allah sab se bada hai.' },
+          { id: 'k2', title: 'رکوع کی تسبیح', sub: 'Rukoo\' ki Tasbeeh', ar: 'سُبْحَانَ رَبِّيَ الْعَظِيْمِ', ur: 'رکوع میں کم از کم تین مرتبہ پڑھیں۔', ro: 'Rukoo\' me kam az kam teen baar padhen.' },
+          { id: 'k3', title: 'تسمیع', sub: 'Tasmee\'', ar: 'سَمِعَ اللّٰهُ لِمَنْ حَمِدَهٗ', ur: 'رکوع سے اٹھتے وقت پڑھیں۔', ro: 'Rukoo\' se uthte waqt padhen.' },
+          { id: 'k4', title: 'تحمید (قومہ کی دعا)', sub: 'Tahmeed', ar: 'رَبَّنَا وَلَكَ الْحَمْدُ', ur: 'ترجمہ: اے ہمارے رب! تمام تعریفیں آپ ہی کے لیے ہیں۔', ro: 'Rabbana wa lakal hamd.' },
+          { id: 'k5', title: 'سجدے کی تسبیح', sub: 'Sajdah ki Tasbeeh', ar: 'سُبْحَانَ رَبِّيَ الْاَعْلٰى', ur: 'سجدے میں کم از کم تین مرتبہ پڑھیں۔', ro: 'Sajde me kam az kam teen baar padhen.' },
+          { id: 'k6', title: 'جلسے کی تسبیح', sub: 'Jalsa ki Tasbeeh', ar: 'اَللّٰهُمَّ اغْفِرْ لِيْ وَارْحَمْنِيْ وَاهْدِنِيْ وَعَافِنِيْ وَارْزُقْنِيْ', ur: 'دونوں سجدوں کے درمیان یہ دعا پڑھنا مسنون ہے۔', ro: 'Donon sajdon ke darmiyaan ye dua padhen.' },
+          { id: 'k7', title: 'سلام', sub: 'Salaam', ar: 'اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ', ur: 'دائیں اور بائیں جانب سلام پھیر کر نماز مکمل کریں۔', ro: 'Salaam phair kar namaz mukammal karen.' }
+        ]
+      },
+      {
+        id: 'duaen', title: 'نماز کی دعائیں', sub: 'Namaz ki Duaen', icon: '🤲', color: '#ea580c',
+        tpl: {
+          ur: 'تصدیق کی جاتی ہے کہ محترم {NAME} صاحب نے «نماز کی دعائیں» کی تمام {COUNT} مسنون دعائیں یاد کر کے سنا دی ہیں۔',
+          ar: 'يُشهد بأن المكرم {NAME} قد حفظ وسمّع جميع «أدعية الصلاة» البالغ عددها {COUNT}.',
+          en: 'This certifies that {NAME} has memorized all {COUNT} supplications of "Namaz ki Duaen".'
+        },
+        lessons: [
+          { id: 'd1', title: 'ثنا', sub: 'Sana', ar: 'سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَا اِلٰهَ غَيْرُكَ', ur: 'ترجمہ: اے اللہ! تو پاک ہے اپنی تعریف کے ساتھ۔', ro: 'Subhanaka Allahumma wa bihamdika.' },
+          { id: 'd2', title: 'تعوذ', sub: 'Ta\'awwuz', ar: 'اَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطٰنِ الرَّجِيْمِ', ur: 'ترجمہ: میں پناہ مانگتا ہوں اللہ کی شیطان مردود سے۔', ro: 'A\'oozu billahi minash shaitaanir rajeem.' },
+          { id: 'd3', title: 'تسمیہ', sub: 'Tasmiyah', ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ', ur: 'ترجمہ: اللہ کے نام سے شروع۔', ro: 'Bismillahir rahmaanir raheem.' },
+          { id: 'd4', title: 'التحیات', sub: 'Attahiyyat', ar: 'اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ...', ur: 'قعدے میں التحیات پڑھنا واجب ہے۔', ro: 'Qa\'dah me Attahiyyat padhna wajib hai.' },
+          { id: 'd5', title: 'درودِ ابراہیمی', sub: 'Darood e Ibrahimi', ar: 'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ...', ur: 'قعدۂ اخیرہ میں درود شریف پڑھنا سنت ہے۔', ro: 'Darood shareef padhna sunnat hai.' },
+          { id: 'd6', title: 'دعائے ماثورہ', sub: 'Dua e Masoorah', ar: 'اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيْرًا...', ur: 'درود شریف کے بعد سلام سے پہلے پڑھیں۔', ro: 'Dua e masoorah padhen.' },
+          { id: 'd7', title: 'دعائے قنوت', sub: 'Dua e Qunoot', ar: 'اَللّٰهُمَّ اِنَّا نَسْتَعِيْنُكَ وَنَسْتَغْفِرُكَ...', ur: 'نمازِ وتر کی تیسری رکعت میں پڑھیں۔', ro: 'Namaz e witr me dua e qunoot padhen.' }
+        ]
+      },
+      {
+        id: 'suraten', title: 'قرآن و سورتیں', sub: 'Namaz ki Suraten', icon: '📖', color: '#7c3aed',
+        tpl: {
+          ur: 'تصدیق کی جاتی ہے کہ محترم {NAME} صاحب نے «نماز کی سورتیں» کی تمام {COUNT} سورتیں تجوید کے ساتھ مکمل کر لی ہیں۔',
+          ar: 'يُشهد بأن المكرم {NAME} قد أتمّ تسميع جميع «سور الصلاة» البالغ عددها {COUNT}.',
+          en: 'This certifies that {NAME} has recited all {COUNT} surahs of "Namaz ki Suraten".'
+        },
+        lessons: [
+          { id: 's1', title: 'سورۃ الفاتحہ', sub: 'Al Fatihah', ar: 'سُوْرَةُ الْفَاتِحَةِ', ur: 'تجوید کے ساتھ مکمل سورۃ الفاتحہ سنائیں۔', ro: 'Surah Al-Fatihah.' },
+          { id: 's2', title: 'سورۃ الفیل', sub: 'Al Feel', ar: 'سُوْرَةُ الْفِيْلِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Feel.' },
+          { id: 's3', title: 'سورۃ قریش', sub: 'Quraish', ar: 'سُوْرَةُ قُرَيْشٍ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Quraish.' },
+          { id: 's4', title: 'سورۃ الماعون', sub: 'Al Ma\'oon', ar: 'سُوْرَةُ الْمَاعُوْنِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Ma\'oon.' },
+          { id: 's5', title: 'سورۃ النصر', sub: 'An Nasr', ar: 'سُوْرَةُ النَّصْرِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah An-Nasr.' },
+          { id: 's6', title: 'سورۃ المسد', sub: 'Al Masad', ar: 'سُوْرَةُ الْمَسَدِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Masad.' },
+          { id: 's7', title: 'سورۃ الاخلاص', sub: 'Al Ikhlaas', ar: 'سُوْرَةُ الْاِخْلَاصِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Ikhlaas.' },
+          { id: 's8', title: 'سورۃ الکوثر', sub: 'Al Kousar', ar: 'سُوْرَةُ الْكَوْثَرِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Kousar.' },
+          { id: 's9', title: 'سورۃ العصر', sub: 'Al Asr', ar: 'سُوْرَةُ الْعَصْرِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Asr.' },
+          { id: 's10', title: 'سورۃ الفلق', sub: 'Al Falaq', ar: 'سُوْرَةُ الْفَلَقِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah Al-Falaq.' },
+          { id: 's11', title: 'سورۃ الناس', sub: 'An Naas', ar: 'سُوْرَةُ النَّاسِ', ur: 'تجوید کے ساتھ مکمل سورت سنائیں۔', ro: 'Surah An-Naas.' }
+        ]
+      },
+      {
+        id: 'mashq', title: 'عملی مشق', sub: 'Namaz ki Amali Mashq', icon: '🧭', color: '#0d9488',
+        tpl: {
+          ur: 'تصدیق کی جاتی ہے کہ محترم {NAME} صاحب نے «نماز کی تفصیلی عملی مشق» کے تمام {COUNT} مراحل مکمل کر لیے ہیں۔',
+          ar: 'يُشهد بأن المكرم {NAME} قد أتمّ جميع مراحل «التطبيق العملي للصلاة» البالغ عددها {COUNT}.',
+          en: 'This certifies that {NAME} has completed all {COUNT} stages of "Namaz ki Amali Mashq".'
+        },
+        lessons: [
+          { id: 'a1', title: 'دو رکعت نفل کا طریقہ', sub: 'Do raka\'at nafil', ar: '', ur: 'دونوں رکعتوں میں فاتحہ اور سورت ملا کر مکمل نماز ادا کریں۔', ro: 'Do raka\'at nafil ka tariqa.' },
+          { id: 'a2', title: 'چار رکعت سنت کا طریقہ', sub: 'Chaar rakaat sunnat', ar: '', ur: 'چاروں رکعتوں میں فاتحہ کے ساتھ سورت واجب ہے۔ دو رکعت کے بعد قعدۂ اولیٰ میں صرف التحیات پڑھ کر اٹھیں۔', ro: 'Chaar raka\'at sunnat ka tariqa.' },
+          { id: 'a3', title: 'انفرادی فرض نماز کا طریقہ', sub: 'Infiradi farz namaz', ar: '', ur: 'پہلی دو میں فاتحہ و سورت، تیسری و چوتھی میں صرف فاتحہ پڑھیں۔', ro: 'Infiradi farz namaz.' },
+          { id: 'a4', title: 'باجماعت فرض نماز کا طریقہ', sub: 'Ba jama\'at farz', ar: '', ur: 'امام کی اقتدا میں قراءت کے وقت خاموش رہیں۔', ro: 'Ba jama\'at farz.' },
+          { id: 'a5', title: 'وتر کا طریقہ', sub: 'Witr ka tariqa', ar: '', ur: 'تیسری رکعت میں تکبیر کہہ کر دعائے قنوت پڑھیں۔', ro: 'Witr ka tariqa.' }
+        ]
+      },
+      {
+        id: 'masail', title: 'مسائل و احکام', sub: 'Fara\'iz, Wajibaat & Sunan', icon: '⚖️', color: '#ca8a04',
+        tpl: {
+          ur: 'تصدیق کی جاتی ہے کہ محترم {NAME} صاحب نے «مسائل و احکام» کے تمام {COUNT} ابواب مکمل کر لیے ہیں۔',
+          ar: 'يُشهد بأن المكرم {NAME} قد أتمّ جميع أبواب «المسائل والأحكام» البالغ عددها {COUNT}.',
+          en: 'This certifies that {NAME} has completed all {COUNT} chapters of "Masail wa Ahkaam".'
+        },
+        lessons: [
+          { id: 'm1', title: 'فرائضِ غسل', sub: 'Faraiz e ghusl', ar: '', ur: '1) کلی کرنا 2) ناک میں پانی ڈالنا 3) پورے بدن پر پانی بہانا۔', ro: 'Ghusl me teen farz hain.' },
+          { id: 'm2', title: 'فرائضِ وضو', sub: 'Faraiz e wazu', ar: '', ur: '1) چہرہ دھونا 2) کہنیوں سمیت ہاتھ دھونا 3) مسح 4) ٹخنوں سمیت پاؤں دھونا۔', ro: 'Wazu me chaar farz hain.' },
+          { id: 'm3', title: 'شرائطِ نماز', sub: 'Shara\'it e namaz', ar: '', ur: 'پاکی، وقت، ستر، قبلہ رخ، نیت (سات شرائط)۔', ro: 'Shara\'it e namaz.' },
+          { id: 'm4', title: 'فرائضِ نماز', sub: 'Fara\'iz e namaz', ar: '', ur: 'تکبیرِ تحریمہ، قیام، قراءت، رکوع، سجدے، قعدۂ اخیرہ (چھ فرائض)۔', ro: 'Fara\'iz e namaz.' },
+          { id: 'm5', title: 'واجباتِ نماز (۱۴)', sub: 'Wajibaat e namaz', ar: '', ur: 'چودہ واجبات؛ بھولے سے چھوٹ جائیں تو سجدۂ سہو لازم ہے۔', ro: 'Wajibaat e namaz chaudah hain.' },
+          { id: 'm6', title: 'نماز کی ۵۱ سنتیں اور عورتوں کی نماز کا فرق', sub: 'Sunan e namaz', ar: '', ur: 'قیام (11)، قراءت (8)، رکوع (8)، سجدہ (12)، قعدہ (13) اور عورتوں کی نماز کے احکام۔', ro: 'Sunan e namaz aur auraton ki namaz ka faraq.' }
+        ]
+      }
+    ];
+
+    const CERT_TEXTS = {
+      ur: { title: 'سندِ تکمیل و امتیازی کارکردگی', sub: 'محاسبۂ زندگی — شعبۂ اصلاحِ نفس و تربیت', lead: 'تصدیق کی جاتی ہے کہ محترم / فاضل', dua: 'اللہ تعالیٰ ان کے علم و عمل میں برکت، استقامت اور اخلاص عطا فرمائے۔ آمین۔', teacherLbl: 'نگران و معلم', devLbl: 'مرکزی نگران و ڈیولپر', devName: 'شعبۂ محاسبہ', stamp: 'تصدیق شدہ' },
+      ar: { title: 'شهادة إتمام وتفوق', sub: 'محاسبة الحياة — قسم الإصلاح والتربية', lead: 'يُشهد بأن الأخ المكرم / الفاضل', dua: 'بارك الله في علمه وعمله، ورزقه الثبات والإخلاص. آمين.', teacherLbl: 'المشرف والمعلم', devLbl: 'المشرف المركزي والمطور', devName: 'قسم المحاسبة', stamp: 'مُعتمد' },
+      en: { title: 'Certificate of Completion', sub: 'Muhasaba-e-Zindagi — Department of Tarbiyah', lead: 'This is to certify that Mr. / Ms.', dua: 'May Allah bless their knowledge and deeds with sincerity. Ameen.', teacherLbl: 'Supervisor & Teacher', devLbl: 'Central Supervisor & Dev', devName: 'Muhasaba Dept.', stamp: 'VERIFIED' }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1600); };
+
+    const STORE_KEY = 'muhasaba_namaz_v2';
+    let state = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
+      categories: DEFAULT_CATEGORIES,
+      sigs: {},
+      muftiDefault: 'مفتی سمیع اللہ سوسلی',
+      lang: 'ur',
+      fontPct: 105,
+      isAdmin: true
+    };
+    let nav = { stack: [], scrollMap: {}, catId: null, lessonId: null, certCatId: null, certLang: 'ur' };
+
+    const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    const getCat = (id) => state.categories.find(c => c.id === id);
+    const getUserName = () => {
+      try {
+        const u = JSON.parse(localStorage.getItem('muhasaba_user') || localStorage.getItem('currentUser') || 'null');
+        if (u && (u.name || u.fullName)) return u.name || u.fullName;
+        return localStorage.getItem('userName') || 'محمد عبد اللہ';
+      } catch { return 'محمد عبد اللہ'; }
+    };
+
+    function applyAdminRole() {
+      document.body.classList.toggle('is-admin', !!state.isAdmin);
+      $('roleToggleBtn').textContent = state.isAdmin ? 'ایڈمن / ڈیولپر ✓' : 'صارف موڈ';
+    }
+
+    function showView(id, push = true) {
+      const cur = document.querySelector('.view.active')?.id;
+      if (cur) nav.scrollMap[cur] = window.scrollY || 0;
+      if (push && cur && cur !== id) nav.stack.push(cur);
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      $(id).classList.add('active');
+      const targetScroll = nav.scrollMap[id] || 0;
+      requestAnimationFrame(() => window.scrollTo(0, targetScroll));
+    }
+
+    function goBack() {
+      const prev = nav.stack.pop();
+      if (prev) {
+        if (prev === 'catView') renderCatView();
+        if (prev === 'homeView') renderHome();
+        showView(prev, false);
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
+
+    document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', goBack));
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).classList.remove('open')));
+
+    $('roleToggleBtn').addEventListener('click', () => {
+      state.isAdmin = !state.isAdmin;
+      save();
+      applyAdminRole();
+      toast(state.isAdmin ? 'ایڈمن / ڈیولپر موڈ فعال' : 'صارف موڈ فعال');
+    });
+
+    function renderHome() {
+      let total = 0, done = 0, doneCats = 0;
+      const grid = $('catGrid');
+      grid.innerHTML = '';
+      state.categories.forEach(c => {
+        const cTotal = c.lessons.length;
+        const cDone = c.lessons.filter(l => !!state.sigs[l.id]).length;
+        total += cTotal; done += cDone;
+        if (cTotal > 0 && cDone === cTotal) doneCats++;
+        const accent = c.color || '#0c4f32';
+        const card = document.createElement('div');
+        card.className = 'cat-card';
+        card.style.setProperty('--c-accent', accent);
+        card.style.background = `linear-gradient(180deg, #ffffff 0%, ${accent}14 100%)`;
+        card.innerHTML = `
+          <div class="cat-tools admin-only-flex">
+            <button type="button" class="ic-btn del" data-del-cat="${c.id}">🗑</button>
+            <span class="ic-btn">✎</span>
+          </div>
+          <div class="cat-ico" style="background:${accent}1f;">${c.icon || '🕌'}</div>
+          <div class="cat-title">${c.title}</div>
+          <div class="cat-sub">${c.sub || ''}</div>
+          <span class="cat-pill ${cTotal && cDone === cTotal ? 'done' : ''}">${cTotal && cDone === cTotal ? '✓ ' : ''}${cDone} / ${cTotal}</span>
+        `;
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('[data-del-cat]')) {
+            e.stopPropagation();
+            if (confirm(`کیا آپ «${c.title}» حذف کرنا چاہتے ہیں؟`)) {
+              state.categories = state.categories.filter(x => x.id !== c.id);
+              save(); renderHome();
+            }
+            return;
+          }
+          nav.catId = c.id;
+          renderCatView();
+          showView('catView');
+        });
+        grid.appendChild(card);
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      $('overallText').textContent = `مجموعی پیش رفت: ${done} / ${total} مکمل`;
+      $('overallPct').textContent = `${pct}%`;
+      $('overallFill').style.width = `${pct}%`;
+      $('certCountBadge').textContent = `${doneCats} / ${state.categories.length}`;
+    }
+
+    function renderCatView() {
+      const c = getCat(nav.catId);
+      if (!c) return;
+      $('catViewTitle').textContent = c.title;
+      $('catViewSub').textContent = `${c.sub} • ${c.lessons.length} اسباق`;
+      const doneCount = c.lessons.filter(l => !!state.sigs[l.id]).length;
+      $('catDoneBanner').style.display = (c.lessons.length > 0 && doneCount === c.lessons.length) ? 'flex' : 'none';
+      const list = $('lessonList');
+      list.innerHTML = '';
+      c.lessons.forEach((l, i) => {
+        const sig = state.sigs[l.id];
+        const row = document.createElement('div');
+        row.className = 'lesson-card';
+        row.innerHTML = `
+          <div class="l-right">
+            <span class="l-num">${i + 1}</span>
+            <div>
+              <div class="l-title">${l.title}</div>
+              <div class="l-sub">${l.sub || ''}</div>
+            </div>
+          </div>
+          <div class="sig-box ${sig ? '' : 'empty'}">
+            ${sig ? `<img src="${sig.img}" alt="دستخط"><span>✓ ${sig.mufti}</span>` : `<span>دستخط کریں</span>`}
+          </div>
+        `;
+        row.addEventListener('click', () => {
+          nav.lessonId = l.id;
+          renderLessonView();
+          showView('lessonView');
+        });
+        list.appendChild(row);
+      });
+    }
+
+    const canvas = $('sigCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false, hasStroke = false;
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(260, rect.width);
+      canvas.height = Math.max(140, rect.height);
+      ctx.lineWidth = 2.8; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0f2d4c';
+    }
+    const getPos = (e) => {
+      const r = canvas.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: t.clientX - r.left, y: t.clientY - r.top };
+    };
+    const startDraw = (e) => { drawing = true; hasStroke = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+    const moveDraw = (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+    const endDraw = () => { drawing = false; };
+    canvas.addEventListener('mousedown', startDraw); canvas.addEventListener('mousemove', moveDraw); window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false }); canvas.addEventListener('touchmove', moveDraw, { passive: false }); canvas.addEventListener('touchend', endDraw);
+
+    const clearCanvasPad = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); hasStroke = false; };
+    $('clearSigBtn').addEventListener('click', clearCanvasPad);
+    $('clearSigActBtn').addEventListener('click', clearCanvasPad);
+
+    function applyLessonBody() {
+      const c = getCat(nav.catId);
+      const l = c?.lessons.find(x => x.id === nav.lessonId);
+      if (!l) return;
+      $('langUrBtn').classList.toggle('active', state.lang === 'ur');
+      $('langRoBtn').classList.toggle('active', state.lang === 'ro');
+      const body = $('lessonBody');
+      body.classList.toggle('roman', state.lang === 'ro');
+      body.textContent = state.lang === 'ro' ? (l.ro || l.ur) : l.ur;
+      body.style.fontSize = `${Math.round(16.5 * (state.fontPct / 100))}px`;
+      $('fPct').textContent = `${state.fontPct}%`;
+    }
+
+    function renderLessonView() {
+      const c = getCat(nav.catId);
+      const l = c?.lessons.find(x => x.id === nav.lessonId);
+      if (!l) return;
+      $('lessonCatTag').textContent = c.title;
+      $('lessonTitle').textContent = l.title;
+      $('lessonSub').textContent = l.sub || '';
+      if (l.ar) { $('lessonArabic').style.display = 'block'; $('lessonArabic').textContent = l.ar; }
+      else $('lessonArabic').style.display = 'none';
+      applyLessonBody();
+
+      const sig = state.sigs[l.id];
+      $('muftiInput').value = sig?.mufti || state.muftiDefault;
+      setTimeout(() => {
+        resizeCanvas();
+        hasStroke = false;
+        if (sig?.img) {
+          const im = new Image();
+          im.onload = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(im, 0, 0, canvas.width, canvas.height); hasStroke = true; };
+          im.src = sig.img;
+        }
+      }, 40);
+      if (sig) {
+        $('sigStatus').style.display = 'block';
+        $('sigStatus').textContent = `✓ محفوظ شدہ تصدیق: ${sig.mufti} • ${sig.date}`;
+        $('delSigBtn').disabled = false;
+      } else {
+        $('sigStatus').style.display = 'none';
+        $('delSigBtn').disabled = true;
+      }
+    }
+
+    $('saveSigBtn').addEventListener('click', () => {
+      if (!hasStroke) return toast('پہلے انگلی سے دستخط کریں');
+      const mufti = $('muftiInput').value.trim() || state.muftiDefault;
+      state.muftiDefault = mufti;
+      const dateStr = new Date().toLocaleDateString('ur-PK', { year: 'numeric', month: 'long', day: 'numeric' });
+      state.sigs[nav.lessonId] = { img: canvas.toDataURL('image/png'), mufti, date: dateStr };
+      save();
+      renderHome();
+      toast('دستخط محفوظ ہو گئے');
+      goBack();
+    });
+
+    $('delSigBtn').addEventListener('click', () => {
+      delete state.sigs[nav.lessonId];
+      save();
+      renderHome();
+      toast('دستخط حذف کر دیے گئے');
+      goBack();
+    });
+
+    $('langUrBtn').addEventListener('click', () => { state.lang = 'ur'; save(); applyLessonBody(); });
+    $('langRoBtn').addEventListener('click', () => { state.lang = 'ro'; save(); applyLessonBody(); });
+    $('fPlusBtn').addEventListener('click', () => { state.fontPct = Math.min(150, state.fontPct + 10); save(); applyLessonBody(); });
+    $('fMinusBtn').addEventListener('click', () => { state.fontPct = Math.max(85, state.fontPct - 10); save(); applyLessonBody(); });
+
+    function renderCertsView() {
+      const host = $('certsList');
+      host.innerHTML = '';
+      state.categories.forEach(c => {
+        const done = c.lessons.filter(l => !!state.sigs[l.id]).length;
+        const complete = c.lessons.length > 0 && done === c.lessons.length;
+        const lastSig = complete ? state.sigs[c.lessons[0].id] : null;
+        const div = document.createElement('div');
+        div.className = `cert-item ${complete ? '' : 'locked'}`;
+        div.innerHTML = `
+          <div class="ci-top">
+            <div><strong>${c.icon} ${c.title}</strong><div class="l-sub">پیش رفت: ${done} / ${c.lessons.length}</div></div>
+            <span class="status-tag ${complete ? '' : 'wait'}">${complete ? 'مکمل ✓' : 'جاری ہے'}</span>
+          </div>
+          ${complete ? `
+            <div style="font-size:12.5px;font-weight:700;color:var(--green);">مصدقہ: ${lastSig.mufti} • ${lastSig.date}</div>
+            <div class="ci-btns">
+              <button type="button" class="btn-primary" data-open-cert="${c.id}">👁 سند دیکھیں</button>
+              <button type="button" class="btn-secondary" data-open-cert="${c.id}">PDF / پرنٹ</button>
+              <button type="button" class="btn-secondary" data-share-cert="${c.id}">کاپی / شیئر</button>
+            </div>` : `<div class="prog-track"><div class="prog-fill" style="width:${c.lessons.length ? Math.round((done / c.lessons.length) * 100) : 0}%"></div></div>`}
+        `;
+        host.appendChild(div);
+      });
+    }
+
+    function openCertModal(catId) { nav.certCatId = catId; renderCertModal(); $('certModal').classList.add('open'); }
+    function renderCertModal() {
+      const c = getCat(nav.certCatId);
+      if (!c) return;
+      const lang = nav.certLang;
+      const t = CERT_TEXTS[lang];
+      const frame = $('certFrame');
+      frame.classList.toggle('en-mode', lang === 'en');
+      frame.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+      document.querySelectorAll('[data-clang]').forEach(b => b.classList.toggle('active', b.dataset.clang === lang));
+      const student = getUserName();
+      const firstSig = c.lessons.map(l => state.sigs[l.id]).find(Boolean);
+      const rawTpl = (c.tpl && c.tpl[lang]) || (c.tpl && c.tpl.ur) || `${student} — ${c.title}`;
+      $('cfTitle').textContent = t.title; $('cfSub').textContent = t.sub; $('cfLead').textContent = t.lead;
+      $('cfStudentName').textContent = student;
+      $('cfBody').textContent = rawTpl.replace(/\{NAME\}/g, student).replace(/\{COUNT\}/g, c.lessons.length);
+      $('cfDua').textContent = t.dua; $('cfTeacherLbl').textContent = t.teacherLbl; $('cfDevLbl').textContent = t.devLbl;
+      $('cfDevName').textContent = t.devName; $('cfStamp').textContent = t.stamp;
+      $('cfTeacherName').textContent = firstSig?.mufti || state.muftiDefault;
+      $('cfDate').textContent = firstSig?.date || '';
+      if (firstSig?.img) { $('cfTeacherSig').src = firstSig.img; $('cfTeacherSig').style.display = 'block'; }
+      else $('cfTeacherSig').style.display = 'none';
+      $('cfId').textContent = `ID: MZ-${c.id.toUpperCase()}-${c.lessons.length}`;
+    }
+
+    document.querySelectorAll('[data-clang]').forEach(b => b.addEventListener('click', () => { nav.certLang = b.dataset.clang; renderCertModal(); }));
+    $('certsList').addEventListener('click', (e) => {
+      const oc = e.target.closest('[data-open-cert]');
+      if (oc) return openCertModal(oc.dataset.openCert);
+      const sc = e.target.closest('[data-share-cert]');
+      if (sc) { const c = getCat(sc.dataset.shareCert); navigator.clipboard?.writeText(`سندِ تکمیل: ${c.title} — ${getUserName()}`); toast('سند کاپی ہو گئی'); }
+    });
+    $('openCatCertBtn').addEventListener('click', () => openCertModal(nav.catId));
+
+    function renderTemplatesView() {
+      const host = $('templatesList');
+      host.innerHTML = '';
+      state.categories.forEach(c => {
+        const box = document.createElement('div');
+        box.className = 'content-card';
+        box.innerHTML = `
+          <div style="font-weight:700;margin-bottom:6px;">${c.icon} ${c.title}</div>
+          <label class="fld-lbl">اردو مضمون</label>
+          <textarea class="txt-area" rows="2" data-tpl-ur="${c.id}">${(c.tpl && c.tpl.ur) || ''}</textarea>
+          <button type="button" class="btn-primary" style="width:100%;" data-save-tpl="${c.id}">محفوظ کریں</button>
+        `;
+        host.appendChild(box);
+      });
+    }
+    $('templatesList').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-save-tpl]');
+      if (!b) return;
+      const c = getCat(b.dataset.saveTpl);
+      c.tpl = c.tpl || {};
+      c.tpl.ur = document.querySelector(`[data-tpl-ur="${c.id}"]`).value.trim();
+      save(); toast('مضمون محفوظ ہو گیا');
+    });
+
+    $('openAddCatTop').addEventListener('click', () => $('addCatModal').classList.add('open'));
+    $('openAddCatBot').addEventListener('click', () => $('addCatModal').classList.add('open'));
+    $('saveNewCatBtn').addEventListener('click', () => {
+      const title = $('newCatTitle').value.trim();
+      if (!title) return toast('عنوان درج کریں');
+      const id = 'c' + Date.now();
+      state.categories.push({
+        id, title, sub: $('newCatSub').value.trim() || title,
+        icon: $('newCatIcon').value.trim() || '🕌', color: $('newCatColor').value || '#0c4f32',
+        tpl: { ur: $('newCatTpl').value.trim() || `تصدیق کی جاتی ہے کہ محترم {NAME} صاحب نے «${title}» کے تمام {COUNT} اسباق مکمل کر لیے ہیں۔` },
+        lessons: [{ id: id + '_l1', title: 'پہلا سبق', sub: 'Lesson 1', ar: '', ur: 'یہاں سبق کا متن لکھیں۔', ro: 'Yahan sabaq ka matan likhen.' }]
+      });
+      save(); $('addCatModal').classList.remove('open'); renderHome(); toast('نیا خانہ شامل ہو گیا');
+    });
+
+    $('openCertsBtn').addEventListener('click', () => { renderCertsView(); showView('certsView'); });
+    $('openCertsBotBtn').addEventListener('click', () => { renderCertsView(); showView('certsView'); });
+    $('openTemplatesBtn').addEventListener('click', () => { renderTemplatesView(); showView('templatesView'); });
+    $('goTplFromCerts').addEventListener('click', () => { renderTemplatesView(); showView('templatesView'); });
+    $('guideFontBtn').addEventListener('click', () => {
+      state.fontPct = state.fontPct >= 130 ? 105 : state.fontPct + 15;
+      save(); $('guideAyah').style.fontSize = `${Math.round(22 * (state.fontPct / 100))}px`; toast(`فونٹ: ${state.fontPct}%`);
+    });
+
+    applyAdminRole();
+    renderHome();
+  </script>
+</body>
+</html>

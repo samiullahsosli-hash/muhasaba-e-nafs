@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>القرآن الکریم — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4efe3; --surface: #fdfbf5; --surface-soft: #efe9d8; --ink: #15231c; --muted: #52645b;
+      --green: #0c4f32; --green-2: #176b45; --green-soft: #e6f5ec; --blue: #154c79; --blue-2: #1f6fa8;
+      --sky-soft: #e7f4fc; --gold: #c89f41; --gold-soft: #fdf4dc; --border: rgba(200, 159, 65, 0.48);
+      --shadow: 0 6px 16px rgba(12, 79, 50, 0.1);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', sans-serif;
+    }
+    body.night, [data-theme="dark"] {
+      --bg: #0f1a15; --surface: #17261f; --surface-soft: #20342a; --ink: #eef4ef; --muted: #a6bbb0;
+      --green-soft: #1d3b2c; --sky-soft: #172c3a; --gold-soft: #2e2a1d;
+      --border: rgba(200, 159, 65, 0.34); --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    body.ltr-mode { font-family: var(--font-latin); }
+    .shell { max-width: 460px; margin: 0 auto; min-height: 100vh; padding: 8px 9px 24px; }
+    .shell.reader-mode { height: 100vh; height: 100dvh; min-height: 0; padding: 4px 5px 5px; overflow: hidden; display: flex; flex-direction: column; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .hero { background: linear-gradient(155deg, #083b24, #135f3d 58%, #0a432a); color: #fff; border: 1.8px solid var(--gold); border-radius: 18px; padding: 9px 11px 11px; box-shadow: var(--shadow); }
+    .hero.riyaz-hero { background: linear-gradient(155deg, #134873, #2376b3); border-color: #8fd3f4; }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .hero-grp { display: flex; align-items: center; gap: 5px; }
+    .pill { border: 1.2px solid rgba(247, 232, 191, 0.72); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 3px 10px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pill.ic { padding: 3px 8px; font-family: var(--font-latin); }
+    .hero-center { text-align: center; margin-top: 4px; }
+    .hero-center h1 { margin: 0; font-family: var(--font-banner); font-size: 24px; line-height: 1.2; }
+    .hero-center p { margin: 2px 0 0; font-size: 11.5px; color: #f7e8bf; }
+
+    .edition-grid { margin-top: 12px; display: flex; flex-direction: column; gap: 11px; }
+    .ed-card { position: relative; border-radius: 20px; padding: 15px 14px; cursor: pointer; text-align: start; box-shadow: var(--shadow); overflow: hidden; transition: transform 0.14s ease; }
+    .ed-card:active { transform: scale(0.985); }
+    .ed-card.mushaf { background: linear-gradient(145deg, #0b4a2e, #166844 65%, #0d5234); color: #fff; border: 2px solid var(--gold); }
+    .ed-card.riyaz { background: linear-gradient(145deg, #134873, #2376b3 65%, #165485); color: #fff; border: 2px solid #8fd3f4; }
+    .ed-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ed-title { font-family: var(--font-banner); font-size: 22px; line-height: 1.2; }
+    .ed-sub { font-size: 12.5px; opacity: 0.94; margin-top: 3px; }
+    .ed-badge { border-radius: 12px; padding: 5px 10px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .ed-card.mushaf .ed-badge { background: var(--gold-soft); color: #7c580f; border: 1px solid var(--gold); }
+    .ed-card.riyaz .ed-badge { background: var(--sky-soft); color: #0f446e; border: 1px solid #8fd3f4; }
+
+    .stack-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .choice-card { background: linear-gradient(155deg, #0c4f32, #156742); color: #fff; border: 1.5px solid var(--gold); border-radius: 15px; padding: 11px 13px; text-align: center; cursor: pointer; box-shadow: var(--shadow); }
+    .choice-card.riyaz-theme { background: linear-gradient(155deg, #134873, #2376b3); border-color: #8fd3f4; }
+    .cc-title { font-size: 16px; font-weight: 700; }
+    .cc-sub { font-size: 12px; color: #f7e8bf; margin-top: 2px; }
+
+    .search-box { margin-top: 9px; width: 100%; border: 1.5px solid var(--gold); background: var(--surface); color: var(--ink); border-radius: 14px; padding: 9px 12px; font-family: var(--font-ui); font-size: 13.5px; outline: none; }
+    .toc-item { background: var(--surface); border: 1.2px solid var(--border); border-radius: 14px; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+    .toc-pg { background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    body.night .toc-pg, [data-theme="dark"] .toc-pg { color: #9de5be; }
+    .toc-num { width: 30px; height: 30px; border-radius: 10px; background: var(--gold-soft); color: #7c580f; font-family: var(--font-latin); font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    #readerView.active { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    #readerView .hero { padding: 5px 8px; border-radius: 13px; flex-shrink: 0; }
+    #readerView .hero-center { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 2px; }
+    #readerView .hero-center h1 { font-size: 17px; }
+    #readerView .hero-center p { font-size: 11px; margin: 0; }
+
+    .meta-strip { margin-top: 4px; background: var(--surface); border: 1.2px solid var(--border); border-radius: 10px; padding: 4px 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 700; flex-shrink: 0; }
+    .page-frame { margin-top: 4px; flex: 1; min-height: 0; background: var(--surface); border: 1.5px solid var(--gold); border-radius: 11px; overflow: hidden; touch-action: none; position: relative; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .page-frame.zoomed { overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; align-items: flex-start; justify-content: flex-start; }
+    .page-stage { position: relative; width: 100%; height: 100%; perspective: 1500px; }
+    .page-frame.zoomed .page-stage { height: auto; min-height: 100%; perspective: none; }
+    .page-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: scale(var(--fit-scale, 1.12)); transform-origin: center center; display: block; user-select: none; -webkit-user-drag: none; }
+    .page-frame.zoomed .page-img { position: relative; inset: auto; width: 100%; height: auto; object-fit: initial; transform: none; }
+    .flip-sheet { position: absolute; inset: 0; display: none; pointer-events: none; transform-origin: right center; backface-visibility: hidden; filter: drop-shadow(-8px 4px 12px rgba(10, 26, 18, 0.25)); }
+    .flip-sheet.show { display: block; }
+    .flip-sheet img { width: 100%; height: 100%; object-fit: contain; transform: scale(var(--fit-scale, 1.12)); display: block; }
+    .flip-sheet.turn-next { animation: turnNext 0.38s cubic-bezier(0.24, 0.78, 0.32, 1) forwards; }
+    .flip-sheet.turn-prev { animation: turnPrev 0.38s cubic-bezier(0.22, 0.82, 0.34, 1) forwards; }
+    @keyframes turnNext { 0% { transform: rotateY(0deg); opacity: 1; } 78% { transform: rotateY(86deg); opacity: 0.72; } 100% { transform: rotateY(108deg); opacity: 0; } }
+    @keyframes turnPrev { 0% { transform: rotateY(104deg); opacity: 0.25; } 100% { transform: rotateY(0deg); opacity: 1; } }
+    body.night .page-img, body.night .flip-sheet img, [data-theme="dark"] .page-img, [data-theme="dark"] .flip-sheet img { filter: invert(0.9) hue-rotate(180deg) contrast(0.96); }
+    .err-msg { position: relative; z-index: 5; margin: auto; padding: 18px; text-align: center; font-size: 12.5px; color: var(--muted); line-height: 1.8; }
+
+    .reader-foot { margin-top: 4px; flex-shrink: 0; }
+    .slider-row { display: flex; align-items: center; gap: 7px; font-family: var(--font-latin); font-size: 11px; color: var(--muted); }
+    .slider-row input { flex: 1; accent-color: var(--gold); margin: 0; }
+    .nav-row { margin-top: 3px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 5px; }
+    .nav-btn { border: 1.2px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 10px; padding: 5px 8px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .nav-btn.riyaz-btn { background: linear-gradient(135deg, var(--blue), var(--blue-2)); border-color: #8fd3f4; }
+    .nav-btn:disabled { opacity: 0.42; }
+    .pg-btn { border: 1.2px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.58); z-index: 160; align-items: center; justify-content: center; padding: 14px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 340px; background: var(--surface); color: var(--ink); border: 2px solid var(--gold); border-radius: 18px; padding: 14px; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32); }
+    .modal-box.riyaz-modal { border-color: #8fd3f4; }
+    .m-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .m-head h3 { margin: 0; font-size: 16px; color: var(--green); }
+    .modal-box.riyaz-modal .m-head h3 { color: var(--blue); }
+    .x-btn { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); cursor: pointer; }
+    .jump-inp { width: 100%; border: 1.5px solid var(--gold); background: var(--surface-soft); color: var(--ink); border-radius: 12px; padding: 9px 12px; font-family: var(--font-latin); font-size: 16px; font-weight: 700; text-align: center; outline: none; }
+    .quick-jumps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .q-chip { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 10px; padding: 6px 4px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .jump-go { width: 100%; margin-top: 10px; border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 12px; padding: 9px; font-family: var(--font-ui); font-size: 14px; font-weight: 700; cursor: pointer; }
+    .modal-box.riyaz-modal .jump-go { background: linear-gradient(135deg, var(--blue), var(--blue-2)); border-color: #8fd3f4; }
+
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); border-radius: 999px; padding: 5px 14px; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 90; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell" id="shell">
+    <section class="view active" id="pickerView">
+      <header class="hero">
+        <div class="hero-top">
+          <button type="button" class="pill" id="backHomeBtn">→ واپس</button>
+          <button type="button" class="pill ic" id="nightPickerBtn">🌙</button>
+        </div>
+        <div class="hero-center">
+          <h1 data-sacred="true">القرآن الکریم</h1>
+          <p id="pickerSub">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • نسخہ منتخب کریں</p>
+        </div>
+      </header>
+      <div class="edition-grid">
+        <div class="ed-card mushaf" data-pick-edition="mushaf15">
+          <div class="ed-top">
+            <div>
+              <div class="ed-title" data-sacred="true">القرآن الکریم</div>
+              <div class="ed-sub" id="edMushafSub">روایتی ۱۵ سطری عربی مصحف (۶۱۰ صفحات)</div>
+            </div>
+            <span class="ed-badge" id="edMushafBadge">۱۵ سطری</span>
+          </div>
+        </div>
+        <div class="ed-card riyaz" data-pick-edition="riyaz">
+          <div class="ed-top">
+            <div>
+              <div class="ed-title" id="edRiyazTitle">ریاض القرآن</div>
+              <div class="ed-sub" id="edRiyazSub">آسان اردو ترجمہ و مختصر تشریح (۸۴۸ صفحات)</div>
+            </div>
+            <span class="ed-badge" id="edRiyazBadge">ترجمہ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="menuView">
+      <header class="hero" id="menuHero">
+        <div class="hero-top">
+          <button type="button" class="pill" data-go="pickerView" id="menuBackBtn">→ واپس</button>
+          <button type="button" class="pill ic" id="nightMenuBtn">🌙</button>
+        </div>
+        <div class="hero-center">
+          <h1 id="menuTitle">القرآن الکریم</h1>
+          <p id="menuSub">فہرست و مطالعہ</p>
+        </div>
+      </header>
+      <div class="stack-list" id="menuCards">
+        <div class="choice-card" id="resumeCard">
+          <div class="cc-title" id="resumeTitle">جہاں سے پڑھا وہاں سے جاری رکھیں</div>
+          <div class="cc-sub" id="resumeMeta">آخری مقام: صفحہ ۱</div>
+        </div>
+        <div class="choice-card" data-open-toc="juz"><div class="cc-title" id="tocJuzBtn">پاروں کی فہرست</div></div>
+        <div class="choice-card" data-open-toc="surah"><div class="cc-title" id="tocSurahBtn">سورتوں کی فہرست</div></div>
+        <div class="choice-card" id="jumpMenuCard"><div class="cc-title" id="jumpMenuTitle">صفحہ نمبر پر جائیں</div></div>
+        <div class="choice-card" data-open-toc="bookmarks"><div class="cc-title" id="tocBmBtn">نشان زد صفحات</div></div>
+      </div>
+    </section>
+
+    <section class="view" id="tocView">
+      <header class="hero" id="tocHero">
+        <div class="hero-top">
+          <button type="button" class="pill" data-go="menuView" id="tocBackBtn">→ واپس</button>
+          <button type="button" class="pill ic" id="nightTocBtn">🌙</button>
+        </div>
+        <div class="hero-center"><h1 id="tocTitle">فہرست</h1></div>
+      </header>
+      <input type="text" class="search-box" id="tocSearch" placeholder="سورت یا پارہ تلاش کریں..." autocomplete="off" />
+      <div class="stack-list" id="tocList"></div>
+    </section>
+
+    <section class="view" id="readerView">
+      <header class="hero" id="readerHero">
+        <div class="hero-top">
+          <button type="button" class="pill" data-go="menuView" id="readerBackBtn">→ واپس</button>
+          <div class="hero-grp">
+            <button type="button" class="pill ic" id="bmBtn" title="Bookmark">☆</button>
+            <button type="button" class="pill ic" id="zoomOutBtn">−</button>
+            <button type="button" class="pill ic" id="zoomLblBtn">100%</button>
+            <button type="button" class="pill ic" id="zoomInBtn">+</button>
+            <button type="button" class="pill ic" id="nightReaderBtn">🌙</button>
+          </div>
+        </div>
+        <div class="hero-center">
+          <h1 id="readerTitle">القرآن الکریم</h1>
+          <p id="readerSub">صفحہ ۱</p>
+        </div>
+      </header>
+
+      <div class="meta-strip">
+        <span id="metaSurah">سورت</span>
+        <span id="metaPage">صفحہ ۱</span>
+        <span id="metaJuz">پارہ ۱</span>
+      </div>
+
+      <div class="page-frame" id="pageFrame">
+        <div class="page-stage" id="pageStage">
+          <img id="pageImg" class="page-img" alt="Quran Page" />
+          <div class="flip-sheet" id="flipSheet" aria-hidden="true"><img id="flipImg" alt="" /></div>
+          <div class="err-msg" id="errMsg" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="reader-foot">
+        <div class="slider-row">
+          <span id="sliderMax">610</span>
+          <input type="range" id="pageSlider" min="1" max="610" value="1" dir="ltr" />
+          <span>1</span>
+        </div>
+        <div class="nav-row">
+          <button type="button" class="nav-btn" id="prevBtn">→ پچھلا صفحہ</button>
+          <button type="button" class="pg-btn" id="jumpReaderBtn">صفحہ ۱</button>
+          <button type="button" class="nav-btn" id="nextBtn">اگلا صفحہ ←</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-bg" id="jumpModal">
+    <div class="modal-box" id="jumpModalBox">
+      <div class="m-head">
+        <h3 id="jumpModalTitle">صفحہ نمبر پر جائیں</h3>
+        <button type="button" class="x-btn" id="closeJumpBtn">✕</button>
+      </div>
+      <input type="number" id="jumpInput" class="jump-inp" min="1" />
+      <div class="quick-jumps">
+        <button type="button" class="q-chip" id="qStartBtn">شروع (1)</button>
+        <button type="button" class="q-chip" id="qMidBtn">نصف</button>
+        <button type="button" class="q-chip" id="qEndBtn">آخر</button>
+      </div>
+      <button type="button" class="jump-go" id="jumpGoBtn">صفحہ کھولیں ←</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Restricted strictly to Urdu, Arabic, and English as requested
+    const QURAN_I18N = {
+      ur: {
+        back: '→ واپس', pickerSub: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • نسخہ منتخب کریں',
+        mushafSub: 'روایتی ۱۵ سطری عربی مصحف (۶۱۰ صفحات)', mushafBadge: '۱۵ سطری',
+        riyazTitle: 'ریاض القرآن', riyazSub: 'آسان اردو ترجمہ و مختصر تشریح (۸۴۸ صفحات)', riyazBadge: 'ترجمہ',
+        pagesWord: 'صفحات', pageWord: 'صفحہ', juzWord: 'پارہ', ayatWord: 'آیات',
+        resumeTitle: 'جہاں سے پڑھا وہاں سے جاری رکھیں', lastPos: 'آخری مقام',
+        juzList: 'پاروں کی فہرست', surahList: 'سورتوں کی فہرست', jumpTo: 'صفحہ نمبر پر جائیں', bookmarks: 'نشان زد صفحات',
+        searchPh: 'سورت یا پارہ تلاش کریں...', noBm: 'ابھی کوئی صفحہ نشان زد نہیں۔', bmItem: 'نشان زد صفحہ',
+        prevPage: '→ پچھلا صفحہ', nextPage: 'اگلا صفحہ ←',
+        jumpPlaceholder: (t) => `1 تا ${t}`, start: 'شروع (1)', mid: 'نصف', end: 'آخر', openPage: 'صفحہ کھولیں ←',
+        badPage: 'درست صفحہ نمبر درج کریں', bmAdded: 'صفحہ نشان زد ہو گیا', bmRemoved: 'نشان ہٹا دیا گیا', loadErr: 'صفحہ لوڈ نہیں ہو سکا:'
+      },
+      ar: {
+        back: '→ رجوع', pickerSub: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • اختر المصحف',
+        mushafSub: 'المصحف العربي التقليدي ١٥ سطراً (٦١٠ صفحات)', mushafBadge: '١٥ سطراً',
+        riyazTitle: 'رياض القرآن', riyazSub: 'الترجمة الأردية الميسرة (٨٤٨ صفحة)', riyazBadge: 'ترجمة',
+        pagesWord: 'صفحة', pageWord: 'صفحة', juzWord: 'الجزء', ayatWord: 'آيات',
+        resumeTitle: 'متابعة القراءة من حيث توقفت', lastPos: 'آخر موضع',
+        juzList: 'فهرس الأجزاء', surahList: 'فهرس السور', jumpTo: 'الانتقال إلى صفحة', bookmarks: 'الصفحات المحفوظة',
+        searchPh: 'ابحث عن سورة أو جزء...', noBm: 'لا توجد صفحات محفوظة بعد.', bmItem: 'صفحة محفوظة',
+        prevPage: '→ الصفحة السابقة', nextPage: 'الصفحة التالية ←',
+        jumpPlaceholder: (t) => `1 إلى ${t}`, start: 'البداية (1)', mid: 'المنتصف', end: 'النهاية', openPage: 'فتح الصفحة ←',
+        badPage: 'أدخل رقم صفحة صحيح', bmAdded: 'تم حفظ الصفحة', bmRemoved: 'تمت إزالة العلامة', loadErr: 'تعذر تحميل الصفحة:'
+      },
+      en: {
+        back: '← Back', pickerSub: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • Select Edition',
+        mushafSub: 'Traditional 15-Line Arabic Mushaf (610 pages)', mushafBadge: '15-Line',
+        riyazTitle: 'Riyaz-ul-Quran', riyazSub: 'Easy Urdu translation & brief notes (848 pages)', riyazBadge: 'Translation',
+        pagesWord: 'pages', pageWord: 'Page', juzWord: 'Juz', ayatWord: 'verses',
+        resumeTitle: 'Resume from Last Position', lastPos: 'Last position',
+        juzList: 'Juz Index', surahList: 'Surah Index', jumpTo: 'Go to Page', bookmarks: 'Bookmarks',
+        searchPh: 'Search Surah or Juz...', noBm: 'No bookmarks yet.', bmItem: 'Bookmarked Page',
+        prevPage: '← Previous', nextPage: 'Next →',
+        jumpPlaceholder: (t) => `1 to ${t}`, start: 'Start (1)', mid: 'Middle', end: 'End', openPage: 'Open Page →',
+        badPage: 'Enter a valid page number', bmAdded: 'Bookmark added', bmRemoved: 'Bookmark removed', loadErr: 'Could not load page:'
+      }
+    };
+
+    const getQuranLang = () => {
+      const l = localStorage.getItem('muhasaba_lang') || 'ur';
+      return (l === 'ar' || l === 'en') ? l : 'ur';
+    };
+    const L = () => QURAN_I18N[getQuranLang()];
+
+    const EDITIONS = {
+      mushaf15: { title: 'القرآن الکریم', total: 610, folder: './quran_pages/mushaf', ext: 'jpg', offset: 0, fitScale: 1.13 },
+      riyaz:    { title: 'ریاض القرآن',    total: 848, folder: './quran_pages/riyaz',  ext: 'jpg', offset: 0, fitScale: 1.14 }
+    };
+
+    const JUZ_LIST = [
+      [1, 'الم', 'Alif Laam Meem'], [2, 'سَيَقُولُ', 'Sayaqoolu'], [3, 'تِلْكَ الرُّسُلُ', 'Tilkar Rusulu'],
+      [4, 'لَنْ تَنَالُوا', 'Lan Tanaalu'], [5, 'وَالْمُحْصَنَاتُ', 'Wal Muhsanaatu'], [6, 'لَا يُحِبُّ اللَّهُ', 'Laa Yuhibbullah'],
+      [7, 'وَإِذَا سَمِعُوا', 'Wa Izaa Samiu'], [8, 'وَلَوْ أَنَّنَا', 'Wa Lau Annanaa'], [9, 'قَالَ الْمَلَأُ', 'Qaalal Malau'],
+      [10, 'وَاعْلَمُوا', 'Wa A\'lamu'], [11, 'يَعْتَذِرُونَ', 'Ya\'tadhiroona'], [12, 'وَمَا مِنْ دَابَّةٍ', 'Wa Maa Min Daabbatin'],
+      [13, 'وَمَا أُبَرِّئُ', 'Wa Maa Ubarriu'], [14, 'رُبَمَا', 'Rubamaa'], [15, 'سُبْحَانَ الَّذِي', 'Subhaanal Lazee'],
+      [16, 'قَالَ أَلَمْ', 'Qaal Alam'], [17, 'اقْتَرَبَ', 'Iqtaraba'], [18, 'قَدْ أَفْلَحَ', 'Qad Aflaha'],
+      [19, 'وَقَالَ الَّذِينَ', 'Wa Qaalal Lazina'], [20, 'أَمَّنْ خَلَقَ', 'Amman Khalaqa'], [21, 'اتْلُ مَا أُوحِيَ', 'Utlu Ma Oohiya'],
+      [22, 'وَمَنْ يَقْنُتْ', 'Wa Man Yaqnut'], [23, 'وَمَا لِيَ', 'Wa Maliya'], [24, 'فَمَنْ أَظْلَمُ', 'Faman Azlamu'],
+      [25, 'إِلَيْهِ يُرَدُّ', 'Ilayhi Yuraddu'], [26, 'حم', 'Haa Meem'], [27, 'قَالَ فَمَا خَطْبُكُمْ', 'Qaala Fama Khatbukum'],
+      [28, 'قَدْ سَمِعَ اللَّهُ', 'Qad Sami\' Allah'], [29, 'تَبَارَكَ الَّذِي', 'Tabaarakal Lazee'], [30, 'عَمَّ', 'Amma']
+    ];
+
+    const SURAHS = [
+      [1, 'سورۃ الفاتحہ', 'Al-Fatihah', 7], [2, 'سورۃ البقرہ', 'Al-Baqarah', 286], [3, 'سورۃ آل عمران', 'Aal-E-Imran', 200],
+      [4, 'سورۃ النساء', 'An-Nisa', 176], [5, 'سورۃ المائدہ', 'Al-Maidah', 120], [6, 'سورۃ الانعام', 'Al-An\'am', 165],
+      [7, 'سورۃ الاعراف', 'Al-A\'raf', 206], [8, 'سورۃ الانفال', 'Al-Anfal', 75], [9, 'سورۃ التوبہ', 'At-Tawbah', 129],
+      [10, 'سورۃ یونس', 'Yunus', 109], [11, 'سورۃ ہود', 'Hud', 123], [12, 'سورۃ یوسف', 'Yusuf', 111],
+      [13, 'سورۃ الرعد', 'Ar-Ra\'d', 43], [14, 'سورۃ ابراہیم', 'Ibrahim', 52], [15, 'سورۃ الحجر', 'Al-Hijr', 99],
+      [16, 'سورۃ النحل', 'An-Nahl', 128], [17, 'سورۃ الاسراء', 'Al-Isra', 111], [18, 'سورۃ الکہف', 'Al-Kahf', 110],
+      [19, 'سورۃ مریم', 'Maryam', 98], [20, 'سورۃ طٰہٰ', 'Ta-Ha', 135], [21, 'سورۃ الانبیاء', 'Al-Anbiya', 112],
+      [22, 'سورۃ الحج', 'Al-Hajj', 78], [23, 'سورۃ المومنون', 'Al-Mu\'minun', 118], [24, 'سورۃ النور', 'An-Nur', 64],
+      [25, 'سورۃ الفرقان', 'Al-Furqan', 77], [26, 'سورۃ الشعراء', 'Ash-Shu\'ara', 227], [27, 'سورۃ النمل', 'An-Naml', 93],
+      [28, 'سورۃ القصص', 'Al-Qasas', 88], [29, 'سورۃ العنکبوت', 'Al-Ankabut', 69], [30, 'سورۃ الروم', 'Ar-Rum', 60],
+      [31, 'سورۃ لقمان', 'Luqman', 34], [32, 'سورۃ السجدہ', 'As-Sajdah', 30], [33, 'سورۃ الاحزاب', 'Al-Ahzab', 73],
+      [34, 'سورۃ سبا', 'Saba', 54], [35, 'سورۃ فاطر', 'Fatir', 45], [36, 'سورۃ یٰس', 'Ya-Sin', 83],
+      [37, 'سورۃ الصافات', 'As-Saffat', 182], [38, 'سورۃ ص', 'Sad', 88], [39, 'سورۃ الزمر', 'Az-Zumar', 75],
+      [40, 'سورۃ غافر', 'Ghafir', 85], [41, 'سورۃ فصلت', 'Fussilat', 54], [42, 'سورۃ الشوریٰ', 'Ash-Shura', 53],
+      [43, 'سورۃ الزخرف', 'Az-Zukhruf', 89], [44, 'سورۃ الدخان', 'Ad-Dukhan', 59], [45, 'سورۃ الجاثیہ', 'Al-Jathiyah', 37],
+      [46, 'سورۃ الاحقاف', 'Al-Ahqaf', 35], [47, 'سورۃ محمد', 'Muhammad', 38], [48, 'سورۃ الفتح', 'Al-Fath', 29],
+      [49, 'سورۃ الحجرات', 'Al-Hujurat', 18], [50, 'سورۃ ق', 'Qaf', 45], [51, 'سورۃ الذاریات', 'Adh-Dhariyat', 60],
+      [52, 'سورۃ الطور', 'At-Tur', 49], [53, 'سورۃ النجم', 'An-Najm', 62], [54, 'سورۃ القمر', 'Al-Qamar', 55],
+      [55, 'سورۃ الرحمٰن', 'Ar-Rahman', 78], [56, 'سورۃ الواقعہ', 'Al-Waqi\'ah', 96], [57, 'سورۃ الحدید', 'Al-Hadid', 29],
+      [58, 'سورۃ المجادلہ', 'Al-Mujadila', 22], [59, 'سورۃ الحشر', 'Al-Hashr', 24], [60, 'سورۃ الممتحنہ', 'Al-Mumtahanah', 13],
+      [61, 'سورۃ الصف', 'As-Saff', 14], [62, 'سورۃ الجمعہ', 'Al-Jum\'uah', 11], [63, 'سورۃ المنافقون', 'Al-Munafiqun', 11],
+      [64, 'سورۃ التغابن', 'At-Taghabun', 18], [65, 'سورۃ الطلاق', 'At-Talaq', 12], [66, 'سورۃ التحریم', 'At-Tahrim', 12],
+      [67, 'سورۃ الملک', 'Al-Mulk', 30], [68, 'سورۃ القلم', 'Al-Qalam', 52], [69, 'سورۃ الحاقہ', 'Al-Haqqah', 52],
+      [70, 'سورۃ المعارج', 'Al-Ma\'arij', 44], [71, 'سورۃ نوح', 'Nuh', 28], [72, 'سورۃ الجن', 'Al-Jinn', 28],
+      [73, 'سورۃ المزمل', 'Al-Muzzammil', 20], [74, 'سورۃ المدثر', 'Al-Muddaththir', 56], [75, 'سورۃ القیامہ', 'Al-Qiyamah', 40],
+      [76, 'سورۃ الانسان', 'Al-Insan', 31], [77, 'سورۃ المرسلات', 'Al-Mursalat', 50], [78, 'سورۃ النبا', 'An-Naba', 40],
+      [79, 'سورۃ النازعات', 'An-Naziat', 46], [80, 'سورۃ عبس', 'Abasa', 42], [81, 'سورۃ التکویر', 'At-Takwir', 29],
+      [82, 'سورۃ الانفطار', 'Al-Infitar', 19], [83, 'سورۃ المطففین', 'Al-Mutaffifin', 36], [84, 'سورۃ الانشقاق', 'Al-Inshiqaq', 25],
+      [85, 'سورۃ البروج', 'Al-Buruj', 22], [86, 'سورۃ الطارق', 'At-Tariq', 17], [87, 'سورۃ الاعلیٰ', 'Al-A\'la', 19],
+      [88, 'سورۃ الغاشیہ', 'Al-Ghashiyah', 26], [89, 'سورۃ الفجر', 'Al-Fajr', 30], [90, 'سورۃ البلد', 'Al-Balad', 20],
+      [91, 'سورۃ الشمس', 'Ash-Shams', 15], [92, 'سورۃ اللیل', 'Al-Layl', 21], [93, 'سورۃ الضحیٰ', 'Ad-Duhaa', 11],
+      [94, 'سورۃ الشرح', 'Ash-Sharh', 8], [95, 'سورۃ التین', 'At-Tin', 8], [96, 'سورۃ العلق', 'Al-Alaq', 19],
+      [97, 'سورۃ القدر', 'Al-Qadr', 5], [98, 'سورۃ البینہ', 'Al-Bayyinah', 8], [99, 'سورۃ الزلزال', 'Az-Zalzalah', 8],
+      [100, 'سورۃ العادیات', 'Al-Adiyat', 11], [101, 'سورۃ القارعہ', 'Al-Qari\'ah', 11], [102, 'سورۃ التکاثر', 'At-Takathur', 8],
+      [103, 'سورۃ العصر', 'Al-Asr', 3], [104, 'سورۃ الہمزہ', 'Al-Humazah', 9], [105, 'سورۃ الفیل', 'Al-Fil', 5],
+      [106, 'سورۃ قریش', 'Quraysh', 4], [107, 'سورۃ الماعون', 'Al-Ma\'un', 7], [108, 'سورۃ الکوثر', 'Al-Kawthar', 3],
+      [109, 'سورۃ الکافرون', 'Al-Kafirun', 6], [110, 'سورۃ النصر', 'An-Nasr', 3], [111, 'سورۃ المسد', 'Al-Masad', 5],
+      [112, 'سورۃ الاخلاص', 'Al-Ikhlas', 4], [113, 'سورۃ الفلق', 'Al-Falaq', 5], [114, 'سورۃ الناس', 'An-Nas', 6]
+    ];
+
+    const MUSHAF_JUZ_PAGES = [1, 22, 42, 62, 82, 102, 122, 142, 162, 182, 202, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 586];
+    const RIYAZ_JUZ_PAGES = [1, 28, 56, 84, 112, 140, 168, 196, 224, 252, 280, 308, 336, 364, 392, 420, 448, 476, 504, 532, 558, 586, 612, 640, 666, 696, 726, 756, 786, 819];
+    const MUSHAF_SURAH_PAGES = [1, 2, 50, 77, 106, 128, 151, 177, 187, 208, 221, 235, 249, 255, 261, 267, 282, 293, 305, 312, 322, 331, 342, 350, 359, 366, 376, 385, 395, 404, 411, 418, 428, 434, 440, 445, 452, 458, 467, 477, 483, 489, 495, 498, 502, 506, 511, 515, 518, 520, 523, 526, 528, 531, 534, 537, 542, 545, 549, 551, 553, 554, 556, 558, 560, 562, 564, 567, 569, 571, 573, 576, 578, 580, 582, 584, 586, 587, 589, 590, 591, 592, 594, 595, 596, 597, 597, 598, 600, 600, 601, 602, 602, 603, 603, 604, 604, 605, 605, 606, 606, 607, 607, 607, 608, 608, 608, 609, 609, 609, 609, 610, 610, 610];
+
+    const $ = (id) => document.getElementById(id);
+    const pad = (n) => String(Math.max(1, n)).padStart(3, '0');
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1700); };
+
+    let state = JSON.parse(localStorage.getItem('muhasaba_quran_v3') || 'null') || { night: false, edition: 'mushaf15', lastPage: { mushaf15: 1, riyaz: 1 }, bookmarks: { mushaf15: [], riyaz: [] } };
+    let reader = { page: 1, zoom: 100, tocType: 'juz', flipTimer: null, pendingSrc: null, navStack: [] };
+
+    const saveState = () => localStorage.setItem('muhasaba_quran_v3', JSON.stringify(state));
+    const ed = () => EDITIONS[state.edition] || EDITIONS.mushaf15;
+
+    function applyQuranLang() {
+      const lang = getQuranLang();
+      const isRtl = lang !== 'en';
+      const txt = L();
+      const theme = localStorage.getItem('muhasaba_theme') || 'light';
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.body.classList.toggle('night', !!state.night || theme === 'dark');
+
+      const ic = (state.night || theme === 'dark') ? '☀️' : '🌙';
+      ['nightPickerBtn', 'nightMenuBtn', 'nightTocBtn', 'nightReaderBtn'].forEach(id => $(id).textContent = ic);
+
+      ['backHomeBtn', 'menuBackBtn', 'tocBackBtn', 'readerBackBtn'].forEach(id => $(id).textContent = txt.back);
+      $('pickerSub').textContent = txt.pickerSub;
+      $('edMushafSub').textContent = txt.mushafSub;
+      $('edMushafBadge').textContent = txt.mushafBadge;
+      $('edRiyazTitle').textContent = txt.riyazTitle;
+      $('edRiyazSub').textContent = txt.riyazSub;
+      $('edRiyazBadge').textContent = txt.riyazBadge;
+
+      $('resumeTitle').textContent = txt.resumeTitle;
+      $('tocJuzBtn').textContent = txt.juzList;
+      $('tocSurahBtn').textContent = txt.surahList;
+      $('jumpMenuTitle').textContent = txt.jumpTo;
+      $('tocBmBtn').textContent = txt.bookmarks;
+      $('tocSearch').placeholder = txt.searchPh;
+
+      $('prevBtn').textContent = txt.prevPage;
+      $('nextBtn').textContent = txt.nextPage;
+      $('jumpModalTitle').textContent = txt.jumpTo;
+      $('qStartBtn').textContent = txt.start;
+      $('qMidBtn').textContent = txt.mid;
+      $('qEndBtn').textContent = txt.end;
+      $('jumpGoBtn').textContent = txt.openPage;
+
+      refreshMenu();
+      if ($('tocView').classList.contains('active')) renderToc();
+      if ($('readerView').classList.contains('active')) renderReader();
+    }
+
+    function applyNight() {
+      document.body.classList.toggle('night', !!state.night);
+      const ic = state.night ? '☀️' : '🌙';
+      ['nightPickerBtn', 'nightMenuBtn', 'nightTocBtn', 'nightReaderBtn'].forEach(id => $(id).textContent = ic);
+    }
+
+    function applyEditionTheme() {
+      const isRiyaz = state.edition === 'riyaz';
+      $('menuHero').classList.toggle('riyaz-hero', isRiyaz);
+      $('tocHero').classList.toggle('riyaz-hero', isRiyaz);
+      $('readerHero').classList.toggle('riyaz-hero', isRiyaz);
+      $('prevBtn').classList.toggle('riyaz-btn', isRiyaz);
+      $('nextBtn').classList.toggle('riyaz-btn', isRiyaz);
+      $('jumpModalBox').classList.toggle('riyaz-modal', isRiyaz);
+      document.querySelectorAll('#menuCards .choice-card').forEach(c => c.classList.toggle('riyaz-theme', isRiyaz));
+      document.documentElement.style.setProperty('--fit-scale', String(ed().fitScale || 1.12));
+    }
+
+    function showView(id, pushHistory = true) {
+      const current = document.querySelector('.view.active')?.id;
+      if (pushHistory && current && current !== id) reader.navStack.push(current);
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      $(id).classList.add('active');
+      $('shell').classList.toggle('reader-mode', id === 'readerView');
+      if (id === 'menuView') { applyEditionTheme(); refreshMenu(); }
+    }
+
+    function goBackOneStep() {
+      finishFlip();
+      if ($('jumpModal').classList.contains('open')) { $('jumpModal').classList.remove('open'); return; }
+      const prevView = reader.navStack.pop();
+      if (prevView) showView(prevView, false);
+      else window.location.href = 'index.html';
+    }
+
+    const getJuzPage = (num) => Math.min(ed().total, (state.edition === 'riyaz' ? RIYAZ_JUZ_PAGES : MUSHAF_JUZ_PAGES)[num - 1] || 1);
+    const getSurahPage = (num) => {
+      const mushafPg = MUSHAF_SURAH_PAGES[num - 1] || 1;
+      if (state.edition === 'mushaf15') return Math.min(ed().total, mushafPg);
+      return num === 1 ? 1 : Math.min(ed().total, Math.max(1, Math.round((mushafPg / 610) * ed().total) - 1));
+    };
+    const detectJuzByPage = (pg) => { const arr = state.edition === 'riyaz' ? RIYAZ_JUZ_PAGES : MUSHAF_JUZ_PAGES; let j = 1; for (let i = 0; i < arr.length; i++) if (pg >= arr[i]) j = i + 1; return j; };
+    const detectSurahByPage = (pg) => { let cur = SURAHS[0]; for (const s of SURAHS) if (pg >= getSurahPage(s[0])) cur = s; return cur; };
+
+    function refreshMenu() {
+      const txt = L(), e = ed(), last = state.lastPage[state.edition] || 1;
+      $('menuTitle').textContent = (getQuranLang() === 'en' && state.edition === 'riyaz') ? txt.riyazTitle : e.title;
+      $('menuSub').textContent = `${e.total} ${txt.pagesWord}`;
+      $('resumeMeta').textContent = `${txt.lastPos}: ${txt.pageWord} ${last}`;
+    }
+
+    function renderToc() {
+      const txt = L(), q = $('tocSearch').value.trim().toLowerCase(), host = $('tocList');
+      if (reader.tocType === 'bookmarks') {
+        $('tocTitle').textContent = txt.bookmarks;
+        const bms = state.bookmarks[state.edition] || [];
+        host.innerHTML = bms.length ? bms.map(p => `<div class="toc-item" data-jump="${p}"><strong>${txt.bmItem}</strong><span class="toc-pg">${txt.pageWord} ${p}</span></div>`).join('') : `<div class="toc-item"><span>${txt.noBm}</span></div>`;
+        return;
+      }
+      if (reader.tocType === 'juz') {
+        $('tocTitle').textContent = txt.juzList;
+        const rows = JUZ_LIST.filter(([n, ar, en]) => !q || `${n} ${ar} ${en}`.toLowerCase().includes(q));
+        host.innerHTML = rows.map(([n, ar, en]) => { const pg = getJuzPage(n); return `<div class="toc-item" data-jump="${pg}"><div><strong>${ar}</strong><div class="cc-sub" style="color:var(--muted)">${txt.juzWord} ${n} — ${en}</div></div><div style="display:flex;gap:6px;align-items:center;"><span class="toc-pg">${txt.pageWord} ${pg}</span><span class="toc-num">${n}</span></div></div>`; }).join('');
+        return;
+      }
+      $('tocTitle').textContent = txt.surahList;
+      const rows = SURAHS.filter(([n, ur, en]) => !q || `${n} ${ur} ${en}`.toLowerCase().includes(q));
+      host.innerHTML = rows.map(([n, ur, en, ay]) => { const pg = getSurahPage(n); return `<div class="toc-item" data-jump="${pg}"><div><strong>${ur}</strong><div class="cc-sub" style="color:var(--muted)">${en} • ${ay} ${txt.ayatWord}</div></div><div style="display:flex;gap:6px;align-items:center;"><span class="toc-pg">${txt.pageWord} ${pg}</span><span class="toc-num">${n}</span></div></div>`; }).join('');
+    }
+
+    const pageSrc = (pg) => { const e = ed(); return `${e.folder}/p${pad(Math.min(e.total, Math.max(1, pg + (e.offset || 0))))}.${e.ext}`; };
+    function finishFlip() { clearTimeout(reader.flipTimer); if (reader.pendingSrc) { $('pageImg').src = reader.pendingSrc; reader.pendingSrc = null; } const s = $('flipSheet'); s.classList.remove('show', 'turn-next', 'turn-prev'); s.style.transform = ''; }
+
+    function setZoom(z, cx = null, cy = null) {
+      finishFlip();
+      const clamped = Math.min(300, Math.max(100, Math.round(z))), frame = $('pageFrame'), stage = $('pageStage'), prev = reader.zoom;
+      if (clamped === prev) return;
+      const rect = frame.getBoundingClientRect(), rx = cx !== null ? cx - rect.left : rect.width / 2, ry = cy !== null ? cy - rect.top : rect.height / 2, ratio = clamped / prev;
+      reader.zoom = clamped;
+      const zoomed = clamped > 100;
+      frame.classList.toggle('zoomed', zoomed); stage.style.width = zoomed ? `${clamped}%` : '100%'; $('zoomLblBtn').textContent = `${clamped}%`;
+      if (zoomed) { frame.scrollLeft = Math.max(0, (frame.scrollLeft + rx) * ratio - rx); frame.scrollTop = Math.max(0, (frame.scrollTop + ry) * ratio - ry); }
+      else { frame.scrollLeft = 0; frame.scrollTop = 0; }
+    }
+
+    function renderReader(dir = null, prevSrc = null) {
+      applyEditionTheme();
+      const txt = L(), e = ed();
+      reader.page = Math.min(e.total, Math.max(1, reader.page));
+      state.lastPage[state.edition] = reader.page; saveState();
+
+      const juzNum = detectJuzByPage(reader.page), surah = detectSurahByPage(reader.page), src = pageSrc(reader.page);
+      $('readerTitle').textContent = e.title;
+      $('readerSub').textContent = `${surah[1]} • ${txt.juzWord} ${juzNum}`;
+      $('metaSurah').textContent = surah[1];
+      $('metaPage').textContent = `${txt.pageWord} ${reader.page} / ${e.total}`;
+      $('metaJuz').textContent = `${txt.juzWord} ${juzNum}`;
+
+      $('pageSlider').max = e.total; $('pageSlider').value = reader.page; $('sliderMax').textContent = e.total;
+      $('jumpReaderBtn').textContent = `${txt.pageWord} ${reader.page}`;
+      $('prevBtn').disabled = reader.page <= 1; $('nextBtn').disabled = reader.page >= e.total;
+      $('bmBtn').textContent = (state.bookmarks[state.edition] || []).includes(reader.page) ? '★' : '☆';
+
+      const img = $('pageImg'), sheet = $('flipSheet'), flipImg = $('flipImg');
+      $('errMsg').style.display = 'none'; img.style.display = 'block';
+      img.onerror = () => { finishFlip(); img.style.display = 'none'; $('errMsg').style.display = 'block'; $('errMsg').innerHTML = `${txt.loadErr}<br><strong dir="ltr">${src}</strong>`; };
+
+      if ((dir === 'next' || dir === 'prev') && prevSrc && prevSrc !== src && reader.zoom === 100) {
+        sheet.classList.remove('show', 'turn-next', 'turn-prev');
+        if (dir === 'next') { flipImg.src = prevSrc; img.src = src; sheet.classList.add('show'); void sheet.offsetWidth; sheet.classList.add('turn-next'); reader.pendingSrc = null; }
+        else { img.src = prevSrc; flipImg.src = src; sheet.classList.add('show'); void sheet.offsetWidth; sheet.classList.add('turn-prev'); reader.pendingSrc = src; }
+        reader.flipTimer = setTimeout(finishFlip, 390);
+      } else { img.src = src; }
+      $('pageFrame').scrollTop = 0; $('pageFrame').scrollLeft = 0;
+    }
+
+    function goPage(pg, dir = null) { finishFlip(); const prev = pageSrc(reader.page); reader.page = pg; reader.zoom = 100; $('pageFrame').classList.remove('zoomed'); $('pageStage').style.width = '100%'; $('zoomLblBtn').textContent = '100%'; renderReader(dir, prev); }
+
+    function openJumpModal() {
+      const txt = L(), e = ed(); applyEditionTheme();
+      $('jumpInput').max = e.total; $('jumpInput').value = reader.page; $('jumpInput').placeholder = txt.jumpPlaceholder(e.total);
+      $('qStartBtn').dataset.qpage = 1; $('qMidBtn').dataset.qpage = Math.round(e.total / 2); $('qMidBtn').textContent = `${txt.mid} (${Math.round(e.total / 2)})`;
+      $('qEndBtn').dataset.qpage = e.total; $('qEndBtn').textContent = `${txt.end} (${e.total})`;
+      $('jumpModal').classList.add('open'); setTimeout(() => $('jumpInput').focus(), 40);
+    }
+
+    function submitJump(val) {
+      const e = ed(), n = parseInt(val, 10);
+      if (!n || n < 1 || n > e.total) return toast(L().badPage);
+      $('jumpModal').classList.remove('open');
+      if ($('readerView').classList.contains('active')) goPage(n);
+      else { reader.page = n; reader.zoom = 100; showView('readerView'); renderReader(); }
+    }
+
+    ['nightPickerBtn', 'nightMenuBtn', 'nightTocBtn', 'nightReaderBtn'].forEach(id => $(id).addEventListener('click', () => { state.night = !state.night; saveState(); applyNight(); }));
+    $('backHomeBtn').addEventListener('click', goBackOneStep);
+    document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', goBackOneStep));
+    document.querySelectorAll('[data-pick-edition]').forEach(c => c.addEventListener('click', () => { state.edition = c.dataset.pickEdition; saveState(); showView('menuView'); }));
+    $('resumeCard').addEventListener('click', () => { reader.page = state.lastPage[state.edition] || 1; reader.zoom = 100; showView('readerView'); renderReader(); });
+    document.querySelectorAll('[data-open-toc]').forEach(c => c.addEventListener('click', () => { reader.tocType = c.dataset.openToc; $('tocSearch').value = ''; renderToc(); showView('tocView'); }));
+    $('tocSearch').addEventListener('input', renderToc);
+    $('tocList').addEventListener('click', (e) => { const it = e.target.closest('[data-jump]'); if (!it) return; reader.page = parseInt(it.dataset.jump, 10) || 1; reader.zoom = 100; showView('readerView'); renderReader(); });
+    $('jumpMenuCard').addEventListener('click', openJumpModal); $('jumpReaderBtn').addEventListener('click', openJumpModal);
+    $('closeJumpBtn').addEventListener('click', () => $('jumpModal').classList.remove('open'));
+    $('jumpGoBtn').addEventListener('click', () => submitJump($('jumpInput').value));
+    $('jumpInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') submitJump($('jumpInput').value); });
+    document.querySelectorAll('.q-chip').forEach(b => b.addEventListener('click', () => submitJump(b.dataset.qpage)));
+    $('jumpModal').addEventListener('click', (e) => { if (e.target === $('jumpModal')) $('jumpModal').classList.remove('open'); });
+    $('prevBtn').addEventListener('click', () => goPage(reader.page - 1, 'prev')); $('nextBtn').addEventListener('click', () => goPage(reader.page + 1, 'next'));
+    $('pageSlider').addEventListener('input', (e) => goPage(parseInt(e.target.value, 10) || 1));
+    $('zoomInBtn').addEventListener('click', () => setZoom(reader.zoom + 25)); $('zoomOutBtn').addEventListener('click', () => setZoom(reader.zoom - 25)); $('zoomLblBtn').addEventListener('click', () => setZoom(100));
+
+    $('bmBtn').addEventListener('click', () => {
+      const list = state.bookmarks[state.edition] || [], idx = list.indexOf(reader.page);
+      if (idx > -1) { list.splice(idx, 1); toast(L().bmRemoved); } else { list.push(reader.page); toast(L().bmAdded); }
+      state.bookmarks[state.edition] = list; saveState(); renderReader();
+    });
+
+    (() => {
+      const frame = $('pageFrame');
+      let pinching = false, startDist = 0, startZoom = 100, swiping = false, sx = 0, sy = 0, dx = 0, moved = false, lastTap = 0;
+      frame.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) { pinching = true; swiping = false; moved = true; startDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1; startZoom = reader.zoom; }
+        else if (e.touches.length === 1) { pinching = false; swiping = false; moved = false; dx = 0; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+      }, { passive: true });
+      frame.addEventListener('touchmove', (e) => {
+        if (pinching && e.touches.length === 2) { e.preventDefault(); const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); setZoom(startZoom * (dist / startDist), (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2); return; }
+        if (e.touches.length === 1 && reader.zoom === 100) { dx = e.touches[0].clientX - sx; const dy = e.touches[0].clientY - sy; if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true; if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiping = true; e.preventDefault(); } }
+      }, { passive: false });
+      frame.addEventListener('touchend', (e) => {
+        if (pinching) { if (e.touches.length < 2) pinching = false; return; }
+        if (swiping) { swiping = false; if (dx > 48 && reader.page < ed().total) goPage(reader.page + 1, 'prev'); else if (dx < -48 && reader.page > 1) goPage(reader.page - 1, 'next'); return; }
+        if (!moved && e.changedTouches.length === 1) { const now = Date.now(); if (now - lastTap < 280) { lastTap = 0; setZoom(reader.zoom > 110 ? 100 : 175, e.changedTouches[0].clientX, e.changedTouches[0].clientY); } else lastTap = now; }
+      }, { passive: true });
+    })();
+
+    applyQuranLang();
+    applyEditionTheme();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applyQuranLang(); });
+  </script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

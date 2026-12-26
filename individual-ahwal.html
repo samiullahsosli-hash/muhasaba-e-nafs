@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متعلقین کے احوال — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #ffffff; --surface-soft: #f7f3e8; --ink: #14241c; --muted: #5a6b62;
+      --green: #0c4f32; --green-2: #176b45; --green-soft: #e8f6ee; --teal: #0d6870; --teal-soft: #e8f6f7;
+      --gold: #c89f41; --gold-dark: #8c6412; --gold-soft: #fdf4dc; --blue: #1565c0; --blue-soft: #eaf2fd;
+      --purple: #5b3a8c; --purple-soft: #f3eefb; --amber: #b35c0a; --amber-soft: #fef2e6;
+      --red: #c0392b; --red-soft: #fdecea; --border: rgba(200, 159, 65, 0.38);
+      --shadow: 0 5px 15px rgba(12, 79, 50, 0.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1511; --surface: #15221c; --surface-soft: #1c2c24; --ink: #eef4f0; --muted: #a6b7af;
+      --green: #125b3a; --green-2: #1c7a50; --green-soft: rgba(28, 122, 80, 0.22); --teal-soft: rgba(13, 104, 112, 0.25);
+      --gold: #d6b25e; --gold-dark: #f7e8bf; --gold-soft: rgba(214, 178, 94, 0.2); --blue-soft: rgba(21, 101, 192, 0.25);
+      --purple-soft: rgba(91, 58, 140, 0.28); --amber-soft: rgba(179, 92, 10, 0.25); --red-soft: rgba(192, 57, 43, 0.25);
+      --border: rgba(214, 178, 94, 0.35); --shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.5; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+    .shell { max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 9px 10px 28px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .hero { position: relative; background: linear-gradient(155deg, #083b24 0%, #135f3d 58%, #0a432a 100%); color: #fff; padding: 13px 12px 14px; border: 2px solid var(--gold); border-radius: 22px; box-shadow: 0 8px 18px rgba(8, 59, 36, 0.22); overflow: hidden; }
+    .hero-arch { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill-top { border: 1.5px solid rgba(247, 232, 191, 0.72); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 4px 13px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .icon-round { width: 35px; height: 35px; border-radius: 50%; border: 1.5px solid rgba(247, 232, 191, 0.7); background: rgba(255, 255, 255, 0.14); color: #fff7df; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .icon-round.starred { background: linear-gradient(135deg, #f3d26f, #c89f41); color: #14241c; border-color: #fff4cc; }
+    .hero-mid { position: relative; z-index: 2; text-align: center; flex: 1; min-width: 0; }
+    .hero-mid h1 { margin: 0; font-family: var(--font-banner); font-size: 22px; line-height: 1.25; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-mid p { margin: 2px 0 0; font-size: 11.5px; color: #f7e8bf; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .mini-stats { position: relative; z-index: 2; margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .ms-box { background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(247, 232, 191, 0.35); border-radius: 12px; padding: 4px 5px; text-align: center; font-size: 11px; color: #f7e8bf; }
+    .ms-box strong { display: block; font-family: var(--font-latin); font-size: 15px; color: #fff; line-height: 1.25; }
+
+    .search-box { margin-top: 10px; position: relative; display: flex; align-items: center; }
+    .search-input { width: 100%; border: 1.5px solid var(--gold); background: var(--surface); color: var(--ink); border-radius: 15px; padding: 10px 38px 10px 36px; font-family: var(--font-ui); font-size: 13px; outline: none; box-shadow: 0 3px 10px rgba(12, 79, 50, 0.06); }
+    .search-input:focus { border-color: var(--green); }
+    .search-ic { position: absolute; inset-inline-end: 12px; font-size: 15px; pointer-events: none; }
+    .search-clear { display: none; position: absolute; inset-inline-start: 9px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--surface-soft); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .search-clear.show { display: inline-flex; align-items: center; justify-content: center; }
+
+    .search-meta { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 3px; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .count-pill { background: var(--green-soft); color: var(--green); border: 1px solid rgba(12, 79, 50, 0.25); border-radius: 999px; padding: 1px 10px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+
+    .filters-row { display: flex; gap: 6px; overflow-x: auto; padding: 7px 2px 4px; scrollbar-width: none; }
+    .filters-row::-webkit-scrollbar { display: none; }
+    .f-chip { border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 13px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .f-chip.active { background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff7df; border-color: var(--gold); box-shadow: 0 3px 8px rgba(12, 79, 50, 0.2); }
+
+    .list-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+    .m-card { position: relative; background: linear-gradient(145deg, var(--surface) 0%, var(--surface-soft) 100%); border: 1.5px solid var(--border); border-radius: 17px; padding: 11px 13px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); cursor: pointer; overflow: hidden; transition: transform 0.14s ease; }
+    .m-card:active { transform: scale(0.985); }
+    .m-card::before { content: ""; position: absolute; top: 0; bottom: 0; inset-inline-end: 0; width: 5px; background: linear-gradient(180deg, var(--green), var(--green-2)); }
+    .m-card.is-admin::before { background: linear-gradient(180deg, var(--gold), var(--teal)); }
+    .m-card.is-paused::before { background: linear-gradient(180deg, #d64541, #9b241d); }
+
+    .avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--green), var(--green-2)); border: 2px solid var(--gold); color: #fff7df; font-family: var(--font-banner); font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: 0 0 44px; }
+    .m-card.is-admin .avatar { background: linear-gradient(135deg, var(--teal), #0a4e55); }
+    .m-card.is-paused .avatar { background: linear-gradient(135deg, #b83b32, #8c231b); }
+
+    .m-info { flex: 1; min-width: 0; }
+    .m-name-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .m-name { font-size: 14.5px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+    .m-city { font-size: 12.5px; font-weight: 600; color: var(--green-2); overflow-wrap: anywhere; }
+    .m-sub { margin-top: 3px; font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .m-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+    .pill { border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    .p-green { background: var(--green-soft); color: var(--green); }
+    .p-teal { background: var(--teal-soft); color: var(--teal); }
+    .p-gold { background: var(--gold-soft); color: var(--gold-dark); }
+    .p-blue { background: var(--blue-soft); color: var(--blue); }
+    .p-red { background: var(--red-soft); color: var(--red); }
+    .p-muted { background: var(--surface-soft); color: var(--muted); }
+
+    .empty-card { margin-top: 12px; background: linear-gradient(180deg, var(--surface), var(--surface-soft)); border: 1.5px dashed var(--gold); border-radius: 18px; padding: 24px 16px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .empty-btn { margin-top: 10px; border: 1.5px solid var(--gold); background: var(--green); color: #fff7df; border-radius: 999px; padding: 6px 18px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+
+    .period-bar { margin-top: 10px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 5px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; box-shadow: 0 3px 10px rgba(12, 79, 50, 0.05); }
+    .per-btn { border: 0; background: transparent; color: var(--ink); border-radius: 12px; padding: 7px 3px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .per-btn.active { background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff7df; box-shadow: 0 3px 8px rgba(12, 79, 50, 0.22); }
+
+    .custom-date-box { display: none; margin-top: 8px; background: linear-gradient(180deg, var(--surface), var(--surface-soft)); border: 1.5px solid var(--gold); border-radius: 16px; padding: 10px 11px; }
+    .custom-date-box.open { display: block; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .ms-btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 6px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .ms-btn.active { background: var(--green); color: #fff7df; border-color: var(--gold); }
+    .date-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .date-inputs.single { grid-template-columns: 1fr; }
+    .di-wrap label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    .di-wrap input { width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 7px 8px; font-family: var(--font-latin); font-size: 12.5px; background: var(--surface); color: var(--ink); }
+
+    .r-card { margin-top: 10px; background: var(--surface); border: 1.5px solid var(--border); border-top: 4px solid var(--green); border-radius: 18px; padding: 12px 13px; box-shadow: var(--shadow); }
+    .r-card.c-prayer { border-top-color: var(--green); }
+    .r-card.c-quran { border-top-color: var(--teal); }
+    .r-card.c-tasbeeh { border-top-color: var(--gold); }
+    .r-card.c-qada { border-top-color: var(--amber); }
+    .r-card.c-secret { border-top-color: var(--purple); }
+    .r-card.c-msg { border-top-color: var(--green-2); }
+
+    .r-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px dashed var(--border); }
+    .r-title { font-size: 14.5px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+
+    .p-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+    .p-row:last-of-type { border-bottom: 0; }
+    .p-name { font-size: 13.5px; font-weight: 700; color: var(--ink); min-width: 48px; }
+    .p-pills { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .p-pills .pill { padding: 3px 9px; font-size: 11px; }
+
+    .sub-strip { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .tile-box { border-radius: 13px; padding: 8px 6px; text-align: center; border: 1px solid var(--border); background: var(--surface-soft); }
+    .tile-box.t-green { background: var(--green-soft); }
+    .tile-box.t-teal { background: var(--teal-soft); }
+    .tile-box.t-gold { background: var(--gold-soft); }
+    .tile-box.t-amber { background: var(--amber-soft); }
+    .tile-box.t-red { background: var(--red-soft); }
+    .tile-num { font-family: var(--font-latin); font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .tile-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+
+    .ta-input { width: 100%; border: 1.5px solid var(--border); background: var(--surface-soft); border-radius: 13px; padding: 9px 11px; font-family: var(--font-ui); font-size: 13px; color: var(--ink); outline: none; resize: vertical; }
+    .ta-input:focus { border-color: var(--green); }
+    .act-full { width: 100%; margin-top: 8px; border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 13px; padding: 10px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .act-full.purple { background: linear-gradient(135deg, #5b3a8c, #744db0); border-color: #9e7cd1; }
+
+    .sent-list { margin-top: 9px; display: flex; flex-direction: column; gap: 6px; }
+    .sent-item { background: var(--surface-soft); border: 1px solid var(--border); border-inline-end: 4px solid var(--green); border-radius: 11px; padding: 7px 10px; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+    .sent-time { display: block; margin-top: 2px; font-size: 10.5px; color: var(--muted); }
+
+    .privacy-wall { margin-top: 12px; background: linear-gradient(180deg, var(--surface), var(--gold-soft)); border: 1.5px solid var(--gold); border-radius: 18px; padding: 20px 14px; text-align: center; color: var(--gold-dark); font-size: 13px; line-height: 1.85; }
+
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); padding: 6px 15px; border-radius: 999px; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 120; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="view active" id="listView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 155" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,152 L10,64 Q220,-20 430,64 L430,152 Z" fill="none" stroke="rgba(247,232,191,0.3)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button class="pill-top" id="backHomeBtn">→ واپس</button>
+          <div class="hero-mid">
+            <h1 id="listTitle">متعلقین کے احوال</h1>
+            <p id="listSub">انفرادی نگرانی اور اصلاحی جائزہ</p>
+          </div>
+          <button class="icon-round" id="focusSearchBtn" title="Search">🔍</button>
+        </div>
+        <div class="mini-stats">
+          <div class="ms-box"><strong id="stAll">0</strong><span id="stAllLbl">کل متعلقین</span></div>
+          <div class="ms-box"><strong id="stReg">0</strong><span id="stRegLbl">باقاعدہ</span></div>
+          <div class="ms-box"><strong id="stStar">0</strong><span id="stStarLbl">⭐ متوجہ</span></div>
+        </div>
+      </header>
+
+      <div class="search-box">
+        <span class="search-ic">🔍</span>
+        <input type="text" id="liveSearch" class="search-input" autocomplete="off" />
+        <button type="button" id="clearSearchBtn" class="search-clear" title="Clear">✕</button>
+      </div>
+      <div class="search-meta">
+        <span id="searchHint"></span>
+        <span class="count-pill" id="matchCountPill"></span>
+      </div>
+
+      <div class="filters-row" id="filterBar">
+        <button class="f-chip active" data-flt="all" id="fltAll">سب</button>
+        <button class="f-chip" data-flt="starred" id="fltStarred">⭐ متوجہ</button>
+        <button class="f-chip" data-flt="regular" id="fltRegular">باقاعدہ</button>
+        <button class="f-chip" data-flt="absent" id="fltAbsent">غیر حاضر</button>
+      </div>
+
+      <div id="membersHost"></div>
+    </div>
+
+    <div class="view" id="detailView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,128 L10,54 Q220,-20 430,54 L430,128 Z" fill="none" stroke="rgba(247,232,191,0.3)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button class="pill-top" id="backListBtn">→ فہرست</button>
+          <div class="hero-mid">
+            <h1 id="detName">نام</h1>
+            <p id="detSub">انفرادی احوال</p>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button class="icon-round" id="detStarBtn" title="Star">☆</button>
+            <button class="icon-round" id="detCopyBtn" title="Copy">📋</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="period-bar" id="periodBar">
+        <button class="per-btn active" data-per="today" id="perToday">آج</button>
+        <button class="per-btn" data-per="week" id="perWeek">ہفتہ</button>
+        <button class="per-btn" data-per="month" id="perMonth">مہینہ</button>
+        <button class="per-btn" data-per="custom" id="perCustom">متعین تاریخ</button>
+      </div>
+
+      <div class="custom-date-box" id="customDateBox">
+        <div class="mode-switch">
+          <button type="button" class="ms-btn active" data-cmode="single" id="modeSingle">ایک خاص تاریخ</button>
+          <button type="button" class="ms-btn" data-cmode="range" id="modeRange">از تاریخ تا تاریخ</button>
+        </div>
+        <div class="date-inputs single" id="dateInputsWrap">
+          <div class="di-wrap">
+            <label id="fromDateLabel" for="dateFrom">تاریخ منتخب کریں</label>
+            <input type="date" id="dateFrom" />
+          </div>
+          <div class="di-wrap" id="toDateWrap" style="display:none;">
+            <label for="dateTo" id="toDateLabel">تا تاریخ</label>
+            <input type="date" id="dateTo" />
+          </div>
+        </div>
+      </div>
+
+      <div id="reportHost"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en', 'hi', 'kn', 'ta', 'te', 'ml'];
+    const RTL_LANGS = new Set(['ur', 'ar']);
+
+    const IND_I18N = {
+      ur: {
+        pageTitle: 'متعلقین کے احوال', backBtn: '→ واپس', backList: '→ فہرست', listSub: 'انفرادی نگرانی اور اصلاحی جائزہ',
+        stAll: 'کل متعلقین', stReg: 'باقاعدہ', stStar: '⭐ متوجہ',
+        searchPh: 'نام، شہر، فون یا کوڈ لکھیں...', searchHint: 'حرف لکھتے ہی نتائج سامنے آئیں گے',
+        searchFound: (q, n) => `«${q}» — ${n} نتائج`, resultsPill: (n) => `نتائج: ${n}`,
+        fltAll: 'سب', fltStarred: '⭐ متوجہ', fltRegular: 'باقاعدہ', fltAbsent: 'غیر حاضر',
+        today: 'آج', week: 'ہفتہ', month: 'مہینہ', custom: 'متعین تاریخ', single: 'ایک خاص تاریخ', range: 'از تاریخ تا تاریخ',
+        fromLbl: 'تاریخ منتخب کریں', toLbl: 'تا تاریخ', circle: 'حلقہ', code: 'کوڈ',
+        roles: { developer: 'ڈیولپر', special_admin: 'خاص ایڈمن', general_admin: 'عام ایڈمن', special_user: 'خاص صارف' },
+        active: 'فعال', suspended: 'موقوف', noEntry: 'اندراج نہیں', lastToday: 'آج', lastYesterday: 'کل', lastDays: (n) => `${n} دن پہلے`,
+        emptyScope: 'اس حلقے میں کوئی ساتھی شامل نہیں ہے۔', emptyMatch: 'کوئی ساتھی نہیں ملا۔', addMember: '+ نیا ساتھی جوڑیں',
+        prayers: [{ id: 'fajr', name: 'فجر' }, { id: 'dhuhr', name: 'ظہر' }, { id: 'asr', name: 'عصر' }, { id: 'maghrib', name: 'مغرب' }, { id: 'isha', name: 'عشاء' }],
+        witr: 'وتر', jamaat: 'جماعت', fard: 'انفرادی', qada: 'قضا', done: 'ادا', notRead: 'نہیں پڑھی',
+        takbeer: 'تکبیرِ اولیٰ', sunnah: 'سنن', fasts: 'روزے', activeDays: 'فعال دن',
+        quranTitle: '📖 تلاوتِ قرآن و سورتیں', paras: 'پارے', totalParas: 'مجموعی پارے', pages: 'صفحات',
+        tasbeehTitle: '📿 تسبیحات و وظائف', kalima: 'کلمہ شریف', durood: 'درود شریف', istighfar: 'استغفار',
+        qadaTitle: '⏳ میزانِ قضا', qadaRemPrayers: 'باقی قضا نمازیں', qadaRemWitr: 'قضا وتر', qadaRemFasts: 'باقی قضا روزے',
+        secretTitle: '🔒 خفیہ یادداشت', secretPh: 'ذاتی اصلاحی نوٹ لکھیں...', saveSecret: '🔒 خفیہ نوٹ محفوظ کریں',
+        msgTitle: '📩 خصوصی پیغام', msgPh: 'پیغام لکھیں...', sendMsg: '📩 پیغام بھیجیں', sentAt: 'بھیجا گیا',
+        privacyWall: 'اس ساتھی نے اپنے احوال خفیہ رکھے ہوئے ہیں۔',
+        starredToast: '⭐ متوجہ میں شامل', unstarredToast: 'متوجہ سے ہٹا دیا گیا',
+        secretSaved: 'خفیہ یادداشت محفوظ ہو گئی', msgSent: 'پیغام بھیج دیا گیا', copiedToast: 'رپورٹ کاپی ہو گئی',
+        nawafil: { tahajjud: 'تہجد', ishraq: 'اشراق', chasht: 'چاشت', awwabin: 'اوابین', tahiyya: 'تحیۃ الوضو' },
+        surahs: { yaseen: 'سورہ یٰسین', waqiah: 'سورہ واقعہ', mulk: 'سورہ ملک' }
+      },
+      ar: {
+        pageTitle: 'أحوال الأعضاء', backBtn: '→ رجوع', backList: '→ القائمة', listSub: 'المتابعة الفردية',
+        stAll: 'الأعضاء', stReg: 'منتظم', stStar: '⭐ متابعة',
+        searchPh: 'ابحث بالاسم أو المدينة أو الرمز...', searchHint: 'تظهر النتائج فوراً',
+        searchFound: (q, n) => `«${q}» — ${n}`, resultsPill: (n) => `النتائج: ${n}`,
+        fltAll: 'الكل', fltStarred: '⭐ متابعة', fltRegular: 'منتظم', fltAbsent: 'غائب',
+        today: 'اليوم', week: 'الأسبوع', month: 'الشهر', custom: 'تاريخ محدد', single: 'تاريخ واحد', range: 'من تاريخ إلى تاريخ',
+        fromLbl: 'اختر التاريخ', toLbl: 'إلى التاريخ', circle: 'الحلقة', code: 'الرمز',
+        roles: { developer: 'المطور', special_admin: 'مشرف خاص', general_admin: 'مشرف عام', special_user: 'مستخدم خاص' },
+        active: 'نشط', suspended: 'موقوف', noEntry: 'بدون إدخال', lastToday: 'اليوم', lastYesterday: 'أمس', lastDays: (n) => `قبل ${n} أيام`,
+        emptyScope: 'لا يوجد أعضاء في هذه الحلقة.', emptyMatch: 'لا توجد نتائج.', addMember: '+ إضافة عضو',
+        prayers: [{ id: 'fajr', name: 'الفجر' }, { id: 'dhuhr', name: 'الظهر' }, { id: 'asr', name: 'العصر' }, { id: 'maghrib', name: 'المغرب' }, { id: 'isha', name: 'العشاء' }],
+        witr: 'الوتر', jamaat: 'جماعة', fard: 'منفرد', qada: 'فوائت', done: 'مؤدى', notRead: 'لم تُصلَّ',
+        takbeer: 'تكبيرة الإحرام', sunnah: 'السنن', fasts: 'الصيام', activeDays: 'أيام نشطة',
+        quranTitle: '📖 تلاوة القرآن والسور', paras: 'أجزاء', totalParas: 'إجمالي الأجزاء', pages: 'الصفحات',
+        tasbeehTitle: '📿 التسبيحات', kalima: 'الكلمة', durood: 'الصلاة على النبي', istighfar: 'الاستغفار',
+        qadaTitle: '⏳ ميزان الفوائت', qadaRemPrayers: 'فوائت الصلاة', qadaRemWitr: 'فوائت الوتر', qadaRemFasts: 'فوائت الصيام',
+        secretTitle: '🔒 ملاحظة سرية', secretPh: 'اكتب ملاحظة خاصة...', saveSecret: '🔒 حفظ الملاحظة',
+        msgTitle: '📩 رسالة خاصة', msgPh: 'اكتب الرسالة...', sendMsg: '📩 إرسال', sentAt: 'أُرسلت',
+        privacyWall: 'هذا العضو أخفى تقاريره.',
+        starredToast: '⭐ تمت الإضافة', unstarredToast: 'تمت الإزالة',
+        secretSaved: 'تم حفظ الملاحظة', msgSent: 'تم إرسال الرسالة', copiedToast: 'تم النسخ',
+        nawafil: { tahajjud: 'التهجد', ishraq: 'الإشراق', chasht: 'الضحى', awwabin: 'الأوابين', tahiyya: 'تحية الوضوء' },
+        surahs: { yaseen: 'يس', waqiah: 'الواقعة', mulk: 'الملك' }
+      },
+      en: {
+        pageTitle: 'Member Reports', backBtn: '← Back', backList: '← List', listSub: 'Individual tracking',
+        stAll: 'Members', stReg: 'Regular', stStar: '⭐ Starred',
+        searchPh: 'Search name, city, phone or code...', searchHint: 'Results update as you type',
+        searchFound: (q, n) => `"${q}" — ${n}`, resultsPill: (n) => `Results: ${n}`,
+        fltAll: 'All', fltStarred: '⭐ Starred', fltRegular: 'Regular', fltAbsent: 'Inactive',
+        today: 'Today', week: 'Week', month: 'Month', custom: 'Custom', single: 'Single Date', range: 'Date Range',
+        fromLbl: 'Select Date', toLbl: 'To Date', circle: 'Circle', code: 'Code',
+        roles: { developer: 'Developer', special_admin: 'Special Admin', general_admin: 'General Admin', special_user: 'Special User' },
+        active: 'Active', suspended: 'Paused', noEntry: 'No entry', lastToday: 'Today', lastYesterday: 'Yesterday', lastDays: (n) => `${n}d ago`,
+        emptyScope: 'No members in this circle.', emptyMatch: 'No matching members.', addMember: '+ Add Member',
+        prayers: [{ id: 'fajr', name: 'Fajr' }, { id: 'dhuhr', name: 'Dhuhr' }, { id: 'asr', name: 'Asr' }, { id: 'maghrib', name: 'Maghrib' }, { id: 'isha', name: 'Isha' }],
+        witr: 'Witr', jamaat: 'Jamaat', fard: 'Fard', qada: 'Qada', done: 'Done', notRead: 'Missed',
+        takbeer: 'Takbeer', sunnah: 'Sunnah', fasts: 'Fasts', activeDays: 'Active days',
+        quranTitle: '📖 Quran & Surahs', paras: 'Paras', totalParas: 'Total Paras', pages: 'Pages',
+        tasbeehTitle: '📿 Dhikr', kalima: 'Kalima', durood: 'Durood', istighfar: 'Istighfar',
+        qadaTitle: '⏳ Qada Balance', qadaRemPrayers: 'Qada Salah', qadaRemWitr: 'Qada Witr', qadaRemFasts: 'Qada Fasts',
+        secretTitle: '🔒 Private Note', secretPh: 'Write a private note...', saveSecret: '🔒 Save Note',
+        msgTitle: '📩 Direct Message', msgPh: 'Write a message...', sendMsg: '📩 Send Message', sentAt: 'Sent',
+        privacyWall: 'This member has hidden their reports.',
+        starredToast: '⭐ Starred', unstarredToast: 'Unstarred',
+        secretSaved: 'Note saved', msgSent: 'Message sent', copiedToast: 'Copied',
+        nawafil: { tahajjud: 'Tahajjud', ishraq: 'Ishraq', chasht: 'Chasht', awwabin: 'Awwabin', tahiyya: 'Tahiyya' },
+        surahs: { yaseen: 'Yaseen', waqiah: 'Waqiah', mulk: 'Mulk' }
+      },
+      hi: {
+        pageTitle: 'साथियों के अहवाल', backBtn: '← वापस', backList: '← फ़ेहरिस्त', listSub: 'इनफ़िरादी निगरानी',
+        stAll: 'साथी', stReg: 'पाबंद', stStar: '⭐ मुतवज्जेह',
+        searchPh: 'नाम, शहर, फ़ोन या कोड लिखें...', searchHint: 'नतीजे फ़ौरन दिखेंगे',
+        searchFound: (q, n) => `«${q}» — ${n}`, resultsPill: (n) => `नतीजे: ${n}`,
+        fltAll: 'सब', fltStarred: '⭐ मुतवज्जेह', fltRegular: 'पाबंद', fltAbsent: 'ग़ैर-हाज़िर',
+        today: 'आज', week: 'हफ़्ता', month: 'महीना', custom: 'तय तारीख़', single: 'एक तारीख़', range: 'तारीख़ से तारीख़',
+        fromLbl: 'तारीख़ चुनें', toLbl: 'तक', circle: 'हल्क़ा', code: 'कोड',
+        roles: { developer: 'डेवलपर', special_admin: 'ख़ास एडमिन', general_admin: 'आम एडमिन', special_user: 'ख़ास यूज़र' },
+        active: 'सक्रिय', suspended: 'मوقूफ़', noEntry: 'दर्ज नहीं', lastToday: 'आज', lastYesterday: 'कल', lastDays: (n) => `${n} दिन पहले`,
+        emptyScope: 'कोई साथी नहीं है।', emptyMatch: 'कोई साथी नहीं मिला।', addMember: '+ नया साथी',
+        prayers: [{ id: 'fajr', name: 'फ़ज्र' }, { id: 'dhuhr', name: 'ज़ुहर' }, { id: 'asr', name: 'अस्र' }, { id: 'maghrib', name: 'मग़रिब' }, { id: 'isha', name: 'इशा' }],
+        witr: 'वित्र', jamaat: 'जमाअत', fard: 'इनफ़िरादी', qada: 'क़ज़ा', done: 'अदा', notRead: 'नहीं पढ़ी',
+        takbeer: 'तकबीर', sunnah: 'सुन्नत', fasts: 'रोज़े', activeDays: 'दिन',
+        quranTitle: '📖 क़ुरआन व सूरतें', paras: 'पारे', totalParas: 'कुल पारे', pages: 'सफ़्हें',
+        tasbeehTitle: '📿 तस्बीहात', kalima: 'कलिमा', durood: 'दुरूद', istighfar: 'इस्तिग़फ़ार',
+        qadaTitle: '⏳ क़ज़ा मीज़ान', qadaRemPrayers: 'क़ज़ा नमाज़', qadaRemWitr: 'क़ज़ा वित्र', qadaRemFasts: 'क़ज़ा रोज़े',
+        secretTitle: '🔒 ख़ुफ़िया नोट', secretPh: 'नोट लिखें...', saveSecret: '🔒 नोट सहेजें',
+        msgTitle: '📩 ख़ुसूसी पैग़ाम', msgPh: 'पैग़ाम लिखें...', sendMsg: '📩 भेजें', sentAt: 'भेजा गया',
+        privacyWall: 'अहवाल ख़ुफ़िया हैं।',
+        starredToast: '⭐ शामिल', unstarredToast: 'हटाया गया',
+        secretSaved: 'सहेजा गया', msgSent: 'भेजा गया', copiedToast: 'कॉपी हो गया',
+        nawafil: { tahajjud: 'तहज्जुद', ishraq: 'इशराक़', chasht: 'चाश्त', awwabin: 'अव्वाबीन', tahiyya: 'तहिय्यतुल वुज़ू' },
+        surahs: { yaseen: 'यासीन', waqiah: 'वाक़िआ', mulk: 'मुल्क' }
+      },
+      kn: {
+        pageTitle: 'ಸದಸ್ಯರ ವರದಿ', backBtn: '← ಹಿಂದೆ', backList: '← ಪಟ್ಟಿ', listSub: 'ವೈಯಕ್ತಿಕ ನಿಗಾ',
+        stAll: 'ಸದಸ್ಯರು', stReg: 'ನಿಯಮಿತ', stStar: '⭐ ಗಮನ',
+        searchPh: 'ಹೆಸರು, ನಗರ ಅಥವಾ ಕೋಡ್...', searchHint: 'ತಕ್ಷಣ ಫಲಿತಾಂಶ',
+        searchFound: (q, n) => `${q} — ${n}`, resultsPill: (n) => `ಫಲಿತಾಂಶ: ${n}`,
+        fltAll: 'ಎಲ್ಲಾ', fltStarred: '⭐ ಗಮನ', fltRegular: 'ನಿಯಮಿತ', fltAbsent: 'ಗೈರು',
+        today: 'ಇಂದು', week: 'ವಾರ', month: 'ತಿಂಗಳು', custom: 'ದಿನಾಂಕ', single: 'ಒಂದು ದಿನ', range: 'ವ್ಯಾಪ್ತಿ',
+        fromLbl: 'ದಿನಾಂಕ', toLbl: 'ವರೆಗೆ', circle: 'ವಲಯ', code: 'ಕೋಡ್',
+        roles: { developer: 'ಡೆವಲಪರ್', special_admin: 'ವಿಶೇಷ', general_admin: 'ಸಾಮಾನ್ಯ', special_user: 'ಬಳಕೆದಾರ' },
+        active: 'ಸಕ್ರಿಯ', suspended: 'ಸ್ಥಗಿತ', noEntry: 'ನಮೂದು ಇಲ್ಲ', lastToday: 'ಇಂದು', lastYesterday: 'ನಿನ್ನೆ', lastDays: (n) => `${n} ದಿನ ಹಿಂದೆ`,
+        emptyScope: 'ಸದಸ್ಯರಿಲ್ಲ.', emptyMatch: 'ಯಾರೂ ಸಿಕ್ಕಿಲ್ಲ.', addMember: '+ ಹೊಸ ಸದಸ್ಯ',
+        prayers: [{ id: 'fajr', name: 'ಫಜ್ರ್' }, { id: 'dhuhr', name: 'ಝುಹ್ರ್' }, { id: 'asr', name: 'ಅಸ್ರ್' }, { id: 'maghrib', name: 'ಮಗ್ರಿಬ್' }, { id: 'isha', name: 'ಇಶಾ' }],
+        witr: 'ವಿತ್ರ್', jamaat: 'ಜಮಾಅತ್', fard: 'ವೈಯಕ್ತಿಕ', qada: 'ಖಳಾ', done: 'ಪೂರ್ಣ', notRead: 'ತಪ್ಪಿದೆ',
+        takbeer: 'ತಕ್ಬೀರ್', sunnah: 'ಸುನ್ನತ್', fasts: 'ಉಪವಾಸ', activeDays: 'ದಿನಗಳು',
+        quranTitle: '📖 ಕುರ್ಆನ್', paras: 'ಪಾರಾ', totalParas: 'ಒಟ್ಟು ಪಾರಾ', pages: 'ಪುಟಗಳು',
+        tasbeehTitle: '📿 ಧಿಕ್ರ್', kalima: 'ಕಲಿಮಾ', durood: 'ದುರೂದ್', istighfar: 'ಇಸ್ತಿಗ್ಫಾರ್',
+        qadaTitle: '⏳ ಖಳಾ', qadaRemPrayers: 'ಖಳಾ ನಮಾಝ್', qadaRemWitr: 'ಖಳಾ ವಿತ್ರ್', qadaRemFasts: 'ಖಳಾ ಉಪವಾಸ',
+        secretTitle: '🔒 ಖಾಸಗಿ ಟಿಪ್ಪಣಿ', secretPh: 'ಬರೆಯಿರಿ...', saveSecret: '🔒 ಉಳಿಸಿ',
+        msgTitle: '📩 ಸಂದೇಶ', msgPh: 'ಬರೆಯಿರಿ...', sendMsg: '📩 ಕಳುಹಿಸಿ', sentAt: 'ಕಳುಹಿಸಲಾಗಿದೆ',
+        privacyWall: 'ವರದಿ ಗೌಪ್ಯವಾಗಿದೆ.',
+        starredToast: '⭐ ಸೇರಿಸಲಾಗಿದೆ', unstarredToast: 'ತೆಗೆದುಹಾಕಲಾಗಿದೆ',
+        secretSaved: 'ಉಳಿಸಲಾಗಿದೆ', msgSent: 'ಕಳುಹಿಸಲಾಗಿದೆ', copiedToast: 'ನಕಲಾಗಿದೆ',
+        nawafil: { tahajjud: 'ತಹಜ್ಜುದ್', ishraq: 'ಇಶ್ರಾಖ್', chasht: 'ಚಾಷ್ತ್', awwabin: 'ಅವ್ವಾಬೀನ್', tahiyya: 'ತಹಿಯ್ಯಾ' },
+        surahs: { yaseen: 'ಯಾಸೀನ್', waqiah: 'ವಾಖಿಯಾ', mulk: 'ಮುಲ್ಕ್' }
+      },
+      ta: {
+        pageTitle: 'உறுப்பினர் அறிக்கை', backBtn: '← திரும்ப', backList: '← பட்டியல்', listSub: 'தனிப்பட்ட கண்காணிப்பு',
+        stAll: 'உறுப்பினர்', stReg: 'சீரான', stStar: '⭐ கவனம்',
+        searchPh: 'பெயர், நகரம் அல்லது குறியீடு...', searchHint: 'உடனடி முடிவுகள்',
+        searchFound: (q, n) => `${q} — ${n}`, resultsPill: (n) => `முடிவு: ${n}`,
+        fltAll: 'அனைத்து', fltStarred: '⭐ கவனம்', fltRegular: 'சீரான', fltAbsent: 'இல்லை',
+        today: 'இன்று', week: 'வாரம்', month: 'மாதம்', custom: 'தேதி', single: 'ஒரு தேதி', range: 'வரம்பு',
+        fromLbl: 'தேதி', toLbl: 'வரை', circle: 'வட்டம்', code: 'குறியீடு',
+        roles: { developer: 'உருவாக்குநர்', special_admin: 'சிறப்பு', general_admin: 'பொது', special_user: 'பயனர்' },
+        active: 'செயலில்', suspended: 'நிறுத்தம்', noEntry: 'பதிவில்லை', lastToday: 'இன்று', lastYesterday: 'நேற்று', lastDays: (n) => `${n} நாள் முன்`,
+        emptyScope: 'உறுப்பினர்கள் இல்லை.', emptyMatch: 'பொருத்தம் இல்லை.', addMember: '+ உறுப்பினர்',
+        prayers: [{ id: 'fajr', name: 'ஃபஜ்ர்' }, { id: 'dhuhr', name: 'லுஹ்ர்' }, { id: 'asr', name: 'அஸ்ர்' }, { id: 'maghrib', name: 'மக்ரிப்' }, { id: 'isha', name: 'இஷா' }],
+        witr: 'வித்ர்', jamaat: 'ஜமாஅத்', fard: 'தனி', qada: 'கழா', done: 'முடிந்தது', notRead: 'தவறியது',
+        takbeer: 'தக்பீர்', sunnah: 'சுன்னத்', fasts: 'நோன்பு', activeDays: 'நாட்கள்',
+        quranTitle: '📖 குர்ஆன்', paras: 'பாகம்', totalParas: 'மொத்த பாகம்', pages: 'பக்கங்கள்',
+        tasbeehTitle: '📿 திக்ர்', kalima: 'கலிமா', durood: 'துரூத்', istighfar: 'இஸ்திஃபார்',
+        qadaTitle: '⏳ கழா', qadaRemPrayers: 'கழா தொழுகை', qadaRemWitr: 'கழா வித்ர்', qadaRemFasts: 'கழா நோன்பு',
+        secretTitle: '🔒 தனிப்பட்ட குறிப்பு', secretPh: 'எழுதுக...', saveSecret: '🔒 சேமி',
+        msgTitle: '📩 செய்தி', msgPh: 'எழுதுக...', sendMsg: '📩 அனுப்பு', sentAt: 'அனுப்பப்பட்டது',
+        privacyWall: 'அறிக்கை மறைக்கப்பட்டுள்ளது.',
+        starredToast: '⭐ சேர்க்கப்பட்டது', unstarredToast: 'நீக்கப்பட்டது',
+        secretSaved: 'சேமிக்கப்பட்டது', msgSent: 'அனுப்பப்பட்டது', copiedToast: 'நகலெடுக்கப்பட்டது',
+        nawafil: { tahajjud: 'தஹஜ்ஜுத்', ishraq: 'இஷ்ராக்', chasht: 'லஹா', awwabin: 'அவ்வாபீன்', tahiyya: 'தஹிய்யா' },
+        surahs: { yaseen: 'யாஸீன்', waqiah: 'வாகியா', mulk: 'முல்க்' }
+      },
+      te: {
+        pageTitle: 'సభ్యుల నివేదిక', backBtn: '← వెనక్కి', backList: '← జాబితా', listSub: 'వ్యక్తిగత పర్యవేక్షణ',
+        stAll: 'సభ్యులు', stReg: 'క్రమం', stStar: '⭐ దృష్టి',
+        searchPh: 'పేరు, నగరం లేదా కోడ్...', searchHint: 'తక్షణ ఫలితాలు',
+        searchFound: (q, n) => `${q} — ${n}`, resultsPill: (n) => `ఫలితాలు: ${n}`,
+        fltAll: 'అన్నీ', fltStarred: '⭐ దృష్టి', fltRegular: 'క్రమం', fltAbsent: 'లేరు',
+        today: 'నేడు', week: 'వారం', month: 'నెల', custom: 'తేదీ', single: 'ఒకే తేదీ', range: 'పరిధి',
+        fromLbl: 'తేదీ', toLbl: 'వరకు', circle: 'సర్కిల్', code: 'కోడ్',
+        roles: { developer: 'డెవలపర్', special_admin: 'ప్రత్యేక', general_admin: 'సాధారణ', special_user: 'వినియోగదారు' },
+        active: 'చురుకుగా', suspended: 'నిలిపివేత', noEntry: 'నమోదు లేదు', lastToday: 'నేడు', lastYesterday: 'నిన్న', lastDays: (n) => `${n} రోజుల క్రితం`,
+        emptyScope: 'సభ్యులు లేరు.', emptyMatch: 'ఎవరూ కనబడలేదు.', addMember: '+ సభ్యుడు',
+        prayers: [{ id: 'fajr', name: 'ఫజర్' }, { id: 'dhuhr', name: 'జుహర్' }, { id: 'asr', name: 'అసర్' }, { id: 'maghrib', name: 'మగ్రిబ్' }, { id: 'isha', name: 'ఇషా' }],
+        witr: 'వితర్', jamaat: 'జమాఅత్', fard: 'వ్యక్తిగతం', qada: 'ఖజా', done: 'పూర్తి', notRead: 'తప్పింది',
+        takbeer: 'తక్బీర్', sunnah: 'సున్నత్', fasts: 'ఉపవాసం', activeDays: 'రోజులు',
+        quranTitle: '📖 ఖుర్ఆన్', paras: 'పారాలు', totalParas: 'మొత్తం పారాలు', pages: 'పేజీలు',
+        tasbeehTitle: '📿 జిక్ర్', kalima: 'కలిమా', durood: 'దురూద్', istighfar: 'ఇస్తిగ్ఫార్',
+        qadaTitle: '⏳ ఖజా', qadaRemPrayers: 'ఖజా నమాజ్', qadaRemWitr: 'ఖజా వితర్', qadaRemFasts: 'ఖజా ఉపవాసం',
+        secretTitle: '🔒 రహస్య నోట్', secretPh: 'రాయండి...', saveSecret: '🔒 సేవ్',
+        msgTitle: '📩 సందేశం', msgPh: 'రాయండి...', sendMsg: '📩 పంపండి', sentAt: 'పంపబడింది',
+        privacyWall: 'నివేదిక దాచబడింది.',
+        starredToast: '⭐ చేర్చబడింది', unstarredToast: 'తొలగించబడింది',
+        secretSaved: 'సేవ్ చేయబడింది', msgSent: 'పంపబడింది', copiedToast: 'కాపీ అయింది',
+        nawafil: { tahajjud: 'తహజ్జుద్', ishraq: 'ఇష్రాఖ్', chasht: 'చాష్త్', awwabin: 'అవ్వాబీన్', tahiyya: 'తహియ్యా' },
+        surahs: { yaseen: 'యాసీన్', waqiah: 'వాకియా', mulk: 'ముల్క్' }
+      },
+      ml: {
+        pageTitle: 'അംഗങ്ങളുടെ റിപ്പോർട്ട്', backBtn: '← തിരികെ', backList: '← പട്ടിക', listSub: 'വ്യക്തിഗത നിരീക്ഷണം',
+        stAll: 'അംഗങ്ങൾ', stReg: 'സ്ഥിരം', stStar: '⭐ ശ്രദ്ധ',
+        searchPh: 'പേര്, നഗരം അല്ലെങ്കിൽ കോഡ്...', searchHint: 'ഉടനടി ഫലങ്ങൾ',
+        searchFound: (q, n) => `${q} — ${n}`, resultsPill: (n) => `ഫലം: ${n}`,
+        fltAll: 'എല്ലാം', fltStarred: '⭐ ശ്രദ്ധ', fltRegular: 'സ്ഥിരം', fltAbsent: 'ഇല്ല',
+        today: 'ഇന്ന്', week: 'ആഴ്ച', month: 'മാസം', custom: 'തീയതി', single: 'ഒരു തീയതി', range: 'പരിധി',
+        fromLbl: 'തീയതി', toLbl: 'വരെ', circle: 'സർക്കിൾ', code: 'കോഡ്',
+        roles: { developer: 'ഡെവലപ്പർ', special_admin: 'പ്രത്യേകം', general_admin: 'പൊതു', special_user: 'ഉപയോക്താവ്' },
+        active: 'സജീവം', suspended: 'നിർത്തിവച്ചു', noEntry: 'രേഖയില്ല', lastToday: 'ഇന്ന്', lastYesterday: 'ഇന്നലെ', lastDays: (n) => `${n} ദിവസം മുമ്പ്`,
+        emptyScope: 'അംഗങ്ങളില്ല.', emptyMatch: 'ഫലമില്ല.', addMember: '+ അംഗം',
+        prayers: [{ id: 'fajr', name: 'ഫജ്ർ' }, { id: 'dhuhr', name: 'ളുഹർ' }, { id: 'asr', name: 'അസ്ർ' }, { id: 'maghrib', name: 'മഗ്‌രിബ്' }, { id: 'isha', name: 'ഇശാ' }],
+        witr: 'വിത്ർ', jamaat: 'ജമാഅത്ത്', fard: 'വ്യക്തിഗതം', qada: 'ഖളാഅ്', done: 'പൂർണ്ണം', notRead: 'വിട്ടുപോയി',
+        takbeer: 'തക്ബീർ', sunnah: 'സുന്നത്ത്', fasts: 'നോമ്പ്', activeDays: 'ദിവസങ്ങൾ',
+        quranTitle: '📖 ഖുർആൻ', paras: 'ഭാഗങ്ങൾ', totalParas: 'ആകെ ഭാഗങ്ങൾ', pages: 'പേജുകൾ',
+        tasbeehTitle: '📿 ദിക്ർ', kalima: 'കലിമ', durood: 'ദുറൂദ്', istighfar: 'ഇസ്തിഗ്ഫാർ',
+        qadaTitle: '⏳ ഖളാഅ്', qadaRemPrayers: 'ഖളാഅ് നമസ്കാരം', qadaRemWitr: 'ഖളാഅ് വിത്ർ', qadaRemFasts: 'ഖളാഅ് നോമ്പ്',
+        secretTitle: '🔒 സ്വകാര്യ കുറിപ്പ്', secretPh: 'എഴുതുക...', saveSecret: '🔒 സേവ്',
+        msgTitle: '📩 സന്ദേശം', msgPh: 'എഴുതുക...', sendMsg: '📩 അയയ്ക്കുക', sentAt: 'അയച്ചു',
+        privacyWall: 'റിപ്പോർട്ട് മറച്ചിരിക്കുന്നു.',
+        starredToast: '⭐ ചേർത്തു', unstarredToast: 'നീക്കി',
+        secretSaved: 'സേവ് ചെയ്തു', msgSent: 'അയച്ചു', copiedToast: 'പകർത്തി',
+        nawafil: { tahajjud: 'തഹജ്ജുദ്', ishraq: 'ഇഷ്‌റാഖ്', chasht: 'ചാഷ്ത്', awwabin: 'അവ്വാബീൻ', tahiyya: 'തഹിയ്യ' },
+        surahs: { yaseen: 'യാസീൻ', waqiah: 'വാഖിഅ', mulk: 'മുൽക്ക്' }
+      }
+    };
+
+    const PRAYER_IDS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+    const NAWAFIL_IDS = ['tahajjud', 'ishraq', 'chasht', 'awwabin', 'tahiyya'];
+
+    const activeUser = JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || 'null') || { name: 'محمد سمیع اللہ سوسلی', role: 'developer', phone: '9606374870', circle: '12135' };
+    let members = JSON.parse(localStorage.getItem('muhasaba_members_v1') || '[]');
+    let starredIds = JSON.parse(localStorage.getItem('muhasaba_starred_members_v1') || '[]');
+    let adminNotes = JSON.parse(localStorage.getItem('muhasaba_admin_notes_v1') || '{}');
+    let messages = JSON.parse(localStorage.getItem('muhasaba_messages_v1') || '[]');
+    let memberRecordsMap = JSON.parse(localStorage.getItem('muhasaba_member_records_v1') || '{}');
+    let localSelfRecords = JSON.parse(localStorage.getItem('muhasaba_records_v6') || '{}');
+    let localSelfQada = JSON.parse(localStorage.getItem('muhasaba_qada_detail_v1') || '{"fajr":0,"dhuhr":0,"asr":0,"maghrib":0,"isha":0,"witr":0,"fasts":0}');
+
+    let listFilter = 'all', selectedMember = null, currentPeriod = 'today', customMode = 'single';
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => IND_I18N[getLang()] || IND_I18N.ur;
+    const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1900); };
+
+    const normText = (s) => String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/[يیئ]/g, 'ی').replace(/[كک]/g, 'ک').replace(/[ةهھہ]/g, 'ہ').replace(/[\u064B-\u065F\u0670]/g, '').replace(/\s+/g, ' ').trim();
+    const dateKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const getScopedMembers = () => members.filter(m => m.createdByCircle === activeUser.circle && m.createdByPhone === activeUser.phone);
+    const getMemberRecords = (m) => memberRecordsMap[m.id] || (m.phone === activeUser.phone ? localSelfRecords : {});
+    const getMemberQada = (m) => { const qMap = JSON.parse(localStorage.getItem('muhasaba_member_qada_v1') || '{}'); return qMap[m.id] || (m.phone === activeUser.phone ? localSelfQada : { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, witr: 0, fasts: 0 }); };
+
+    function getLastEntryMeta(m) {
+      const txt = L(), recs = getMemberRecords(m), keys = Object.keys(recs).filter(k => Object.keys(recs[k] || {}).length > 0).sort().reverse();
+      if (!keys.length) return { label: txt.noEntry, regular: false };
+      const last = new Date(keys[0] + 'T00:00:00'), now = new Date(); now.setHours(0, 0, 0, 0);
+      const diff = Math.max(0, Math.round((now - last) / 86400000));
+      return { label: diff === 0 ? txt.lastToday : (diff === 1 ? txt.lastYesterday : txt.lastDays(toUr(diff))), regular: diff <= 2 };
+    }
+
+    function applyIndividualLang() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL_LANGS.has(lang), txt = L();
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('backHomeBtn').textContent = txt.backBtn; $('backListBtn').textContent = txt.backList;
+      $('listTitle').textContent = txt.pageTitle; $('listSub').textContent = txt.listSub;
+      $('stAllLbl').textContent = txt.stAll; $('stRegLbl').textContent = txt.stReg; $('stStarLbl').textContent = txt.stStar;
+      $('liveSearch').placeholder = txt.searchPh;
+      $('fltAll').textContent = txt.fltAll; $('fltStarred').textContent = txt.fltStarred; $('fltRegular').textContent = txt.fltRegular; $('fltAbsent').textContent = txt.fltAbsent;
+      $('perToday').textContent = txt.today; $('perWeek').textContent = txt.week; $('perMonth').textContent = txt.month; $('perCustom').textContent = txt.custom;
+      $('modeSingle').textContent = txt.single; $('modeRange').textContent = txt.range;
+      $('fromDateLabel').textContent = txt.fromLbl; $('toDateLabel').textContent = txt.toLbl;
+
+      if ($('detailView').classList.contains('active') && selectedMember) renderDetail();
+      else renderList();
+    }
+
+    function renderList() {
+      const txt = L(), scoped = getScopedMembers(), rawQ = $('liveSearch').value, q = normText(rawQ);
+      $('clearSearchBtn').classList.toggle('show', rawQ.length > 0);
+      let regCount = 0, starCount = 0;
+      scoped.forEach(m => { if (getLastEntryMeta(m).regular) regCount++; if (starredIds.includes(m.id)) starCount++; });
+
+      $('stAll').textContent = scoped.length; $('stReg').textContent = regCount; $('stStar').textContent = starCount;
+      $('listSub').textContent = `${txt.circle}: ${activeUser.circle} • ${txt.roles[activeUser.role] || activeUser.role}`;
+
+      const filtered = scoped.filter(m => {
+        const meta = getLastEntryMeta(m), isStar = starredIds.includes(m.id);
+        if (listFilter === 'starred' && !isStar) return false;
+        if (listFilter === 'regular' && !meta.regular) return false;
+        if (listFilter === 'absent' && meta.regular) return false;
+        if (!q) return true;
+        return q.split(' ').every(part => normText(`${m.name} ${m.city} ${m.phone} ${m.password} ${m.circle}`).includes(part));
+      });
+
+      $('matchCountPill').textContent = txt.resultsPill(toUr(filtered.length));
+      $('searchHint').textContent = q ? txt.searchFound(rawQ.trim(), toUr(filtered.length)) : txt.searchHint;
+
+      const host = $('membersHost');
+      if (!scoped.length) { host.innerHTML = `<div class="empty-card"><div>${txt.emptyScope}</div><button class="empty-btn" onclick="location.href='add-member.html'">${txt.addMember}</button></div>`; return; }
+      if (!filtered.length) { host.innerHTML = `<div class="empty-card">${txt.emptyMatch}</div>`; return; }
+
+      host.innerHTML = `<div class="list-stack">${filtered.map(m => {
+        const meta = getLastEntryMeta(m), isStar = starredIds.includes(m.id), isAdmin = m.role === 'general_admin' || m.role === 'special_admin', isPaused = m.status === 'suspended';
+        const msgCount = messages.filter(x => x.toMemberId === m.id).length;
+        return `
+          <article class="m-card ${isPaused ? 'is-paused' : (isAdmin ? 'is-admin' : '')}" data-open-id="${m.id}">
+            <div class="avatar">${(m.name.trim()[0] || 'س')}</div>
+            <div class="m-info">
+              <div class="m-name-row"><span class="m-name">${isStar ? '⭐ ' : ''}${m.name}</span><span class="m-city">• ${m.city}</span></div>
+              <div class="m-sub"><span>${meta.label}</span><span>• ${txt.code}: <b style="font-family:var(--font-latin);">${m.password}</b></span>${msgCount ? `<span>• 📩 ${toUr(msgCount)}</span>` : ''}</div>
+            </div>
+            <div class="m-badges">
+              <span class="pill ${isAdmin ? 'p-teal' : 'p-gold'}">${txt.roles[m.role] || m.role}</span>
+              <span class="pill ${isPaused ? 'p-red' : 'p-green'}">${isPaused ? txt.suspended : txt.active}</span>
+            </div>
+          </article>`;
+      }).join('')}</div>`;
+    }
+
+    function getDateListForPeriod() {
+      const txt = L(), today = new Date(); today.setHours(0, 0, 0, 0);
+      const list = []; let label = txt.today;
+      if (currentPeriod === 'today') list.push(dateKey(today));
+      else if (currentPeriod === 'week') { for (let i = 0; i < 7; i++) { const d = new Date(today); d.setDate(d.getDate() - i); list.push(dateKey(d)); } label = txt.week; }
+      else if (currentPeriod === 'month') { for (let i = 0; i < 30; i++) { const d = new Date(today); d.setDate(d.getDate() - i); list.push(dateKey(d)); } label = txt.month; }
+      else {
+        const fVal = $('dateFrom').value || dateKey(today);
+        if (customMode === 'single') { list.push(fVal); label = fVal; }
+        else { const tVal = $('dateTo').value || fVal; let d1 = new Date(fVal + 'T00:00:00'), d2 = new Date(tVal + 'T00:00:00'); if (d1 > d2) [d1, d2] = [d2, d1]; const cur = new Date(d1); while (cur <= d2 && list.length < 366) { list.push(dateKey(cur)); cur.setDate(cur.getDate() + 1); } label = `${toUr(list.length)}`; }
+      }
+      return { keys: list, label };
+    }
+
+    function computeStats(m, dateKeys) {
+      const recs = getMemberRecords(m), prayers = {};
+      PRAYER_IDS.forEach(id => { prayers[id] = { jamaat: 0, fard: 0, qada: 0 }; });
+      const witr = { done: 0, qada: 0, none: 0 }, nawafil = {};
+      NAWAFIL_IDS.forEach(id => { nawafil[id] = 0; });
+      const surahsCount = {}, tasbeeh = { kalima: 0, durood: 0, istighfar: 0 };
+      let activeDays = 0, takbeer = 0, sunnah = 0, fasts = 0, qadaPaidInPeriod = 0, quranParas = 0, quranPages = 0, azkarDays = 0;
+      const paraVals = { none: 0, few: 0.1, half: 0.5, '1': 1, '2': 2, '3': 3 };
+
+      dateKeys.forEach(k => {
+        const r = recs[k]; if (!r) return; let hasAny = false;
+        PRAYER_IDS.forEach(pid => {
+          const v = r[pid]; if (!v) return; hasAny = true;
+          if (v === 'jamaat') prayers[pid].jamaat++; else if (v === 'fard') prayers[pid].fard++; else if (v === 'qada-done') { prayers[pid].qada++; qadaPaidInPeriod++; } else if (v === 'qada-rem') prayers[pid].qada++;
+          if (r.extras?.[pid]?.takbeer) takbeer++; if (r.extras?.[pid]?.sunnah) sunnah++;
+        });
+        if (r.witr === 'jamaat') { witr.done++; hasAny = true; } else if (r.witr === 'qada-rem') { witr.qada++; hasAny = true; } else if (r.witr === 'not-read') { witr.none++; hasAny = true; }
+        if (r.fast || r.fastType) { fasts++; hasAny = true; }
+        NAWAFIL_IDS.forEach(nid => { if (r.nawafil?.[nid]) { nawafil[nid]++; hasAny = true; } });
+        Object.entries(r.surahs || {}).forEach(([sid, val]) => { if (val) { surahsCount[sid] = (surahsCount[sid] || 0) + 1; hasAny = true; } });
+        if (r.quranLevel && paraVals[r.quranLevel]) { quranParas += paraVals[r.quranLevel]; hasAny = true; }
+        if (r.quranPages > 0) { quranPages += Number(r.quranPages); hasAny = true; }
+        const tSum = Object.values(r.tasbeeh || {}).reduce((s, n) => s + (Number(n) || 0), 0);
+        if (tSum > 0) { azkarDays++; hasAny = true; tasbeeh.kalima += Number(r.tasbeeh.kalima || 0); tasbeeh.durood += Number(r.tasbeeh.durood || 0); tasbeeh.istighfar += Number(r.tasbeeh.istighfar || 0); }
+        if (hasAny) activeDays++;
+      });
+      return { prayers, witr, nawafil, surahsCount, tasbeeh, activeDays, takbeer, sunnah, fasts, qadaPaidInPeriod, quranParas, quranPages, azkarDays };
+    }
+
+    function renderDetail() {
+      if (!selectedMember) return;
+      const txt = L(), m = selectedMember, { keys, label } = getDateListForPeriod(), isStar = starredIds.includes(m.id);
+      $('detName').textContent = `${m.name} • ${m.city}`; $('detSub').textContent = `${txt.pageTitle} • ${label}`;
+      $('detStarBtn').textContent = isStar ? '★' : '☆'; $('detStarBtn').classList.toggle('starred', isStar);
+
+      const host = $('reportHost'), mMessages = messages.filter(x => x.toMemberId === m.id).slice(0, 5), savedSecret = adminNotes[m.id] || '';
+      const adminCardsHtml = `
+        <section class="r-card c-secret">
+          <div class="r-head"><span class="r-title">${txt.secretTitle}</span></div>
+          <textarea id="secretNoteInp" class="ta-input" rows="3" placeholder="${txt.secretPh}">${savedSecret}</textarea>
+          <button type="button" class="act-full purple" id="saveSecretBtn">${txt.saveSecret}</button>
+        </section>
+        <section class="r-card c-msg">
+          <div class="r-head"><span class="r-title">${txt.msgTitle}</span></div>
+          <textarea id="directMsgInp" class="ta-input" rows="3" placeholder="${txt.msgPh}"></textarea>
+          <button type="button" class="act-full" id="sendMsgBtn">${txt.sendMsg}</button>
+          ${mMessages.length ? `<div class="sent-list">${mMessages.map(msg => `<div class="sent-item">${msg.text}<span class="sent-time">${txt.sentAt}: ${msg.timeLabel}</span></div>`).join('')}</div>` : ''}
+        </section>`;
+
+      if (m.allowHideReport === 'yes' && m.reportHidden === true) {
+        host.innerHTML = `<div class="privacy-wall">${txt.privacyWall}</div>${adminCardsHtml}`;
+        bindDetailActions(); return;
+      }
+
+      const st = computeStats(m, keys), qada = getMemberQada(m), qFive = (qada.fajr || 0) + (qada.dhuhr || 0) + (qada.asr || 0) + (qada.maghrib || 0) + (qada.isha || 0);
+      const surahPills = Object.entries(st.surahsCount).map(([sid, cnt]) => `<span class="pill p-teal" data-sacred="true">${txt.surahs[sid] || sid}: ${toUr(cnt)}</span>`).join('');
+
+      host.innerHTML = `
+        <section class="r-card c-prayer">
+          <div class="r-head"><span class="r-title">🕌 ${txt.pageTitle}</span><span class="pill p-green">${txt.activeDays}: ${toUr(st.activeDays)}</span></div>
+          ${txt.prayers.map(p => `<div class="p-row"><span class="p-name">${p.name}</span><div class="p-pills"><span class="pill p-green">${toUr(st.prayers[p.id].jamaat)} ${txt.jamaat}</span><span class="pill p-blue">${toUr(st.prayers[p.id].fard)} ${txt.fard}</span><span class="pill p-red">${toUr(st.prayers[p.id].qada)} ${txt.qada}</span></div></div>`).join('')}
+          <div class="p-row"><span class="p-name">${txt.witr}</span><div class="p-pills"><span class="pill p-green">${toUr(st.witr.done)} ${txt.done}</span><span class="pill p-red">${toUr(st.witr.qada)} ${txt.qada}</span><span class="pill p-muted">${toUr(st.witr.none)} ${txt.notRead}</span></div></div>
+          <div class="sub-strip"><span class="pill p-gold" data-sacred="true">${txt.takbeer}: ${toUr(st.takbeer)}</span><span class="pill p-teal">${txt.sunnah}: ${toUr(st.sunnah)}</span><span class="pill p-green">${txt.fasts}: ${toUr(st.fasts)}</span></div>
+          <div class="sub-strip">${NAWAFIL_IDS.map(nid => `<span class="pill p-muted">${txt.nawafil[nid]}: ${toUr(st.nawafil[nid])}</span>`).join('')}</div>
+        </section>
+
+        <section class="r-card c-quran">
+          <div class="r-head"><span class="r-title" data-sacred="true">${txt.quranTitle}</span><span class="pill p-teal">${toUr(Number(st.quranParas.toFixed(1)))} ${txt.paras}</span></div>
+          <div class="mini-grid-3" style="grid-template-columns:1fr 1fr;margin-bottom:8px;">
+            <div class="tile-box t-teal"><div class="tile-num">${toUr(Number(st.quranParas.toFixed(1)))}</div><div class="tile-lbl">${txt.totalParas}</div></div>
+            <div class="tile-box t-green"><div class="tile-num">${toUr(st.quranPages)}</div><div class="tile-lbl">${txt.pages}</div></div>
+          </div>
+          <div class="sub-strip">${surahPills}</div>
+        </section>
+
+        <section class="r-card c-tasbeeh">
+          <div class="r-head"><span class="r-title">${txt.tasbeehTitle}</span></div>
+          <div class="mini-grid-3">
+            <div class="tile-box t-gold"><div class="tile-num">${toUr(st.tasbeeh.kalima)}</div><div class="tile-lbl">${txt.kalima}</div></div>
+            <div class="tile-box t-green"><div class="tile-num">${toUr(st.tasbeeh.durood)}</div><div class="tile-lbl">${txt.durood}</div></div>
+            <div class="tile-box t-teal"><div class="tile-num">${toUr(st.tasbeeh.istighfar)}</div><div class="tile-lbl">${txt.istighfar}</div></div>
+          </div>
+        </section>
+
+        <section class="r-card c-qada">
+          <div class="r-head"><span class="r-title">${txt.qadaTitle}</span><span class="pill p-gold">${txt.done}: ${toUr(st.qadaPaidInPeriod)}</span></div>
+          <div class="mini-grid-3">
+            <div class="tile-box t-amber"><div class="tile-num">${toUr(qFive)}</div><div class="tile-lbl">${txt.qadaRemPrayers}</div></div>
+            <div class="tile-box t-red"><div class="tile-num">${toUr(qada.witr || 0)}</div><div class="tile-lbl">${txt.qadaRemWitr}</div></div>
+            <div class="tile-box t-gold"><div class="tile-num">${toUr(qada.fasts || 0)}</div><div class="tile-lbl">${txt.qadaRemFasts}</div></div>
+          </div>
+        </section>
+        ${adminCardsHtml}`;
+      bindDetailActions();
+    }
+
+    function bindDetailActions() {
+      $('saveSecretBtn')?.addEventListener('click', () => {
+        const noteText = $('secretNoteInp').value.trim();
+        adminNotes[selectedMember.id] = noteText;
+        localStorage.setItem('muhasaba_admin_notes_v1', JSON.stringify(adminNotes));
+        window.MuhasabaFirebase?.saveSecretNote?.(selectedMember.id, noteText);
+        toast(L().secretSaved);
+      });
+      $('sendMsgBtn')?.addEventListener('click', () => {
+        const text = $('directMsgInp').value.trim(); if (!text) return;
+        const now = new Date(), timeLabel = `${now.toLocaleDateString()} • ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+        const threadId = window.MuhasabaFirebase?.getQaThreadId?.(selectedMember.phone);
+        if (threadId && window.MuhasabaFirebase?.sendQa) {
+          window.MuhasabaFirebase.sendQa(threadId, text, selectedMember.phone);
+        }
+        messages.unshift({ id: 'msg_' + Date.now(), toMemberId: selectedMember.id, toName: selectedMember.name, toPhone: selectedMember.phone, toCircle: selectedMember.circle, fromName: activeUser.name, fromRole: activeUser.role, fromPhone: activeUser.phone, text, timeLabel, createdAt: now.toISOString(), read: false });
+        localStorage.setItem('muhasaba_messages_v1', JSON.stringify(messages));
+        toast(L().msgSent); renderDetail();
+      });
+    }
+
+    function openDetail(memberId) {
+      const found = members.find(m => m.id === memberId); if (!found) return;
+      selectedMember = found; currentPeriod = 'today';
+      $('periodBar').querySelectorAll('.per-btn').forEach(b => b.classList.toggle('active', b.dataset.per === 'today'));
+      $('customDateBox').classList.remove('open');
+      const todayStr = dateKey(new Date()); $('dateFrom').value = todayStr; $('dateTo').value = todayStr;
+      $('listView').classList.remove('active'); $('detailView').classList.add('active'); window.scrollTo(0, 0); renderDetail();
+    }
+
+    function showList() { selectedMember = null; $('detailView').classList.remove('active'); $('listView').classList.add('active'); renderList(); window.scrollTo(0, 0); }
+
+    $('liveSearch').addEventListener('input', renderList);
+    $('clearSearchBtn').addEventListener('click', () => { $('liveSearch').value = ''; $('liveSearch').focus(); renderList(); });
+    $('focusSearchBtn').addEventListener('click', () => { $('liveSearch').focus(); });
+    $('filterBar').querySelectorAll('.f-chip').forEach(b => b.addEventListener('click', () => { $('filterBar').querySelectorAll('.f-chip').forEach(x => x.classList.remove('active')); b.classList.add('active'); listFilter = b.dataset.flt; renderList(); }));
+    $('membersHost').addEventListener('click', (e) => { const card = e.target.closest('[data-open-id]'); if (card) openDetail(card.dataset.openId); });
+    $('periodBar').querySelectorAll('.per-btn').forEach(b => b.addEventListener('click', () => { currentPeriod = b.dataset.per; $('periodBar').querySelectorAll('.per-btn').forEach(x => x.classList.toggle('active', x.dataset.per === currentPeriod)); $('customDateBox').classList.toggle('open', currentPeriod === 'custom'); renderDetail(); }));
+    document.querySelectorAll('[data-cmode]').forEach(b => b.addEventListener('click', () => { customMode = b.dataset.cmode; document.querySelectorAll('[data-cmode]').forEach(x => x.classList.toggle('active', x.dataset.cmode === customMode)); $('toDateWrap').style.display = customMode === 'range' ? 'block' : 'none'; $('dateInputsWrap').classList.toggle('single', customMode !== 'range'); renderDetail(); }));
+    $('dateFrom').addEventListener('change', renderDetail); $('dateTo').addEventListener('change', renderDetail);
+
+    $('detStarBtn').addEventListener('click', () => {
+      if (!selectedMember) return;
+      const idx = starredIds.indexOf(selectedMember.id);
+      if (idx > -1) { starredIds.splice(idx, 1); toast(L().unstarredToast); } else { starredIds.push(selectedMember.id); toast(L().starredToast); }
+      localStorage.setItem('muhasaba_starred_members_v1', JSON.stringify(starredIds)); renderDetail();
+    });
+
+    $('detCopyBtn').addEventListener('click', async () => {
+      if (!selectedMember) return;
+      const { keys, label } = getDateListForPeriod(), st = computeStats(selectedMember, keys);
+      try { await navigator.clipboard.writeText(`${selectedMember.name} (${label}) — ${st.activeDays}`); toast(L().copiedToast); } catch {}
+    });
+
+    $('backListBtn').addEventListener('click', showList);
+    $('backHomeBtn').addEventListener('click', () => { window.location.href = 'index.html'; });
+
+    applyIndividualLang();
+    const jumpId = sessionStorage.getItem('muhasaba_open_member_id');
+    if (jumpId) { sessionStorage.removeItem('muhasaba_open_member_id'); openDetail(jumpId); }
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applyIndividualLang(); });
+
+    function bindFirebaseLive() {
+      const fb = window.MuhasabaFirebase;
+      if (!fb) return;
+      fb.watchCircleMembers?.((remoteMembers) => {
+        if (Array.isArray(remoteMembers) && remoteMembers.length) {
+          members = remoteMembers.map(r => ({
+            id: r.id || r.phone,
+            name: r.name || '',
+            city: r.city || '',
+            phone: r.phone || r.id || '',
+            circle: r.circle || activeUser.circle || '12135',
+            role: r.role || 'special_user',
+            status: r.status || 'active',
+            createdByCircle: r.circle || activeUser.circle || '12135',
+            createdByPhone: r.createdByPhone || activeUser.phone
+          }));
+          localStorage.setItem('muhasaba_members_v1', JSON.stringify(members));
+          renderList();
+        }
+      });
+      fb.watchSecretNotes?.((remoteNotes) => {
+        if (remoteNotes && typeof remoteNotes === 'object') {
+          adminNotes = { ...adminNotes, ...remoteNotes };
+          if ($('detailView').classList.contains('active') && selectedMember && $('secretNoteInp')) {
+            $('secretNoteInp').value = adminNotes[selectedMember.id] || '';
+          }
+        }
+      });
+    }
+    window.addEventListener('load', () => setTimeout(bindFirebaseLive, 250));
+  </script>
+  <script src="app-helper.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

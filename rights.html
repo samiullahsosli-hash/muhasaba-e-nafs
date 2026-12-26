@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>واجبی حقوق — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #ffffff; --ivory: #fffdf6; --surface-soft: #f7f3e8;
+      --ink: #15241c; --muted: #5a6b62; --green: #0c4f32; --green-2: #176b45;
+      --green-soft: #e6f5ec; --red: #b82924; --red-2: #d13832; --red-soft: #fdeceb;
+      --gold: #c89f41; --gold-dark: #8c6412; --gold-soft: #fdf4dc; --amber: #b35c0a;
+      --amber-soft: #fef2e6; --teal: #0d6870; --teal-soft: #e8f6f7; --border: rgba(200, 159, 65, 0.42);
+      --shadow: 0 5px 15px rgba(12, 79, 50, 0.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1511; --surface: #15221c; --ivory: #182620; --surface-soft: #1c2c24;
+      --ink: #eef4f0; --muted: #a6b7af; --green: #125b3a; --green-2: #1c7a50;
+      --green-soft: rgba(28, 122, 80, 0.22); --red-soft: rgba(184, 41, 36, 0.25);
+      --gold: #d6b25e; --gold-dark: #f7e8bf; --gold-soft: rgba(214, 178, 94, 0.2);
+      --amber-soft: rgba(179, 92, 10, 0.25); --border: rgba(214, 178, 94, 0.35);
+      --shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.5; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+    .shell { max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 9px 10px 30px; }
+    .shell.with-bottom-bar { padding-bottom: 92px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .hero { position: relative; background: linear-gradient(155deg, #083b24 0%, #135f3d 58%, #0a432a 100%); color: #fff; padding: 13px 12px 15px; border: 2px solid var(--gold); border-radius: 22px; box-shadow: 0 8px 18px rgba(8, 59, 36, 0.22); overflow: hidden; }
+    .hero-arch { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill-top { border: 1.5px solid rgba(247, 232, 191, 0.72); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 4px 13px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pill-top.light { background: var(--ivory); color: var(--green); border-color: var(--gold); }
+    .hero-center { position: relative; z-index: 2; text-align: center; margin-top: 6px; }
+    .hero-center h1 { margin: 0; font-family: var(--font-banner); font-size: 24px; line-height: 1.25; color: #fff; }
+    .hero-center p { margin: 2px 0 0; font-size: 12px; color: #f7e8bf; }
+
+    .summary-card { margin-top: 10px; background: linear-gradient(145deg, var(--ivory), var(--surface-soft)); border: 1.5px solid var(--gold); border-radius: 18px; padding: 12px 10px; display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center; text-align: center; box-shadow: var(--shadow); }
+    .sum-div { width: 1px; height: 42px; background: var(--border); }
+    .sum-lbl { font-size: 13px; font-weight: 700; }
+    .sum-lbl.give { color: var(--red); }
+    .sum-lbl.get { color: var(--green); }
+    .sum-amt { margin-top: 2px; font-family: var(--font-latin); font-size: 21px; font-weight: 700; direction: ltr; display: inline-block; }
+    .sum-amt.give { color: var(--red); }
+    .sum-amt.get { color: var(--green); }
+
+    .amanat-banner { display: none; margin-top: 7px; background: var(--amber-soft); border: 1px solid rgba(179, 92, 10, 0.35); color: var(--amber); border-radius: 12px; padding: 6px 11px; font-size: 12px; font-weight: 700; text-align: center; }
+    .amanat-banner.show { display: block; }
+
+    .search-wrap { margin-top: 10px; position: relative; display: flex; align-items: center; }
+    .search-inp { width: 100%; border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 15px; padding: 9px 36px 9px 34px; font-family: var(--font-ui); font-size: 13px; outline: none; box-shadow: 0 3px 10px rgba(12, 79, 50, 0.05); }
+    .search-inp:focus { border-color: var(--green); }
+    .s-ic { position: absolute; inset-inline-end: 11px; font-size: 15px; pointer-events: none; }
+    .s-clr { display: none; position: absolute; inset-inline-start: 8px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--surface-soft); color: var(--muted); font-size: 12px; cursor: pointer; }
+    .s-clr.show { display: inline-flex; align-items: center; justify-content: center; }
+
+    .filter-row { margin-top: 9px; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .f-chip { border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 13px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .f-chip.active { background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff7df; border-color: var(--gold); }
+
+    .acc-list { margin-top: 9px; display: flex; flex-direction: column; gap: 8px; }
+    .acc-card { position: relative; background: linear-gradient(145deg, var(--surface), var(--surface-soft)); border: 1.5px solid var(--border); border-inline-start: 4.5px solid var(--green); border-radius: 17px; padding: 11px 12px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.13s ease; }
+    .acc-card:active { transform: scale(0.985); }
+    .acc-card.owe { border-inline-start-color: var(--red); }
+    .acc-card.settled { border-inline-start-color: var(--gold); }
+
+    .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--green-soft); border: 1.5px solid var(--gold); color: var(--green); font-family: var(--font-banner); font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: 0 0 44px; }
+    .acc-card.owe .avatar { background: var(--red-soft); color: var(--red); }
+    .acc-mid { flex: 1; min-width: 0; }
+    .acc-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .acc-name { font-size: 15px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+    .mini-tag { border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 700; background: var(--gold-soft); color: var(--gold-dark); white-space: nowrap; }
+    .mini-tag.due-warn { background: var(--red-soft); color: var(--red); }
+    .mini-tag.item-tag { background: var(--amber-soft); color: var(--amber); }
+    .acc-sub { margin-top: 3px; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .acc-right { text-align: end; flex-shrink: 0; }
+    .acc-bal { font-family: var(--font-latin); font-size: 16px; font-weight: 700; direction: ltr; display: block; }
+    .acc-bal.give { color: var(--red); }
+    .acc-bal.get { color: var(--green); }
+    .acc-bal.eq { color: var(--muted); }
+    .bal-lbl { display: inline-block; margin-top: 2px; border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 700; }
+    .bal-lbl.give { background: var(--red-soft); color: var(--red); }
+    .bal-lbl.get { background: var(--green-soft); color: var(--green); }
+    .bal-lbl.eq { background: var(--surface-soft); color: var(--muted); }
+
+    .add-main-btn { margin-top: 12px; width: 100%; border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 16px; padding: 12px 14px; font-family: var(--font-ui); font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 15px rgba(12, 79, 50, 0.22); }
+    .empty-card { margin-top: 10px; background: linear-gradient(180deg, var(--surface), var(--surface-soft)); border: 1.5px dashed var(--gold); border-radius: 18px; padding: 24px 15px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.9; }
+
+    .det-bal-card { margin-top: 10px; background: linear-gradient(145deg, var(--ivory), var(--surface-soft)); border: 1.5px solid var(--gold); border-radius: 18px; padding: 12px 13px; box-shadow: var(--shadow); }
+    .det-bal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .det-status-txt { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .det-bal-num { font-family: var(--font-latin); font-size: 22px; font-weight: 700; direction: ltr; }
+    .det-bal-num.give { color: var(--red); }
+    .det-bal-num.get { color: var(--green); }
+    .det-bal-num.eq { color: var(--muted); }
+    .det-meta-strip { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
+    .det-act-row { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .det-act-btn { border: 1.5px solid var(--border); background: var(--surface); color: var(--green); border-radius: 12px; padding: 8px 6px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .det-act-btn.settle { background: var(--green-soft); border-color: rgba(12, 79, 50, 0.35); }
+    .det-act-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .items-box { margin-top: 10px; background: linear-gradient(145deg, var(--surface), var(--amber-soft)); border: 1.5px solid rgba(179, 92, 10, 0.35); border-radius: 16px; padding: 10px 12px; box-shadow: var(--shadow); }
+    .items-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+    .items-head strong { font-size: 13.5px; color: var(--amber); }
+    .item-add-sm { border: 1px solid var(--amber); background: var(--surface); color: var(--amber); border-radius: 999px; padding: 2px 10px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .item-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px dashed rgba(179, 92, 10, 0.25); font-size: 12.5px; }
+    .item-row.returned { opacity: 0.62; text-decoration: line-through; }
+    .item-toggle-btn { border: 1px solid var(--border); background: var(--surface); color: var(--green); border-radius: 999px; padding: 2px 9px; font-family: var(--font-ui); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    .ledger-head { margin-top: 10px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 7px 10px; display: grid; grid-template-columns: 1.45fr 0.9fr 0.9fr; gap: 4px; font-size: 12px; font-weight: 700; text-align: center; }
+    .ledger-head div:first-child { text-align: start; color: var(--ink); }
+    .ledger-head .lh-g { color: var(--green); }
+    .ledger-head .lh-r { color: var(--red); }
+
+    .tx-list { margin-top: 7px; display: flex; flex-direction: column; gap: 7px; }
+    .tx-row { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 1.45fr 0.9fr 0.9fr; cursor: pointer; box-shadow: 0 3px 9px rgba(12, 79, 50, 0.05); }
+    .tx-info { padding: 9px 10px; min-width: 0; }
+    .tx-date { font-size: 11px; color: var(--muted); font-weight: 600; line-height: 1.45; }
+    .tx-note { margin-top: 2px; font-size: 12.5px; color: var(--ink); font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .tx-run { display: inline-block; margin-top: 4px; border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 700; }
+    .tx-run.give { background: var(--red-soft); color: var(--red); }
+    .tx-run.get { background: var(--green-soft); color: var(--green); }
+    .tx-run.eq { background: var(--surface-soft); color: var(--muted); }
+    .tx-col { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; font-family: var(--font-latin); font-size: 14px; font-weight: 700; direction: ltr; }
+    .tx-col.col-g { background: var(--green-soft); color: var(--green); border-inline-start: 1px solid var(--border); }
+    .tx-col.col-r { background: var(--red-soft); color: var(--red); border-inline-start: 1px solid var(--border); }
+    .tx-method { font-family: var(--font-ui); font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 2px; direction: rtl; }
+
+    .bottom-bar-wrap { display: none; position: fixed; bottom: 0; left: 0; right: 0; justify-content: center; background: var(--bg); border-top: 1.5px solid var(--border); padding: 9px 10px 12px; z-index: 60; }
+    .bottom-bar-wrap.show { display: flex; }
+    .bottom-bar { width: 100%; max-width: 420px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .bb-btn { border: 1.5px solid var(--gold); border-radius: 14px; padding: 11px 8px; font-family: var(--font-ui); font-size: 13.5px; font-weight: 700; color: #fff; cursor: pointer; box-shadow: 0 5px 12px rgba(0, 0, 0, 0.14); white-space: nowrap; }
+    .bb-btn.give-btn { background: linear-gradient(135deg, var(--green), var(--green-2)); }
+    .bb-btn.take-btn { background: linear-gradient(135deg, var(--red), var(--red-2)); border-color: #e48e8a; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.6); backdrop-filter: blur(2px); z-index: 120; align-items: center; justify-content: center; padding: 12px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 405px; max-height: 88vh; overflow-y: auto; background: var(--surface); color: var(--ink); border: 2px solid var(--gold); border-radius: 20px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34); }
+    .m-pad { padding: 15px; }
+    .m-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+    .m-head h3 { margin: 0; font-size: 16px; color: var(--green); }
+    .x-btn { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 15px; cursor: pointer; }
+    .f-group { margin-bottom: 9px; }
+    .f-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .f-inp, .f-sel, .f-ta { width: 100%; border: 1.5px solid var(--border); border-radius: 11px; padding: 8px 10px; font-family: var(--font-ui); font-size: 13px; color: var(--ink); background: var(--surface-soft); outline: none; }
+    .f-inp.num-inp { font-family: var(--font-latin); font-size: 18px; font-weight: 700; direction: ltr; text-align: center; }
+    .pill-choice-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .pill-choice-row.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pc-btn { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 10px; padding: 7px 5px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .pc-btn.active { background: var(--green); color: #fff7df; border-color: var(--gold); }
+    .pc-btn.active-red { background: var(--red); color: #fff; border-color: var(--red); }
+    .date-pick-btn { width: 100%; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--green); border-radius: 11px; padding: 8px 10px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+    .m-btn-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 7px; margin-top: 11px; }
+    .m-pri { border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 12px; padding: 9px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .m-pri.red { background: linear-gradient(135deg, var(--red), var(--red-2)); border-color: var(--red); }
+    .m-sec { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 12px; padding: 9px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .m-del { width: 100%; margin-top: 7px; border: 1.5px solid rgba(184, 41, 36, 0.35); background: var(--red-soft); color: var(--red); border-radius: 12px; padding: 8px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+
+    .rep-block { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 13px; padding: 10px 11px; margin-bottom: 8px; font-size: 12.5px; line-height: 1.8; }
+    .rep-block h4 { margin: 0 0 4px; font-size: 14px; color: var(--green); }
+    .rep-block.red h4 { color: var(--red); }
+    .rep-block.amb h4 { color: var(--amber); }
+
+    .dp-head { background: linear-gradient(155deg, #083b24, #146340); color: #fff; padding: 11px 10px; border-bottom: 2px solid var(--gold); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .dp-nav { border: 1px solid rgba(247, 232, 191, 0.55); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 3px 10px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .dp-mid { text-align: center; flex: 1; }
+    .dp-greg { font-size: 14.5px; font-weight: 700; }
+    .dp-hijri { font-size: 11.5px; color: #f7e8bf; margin-top: 1px; }
+    .dp-body { padding: 10px 9px 11px; }
+    .dp-wdays, .dp-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+    .dp-wdays { margin-bottom: 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .dp-cell { height: 48px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 2px; }
+    .dp-cell.today { border: 2px solid var(--green); background: var(--green-soft); }
+    .dp-cell.sel { background: linear-gradient(155deg, var(--green), var(--green-2)); color: #fff; border-color: var(--gold); }
+    .dp-cg { font-family: var(--font-latin); font-size: 13px; font-weight: 700; line-height: 1.1; }
+    .dp-ch { font-size: 10.5px; color: var(--muted); line-height: 1.1; margin-top: 2px; }
+    .dp-cell.sel .dp-ch { color: #f7e8bf; }
+
+    .toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); padding: 6px 15px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 250; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell" id="appShell">
+    <div class="view active" id="listView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 135" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,132 L10,56 Q220,-20 430,56 L430,132 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button type="button" class="pill-top" id="backHomeBtn">→ واپس</button>
+          <button type="button" class="pill-top light" id="openReportBtn">📋 رپورٹ</button>
+        </div>
+        <div class="hero-center">
+          <h1 id="pageTitle">واجبی حقوق</h1>
+          <p id="pageSub">قرض، امانت اور لین دین کا حساب</p>
+        </div>
+      </header>
+
+      <section class="summary-card">
+        <div><div class="sum-lbl give" id="sumGiveLbl">دینا ہے</div><div class="sum-amt give" id="totGive">₹ 0</div></div>
+        <div class="sum-div"></div>
+        <div><div class="sum-lbl get" id="sumGetLbl">لینا ہے</div><div class="sum-amt get" id="totGet">₹ 0</div></div>
+      </section>
+      <div class="amanat-banner" id="amanatBanner"></div>
+
+      <div class="search-wrap">
+        <span class="s-ic">🔍</span>
+        <input type="text" id="searchInp" class="search-inp" autocomplete="off" />
+        <button type="button" id="clearSearchBtn" class="s-clr">✕</button>
+      </div>
+
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="f-chip active" data-flt="all" id="fltAll">سب</button>
+        <button type="button" class="f-chip" data-flt="give" id="fltGive">دینا ہے</button>
+        <button type="button" class="f-chip" data-flt="get" id="fltGet">لینا ہے</button>
+        <button type="button" class="f-chip" data-flt="items" id="fltItems">📦 امانت</button>
+        <button type="button" class="f-chip" data-flt="settled" id="fltSettled">برابر</button>
+      </div>
+
+      <div class="acc-list" id="accountsHost"></div>
+      <button type="button" class="add-main-btn" id="newAccBtn">+ نیا نام شامل کریں</button>
+    </div>
+
+    <div class="view" id="detailView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,128 L10,54 Q220,-20 430,54 L430,128 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button type="button" class="pill-top" id="backListBtn">→ فہرست</button>
+          <button type="button" class="pill-top light" id="editAccBtn">✏️ ترمیم</button>
+        </div>
+        <div class="hero-center"><h1 id="detName"></h1><p id="detSub"></p></div>
+      </header>
+
+      <section class="det-bal-card">
+        <div class="det-bal-top"><span class="det-status-txt" id="detStatusTxt"></span><span class="det-bal-num eq" id="detBalNum">₹ 0</span></div>
+        <div class="det-meta-strip" id="detMetaStrip"></div>
+        <div class="det-act-row">
+          <button type="button" class="det-act-btn" id="copyAccReportBtn">📋 رپورٹ کاپی</button>
+          <button type="button" class="det-act-btn settle" id="settleAccBtn">✓ حساب چکتا</button>
+        </div>
+      </section>
+
+      <section class="items-box">
+        <div class="items-head"><strong id="itemsTitle">📦 غیر مالی امانت</strong><button type="button" class="item-add-sm" id="addItemBtn">+ سامان</button></div>
+        <div id="itemsHost"></div>
+      </section>
+
+      <div class="ledger-head">
+        <div id="lhEntry">اندراج و بقایا</div>
+        <div class="lh-g" id="lhGive">آپ نے دیے</div>
+        <div class="lh-r" id="lhTake">آپ نے لیے</div>
+      </div>
+      <div class="tx-list" id="txHost"></div>
+    </div>
+  </div>
+
+  <div class="bottom-bar-wrap" id="bottomBarWrap">
+    <div class="bottom-bar">
+      <button type="button" class="bb-btn give-btn" id="openGiveBtn">دیے / ادا کیے ₹</button>
+      <button type="button" class="bb-btn take-btn" id="openTakeBtn">لیے / قرض لیا ₹</button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="accModal">
+    <div class="modal-box m-pad">
+      <div class="m-head"><h3 id="accModalTitle"></h3><button type="button" class="x-btn" data-close="accModal">✕</button></div>
+      <div class="f-group"><label class="f-label" for="acName" id="lblAcName"></label><input type="text" id="acName" class="f-inp" /></div>
+      <div class="f-group"><label class="f-label" for="acType" id="lblAcType"></label><select id="acType" class="f-sel"></select></div>
+      <div class="f-group"><label class="f-label" for="acPhone" id="lblAcPhone"></label><input type="text" id="acPhone" class="f-inp" /></div>
+      <div class="f-group"><label class="f-label" for="acWitness" id="lblAcWitness"></label><input type="text" id="acWitness" class="f-inp" /></div>
+      <div class="f-group">
+        <label class="f-label" id="lblAcDue"></label>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="date-pick-btn" id="pickDueDateBtn" style="flex:1;"><span id="acDueLbl"></span><span>📅</span></button>
+          <button type="button" class="x-btn" id="clearDueDateBtn" style="width:38px;height:auto;">✕</button>
+        </div>
+      </div>
+      <div class="m-btn-row"><button type="button" class="m-pri" id="saveAccBtn"></button><button type="button" class="m-sec" data-close="accModal" id="acCancelBtn"></button></div>
+      <button type="button" class="m-del" id="deleteAccBtn" style="display:none;"></button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="txModal">
+    <div class="modal-box m-pad">
+      <div class="m-head"><h3 id="txModalTitle"></h3><button type="button" class="x-btn" data-close="txModal">✕</button></div>
+      <div class="f-group"><div class="pill-choice-row cols-2" id="txTypeRow"><button type="button" class="pc-btn" data-txtype="give" id="txGiveBtn"></button><button type="button" class="pc-btn" data-txtype="take" id="txTakeBtn"></button></div></div>
+      <div class="f-group"><label class="f-label" for="txAmt" id="lblTxAmt"></label><input type="number" id="txAmt" class="f-inp num-inp" min="1" step="any" inputmode="decimal" /></div>
+      <div class="f-group"><label class="f-label" id="lblTxMethod"></label><div class="pill-choice-row" id="txMethodRow"><button type="button" class="pc-btn active" data-method="نقد">💵</button><button type="button" class="pc-btn" data-method="UPI">📱 UPI</button><button type="button" class="pc-btn" data-method="بینک">🏦</button></div></div>
+      <div class="f-group"><label class="f-label" id="lblTxDate"></label><button type="button" class="date-pick-btn" id="pickTxDateBtn"><span id="txDateLbl"></span><span>📅</span></button></div>
+      <div class="f-group"><label class="f-label" for="txNote" id="lblTxNote"></label><input type="text" id="txNote" class="f-inp" /></div>
+      <div class="f-group"><label class="f-label" for="txWitness" id="lblTxWitness"></label><input type="text" id="txWitness" class="f-inp" /></div>
+      <div class="m-btn-row"><button type="button" class="m-pri" id="saveTxBtn"></button><button type="button" class="m-sec" data-close="txModal" id="txCancelBtn"></button></div>
+      <button type="button" class="m-del" id="deleteTxBtn" style="display:none;"></button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="itemModal">
+    <div class="modal-box m-pad">
+      <div class="m-head"><h3 id="itemModalTitle"></h3><button type="button" class="x-btn" data-close="itemModal">✕</button></div>
+      <div class="f-group"><div class="pill-choice-row cols-2" id="itemDirRow"><button type="button" class="pc-btn active-red" data-idir="with_me" id="dirWithMe"></button><button type="button" class="pc-btn" data-idir="with_them" id="dirWithThem"></button></div></div>
+      <div class="f-group"><label class="f-label" for="itemTitle" id="lblItemTitle"></label><input type="text" id="itemTitle" class="f-inp" /></div>
+      <div class="m-btn-row"><button type="button" class="m-pri" id="saveItemBtn"></button><button type="button" class="m-sec" data-close="itemModal" id="itemCancelBtn"></button></div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="reportModal">
+    <div class="modal-box m-pad">
+      <div class="m-head"><h3 id="repModalTitle"></h3><button type="button" class="x-btn" data-close="reportModal">✕</button></div>
+      <div id="reportHost"></div>
+      <div class="m-btn-row"><button type="button" class="m-pri" id="copyFullReportBtn"></button><button type="button" class="m-sec" id="shareWaReportBtn" style="background:var(--green-soft);color:var(--green);border-color:var(--green);">💬 WhatsApp</button></div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="datePickerModal">
+    <div class="modal-box">
+      <div class="dp-head"><button type="button" class="dp-nav" id="dpPrev">‹</button><div class="dp-mid"><div class="dp-greg" id="dpGregTitle"></div><div class="dp-hijri" id="dpHijriTitle"></div></div><button type="button" class="dp-nav" id="dpNext">›</button></div>
+      <div class="dp-body"><div class="dp-wdays" id="dpWeekdays"></div><div class="dp-grid" id="dpGrid"></div><div class="m-btn-row" style="grid-template-columns:1fr 1fr;"><button type="button" class="m-pri" id="dpTodayBtn"></button><button type="button" class="m-sec" data-close="datePickerModal" id="dpCloseBtn"></button></div></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en', 'hi', 'kn', 'ta', 'te', 'ml'];
+    const RTL = new Set(['ur', 'ar']);
+
+    const RIGHTS_I18N = {
+      ur: {
+        pageTitle: 'واجبی حقوق', pageSub: 'قرض، امانت اور لین دین کا حساب', backBtn: '→ واپس', backList: '→ فہرست', reportBtn: '📋 رپورٹ',
+        giveLbl: 'دینا ہے', getLbl: 'لینا ہے', searchPh: 'نام، فون یا سامان تلاش کریں...',
+        flt: { all: 'سب', give: 'دینا ہے', get: 'لینا ہے', items: '📦 امانت', settled: 'برابر' },
+        newAccBtn: '+ نیا نام شامل کریں', editBtn: '✏️ ترمیم', copyRep: '📋 رپورٹ کاپی', settleBtn: '✓ حساب چکتا',
+        itemsTitle: '📦 غیر مالی امانت', addItem: '+ سامان', lhEntry: 'اندراج و بقایا', lhGive: 'آپ نے دیے', lhTake: 'آپ نے لیے',
+        giveAction: 'دیے / ادا کیے ₹', takeAction: 'لیے / قرض لیا ₹',
+        needGive: 'آپ کو دینا ہے', needGet: 'آپ کو لینا ہے', settledTxt: 'حساب برابر',
+        amanatBanner: (n) => `📦 غیر مالی امانت: ${n} چیزیں باقی`,
+        emptyAcc: 'ابھی کوئی کھاتہ شامل نہیں ہے۔', emptyMatch: 'کوئی کھاتہ نہیں ملا۔', emptyTx: 'کوئی اندراج نہیں۔', emptyItems: 'کوئی سامان درج نہیں۔',
+        returnedBtn: '↩ بحال', returnBtn: '✓ واپس', withMe: 'میرے پاس', withThem: 'ان کے پاس',
+        remGive: (v) => `بقایا دینا: ${v}`, remGet: (v) => `بقایا لینا: ${v}`, remEq: 'برابر: ₹ 0',
+        noDue: 'کوئی تاریخ نہیں', duePrefix: 'وعدہ', duePast: (d) => `وعدہ ${d} دن پہلے`, dueToday: 'وعدہ آج', dueSoon: (d) => `وعدہ ${d} دن بعد`,
+        accTypes: ['قرض', 'امانت', 'ادھار / کرایہ', 'سامان / کتاب', 'دیگر'],
+        acModalNew: '+ نیا کھاتہ', acModalEdit: '✏️ ترمیم', acName: 'نام *', acType: 'نوعیت', acPhone: 'فون / شناخت', acWitness: 'گواہ', acDue: 'وعدے کی تاریخ', acDel: '🗑️ کھاتہ حذف کریں',
+        txAmt: 'رقم (₹) *', txMethod: 'ذریعہ', txDate: 'تاریخ', txNote: 'تفصیل', txWitness: 'گواہ', txDel: '🗑️ اندراج حذف کریں',
+        itemModalTitle: '📦 غیر مالی امانت', itemDirMe: 'ان کی چیز میرے پاس', itemDirThem: 'میری چیز ان کے پاس', itemTitle: 'تفصیل *',
+        repTitle: '📋 مکمل رپورٹ', copyBtn: '📋 کاپی', saveBtn: 'محفوظ کریں', cancel: 'منسوخ', today: 'آج', close: 'بند',
+        months: ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
+        days: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
+        savedToast: 'محفوظ ہو گیا', deletedToast: 'حذف ہو گیا', copiedToast: 'کاپی ہو گیا', needName: 'نام درج کریں', needAmt: 'درست رقم درج کریں', settleNote: 'حساب چکتا'
+      },
+      ar: {
+        pageTitle: 'الحقوق الواجبة', pageSub: 'حساب الديون والأمانات', backBtn: '→ رجوع', backList: '→ القائمة', reportBtn: '📋 تقرير',
+        giveLbl: 'عليك', getLbl: 'لك', searchPh: 'ابحث بالاسم أو الهاتف...',
+        flt: { all: 'الكل', give: 'عليك', get: 'لك', items: '📦 أمانة', settled: 'متساوٍ' },
+        newAccBtn: '+ إضافة حساب', editBtn: '✏️ تعديل', copyRep: '📋 نسخ التقرير', settleBtn: '✓ تصفية',
+        itemsTitle: '📦 أمانات عينية', addItem: '+ غرض', lhEntry: 'القيد والرصيد', lhGive: 'أعطيت', lhTake: 'أخذت',
+        giveAction: 'أعطيت ₹', takeAction: 'أخذت ₹',
+        needGive: 'مستحق عليك', needGet: 'مستحق لك', settledTxt: 'متساوٍ',
+        amanatBanner: (n) => `📦 أمانات عينية: ${n}`,
+        emptyAcc: 'لا توجد حسابات بعد.', emptyMatch: 'لا توجد نتائج.', emptyTx: 'لا توجد قيود.', emptyItems: 'لا توجد أغراض.',
+        returnedBtn: '↩ استعادة', returnBtn: '✓ أُعيد', withMe: 'عندي', withThem: 'عنده',
+        remGive: (v) => `عليك: ${v}`, remGet: (v) => `لك: ${v}`, remEq: 'متساوٍ: ₹ 0',
+        noDue: 'بدون تاريخ', duePrefix: 'موعد', duePast: (d) => `متأخر ${d}ي`, dueToday: 'اليوم', dueSoon: (d) => `بعد ${d}ي`,
+        accTypes: ['دين', 'أمانة', 'آجل', 'غرض', 'أخرى'],
+        acModalNew: '+ حساب جديد', acModalEdit: '✏️ تعديل', acName: 'الاسم *', acType: 'النوع', acPhone: 'الهاتف', acWitness: 'الشاهد', acDue: 'تاريخ الاستحقاق', acDel: '🗑️ حذف الحساب',
+        txAmt: 'المبلغ (₹) *', txMethod: 'الطريقة', txDate: 'التاريخ', txNote: 'ملاحظة', txWitness: 'الشاهد', txDel: '🗑️ حذف القيد',
+        itemModalTitle: '📦 أمانة عينية', itemDirMe: 'أمانته عندي', itemDirThem: 'أمانتي عنده', itemTitle: 'الوصف *',
+        repTitle: '📋 التقرير الكامل', copyBtn: '📋 نسخ', saveBtn: 'حفظ', cancel: 'إلغاء', today: 'اليوم', close: 'إغلاق',
+        months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+        days: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+        savedToast: 'تم الحفظ', deletedToast: 'تم الحذف', copiedToast: 'تم النسخ', needName: 'أدخل الاسم', needAmt: 'أدخل مبلغاً صحيحاً', settleNote: 'تصفية الحساب'
+      },
+      en: {
+        pageTitle: 'Due Rights', pageSub: 'Loans, Amanat & Ledger', backBtn: '← Back', backList: '← List', reportBtn: '📋 Report',
+        giveLbl: 'You Owe', getLbl: 'Owed to You', searchPh: 'Search name, phone or item...',
+        flt: { all: 'All', give: 'You Owe', get: 'Owed', items: '📦 Items', settled: 'Settled' },
+        newAccBtn: '+ Add Account', editBtn: '✏️ Edit', copyRep: '📋 Copy', settleBtn: '✓ Settle',
+        itemsTitle: '📦 Physical Items', addItem: '+ Item', lhEntry: 'Entry & Balance', lhGive: 'Given', lhTake: 'Taken',
+        giveAction: 'Given ₹', takeAction: 'Taken ₹',
+        needGive: 'You owe', needGet: 'Owed to you', settledTxt: 'Settled',
+        amanatBanner: (n) => `📦 Items pending: ${n}`,
+        emptyAcc: 'No accounts yet.', emptyMatch: 'No matches.', emptyTx: 'No entries yet.', emptyItems: 'No items recorded.',
+        returnedBtn: '↩ Undo', returnBtn: '✓ Returned', withMe: 'With me', withThem: 'With them',
+        remGive: (v) => `Owe: ${v}`, remGet: (v) => `Due: ${v}`, remEq: 'Settled: ₹ 0',
+        noDue: 'No due date', duePrefix: 'Due', duePast: (d) => `${d}d overdue`, dueToday: 'Due today', dueSoon: (d) => `In ${d}d`,
+        accTypes: ['Loan', 'Amanat', 'Credit', 'Item', 'Other'],
+        acModalNew: '+ New Account', acModalEdit: '✏️ Edit Account', acName: 'Name *', acType: 'Type', acPhone: 'Phone', acWitness: 'Witness', acDue: 'Due Date', acDel: '🗑️ Delete Account',
+        txAmt: 'Amount (₹) *', txMethod: 'Method', txDate: 'Date', txNote: 'Note', txWitness: 'Witness', txDel: '🗑️ Delete Entry',
+        itemModalTitle: '📦 Physical Item', itemDirMe: 'Their item with me', itemDirThem: 'My item with them', itemTitle: 'Description *',
+        repTitle: '📋 Full Report', copyBtn: '📋 Copy', saveBtn: 'Save', cancel: 'Cancel', today: 'Today', close: 'Close',
+        months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        savedToast: 'Saved', deletedToast: 'Deleted', copiedToast: 'Copied', needName: 'Enter a name', needAmt: 'Enter a valid amount', settleNote: 'Settled'
+      },
+      hi: {
+        pageTitle: 'वाजिब हुक़ूक़', pageSub: 'क़र्ज़, अमानत व लेन-देन', backBtn: '← वापस', backList: '← फ़ेहरिस्त', reportBtn: '📋 रिपोर्ट',
+        giveLbl: 'देना है', getLbl: 'लेना है', searchPh: 'नाम, फ़ोन या सामान खोजें...',
+        flt: { all: 'सब', give: 'देना है', get: 'लेना है', items: '📦 अमानत', settled: 'बराबर' },
+        newAccBtn: '+ नया नाम जोड़ें', editBtn: '✏️ तरमीम', copyRep: '📋 कॉपी', settleBtn: '✓ चुकता',
+        itemsTitle: '📦 ग़ैर-माली अमानत', addItem: '+ सामान', lhEntry: 'दर्ज व बक़ाया', lhGive: 'दिए', lhTake: 'लिए',
+        giveAction: 'दिए ₹', takeAction: 'लिए ₹',
+        needGive: 'देना है', needGet: 'लेना है', settledTxt: 'बराबर',
+        amanatBanner: (n) => `📦 अमानत: ${n}`,
+        emptyAcc: 'कोई खाता नहीं है।', emptyMatch: 'कोई नतीजा नहीं।', emptyTx: 'कोई दर्ज नहीं।', emptyItems: 'कोई सामान नहीं।',
+        returnedBtn: '↩ बहाल', returnBtn: '✓ वापस', withMe: 'मेरे पास', withThem: 'उनके पास',
+        remGive: (v) => `देना: ${v}`, remGet: (v) => `लेना: ${v}`, remEq: 'बराबर: ₹ 0',
+        noDue: 'कोई तारीख़ नहीं', duePrefix: 'वादा', duePast: (d) => `${d} दिन गुज़रे`, dueToday: 'आज', dueSoon: (d) => `${d} दिन बाद`,
+        accTypes: ['क़र्ज़', 'अमानत', 'उधार', 'सामान', 'दीगर'],
+        acModalNew: '+ नया खाता', acModalEdit: '✏️ तरमीम', acName: 'नाम *', acType: 'नौइयत', acPhone: 'फ़ोन', acWitness: 'गवाह', acDue: 'वादे की तारीख़', acDel: '🗑️ हटाएँ',
+        txAmt: 'रक़म (₹) *', txMethod: 'ज़रिया', txDate: 'तारीख़', txNote: 'तफ़सील', txWitness: 'गवाह', txDel: '🗑️ हटाएँ',
+        itemModalTitle: '📦 अमानत', itemDirMe: 'मेरे पास', itemDirThem: 'उनके पास', itemTitle: 'तफ़सील *',
+        repTitle: '📋 मुकम्मल रिपोर्ट', copyBtn: '📋 कॉपी', saveBtn: 'सहेजें', cancel: 'रद्द करें', today: 'आज', close: 'बंद',
+        months: ['जन', 'फ़र', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुला', 'अग', 'सित', 'अक्टू', 'नव', 'दिस'],
+        days: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],
+        savedToast: 'सहेजा गया', deletedToast: 'हटाया गया', copiedToast: 'कॉपी हो गया', needName: 'नाम लिखें', needAmt: 'रक़म लिखें', settleNote: 'चुकता'
+      },
+      kn: {
+        pageTitle: 'ಹಕ್ಕುಗಳು', pageSub: 'ಸಾಲ ಮತ್ತು ಅಮಾನತ್', backBtn: '← ಹಿಂದೆ', backList: '← ಪಟ್ಟಿ', reportBtn: '📋 ವರದಿ',
+        giveLbl: 'ಕೊಡಬೇಕು', getLbl: 'ಬರಬೇಕು', searchPh: 'ಹುಡುಕಿ...',
+        flt: { all: 'ಎಲ್ಲಾ', give: 'ಕೊಡಬೇಕು', get: 'ಬರಬೇಕು', items: '📦 ವಸ್ತು', settled: 'ಸಮ' },
+        newAccBtn: '+ ಹೊಸ ಹೆಸರು', editBtn: '✏️ ತಿದ್ದು', copyRep: '📋 ನಕಲು', settleBtn: '✓ ಇತ್ಯರ್ಥ',
+        itemsTitle: '📦 ವಸ್ತುಗಳು', addItem: '+ ವಸ್ತು', lhEntry: 'ವಿವರ', lhGive: 'ಕೊಟ್ಟಿದ್ದು', lhTake: 'ತಗೊಂಡಿದ್ದು',
+        giveAction: 'ಕೊಟ್ಟಿದ್ದು ₹', takeAction: 'ತಗೊಂಡಿದ್ದು ₹',
+        needGive: 'ಕೊಡಬೇಕು', needGet: 'ಬರಬೇಕು', settledTxt: 'ಸಮ',
+        amanatBanner: (n) => `📦 ವಸ್ತುಗಳು: ${n}`,
+        emptyAcc: 'ಖಾತೆ ಇಲ್ಲ.', emptyMatch: 'ಫಲಿತಾಂಶವಿಲ್ಲ.', emptyTx: 'ವಿವರ ಇಲ್ಲ.', emptyItems: 'ವಸ್ತು ಇಲ್ಲ.',
+        returnedBtn: '↩ ಮರಳಿ', returnBtn: '✓ ಬಂದಿದೆ', withMe: 'ನನ್ನ ಬಳಿ', withThem: 'ಅವರ ಬಳಿ',
+        remGive: (v) => `ಕೊಡಬೇಕು: ${v}`, remGet: (v) => `ಬರಬೇಕು: ${v}`, remEq: 'ಸಮ: ₹ 0',
+        noDue: 'ದಿನಾಂಕ ಇಲ್ಲ', duePrefix: 'ಗಡುವು', duePast: (d) => `${d}d ಹಿಂದೆ`, dueToday: 'ಇಂದು', dueSoon: (d) => `${d}d ನಂತರ`,
+        accTypes: ['ಸಾಲ', 'ಅಮಾನತ್', 'ಸಾಲ', 'ವಸ್ತು', 'ಇತರೆ'],
+        acModalNew: '+ ಹೊಸ ಖಾತೆ', acModalEdit: '✏️ ತಿದ್ದು', acName: 'ಹೆಸರು *', acType: 'ವಿಧ', acPhone: 'ಫೋನ್', acWitness: 'ಸಾಕ್ಷಿ', acDue: 'ದಿನಾಂಕ', acDel: '🗑️ ಅಳಿಸಿ',
+        txAmt: 'ಮೊತ್ತ (₹) *', txMethod: 'ವಿಧಾನ', txDate: 'ದಿನಾಂಕ', txNote: 'ಟಿಪ್ಪಣಿ', txWitness: 'ಸಾಕ್ಷಿ', txDel: '🗑️ ಅಳಿಸಿ',
+        itemModalTitle: '📦 ವಸ್ತು', itemDirMe: 'ನನ್ನ ಬಳಿ', itemDirThem: 'ಅವರ ಬಳಿ', itemTitle: 'ವಿವರ *',
+        repTitle: '📋 ವರದಿ', copyBtn: '📋 ನಕಲು', saveBtn: 'ಉಳಿಸಿ', cancel: 'ರದ್ದು', today: 'ಇಂದು', close: 'ಮುಚ್ಚು',
+        months: ['ಜನ', 'ಫೆಬ್ರ', 'ಮಾರ್ಚ್', 'ಏಪ್ರಿ', 'ಮೇ', 'ಜೂನ್', 'ಜುಲೈ', 'ಆಗ', 'ಸೆಪ್ಟೆಂ', 'ಅಕ್ಟೋ', 'ನವೆಂ', 'ಡಿಸೆಂ'],
+        days: ['ಭಾನು', 'ಸೋಮ', 'ಮಂಗಳ', 'ಬುಧ', 'ಗುರು', 'ಶುಕ್ರ', 'ಶನಿ'],
+        savedToast: 'ಉಳಿಸಲಾಗಿದೆ', deletedToast: 'ಅಳಿಸಲಾಗಿದೆ', copiedToast: 'ನಕಲಾಗಿದೆ', needName: 'ಹೆಸರು ಬರೆಯಿರಿ', needAmt: 'ಮೊತ್ತ ಬರೆಯಿರಿ', settleNote: 'ಇತ್ಯರ್ಥ'
+      },
+      ta: {
+        pageTitle: 'உரிமைகள்', pageSub: 'கடன் & அமானத்', backBtn: '← திரும்ப', backList: '← பட்டியல்', reportBtn: '📋 அறிக்கை',
+        giveLbl: 'கொடுக்க வேண்டும்', getLbl: 'பெற வேண்டும்', searchPh: 'தேடு...',
+        flt: { all: 'அனைத்து', give: 'கொடுக்க', get: 'பெற', items: '📦 பொருள்', settled: 'சமம்' },
+        newAccBtn: '+ புதிய பெயர்', editBtn: '✏️ திருத்து', copyRep: '📋 நகல்', settleBtn: '✓ தீர்வு',
+        itemsTitle: '📦 பொருள்கள்', addItem: '+ பொருள்', lhEntry: 'விவரம்', lhGive: 'கொடுத்தது', lhTake: 'பெற்றது',
+        giveAction: 'கொடுத்தது ₹', takeAction: 'பெற்றது ₹',
+        needGive: 'கொடுக்க வேண்டும்', needGet: 'பெற வேண்டும்', settledTxt: 'சமம்',
+        amanatBanner: (n) => `📦 பொருள்கள்: ${n}`,
+        emptyAcc: 'கணக்கு இல்லை.', emptyMatch: 'இல்லை.', emptyTx: 'பதிவில்லை.', emptyItems: 'பொருள் இல்லை.',
+        returnedBtn: '↩ மாற்று', returnBtn: '✓ வந்தது', withMe: 'என்னிடம்', withThem: 'அவரிடம்',
+        remGive: (v) => `கொடுக்க: ${v}`, remGet: (v) => `பெற: ${v}`, remEq: 'சமம்: ₹ 0',
+        noDue: 'தேதியில்லை', duePrefix: 'கெடு', duePast: (d) => `${d}d முன்`, dueToday: 'இன்று', dueSoon: (d) => `${d}d பின்`,
+        accTypes: ['கடன்', 'அமானத்', 'கடன்', 'பொருள்', 'மற்றவை'],
+        acModalNew: '+ புதிய கணக்கு', acModalEdit: '✏️ திருத்து', acName: 'பெயர் *', acType: 'வகை', acPhone: 'தொலைபேசி', acWitness: 'சாட்சி', acDue: 'தேதி', acDel: '🗑️ நீக்கு',
+        txAmt: 'தொகை (₹) *', txMethod: 'முறை', txDate: 'தேதி', txNote: 'குறிப்பு', txWitness: 'சாட்சி', txDel: '🗑️ நீக்கு',
+        itemModalTitle: '📦 பொருள்', itemDirMe: 'என்னிடம்', itemDirThem: 'அவரிடம்', itemTitle: 'விவரம் *',
+        repTitle: '📋 அறிக்கை', copyBtn: '📋 நகல்', saveBtn: 'சேமி', cancel: 'ரத்து', today: 'இன்று', close: 'மூடு',
+        months: ['ஜன', 'பிப்', 'மார்', 'ஏப்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆக', 'செப்', 'அக்', 'நவ', 'டிச'],
+        days: ['ஞாயி', 'திங்க', 'செவ்', 'புத', 'வியா', 'வெள்', 'சனி'],
+        savedToast: 'சேமிக்கப்பட்டது', deletedToast: 'நீக்கப்பட்டது', copiedToast: 'நகலெடுக்கப்பட்டது', needName: 'பெயர் எழுதுக', needAmt: 'தொகை எழுதுக', settleNote: 'தீர்வு'
+      },
+      te: {
+        pageTitle: 'హక్కులు', pageSub: 'రుణాలు & అమానత్', backBtn: '← వెనక్కి', backList: '← జాబితా', reportBtn: '📋 నివేదిక',
+        giveLbl: 'ఇవ్వాలి', getLbl: 'రావాలి', searchPh: 'వెతకండి...',
+        flt: { all: 'అన్నీ', give: 'ఇవ్వాలి', get: 'రావాలి', items: '📦 వస్తువులు', settled: 'సమానం' },
+        newAccBtn: '+ కొత్త పేరు', editBtn: '✏️ మార్చు', copyRep: '📋 కాపీ', settleBtn: '✓ పరిష్కారం',
+        itemsTitle: '📦 వస్తువులు', addItem: '+ వస్తువు', lhEntry: 'వివరాలు', lhGive: 'ఇచ్చినవి', lhTake: 'తీసుకున్నవి',
+        giveAction: 'ఇచ్చినవి ₹', takeAction: 'తీసుకున్నవి ₹',
+        needGive: 'ఇవ్వాలి', needGet: 'రావాలి', settledTxt: 'సమానం',
+        amanatBanner: (n) => `📦 వస్తువులు: ${n}`,
+        emptyAcc: 'ఖాతాలు లేవు.', emptyMatch: 'ఫలితాలు లేవు.', emptyTx: 'నమోదు లేదు.', emptyItems: 'వస్తువులు లేవు.',
+        returnedBtn: '↩ రద్దు', returnBtn: '✓ తిరిగి వచ్చింది', withMe: 'నా వద్ద', withThem: 'వారి వద్ద',
+        remGive: (v) => `ఇవ్వాలి: ${v}`, remGet: (v) => `రావాలి: ${v}`, remEq: 'సమానం: ₹ 0',
+        noDue: 'తేదీ లేదు', duePrefix: 'గడువు', duePast: (d) => `${d}d క్రితం`, dueToday: 'నేడు', dueSoon: (d) => `${d}d తర్వాత`,
+        accTypes: ['రుణం', 'అమానత్', 'బాకీ', 'వస్తువు', 'ఇతర'],
+        acModalNew: '+ కొత్త ఖాతా', acModalEdit: '✏️ మార్చు', acName: 'పేరు *', acType: 'రకం', acPhone: 'ఫోన్', acWitness: 'సాక్షి', acDue: 'తేదీ', acDel: '🗑️ తొలగించు',
+        txAmt: 'మొత్తం (₹) *', txMethod: 'విధానం', txDate: 'తేదీ', txNote: 'నోట్', txWitness: 'సాక్షి', txDel: '🗑️ తొలగించు',
+        itemModalTitle: '📦 వస్తువు', itemDirMe: 'నా వద్ద', itemDirThem: 'వారి వద్ద', itemTitle: 'వివరాలు *',
+        repTitle: '📋 నివేదిక', copyBtn: '📋 కాపీ', saveBtn: 'సేవ్', cancel: 'రద్దు', today: 'నేడు', close: 'మూసివేయి',
+        months: ['జన', 'ఫిబ్ర', 'మార్చి', 'ఏప్రి', 'మే', 'జూన్', 'జూలై', 'ఆగ', 'సెప్టెం', 'అక్టో', 'నవెం', 'డిసెం'],
+        days: ['ఆది', 'సోమ', 'మంగళ', 'బుధ', 'గురు', 'శుక్ర', 'శని'],
+        savedToast: 'సేవ్ చేయబడింది', deletedToast: 'తొలగించబడింది', copiedToast: 'కాపీ అయింది', needName: 'పేరు రాయండి', needAmt: 'మొత్తం రాయండి', settleNote: 'పరిష్కారం'
+      },
+      ml: {
+        pageTitle: 'അവകാശങ്ങൾ', pageSub: 'കടം & അമാനത്ത്', backBtn: '← തിരികെ', backList: '← പട്ടിക', reportBtn: '📋 റിപ്പോർട്ട്',
+        giveLbl: 'നൽകണം', getLbl: 'ലഭിക്കണം', searchPh: 'തിരയുക...',
+        flt: { all: 'എല്ലാം', give: 'നൽകണം', get: 'ലഭിക്കണം', items: '📦 വസ്തുക്കൾ', settled: 'തുല്യം' },
+        newAccBtn: '+ പുതിയ പേര്', editBtn: '✏️ തിരുത്തുക', copyRep: '📋 പകർത്തുക', settleBtn: '✓ തീർപ്പ്',
+        itemsTitle: '📦 വസ്തുക്കൾ', addItem: '+ വസ്തു', lhEntry: 'വിവരം', lhGive: 'നൽകിയത്', lhTake: 'വാങ്ങിയത്',
+        giveAction: 'നൽകിയത് ₹', takeAction: 'വാങ്ങിയത് ₹',
+        needGive: 'നൽകണം', needGet: 'ലഭിക്കണം', settledTxt: 'തുല്യം',
+        amanatBanner: (n) => `📦 വസ്തുക്കൾ: ${n}`,
+        emptyAcc: 'കണക്കുകൾ ഇല്ല.', emptyMatch: 'ഫലമില്ല.', emptyTx: 'രേഖകളില്ല.', emptyItems: 'വസ്തുക്കളില്ല.',
+        returnedBtn: '↩ മാറ്റി', returnBtn: '✓ മടങ്ങി', withMe: 'എന്റെ പക്കൽ', withThem: 'അവരുടെ പക്കൽ',
+        remGive: (v) => `നൽകണം: ${v}`, remGet: (v) => `ലഭിക്കണം: ${v}`, remEq: 'തുല്യം: ₹ 0',
+        noDue: 'തീയതിയില്ല', duePrefix: 'അവധി', duePast: (d) => `${d}d മുമ്പ്`, dueToday: 'ഇന്ന്', dueSoon: (d) => `${d}d ശേഷം`,
+        accTypes: ['കടം', 'അമാനത്ത്', 'കടം', 'വസ്തു', 'മറ്റുള്ളവ'],
+        acModalNew: '+ പുതിയ കണക്ക്', acModalEdit: '✏️ തിരുത്തുക', acName: 'പേര് *', acType: 'തരം', acPhone: 'ഫോൺ', acWitness: 'സാക്ഷി', acDue: 'തീയതി', acDel: '🗑️ നീക്കം',
+        txAmt: 'തുക (₹) *', txMethod: 'രീതി', txDate: 'തീയതി', txNote: 'കുറിപ്പ്', txWitness: 'സാക്ഷി', txDel: '🗑️ നീക്കം',
+        itemModalTitle: '📦 വസ്തു', itemDirMe: 'എന്റെ പക്കൽ', itemDirThem: 'അവരുടെ പക്കൽ', itemTitle: 'വിവരണം *',
+        repTitle: '📋 റിപ്പോർട്ട്', copyBtn: '📋 പകർത്തുക', saveBtn: 'സേവ്', cancel: 'റദ്ദാക്കുക', today: 'ഇന്ന്', close: 'അടയ്ക്കുക',
+        months: ['ജനു', 'ഫെബ്രു', 'മാർ', 'ഏപ്രി', 'മേയ്', 'ജൂൺ', 'ജൂലൈ', 'ഓഗ', 'സെപ്റ്റം', 'ഒക്ടോ', 'നവം', 'ഡിസം'],
+        days: ['ഞായർ', 'തിങ്കൾ', 'ചൊവ്വ', 'ബുധൻ', 'വ്യാഴം', 'വെള്ളി', 'ശനി'],
+        savedToast: 'സേവ് ചെയ്തു', deletedToast: 'നീക്കം ചെയ്തു', copiedToast: 'പകർത്തി', needName: 'പേര് നൽകുക', needAmt: 'തുക നൽകുക', settleNote: 'തീർപ്പ്'
+      }
+    };
+
+    const activeUser = JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || 'null') || { name: 'محمد سمیع اللہ سوسلی', phone: '9606374870' };
+    const STORAGE_KEY = `muhasaba_rights_v1_${activeUser.phone || 'local'}`;
+
+    let accounts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let listFilter = 'all', currentAccId = null;
+    let editingAccId = null, draftDueDate = '', editingTxId = null, draftTxType = 'give', draftTxMethod = 'نقد', draftTxDate = '', draftItemDir = 'with_me';
+    let dpTarget = null, dpYear = new Date().getFullYear(), dpMonth = new Date().getMonth();
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => RIGHTS_I18N[getLang()] || RIGHTS_I18N.ur;
+    const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const toAsc = (s) => String(s).replace(/[۰-۹٠-٩]/g, c => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(c) > -1 ? '۰۱۲۳۴۵۶۷۸۹'.indexOf(c) : '٠١٢٣٤٥٦٧٨٩'.indexOf(c)]);
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800); };
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const normText = (s) => String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/[يیئ]/g, 'ی').replace(/[كک]/g, 'ک').replace(/[ةهھہ]/g, 'ہ').replace(/[\u064B-\u065F\u0670]/g, '').replace(/\s+/g, ' ').trim();
+    const fmtINR = (n) => `₹ ${(Math.round(Math.abs(Number(n) || 0) * 100) / 100).toLocaleString('en-IN')}`;
+    const toYMD = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const parseYMD = (str) => { if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) { const t = new Date(); t.setHours(0, 0, 0, 0); return t; } const [y, m, d] = str.split('-').map(Number); return new Date(y, m - 1, d); };
+    const persist = () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts));
+      let totGive = 0, totGet = 0;
+      accounts.forEach(a => { const st = computeAccountStats(a); if (st.net < 0) totGive += Math.abs(st.net); else if (st.net > 0) totGet += st.net; });
+      const todayKey = new Date().toISOString().slice(0, 10);
+      window.MuhasabaFirebase?.publishEntryFeed?.(todayKey, { rightsGive: totGive, rightsGet: totGet, rightsAccounts: accounts.length });
+    };
+
+    function getHijriInfo(d) {
+      const adj = parseInt(localStorage.getItem('muhasaba_hijri_offset_v1') || '0', 10) || 0;
+      const hd = new Date(d.getFullYear(), d.getMonth(), d.getDate() + adj);
+      try {
+        const parts = new Intl.DateTimeFormat('ur-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(hd);
+        const dayA = toAsc(parts.find(p => p.type === 'day')?.value || '1');
+        const month = parts.find(p => p.type === 'month')?.value || '';
+        const yearA = toAsc(parts.find(p => p.type === 'year')?.value || '');
+        return { dayNum: parseInt(dayA, 10) || 1, dayUr: toUr(dayA), month, shortMonth: month.split(' ')[0], compact: `${toUr(dayA)} ${month.split(' ')[0]} ${toUr(yearA)}ھ` };
+      } catch { return { dayNum: 1, dayUr: '۱', month: 'ہجری', shortMonth: 'ہجری', compact: 'ہجری' }; }
+    }
+
+    function formatDualDate(ymd, timeStr = '') {
+      const d = parseYMD(ymd), h = getHijriInfo(d);
+      const g = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+      return `${h.compact} • ${g}${timeStr ? ' • ' + timeStr : ''}`;
+    }
+
+    function computeAccountStats(acc) {
+      const txs = [...(acc.transactions || [])].sort((a, b) => (a.dateYMD || '').localeCompare(b.dateYMD || '') || (a.createdAt || '').localeCompare(b.createdAt || ''));
+      let running = 0;
+      const withRun = txs.map(t => { running += (t.type === 'give' ? (Number(t.amount) || 0) : -(Number(t.amount) || 0)); return { ...t, runBalance: running }; });
+      const pendingItems = (acc.items || []).filter(it => !it.returned);
+      const lastTx = withRun[withRun.length - 1] || null;
+      return { net: running, txsDesc: withRun.reverse(), pendingItems, lastTs: lastTx ? (lastTx.createdAt || lastTx.dateYMD) : (acc.createdAt || '') };
+    }
+
+    function dueStatusInfo(dueYMD, net) {
+      const txt = L();
+      if (!dueYMD || net === 0) return null;
+      const diff = Math.round((parseYMD(dueYMD) - new Date(new Date().setHours(0, 0, 0, 0))) / 86400000);
+      if (diff < 0) return { warn: true, text: txt.duePast(toUr(Math.abs(diff))) };
+      if (diff === 0) return { warn: true, text: txt.dueToday };
+      if (diff <= 3) return { warn: true, text: txt.dueSoon(toUr(diff)) };
+      return { warn: false, text: `${txt.duePrefix}: ${formatDualDate(dueYMD)}` };
+    }
+
+    function applyRightsLang() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL.has(lang), txt = L();
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('backHomeBtn').textContent = txt.backBtn; $('backListBtn').textContent = txt.backList; $('openReportBtn').textContent = txt.reportBtn;
+      $('pageTitle').textContent = txt.pageTitle; $('pageSub').textContent = txt.pageSub;
+      $('sumGiveLbl').textContent = txt.giveLbl; $('sumGetLbl').textContent = txt.getLbl;
+      $('searchInp').placeholder = txt.searchPh;
+      $('fltAll').textContent = txt.flt.all; $('fltGive').textContent = txt.flt.give; $('fltGet').textContent = txt.flt.get; $('fltItems').textContent = txt.flt.items; $('fltSettled').textContent = txt.flt.settled;
+      $('newAccBtn').textContent = txt.newAccBtn; $('editAccBtn').textContent = txt.editBtn; $('copyAccReportBtn').textContent = txt.copyRep; $('settleAccBtn').textContent = txt.settleBtn;
+      $('itemsTitle').textContent = txt.itemsTitle; $('addItemBtn').textContent = txt.addItem;
+      $('lhEntry').textContent = txt.lhEntry; $('lhGive').textContent = txt.lhGive; $('lhTake').textContent = txt.lhTake;
+      $('openGiveBtn').textContent = txt.giveAction; $('openTakeBtn').textContent = txt.takeAction; $('txGiveBtn').textContent = txt.giveAction; $('txTakeBtn').textContent = txt.takeAction;
+
+      $('lblAcName').textContent = txt.acName; $('lblAcType').textContent = txt.acType; $('lblAcPhone').textContent = txt.acPhone; $('lblAcWitness').textContent = txt.acWitness; $('lblAcDue').textContent = txt.acDue;
+      $('saveAccBtn').textContent = txt.saveBtn; $('acCancelBtn').textContent = txt.cancel; $('deleteAccBtn').textContent = txt.acDel;
+      $('lblTxAmt').textContent = txt.txAmt; $('lblTxMethod').textContent = txt.txMethod; $('lblTxDate').textContent = txt.txDate; $('lblTxNote').textContent = txt.txNote; $('lblTxWitness').textContent = txt.txWitness;
+      $('saveTxBtn').textContent = txt.saveBtn; $('txCancelBtn').textContent = txt.cancel; $('deleteTxBtn').textContent = txt.txDel;
+      $('itemModalTitle').textContent = txt.itemModalTitle; $('dirWithMe').textContent = txt.itemDirMe; $('dirWithThem').textContent = txt.itemDirThem; $('lblItemTitle').textContent = txt.itemTitle;
+      $('saveItemBtn').textContent = txt.saveBtn; $('itemCancelBtn').textContent = txt.cancel;
+      $('repModalTitle').textContent = txt.repTitle; $('copyFullReportBtn').textContent = txt.copyBtn;
+      $('dpTodayBtn').textContent = txt.today; $('dpCloseBtn').textContent = txt.close;
+      $('dpWeekdays').innerHTML = txt.days.map((d, i) => `<div ${i === 5 ? 'style="color:var(--green);"' : ''}>${d}</div>`).join('');
+
+      const curType = $('acType').value;
+      $('acType').innerHTML = txt.accTypes.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+      if (curType) $('acType').value = curType;
+
+      if ($('detailView').classList.contains('active') && currentAccId) renderDetail();
+      else renderList();
+    }
+
+    function renderList() {
+      const txt = L();
+      let totalGive = 0, totalGet = 0, totalPendingItems = 0;
+      const enriched = accounts.map(a => { const st = computeAccountStats(a); if (st.net < 0) totalGive += Math.abs(st.net); else if (st.net > 0) totalGet += st.net; totalPendingItems += st.pendingItems.length; return { acc: a, st }; });
+      $('totGive').textContent = fmtINR(totalGive); $('totGet').textContent = fmtINR(totalGet);
+      const ab = $('amanatBanner');
+      if (totalPendingItems > 0) { ab.textContent = txt.amanatBanner(toUr(totalPendingItems)); ab.classList.add('show'); } else ab.classList.remove('show');
+
+      const rawQ = $('searchInp').value, q = normText(rawQ);
+      $('clearSearchBtn').classList.toggle('show', rawQ.length > 0);
+      enriched.sort((a, b) => (b.st.lastTs || '').localeCompare(a.st.lastTs || ''));
+
+      const filtered = enriched.filter(({ acc, st }) => {
+        if (listFilter === 'give' && !(st.net < 0)) return false;
+        if (listFilter === 'get' && !(st.net > 0)) return false;
+        if (listFilter === 'items' && st.pendingItems.length === 0) return false;
+        if (listFilter === 'settled' && st.net !== 0) return false;
+        if (!q) return true;
+        return q.split(' ').every(p => normText(`${acc.name} ${acc.phone} ${acc.type} ${acc.witness} ${(acc.items || []).map(i => i.title).join(' ')}`).includes(p));
+      });
+
+      const host = $('accountsHost');
+      if (!accounts.length) { host.innerHTML = `<div class="empty-card">${txt.emptyAcc}</div>`; return; }
+      if (!filtered.length) { host.innerHTML = `<div class="empty-card">${txt.emptyMatch}</div>`; return; }
+
+      host.innerHTML = filtered.map(({ acc, st }) => {
+        const cls = st.net < 0 ? 'owe' : (st.net === 0 ? 'settled' : '');
+        const balCls = st.net < 0 ? 'give' : (st.net > 0 ? 'get' : 'eq');
+        const balLbl = st.net < 0 ? txt.giveLbl : (st.net > 0 ? txt.getLbl : txt.settledTxt);
+        const lastTx = st.txsDesc[0], dueInf = dueStatusInfo(acc.dueDate, st.net);
+        return `<article class="acc-card ${cls}" data-open-acc="${acc.id}"><div class="avatar">${esc(acc.name.trim()[0] || 'ح')}</div><div class="acc-mid"><div class="acc-name-row"><span class="acc-name">${esc(acc.name)}</span><span class="mini-tag">${esc(acc.type || '')}</span>${st.pendingItems.length ? `<span class="mini-tag item-tag">📦 ${toUr(st.pendingItems.length)}</span>` : ''}${dueInf?.warn ? `<span class="mini-tag due-warn">${dueInf.text}</span>` : ''}</div><div class="acc-sub">${esc(lastTx ? formatDualDate(lastTx.dateYMD, lastTx.timeLabel || '') : (acc.phone || ''))}</div></div><div class="acc-right"><span class="acc-bal ${balCls}">${fmtINR(st.net)}</span><span class="bal-lbl ${balCls}">${balLbl}</span></div></article>`;
+      }).join('');
+    }
+
+    function renderDetail() {
+      const txt = L(), acc = accounts.find(a => a.id === currentAccId);
+      if (!acc) return showList();
+      const st = computeAccountStats(acc);
+      $('detName').textContent = acc.name; $('detSub').textContent = [acc.type, acc.phone].filter(Boolean).join(' • ');
+      const balCls = st.net < 0 ? 'give' : (st.net > 0 ? 'get' : 'eq');
+      $('detStatusTxt').textContent = st.net < 0 ? txt.needGive : (st.net > 0 ? txt.needGet : txt.settledTxt);
+      $('detBalNum').textContent = fmtINR(st.net); $('detBalNum').className = `det-bal-num ${balCls}`;
+      const metas = []; if (acc.witness) metas.push(`<span class="mini-tag">👤 ${esc(acc.witness)}</span>`);
+      const dueInf = dueStatusInfo(acc.dueDate, st.net); if (dueInf) metas.push(`<span class="mini-tag ${dueInf.warn ? 'due-warn' : ''}">${dueInf.text}</span>`);
+      $('detMetaStrip').innerHTML = metas.join('');
+      $('settleAccBtn').disabled = (st.net === 0);
+
+      const items = acc.items || [];
+      $('itemsHost').innerHTML = items.length ? items.map(it => `<div class="item-row ${it.returned ? 'returned' : ''}"><div><strong>${esc(it.title)}</strong><div style="font-size:11px;color:var(--muted);">${it.dir === 'with_me' ? txt.withMe : txt.withThem} • ${formatDualDate(it.dateYMD)}</div></div><div style="display:flex;gap:5px;align-items:center;"><button type="button" class="item-toggle-btn" data-toggle-item="${it.id}">${it.returned ? txt.returnedBtn : txt.returnBtn}</button><button type="button" class="item-toggle-btn" data-del-item="${it.id}" style="color:var(--red);">✕</button></div></div>`).join('') : `<div style="font-size:12px;color:var(--muted);">${txt.emptyItems}</div>`;
+
+      const txHost = $('txHost');
+      if (!st.txsDesc.length) { txHost.innerHTML = `<div class="empty-card">${txt.emptyTx}</div>`; return; }
+      txHost.innerHTML = st.txsDesc.map(t => {
+        const rCls = t.runBalance < 0 ? 'give' : (t.runBalance > 0 ? 'get' : 'eq');
+        const rLbl = t.runBalance < 0 ? txt.remGive(fmtINR(t.runBalance)) : (t.runBalance > 0 ? txt.remGet(fmtINR(t.runBalance)) : txt.remEq);
+        return `<article class="tx-row" data-edit-tx="${t.id}"><div class="tx-info"><div class="tx-date">${formatDualDate(t.dateYMD, t.timeLabel || '')}</div>${t.note ? `<div class="tx-note">${esc(t.note)}</div>` : ''}<span class="tx-run ${rCls}">${rLbl}</span></div><div class="tx-col col-g">${t.type === 'give' ? `${fmtINR(t.amount)}<span class="tx-method">${esc(t.method || '')}</span>` : ''}</div><div class="tx-col col-r">${t.type === 'take' ? `${fmtINR(t.amount)}<span class="tx-method">${esc(t.method || '')}</span>` : ''}</div></article>`;
+      }).join('');
+    }
+
+    function openDetail(accId) { currentAccId = accId; $('listView').classList.remove('active'); $('detailView').classList.add('active'); $('bottomBarWrap').classList.add('show'); $('appShell').classList.add('with-bottom-bar'); window.scrollTo(0, 0); renderDetail(); }
+    function showList() { currentAccId = null; $('detailView').classList.remove('active'); $('listView').classList.add('active'); $('bottomBarWrap').classList.remove('show'); $('appShell').classList.remove('with-bottom-bar'); renderList(); }
+
+    function openAccModal(accObj = null) {
+      const txt = L(); editingAccId = accObj ? accObj.id : null;
+      $('accModalTitle').textContent = accObj ? txt.acModalEdit : txt.acModalNew;
+      $('acName').value = accObj ? accObj.name : ''; $('acType').value = accObj ? (accObj.type || txt.accTypes[0]) : txt.accTypes[0];
+      $('acPhone').value = accObj ? (accObj.phone || '') : ''; $('acWitness').value = accObj ? (accObj.witness || '') : '';
+      draftDueDate = accObj ? (accObj.dueDate || '') : ''; $('acDueLbl').textContent = draftDueDate ? formatDualDate(draftDueDate) : txt.noDue;
+      $('deleteAccBtn').style.display = accObj ? 'block' : 'none'; $('accModal').classList.add('open');
+    }
+
+    $('saveAccBtn').addEventListener('click', () => {
+      const name = $('acName').value.trim(); if (!name) return toast(L().needName);
+      if (editingAccId) { const a = accounts.find(x => x.id === editingAccId); if (a) { a.name = name; a.type = $('acType').value; a.phone = $('acPhone').value.trim(); a.witness = $('acWitness').value.trim(); a.dueDate = draftDueDate; } persist(); $('accModal').classList.remove('open'); toast(L().savedToast); if (currentAccId) renderDetail(); else renderList(); }
+      else { const newAcc = { id: 'acc_' + Date.now(), name, type: $('acType').value, phone: $('acPhone').value.trim(), witness: $('acWitness').value.trim(), dueDate: draftDueDate, transactions: [], items: [], createdAt: new Date().toISOString() }; accounts.unshift(newAcc); persist(); $('accModal').classList.remove('open'); toast(L().savedToast); openDetail(newAcc.id); }
+    });
+
+    $('deleteAccBtn').addEventListener('click', () => { if (!editingAccId) return; accounts = accounts.filter(x => x.id !== editingAccId); persist(); $('accModal').classList.remove('open'); toast(L().deletedToast); showList(); });
+
+    function syncTxModalPills() {
+      $('txTypeRow').querySelectorAll('[data-txtype]').forEach(b => { b.classList.remove('active', 'active-red'); if (b.dataset.txtype === draftTxType) b.classList.add(draftTxType === 'give' ? 'active' : 'active-red'); });
+      $('saveTxBtn').className = `m-pri ${draftTxType === 'take' ? 'red' : ''}`;
+      $('txMethodRow').querySelectorAll('[data-method]').forEach(b => b.classList.toggle('active', b.dataset.method === draftTxMethod));
+      $('txDateLbl').textContent = formatDualDate(draftTxDate);
+    }
+
+    function openTxModal(type, txObj = null, presetAmt = '', presetNote = '') {
+      const txt = L(); editingTxId = txObj ? txObj.id : null; draftTxType = txObj ? txObj.type : type; draftTxMethod = txObj ? (txObj.method || 'نقد') : 'نقد'; draftTxDate = txObj ? txObj.dateYMD : toYMD(new Date());
+      $('txModalTitle').textContent = txObj ? txt.acModalEdit : (draftTxType === 'give' ? txt.giveAction : txt.takeAction);
+      $('txAmt').value = txObj ? txObj.amount : presetAmt; $('txNote').value = txObj ? (txObj.note || '') : presetNote; $('txWitness').value = txObj ? (txObj.witness || '') : '';
+      $('deleteTxBtn').style.display = txObj ? 'block' : 'none'; syncTxModalPills(); $('txModal').classList.add('open');
+    }
+
+    $('txTypeRow').addEventListener('click', (e) => { const b = e.target.closest('[data-txtype]'); if (b) { draftTxType = b.dataset.txtype; syncTxModalPills(); } });
+    $('txMethodRow').addEventListener('click', (e) => { const b = e.target.closest('[data-method]'); if (b) { draftTxMethod = b.dataset.method; syncTxModalPills(); } });
+
+    $('saveTxBtn').addEventListener('click', () => {
+      const acc = accounts.find(a => a.id === currentAccId); if (!acc) return; const amt = parseFloat($('txAmt').value); if (!amt || amt <= 0) return toast(L().needAmt);
+      const now = new Date(), timeLabel = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      if (editingTxId) { const t = acc.transactions.find(x => x.id === editingTxId); if (t) { t.type = draftTxType; t.amount = amt; t.method = draftTxMethod; t.dateYMD = draftTxDate; t.note = $('txNote').value.trim(); t.witness = $('txWitness').value.trim(); } }
+      else { acc.transactions = acc.transactions || []; acc.transactions.push({ id: 'tx_' + Date.now(), type: draftTxType, amount: amt, method: draftTxMethod, dateYMD: draftTxDate, timeLabel, note: $('txNote').value.trim(), witness: $('txWitness').value.trim(), createdAt: now.toISOString() }); }
+      persist(); $('txModal').classList.remove('open'); renderDetail(); toast(L().savedToast);
+    });
+
+    $('deleteTxBtn').addEventListener('click', () => { const acc = accounts.find(a => a.id === currentAccId); if (!acc || !editingTxId) return; acc.transactions = acc.transactions.filter(x => x.id !== editingTxId); persist(); $('txModal').classList.remove('open'); renderDetail(); toast(L().deletedToast); });
+
+    $('itemDirRow').addEventListener('click', (e) => { const b = e.target.closest('[data-idir]'); if (!b) return; draftItemDir = b.dataset.idir; $('itemDirRow').querySelectorAll('[data-idir]').forEach(x => { x.classList.remove('active', 'active-red'); if (x.dataset.idir === draftItemDir) x.classList.add(draftItemDir === 'with_me' ? 'active-red' : 'active'); }); });
+    $('addItemBtn').addEventListener('click', () => { $('itemTitle').value = ''; $('itemModal').classList.add('open'); });
+    $('saveItemBtn').addEventListener('click', () => { const acc = accounts.find(a => a.id === currentAccId), title = $('itemTitle').value.trim(); if (!acc || !title) return; acc.items = acc.items || []; acc.items.unshift({ id: 'it_' + Date.now(), title, dir: draftItemDir, dateYMD: toYMD(new Date()), returned: false }); persist(); $('itemModal').classList.remove('open'); renderDetail(); toast(L().savedToast); });
+    $('itemsHost').addEventListener('click', (e) => { const acc = accounts.find(a => a.id === currentAccId); if (!acc) return; const tog = e.target.closest('[data-toggle-item]'); if (tog) { const it = (acc.items || []).find(x => x.id === tog.dataset.toggleItem); if (it) { it.returned = !it.returned; persist(); renderDetail(); } return; } const del = e.target.closest('[data-del-item]'); if (del) { acc.items = (acc.items || []).filter(x => x.id !== del.dataset.delItem); persist(); renderDetail(); } });
+
+    function buildFullReportText() {
+      const txt = L(); let totGive = 0, totGet = 0; const lines = [];
+      accounts.forEach(acc => { const st = computeAccountStats(acc); if (st.net < 0) { totGive += Math.abs(st.net); lines.push(`• ${acc.name}: ${txt.remGive(fmtINR(st.net))}`); } else if (st.net > 0) { totGet += st.net; lines.push(`• ${acc.name}: ${txt.remGet(fmtINR(st.net))}`); } });
+      return `${txt.pageTitle}\n${txt.giveLbl}: ${fmtINR(totGive)}\n${txt.getLbl}: ${fmtINR(totGet)}\n${lines.join('\n')}`;
+    }
+
+    $('openReportBtn').addEventListener('click', () => {
+      const txt = L(); let giveHtml = [], getHtml = [], totGive = 0, totGet = 0;
+      accounts.forEach(acc => { const st = computeAccountStats(acc); if (st.net < 0) { totGive += Math.abs(st.net); giveHtml.push(`<div>• <strong>${esc(acc.name)}</strong>: ${fmtINR(st.net)}</div>`); } else if (st.net > 0) { totGet += st.net; getHtml.push(`<div>• <strong>${esc(acc.name)}</strong>: ${fmtINR(st.net)}</div>`); } });
+      $('reportHost').innerHTML = `<div class="rep-block red"><h4>${txt.giveLbl}: ${fmtINR(totGive)}</h4>${giveHtml.join('')}</div><div class="rep-block"><h4>${txt.getLbl}: ${fmtINR(totGet)}</h4>${getHtml.join('')}</div>`;
+      $('reportModal').classList.add('open');
+    });
+
+    $('copyFullReportBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText(buildFullReportText()); toast(L().copiedToast); } catch {} });
+    $('shareWaReportBtn').addEventListener('click', () => window.open(`https://wa.me/?text=${encodeURIComponent(buildFullReportText())}`, '_blank'));
+    $('copyAccReportBtn').addEventListener('click', async () => { const acc = accounts.find(a => a.id === currentAccId); if (!acc) return; try { await navigator.clipboard.writeText(`${acc.name} — ${fmtINR(computeAccountStats(acc).net)}`); toast(L().copiedToast); } catch {} });
+    $('settleAccBtn').addEventListener('click', () => { const acc = accounts.find(a => a.id === currentAccId); if (!acc) return; const st = computeAccountStats(acc); if (st.net === 0) return; openTxModal(st.net < 0 ? 'give' : 'take', null, Math.abs(st.net), L().settleNote); });
+
+    function openDatePicker(target, currentYMD) { dpTarget = target; const d = parseYMD(currentYMD || toYMD(new Date())); dpYear = d.getFullYear(); dpMonth = d.getMonth(); renderDatePicker(currentYMD || toYMD(new Date())); $('datePickerModal').classList.add('open'); }
+    function renderDatePicker(selYMD) {
+      const txt = L(), todayYMD = toYMD(new Date()), first = new Date(dpYear, dpMonth, 1), last = new Date(dpYear, dpMonth + 1, 0), h1 = getHijriInfo(first), h2 = getHijriInfo(last);
+      $('dpGregTitle').textContent = `${txt.months[dpMonth]} ${toUr(dpYear)}`; $('dpHijriTitle').textContent = h1.month === h2.month ? h1.month : `${h1.month} / ${h2.month}`;
+      let html = ''; for (let i = 0; i < first.getDay(); i++) html += `<div></div>`;
+      for (let day = 1; day <= last.getDate(); day++) { const d = new Date(dpYear, dpMonth, day), ymd = toYMD(d), hp = getHijriInfo(d); html += `<button type="button" class="dp-cell ${ymd === todayYMD ? 'today' : ''} ${ymd === selYMD ? 'sel' : ''}" data-pick-ymd="${ymd}"><span class="dp-cg">${day}</span><span class="dp-ch">${hp.dayUr}</span></button>`; }
+      $('dpGrid').innerHTML = html;
+    }
+    function applyPickedDate(ymd) { if (dpTarget === 'due') { draftDueDate = ymd; $('acDueLbl').textContent = formatDualDate(ymd); } else if (dpTarget === 'tx') { draftTxDate = ymd; $('txDateLbl').textContent = formatDualDate(ymd); } $('datePickerModal').classList.remove('open'); }
+
+    $('pickDueDateBtn').addEventListener('click', () => openDatePicker('due', draftDueDate));
+    $('clearDueDateBtn').addEventListener('click', () => { draftDueDate = ''; $('acDueLbl').textContent = L().noDue; });
+    $('pickTxDateBtn').addEventListener('click', () => openDatePicker('tx', draftTxDate));
+    $('dpPrev').addEventListener('click', () => { dpMonth--; if (dpMonth < 0) { dpMonth = 11; dpYear--; } renderDatePicker(dpTarget === 'due' ? draftDueDate : draftTxDate); });
+    $('dpNext').addEventListener('click', () => { dpMonth++; if (dpMonth > 11) { dpMonth = 0; dpYear++; } renderDatePicker(dpTarget === 'due' ? draftDueDate : draftTxDate); });
+    $('dpTodayBtn').addEventListener('click', () => applyPickedDate(toYMD(new Date())));
+    $('dpGrid').addEventListener('click', (e) => { const c = e.target.closest('[data-pick-ymd]'); if (c) applyPickedDate(c.dataset.pickYmd); });
+
+    $('searchInp').addEventListener('input', renderList); $('clearSearchBtn').addEventListener('click', () => { $('searchInp').value = ''; $('searchInp').focus(); renderList(); });
+    $('filterRow').addEventListener('click', (e) => { const ch = e.target.closest('[data-flt]'); if (!ch) return; listFilter = ch.dataset.flt; $('filterRow').querySelectorAll('.f-chip').forEach(x => x.classList.toggle('active', x.dataset.flt === listFilter)); renderList(); });
+    $('accountsHost').addEventListener('click', (e) => { const card = e.target.closest('[data-open-acc]'); if (card) openDetail(card.dataset.openAcc); });
+    $('newAccBtn').addEventListener('click', () => openAccModal(null));
+    $('editAccBtn').addEventListener('click', () => { const acc = accounts.find(a => a.id === currentAccId); if (acc) openAccModal(acc); });
+    $('openGiveBtn').addEventListener('click', () => openTxModal('give')); $('openTakeBtn').addEventListener('click', () => openTxModal('take'));
+    $('txHost').addEventListener('click', (e) => { const row = e.target.closest('[data-edit-tx]'); if (!row) return; const acc = accounts.find(a => a.id === currentAccId); const tx = acc?.transactions?.find(t => t.id === row.dataset.editTx); if (tx) openTxModal(tx.type, tx); });
+    $('backListBtn').addEventListener('click', showList); $('backHomeBtn').addEventListener('click', () => { window.location.href = 'index.html'; });
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).classList.remove('open')));
+    document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); }));
+
+    applyRightsLang();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applyRightsLang(); });
+  </script>
+  <script src="app-helper.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

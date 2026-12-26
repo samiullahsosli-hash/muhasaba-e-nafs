@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کیلنڈر و تاریخ — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #ffffff; --surface-soft: #f7f3e8; --ink: #14241c; --muted: #5a6b62;
+      --green: #0c4f32; --green-2: #176b45; --green-soft: #e6f5ec; --green-border: #8bc7a4;
+      --gold: #c89f41; --gold-soft: #fef2cc; --gold-border: #d7a93a; --gold-ink: #7a5407;
+      --border: rgba(200, 159, 65, 0.36); --shadow: 0 5px 16px rgba(12, 79, 50, 0.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1511; --surface: #15221c; --surface-soft: #1c2c24; --ink: #eef4f0; --muted: #a6b7af;
+      --green: #125b3a; --green-2: #1c7a50; --green-soft: rgba(28, 122, 80, 0.22); --green-border: rgba(139, 199, 164, 0.45);
+      --gold: #d6b25e; --gold-soft: rgba(214, 178, 94, 0.2); --gold-border: rgba(214, 178, 94, 0.45); --gold-ink: #f7e8bf;
+      --border: rgba(214, 178, 94, 0.35); --shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.5; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+    .shell { max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 10px 11px 28px; }
+
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 2px 10px; }
+    .back-pill { border: 1.5px solid var(--border); background: var(--surface); color: var(--green); border-radius: 999px; padding: 5px 14px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); white-space: nowrap; }
+    .top-center { text-align: center; flex: 1; min-width: 0; }
+    .top-center h1 { margin: 0; font-family: var(--font-banner); font-size: 23px; line-height: 1.2; color: var(--ink); }
+    .top-center p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .today-circle { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--green); background: var(--green-soft); color: var(--green); font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; flex: 0 0 42px; }
+
+    .cal-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+    .cal-head { background: linear-gradient(155deg, #083b24 0%, #135e3c 60%, #0b462c 100%); border-bottom: 2px solid var(--gold); padding: 13px 11px 12px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .month-nav { border: 1px solid rgba(247, 232, 191, 0.45); background: rgba(255, 255, 255, 0.12); color: #fff7df; border-radius: 999px; padding: 5px 11px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .cal-head-mid { text-align: center; flex: 1; min-width: 0; }
+    .greg-month { font-size: 17.5px; font-weight: 700; color: #fff; line-height: 1.3; }
+    .hijri-head-row { margin-top: 5px; display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
+    .hijri-pill { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(247, 232, 191, 0.45); color: #fff3c7; border-radius: 999px; padding: 2px 10px; font-size: 11.5px; font-weight: 600; }
+    .hijri-edit-pill { border: 1px solid var(--gold); background: rgba(200, 159, 65, 0.25); color: #fff7df; border-radius: 999px; padding: 2px 10px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+
+    .cal-body { padding: 11px 9px 12px; }
+    .weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px; text-align: center; }
+    .wday { font-size: 11px; font-weight: 700; color: var(--muted); padding: 4px 0; border-radius: 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wday.fri { background: var(--green-soft); color: var(--green); }
+
+    .days-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+    .day-cell { height: 60px; border-radius: 13px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 5px 2px 4px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease; min-width: 0; }
+    .day-cell:active { transform: scale(0.96); }
+    .day-cell.day-good { background: var(--green-soft); border-color: var(--green-border); }
+    .day-cell.day-qada { background: var(--gold-soft); border-color: var(--gold-border); }
+    .day-cell.day-today { border: 2px solid var(--green); }
+    .day-cell.day-selected { background: linear-gradient(155deg, var(--green), var(--green-2)) !important; border-color: var(--gold) !important; color: #ffffff !important; box-shadow: 0 4px 10px rgba(12, 79, 50, 0.25); }
+
+    .d-greg { font-family: var(--font-latin); font-size: 15px; font-weight: 700; line-height: 1.1; }
+    .d-hijri { font-size: 10.5px; color: var(--muted); line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .d-hijri.first-day { background: var(--gold-soft); color: var(--gold-ink); padding: 0 4px; border-radius: 6px; font-weight: 700; font-size: 10px; }
+    .day-cell.day-qada .d-hijri { color: var(--gold-ink); }
+    .day-cell.day-good .d-hijri { color: var(--green); }
+    .day-cell.day-selected .d-hijri { color: #f7e8bf; background: transparent; }
+    .d-dot { width: 5px; height: 5px; border-radius: 50%; background: transparent; }
+    .d-dot.has-note { background: var(--green); }
+    .day-cell.day-qada .d-dot.has-note { background: var(--gold-ink); }
+    .day-cell.day-selected .d-dot.has-note { background: #fff3c7; }
+
+    .legend { margin-top: 11px; padding-top: 9px; border-top: 1px dashed var(--border); display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .leg-item { display: inline-flex; align-items: center; gap: 4px; }
+    .leg-swatch { width: 11px; height: 11px; border-radius: 4px; border: 1px solid var(--border); display: inline-block; }
+    .sw-green { background: var(--green-soft); border-color: var(--green-border); }
+    .sw-gold { background: var(--gold-soft); border-color: var(--gold-border); }
+    .sw-white { background: var(--surface); }
+    .sw-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); border: 0; }
+
+    .detail-card { margin-top: 11px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; padding: 13px; box-shadow: var(--shadow); }
+    .detail-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .detail-greg { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .detail-hijri { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .detail-badge { border-radius: 999px; padding: 3px 11px; font-size: 11.5px; font-weight: 700; background: var(--surface-soft); color: var(--muted); white-space: nowrap; }
+    .detail-badge.good { background: var(--green-soft); color: var(--green); }
+    .detail-badge.qada { background: var(--gold-soft); color: var(--gold-ink); }
+
+    .note-btn { width: 100%; border: 1.5px dashed var(--gold); background: var(--surface-soft); color: var(--ink); border-radius: 13px; padding: 10px 12px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; margin-bottom: 8px; overflow-wrap: anywhere; }
+    .note-btn.filled { text-align: start; background: var(--gold-soft); border-style: solid; font-weight: 600; line-height: 1.65; }
+
+    .summary-box { border: 1px dashed var(--border); background: var(--surface-soft); border-radius: 13px; padding: 9px 11px; font-size: 12.5px; color: var(--muted); text-align: center; margin-bottom: 11px; }
+    .sum-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .sum-pill { background: var(--surface); border: 1px solid var(--border); color: var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+    .sum-pill.g { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .sum-pill.y { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold-ink); }
+
+    .detail-actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; }
+    .btn-primary { border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 13px; padding: 10px 8px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 13px; padding: 10px 8px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.56); backdrop-filter: blur(2px); z-index: 90; align-items: center; justify-content: center; padding: 13px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 400px; background: var(--surface); color: var(--ink); border: 2px solid var(--gold); border-radius: 22px; padding: 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .modal-head h3 { margin: 0; font-size: 17.5px; color: var(--green); }
+    .x-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 16px; cursor: pointer; }
+    .preview-card { background: linear-gradient(180deg, var(--surface-soft), var(--gold-soft)); border: 1.5px solid var(--gold); border-radius: 15px; padding: 12px; text-align: center; margin-bottom: 12px; }
+    .preview-hijri { font-size: 18.5px; font-weight: 700; color: var(--green); }
+    .preview-sub { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.75; }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
+    .reset-link { display: block; margin: 8px auto 0; border: 0; background: transparent; color: var(--green); font-family: var(--font-ui); font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+    .note-textarea { width: 100%; border: 1.5px solid var(--border); border-radius: 13px; padding: 10px; font-family: var(--font-ui); font-size: 13.5px; color: var(--ink); background: var(--surface-soft); outline: none; margin-bottom: 10px; }
+
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); padding: 6px 15px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 120; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top-bar">
+      <button class="back-pill" id="backBtn">→ واپس</button>
+      <div class="top-center">
+        <h1 id="pageTitle">کیلنڈر و تاریخ</h1>
+        <p id="pageSub">ہجری و عیسوی تاریخ اور یادداشت</p>
+      </div>
+      <button class="today-circle" id="todayJumpBtn">آج</button>
+    </header>
+
+    <section class="cal-card">
+      <div class="cal-head">
+        <button class="month-nav" id="prevMonthBtn">→ پچھلا</button>
+        <div class="cal-head-mid">
+          <div class="greg-month" id="gregMonthTitle"></div>
+          <div class="hijri-head-row">
+            <span class="hijri-pill" id="hijriSpanTitle"></span>
+            <button class="hijri-edit-pill" id="openHijriEditBtn" style="display:none;">✏️ ترمیم</button>
+          </div>
+        </div>
+        <button class="month-nav" id="nextMonthBtn">اگلا ←</button>
+      </div>
+
+      <div class="cal-body">
+        <div class="weekdays" id="weekdaysRow"></div>
+        <div class="days-grid" id="daysGrid"></div>
+
+        <div class="legend">
+          <span class="leg-item"><span class="leg-swatch sw-green"></span><span id="legGood">اچھے اعمال</span></span>
+          <span class="leg-item"><span class="leg-swatch sw-gold"></span><span id="legQada">۲ سے زیادہ قضا</span></span>
+          <span class="leg-item"><span class="leg-swatch sw-white"></span><span id="legEmpty">اندراج نہیں</span></span>
+          <span class="leg-item"><span class="leg-swatch sw-dot"></span><span id="legNote">یادداشت</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-card">
+      <div class="detail-top">
+        <div>
+          <div class="detail-greg" id="selGregText"></div>
+          <div class="detail-hijri" id="selHijriText"></div>
+        </div>
+        <span class="detail-badge" id="selStatusBadge">اندراج باقی</span>
+      </div>
+
+      <button type="button" class="note-btn" id="openNoteBtn">+ اس تاریخ کی یادداشت یا پروگرام لکھیں</button>
+      <div class="summary-box" id="selSummaryBox">اس تاریخ میں ابھی کوئی اندراج محفوظ نہیں ہے۔</div>
+
+      <div class="detail-actions">
+        <button type="button" class="btn-primary" id="openDayEntryBtn">اس دن کا صفحہ کھولیں</button>
+        <button type="button" class="btn-secondary" id="applyPageBtn">ہوم پر لگائیں</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-bg" id="hijriModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="hijriModalTitle">🌙 ہجری تاریخ کی ترمیم</h3>
+        <button class="x-btn" data-close="hijriModal">✕</button>
+      </div>
+      <div class="preview-card">
+        <div class="preview-hijri" id="hijriPreviewMain"></div>
+        <div class="preview-sub" id="hijriPreviewSub"></div>
+      </div>
+      <div class="modal-grid">
+        <button type="button" class="btn-secondary" id="hijriMinusBtn">-1</button>
+        <button type="button" class="btn-secondary" id="hijriPlusBtn">+1</button>
+      </div>
+      <div class="modal-grid">
+        <button type="button" class="btn-primary" id="saveHijriBtn">محفوظ کریں</button>
+        <button type="button" class="btn-secondary" data-close="hijriModal" id="hijriCancelBtn">منسوخ</button>
+      </div>
+      <button type="button" class="reset-link" id="resetHijriBtn">حسابی ترتیب بحال کریں</button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="noteModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="noteModalTitle">تاریخ کی یادداشت</h3>
+        <button class="x-btn" data-close="noteModal">✕</button>
+      </div>
+      <textarea id="noteInput" class="note-textarea" rows="4"></textarea>
+      <div class="modal-grid">
+        <button type="button" class="btn-primary" id="saveNoteBtn">محفوظ کریں</button>
+        <button type="button" class="btn-secondary" id="deleteNoteBtn">حذف کریں</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en', 'hi', 'kn', 'ta', 'te', 'ml'];
+    const RTL_LANGS = new Set(['ur', 'ar']);
+
+    const HIJRI_MONTHS = {
+      ur: ['محرم الحرام', 'صفر المظفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاولیٰ', 'جمادی الثانیہ', 'رجب المرجب', 'شعبان المعظم', 'رمضان المبارک', 'شوال المکرم', 'ذوالقعدۃ الحرام', 'ذوالحجۃ الحرام'],
+      ar: ['المحرم', 'صفر', 'ربيع الأول', 'ربيع الثاني', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'],
+      en: ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Thani', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhul-Qadah', 'Dhul-Hijjah']
+    };
+
+    const CAL_I18N = {
+      ur: {
+        pageTitle: 'کیلنڈر و تاریخ', pageSub: 'ہجری و عیسوی تاریخ اور یادداشت', backBtn: '→ واپس', today: 'آج',
+        prevMonth: '→ پچھلا', nextMonth: 'اگلا ←', editHijri: '✏️ ترمیم',
+        days: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
+        months: ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
+        legGood: 'اچھے اعمال', legQada: '۲ سے زیادہ قضا', legEmpty: 'اندراج نہیں', legNote: 'یادداشت',
+        statusPending: 'اندراج باقی', statusQada: 'قضا زیادہ', statusGood: 'اچھے اعمال',
+        addNote: '+ اس تاریخ کی یادداشت یا پروگرام لکھیں', noEntry: 'اس تاریخ میں ابھی کوئی اندراج محفوظ نہیں ہے۔',
+        openDay: 'اس دن کا صفحہ کھولیں', applyHome: 'ہوم پر لگائیں', applySalah: 'اوقات پر لگائیں', applyEntry: 'اندراج پر لگائیں',
+        hijriTitle: '🌙 ہجری تاریخ کی ترمیم', save: 'محفوظ کریں', cancel: 'منسوخ', delete: 'حذف کریں',
+        resetHijri: 'حسابی ترتیب بحال کریں', notePh: 'اس تاریخ کا مختصر پروگرام یا یادداشت لکھیں...',
+        jumpedToast: 'آج کی تاریخ پر آ گئے', hijriSavedToast: 'ہجری تاریخ محفوظ ہو گئی',
+        resetToast: 'حسابی ترتیب بحال ہو گئی', noteSavedToast: 'یادداشت محفوظ ہو گئی', noteDeletedToast: 'یادداشت حذف ہو گئی',
+        jamaat: 'باجماعت', fard: 'انفرادی', qada: 'قضا', witrDone: 'وتر: ادا', fastDone: 'روزہ: رکھا', nawafil: 'نوافل',
+        hijriSuffix: 'ھ', gregSuffix: 'ء'
+      },
+      ar: {
+        pageTitle: 'التقويم والتاريخ', pageSub: 'التاريخ الهجري والميلادي والملاحظات', backBtn: '→ رجوع', today: 'اليوم',
+        prevMonth: '→ السابق', nextMonth: 'التالي ←', editHijri: '✏️ تعديل',
+        days: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+        months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+        legGood: 'أعمال جيدة', legQada: 'فوائت أكثر من ٢', legEmpty: 'بدون إدخال', legNote: 'ملاحظة',
+        statusPending: 'بانتظار الإدخال', statusQada: 'فوائت مرتفعة', statusGood: 'أعمال جيدة',
+        addNote: '+ أضف ملاحظة أو برنامجاً لهذا اليوم', noEntry: 'لا يوجد إدخال محفوظ لهذا التاريخ.',
+        openDay: 'فتح صفحة اليوم', applyHome: 'تطبيق على الرئيسية', applySalah: 'تطبيق على المواقيت', applyEntry: 'تطبيق على الإدخال',
+        hijriTitle: '🌙 تعديل التاريخ الهجري', save: 'حفظ', cancel: 'إلغاء', delete: 'حذف',
+        resetHijri: 'استعادة الترتيب الحسابي', notePh: 'اكتب برنامجاً أو ملاحظة لهذا اليوم...',
+        jumpedToast: 'تم الانتقال إلى اليوم', hijriSavedToast: 'تم حفظ التاريخ الهجري',
+        resetToast: 'تمت الاستعادة', noteSavedToast: 'تم حفظ الملاحظة', noteDeletedToast: 'تم حذف الملاحظة',
+        jamaat: 'جماعة', fard: 'منفرد', qada: 'فوائت', witrDone: 'الوتر: مؤدى', fastDone: 'صيام', nawafil: 'نوافل',
+        hijriSuffix: 'هـ', gregSuffix: 'م'
+      },
+      en: {
+        pageTitle: 'Calendar & Dates', pageSub: 'Hijri & Gregorian Dates and Notes', backBtn: '← Back', today: 'Today',
+        prevMonth: '← Prev', nextMonth: 'Next →', editHijri: '✏️ Adjust',
+        days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        legGood: 'Good Deeds', legQada: 'Qada > 2', legEmpty: 'No Entry', legNote: 'Note',
+        statusPending: 'Pending', statusQada: 'High Qada', statusGood: 'Good Deeds',
+        addNote: '+ Add a note or plan for this date', noEntry: 'No entry saved for this date yet.',
+        openDay: 'Open Day Entry', applyHome: 'Apply to Home', applySalah: 'Apply to Salah', applyEntry: 'Apply to Entry',
+        hijriTitle: '🌙 Adjust Hijri Date', save: 'Save', cancel: 'Cancel', delete: 'Delete',
+        resetHijri: 'Reset Calculation', notePh: 'Write a note or schedule for this date...',
+        jumpedToast: 'Jumped to today', hijriSavedToast: 'Hijri date saved',
+        resetToast: 'Calculation reset', noteSavedToast: 'Note saved', noteDeletedToast: 'Note deleted',
+        jamaat: 'Jamaat', fard: 'Fard', qada: 'Qada', witrDone: 'Witr: Done', fastDone: 'Fast', nawafil: 'Nawafil',
+        hijriSuffix: ' AH', gregSuffix: ' CE'
+      },
+      hi: {
+        pageTitle: 'कैलेंडर व तारीख़', pageSub: 'हिजरी व ईसवी तारीख़ और डायरी', backBtn: '← वापस', today: 'आज',
+        prevMonth: '← पिछला', nextMonth: 'अगला →', editHijri: '✏️ तरमीम',
+        days: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],
+        months: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
+        legGood: 'अच्छे आमाल', legQada: '२ से ज़्यादा क़ज़ा', legEmpty: 'दर्ज नहीं', legNote: 'नोट',
+        statusPending: 'बाक़ी', statusQada: 'क़ज़ा ज़्यादा', statusGood: 'अच्छे आमाल',
+        addNote: '+ इस तारीख़ की याददाश्त लिखें', noEntry: 'इस तारीख़ में कोई दर्ज नहीं है।',
+        openDay: 'दिन का सफ़्हा खोलें', applyHome: 'होम पर लगाएँ', applySalah: 'औक़ात पर लगाएँ', applyEntry: 'दर्ज पर लगाएँ',
+        hijriTitle: '🌙 हिजरी तारीख़ की तरमीम', save: 'सहेजें', cancel: 'रद्द करें', delete: 'हटाएँ',
+        resetHijri: 'हिसाबी तरतीब बहाल करें', notePh: 'इस तारीख़ का नोट लिखें...',
+        jumpedToast: 'आज की तारीख़ पर आ गए', hijriSavedToast: 'हिजरी तारीख़ सहेजी गई',
+        resetToast: 'तरतीब बहाल हुई', noteSavedToast: 'नोट सहेजा गया', noteDeletedToast: 'नोट हटाया गया',
+        jamaat: 'जमाअत', fard: 'इनफ़िरादी', qada: 'क़ज़ा', witrDone: 'वित्र: अदा', fastDone: 'रोज़ा', nawafil: 'नवाफ़िल',
+        hijriSuffix: 'ھ', gregSuffix: 'ء'
+      },
+      kn: {
+        pageTitle: 'ಕ್ಯಾಲೆಂಡರ್ ಮತ್ತು ದಿನಾಂಕ', pageSub: 'ಹಿಜ್ರಿ ಮತ್ತು ಗ್ರೆಗೋರಿಯನ್ ದಿನಾಂಕ', backBtn: '← ಹಿಂದೆ', today: 'ಇಂದು',
+        prevMonth: '← ಹಿಂದಿನ', nextMonth: 'ಮುಂದಿನ →', editHijri: '✏️ ತಿದ್ದು',
+        days: ['ಭಾನು', 'ಸೋಮ', 'ಮಂಗಳ', 'ಬುಧ', 'ಗುರು', 'ಶುಕ್ರ', 'ಶನಿ'],
+        months: ['ಜನವರಿ', 'ಫೆಬ್ರವರಿ', 'ಮಾರ್ಚ್', 'ಏಪ್ರಿಲ್', 'ಮೇ', 'ಜೂನ್', 'ಜುಲೈ', 'ಆಗಸ್ಟ್', 'ಸೆಪ್ಟೆಂಬರ್', 'ಅಕ್ಟೋಬರ್', 'ನವೆಂಬರ್', 'ಡಿಸೆಂಬರ್'],
+        legGood: 'ಉತ್ತಮ ಕಾರ್ಯ', legQada: 'ಖಳಾ > 2', legEmpty: 'ನಮೂದು ಇಲ್ಲ', legNote: 'ಟಿಪ್ಪಣಿ',
+        statusPending: 'ಬಾಕಿ', statusQada: 'ಹೆಚ್ಚು ಖಳಾ', statusGood: 'ಉತ್ತಮ',
+        addNote: '+ ಈ ದಿನದ ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ', noEntry: 'ಯಾವುದೇ ನಮೂದು ಇಲ್ಲ.',
+        openDay: 'ದಿನದ ಪುಟ ತೆರೆಯಿರಿ', applyHome: 'ಮುಖಪುಟಕ್ಕೆ ಹಾಕಿ', applySalah: 'ಸಮಯಕ್ಕೆ ಹಾಕಿ', applyEntry: 'ನಮೂದಿಗೆ ಹಾಕಿ',
+        hijriTitle: '🌙 ಹಿಜ್ರಿ ದಿನಾಂಕ ತಿದ್ದುಪಡಿ', save: 'ಉಳಿಸಿ', cancel: 'ರದ್ದು', delete: 'ಅಳಿಸಿ',
+        resetHijri: 'ಮರುಹೊಂದಿಸಿ', notePh: 'ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ...',
+        jumpedToast: 'ಇಂದಿಗೆ ಬರಲಾಗಿದೆ', hijriSavedToast: 'ಉಳಿಸಲಾಗಿದೆ',
+        resetToast: 'ಮರುಹೊಂದಿಸಲಾಗಿದೆ', noteSavedToast: 'ಟಿಪ್ಪಣಿ ಉಳಿಸಲಾಗಿದೆ', noteDeletedToast: 'ಅಳಿಸಲಾಗಿದೆ',
+        jamaat: 'ಜಮಾಅತ್', fard: 'ವೈಯಕ್ತಿಕ', qada: 'ಖಳಾ', witrDone: 'ವಿತ್ರ್', fastDone: 'ಉಪವಾಸ', nawafil: 'ನವಾಫಿಲ್',
+        hijriSuffix: 'ھ', gregSuffix: 'ء'
+      },
+      ta: {
+        pageTitle: 'நாட்காட்டி & தேதி', pageSub: 'ஹிஜ்ரி & கிரிகோரியன் குறிப்புகள்', backBtn: '← திரும்ப', today: 'இன்று',
+        prevMonth: '← முன்', nextMonth: 'அடுத்து →', editHijri: '✏️ திருத்து',
+        days: ['ஞாயி', 'திங்க', 'செவ்', 'புத', 'வியா', 'வெள்', 'சனி'],
+        months: ['ஜனவரி', 'பிப்ரவரி', 'மார்ச்', 'ஏப்ரல்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆகஸ்ட்', 'செப்டம்பர்', 'அக்டோபர்', 'நவம்பர்', 'டிசம்பர்'],
+        legGood: 'நற்செயல்', legQada: 'கழா > 2', legEmpty: 'பதிவில்லை', legNote: 'குறிப்பு',
+        statusPending: 'நிலுவை', statusQada: 'கழா அதிகம்', statusGood: 'நற்செயல்',
+        addNote: '+ இந்த தேதிக்கான குறிப்பு எழுதுக', noEntry: 'பதிவு ஏதுமில்லை.',
+        openDay: 'நாள் பக்கம் திற', applyHome: 'முகப்பில் சேர்', applySalah: 'நேரத்தில் சேர்', applyEntry: 'பதிவில் சேர்',
+        hijriTitle: '🌙 ஹிஜ்ரி தேதி திருத்தம்', save: 'சேமி', cancel: 'ரத்து', delete: 'நீக்கு',
+        resetHijri: 'மீட்டமை', notePh: 'குறிப்பு எழுதுக...',
+        jumpedToast: 'இன்றைய தேதிக்கு வந்தது', hijriSavedToast: 'சேமிக்கப்பட்டது',
+        resetToast: 'மீட்டமைக்கப்பட்டது', noteSavedToast: 'குறிப்பு சேமிக்கப்பட்டது', noteDeletedToast: 'நீக்கப்பட்டது',
+        jamaat: 'ஜமாஅத்', fard: 'தனி', qada: 'கழா', witrDone: 'வித்ர்', fastDone: 'நோன்பு', nawafil: 'நவாஃபில்',
+        hijriSuffix: 'ھ', gregSuffix: 'ء'
+      },
+      te: {
+        pageTitle: 'క్యాలెండర్ & తేదీ', pageSub: 'హిజ్రీ & గ్రెగోరియన్ నోట్స్', backBtn: '← వెనక్కి', today: 'నేడు',
+        prevMonth: '← క్రితం', nextMonth: 'తదుపరి →', editHijri: '✏️ మార్చు',
+        days: ['ఆది', 'సోమ', 'మంగళ', 'బుధ', 'గురు', 'శుక్ర', 'శని'],
+        months: ['జనవరి', 'ఫిబ్రవరి', 'మార్చి', 'ఏప్రిల్', 'మే', 'జూన్', 'జూలై', 'ఆగస్టు', 'సెప్టెంబర్', 'అక్టోబర్', 'నవంబర్', 'డిసెంబర్'],
+        legGood: 'మంచి ఆచరణ', legQada: 'ఖజా > 2', legEmpty: 'నమోదు లేదు', legNote: 'నోట్',
+        statusPending: 'బాకీ', statusQada: 'ఎక్కువ ఖజా', statusGood: 'మంచిది',
+        addNote: '+ ఈ తేదీకి నోట్ రాయండి', noEntry: 'నమోదు లేదు.',
+        openDay: 'రోజు పేజీ తెరవండి', applyHome: 'హోమ్‌లో వర్తింపు', applySalah: 'సమయాలకు వర్తింపు', applyEntry: 'నమోదుకు వర్తింపు',
+        hijriTitle: '🌙 హిజ్రీ తేదీ మార్పు', save: 'సేవ్', cancel: 'రద్దు', delete: 'తొలగించు',
+        resetHijri: 'రీసెట్', notePh: 'నోట్ రాయండి...',
+        jumpedToast: 'నేటి తేదీకి వచ్చారు', hijriSavedToast: 'సేవ్ చేయబడింది',
+        resetToast: 'రీసెట్ అయింది', noteSavedToast: 'నోట్ సేవ్ అయింది', noteDeletedToast: 'తొలగించబడింది',
+        jamaat: 'జమాఅత్', fard: 'వ్యక్తిగతం', qada: 'ఖజా', witrDone: 'వితర్', fastDone: 'ఉపవాసం', nawafil: 'నవాఫిల్',
+        hijriSuffix: 'ھ', gregSuffix: 'ء'
+      },
+      ml: {
+        pageTitle: 'കലണ്ടർ & തീയതി', pageSub: 'ഹിജ്‌രി & ഗ്രിഗോറിയൻ കുറിപ്പുകൾ', backBtn: '← തിരികെ', today: 'ഇന്ന്',
+        prevMonth: '← മുൻപ്', nextMonth: 'അടുത്തത് →', editHijri: '✏️ തിരുത്തുക',
+        days: ['ഞായർ', 'തിങ്കൾ', 'ചൊവ്വ', 'ബുധൻ', 'വ്യാഴം', 'വെള്ളി', 'ശനി'],
+        months: ['ജനുവരി', 'ഫെബ്രുവരി', 'മാർച്ച്', 'ഏപ്രിൽ', 'മെയ്', 'ജൂൺ', 'ജൂലൈ', 'ഓഗസ്റ്റ്', 'സെപ്റ്റംബർ', 'ഒക്ടോബർ', 'നവംബർ', 'ഡിസംബർ'],
+        legGood: 'നല്ല കർമ്മം', legQada: 'ഖളാഅ് > 2', legEmpty: 'രേഖയില്ല', legNote: 'കുറിപ്പ്',
+        statusPending: 'ബാക്കി', statusQada: 'കൂടുതൽ ഖളാഅ്', statusGood: 'നല്ലത്',
+        addNote: '+ ഈ തീയതിക്ക് കുറിപ്പ് ചേർക്കുക', noEntry: 'രേഖകളൊന്നുമില്ല.',
+        openDay: 'ദിവസ പേജ് തുറക്കുക', applyHome: 'ഹോമിൽ ചേർക്കുക', applySalah: 'സമയങ്ങളിൽ ചേർക്കുക', applyEntry: 'രേഖയിൽ ചേർക്കുക',
+        hijriTitle: '🌙 ഹിജ്‌രി തീയതി തിരുത്തൽ', save: 'സേവ്', cancel: 'റദ്ദാക്കുക', delete: 'നീക്കം ചെയ്യുക',
+        resetHijri: 'റീസെറ്റ്', notePh: 'കുറിപ്പ് എഴുതുക...',
+        jumpedToast: 'ഇന്നത്തെ തീയതിയിൽ എത്തി', hijriSavedToast: 'സേവ് ചെയ്തു',
+        resetToast: 'റീസെറ്റ് ചെയ്തു', noteSavedToast: 'കുറിപ്പ് സേവ് ചെയ്തു', noteDeletedToast: 'നീക്കം ചെയ്തു',
+        jamaat: 'ജമാഅത്ത്', fard: 'വ്യക്തിഗതം', qada: 'ഖളാഅ്', witrDone: 'വിത്ർ', fastDone: 'നോമ്പ്', nawafil: 'നവാഫിൽ',
+        hijriSuffix: 'ھ', gregSuffix: 'ء'
+      }
+    };
+
+    const activeUser = JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || 'null') || { role: 'developer' };
+    const canEditHijri = activeUser.role === 'developer' || activeUser.role === 'special_admin';
+
+    const params = new URLSearchParams(location.search);
+    const fromPage = params.get('from') || 'index.html';
+    const initOffset = parseInt(params.get('offset') || '0', 10) || 0;
+
+    let hijriOffset = parseInt(localStorage.getItem('muhasaba_hijri_offset_v1') || '0', 10) || 0;
+    let tempHijriOffset = hijriOffset;
+    let records = JSON.parse(localStorage.getItem('muhasaba_records_v6') || '{}');
+    let notes = JSON.parse(localStorage.getItem('muhasaba_notes_v1') || '{}');
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let selectedDate = new Date(today);
+    selectedDate.setDate(selectedDate.getDate() + initOffset);
+    let viewYear = selectedDate.getFullYear();
+    let viewMonth = selectedDate.getMonth();
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => CAL_I18N[getLang()] || CAL_I18N.ur;
+    const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const toAsciiDigits = (s) => String(s).replace(/[۰-۹٠-٩]/g, c => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(c) > -1 ? '۰۱۲۳۴۵۶۷۸۹'.indexOf(c) : '٠١٢٣٤٥٦٧٨٩'.indexOf(c)]);
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800); };
+
+    function dateKey(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function diffDaysFromToday(d) {
+      const a = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const b = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      return Math.round((b - a) / 86400000);
+    }
+
+    function getHijriParts(d, adj = hijriOffset) {
+      const lang = getLang();
+      const monthNames = HIJRI_MONTHS[lang] || HIJRI_MONTHS.ur;
+      const suffix = L().hijriSuffix;
+      const hd = new Date(d.getFullYear(), d.getMonth(), d.getDate() + adj);
+      try {
+        const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(hd);
+        const dayNum = Math.min(30, Math.max(1, parseInt(toAsciiDigits(parts.find(p => p.type === 'day')?.value || '1'), 10) || 1));
+        const monthIdx = Math.min(11, Math.max(0, (parseInt(toAsciiDigits(parts.find(p => p.type === 'month')?.value || '1'), 10) || 1) - 1));
+        const yearNum = parseInt(toAsciiDigits(parts.find(p => p.type === 'year')?.value || '1448'), 10) || 1448;
+        const month = monthNames[monthIdx];
+        const shortMonth = month.split(' ')[0];
+        return {
+          dayNum,
+          dayUr: toUr(dayNum),
+          month,
+          shortMonth,
+          yearUr: toUr(yearNum),
+          full: `${toUr(dayNum)} ${month} ${toUr(yearNum)}${suffix}`
+        };
+      } catch {
+        return { dayNum: 1, dayUr: toUr(1), month: monthNames[0], shortMonth: monthNames[0], yearUr: '', full: monthNames[0] };
+      }
+    }
+
+    function analyzeDay(d) {
+      const rec = records[dateKey(d)];
+      if (!rec) return { hasEntry: false, qadaCount: 0, jamaat: 0, fard: 0, witr: '', fast: '', nawafilCount: 0 };
+      const prayers = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+      let filled = 0, jamaat = 0, fard = 0, qadaCount = 0;
+      prayers.forEach(p => {
+        const v = rec[p]; if (!v) return; filled++;
+        if (v === 'jamaat') jamaat++; else if (v === 'fard') fard++; else if (v === 'qada-rem' || v === 'qada-done') qadaCount++;
+      });
+      if (rec.witr === 'qada-rem') qadaCount++;
+      const nawafilCount = Object.values(rec.nawafil || {}).filter(Boolean).length;
+      const surahsCount = Object.values(rec.surahs || {}).filter(Boolean).length;
+      const tasbeehTotal = Object.values(rec.tasbeeh || {}).reduce((s, n) => s + (Number(n) || 0), 0);
+      const hasQuran = (rec.quranLevel && rec.quranLevel !== 'none') || (rec.quranPages > 0);
+      const hasEntry = filled > 0 || !!rec.witr || !!rec.fast || !!rec.fastType || nawafilCount > 0 || surahsCount > 0 || tasbeehTotal > 0 || hasQuran;
+      return { hasEntry, qadaCount, jamaat, fard, witr: rec.witr || '', fast: rec.fastType || rec.fast || '', nawafilCount };
+    }
+
+    function renderWeekdays() {
+      const ds = L().days;
+      $('weekdaysRow').innerHTML = ds.map((d, i) => `<div class="wday ${i === 5 ? 'fri' : ''}">${d}</div>`).join('');
+    }
+
+    function renderCalendar() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL_LANGS.has(lang), txt = L();
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('backBtn').textContent = txt.backBtn;
+      $('pageTitle').textContent = txt.pageTitle;
+      $('pageSub').textContent = txt.pageSub;
+      $('todayJumpBtn').textContent = txt.today;
+      $('prevMonthBtn').textContent = txt.prevMonth;
+      $('nextMonthBtn').textContent = txt.nextMonth;
+      $('openHijriEditBtn').textContent = txt.editHijri;
+      $('openHijriEditBtn').style.display = canEditHijri ? 'inline-block' : 'none';
+      $('legGood').textContent = txt.legGood;
+      $('legQada').textContent = txt.legQada;
+      $('legEmpty').textContent = txt.legEmpty;
+      $('legNote').textContent = txt.legNote;
+      $('hijriModalTitle').textContent = txt.hijriTitle;
+      $('saveHijriBtn').textContent = txt.save;
+      $('hijriCancelBtn').textContent = txt.cancel;
+      $('resetHijriBtn').textContent = txt.resetHijri;
+      $('saveNoteBtn').textContent = txt.save;
+      $('deleteNoteBtn').textContent = txt.delete;
+      $('noteInput').placeholder = txt.notePh;
+      $('openDayEntryBtn').textContent = txt.openDay;
+
+      renderWeekdays();
+
+      $('gregMonthTitle').textContent = `${txt.months[viewMonth]} ${toUr(viewYear)}${txt.gregSuffix}`;
+      const firstOfMonth = new Date(viewYear, viewMonth, 1);
+      const lastOfMonth = new Date(viewYear, viewMonth + 1, 0);
+      const hStart = getHijriParts(firstOfMonth), hEnd = getHijriParts(lastOfMonth);
+      $('hijriSpanTitle').textContent = hStart.month === hEnd.month ? `${hStart.month} ${hEnd.yearUr}${txt.hijriSuffix}` : `${hStart.shortMonth} / ${hEnd.shortMonth} ${hEnd.yearUr}${txt.hijriSuffix}`;
+
+      const startDay = firstOfMonth.getDay(), totalDays = lastOfMonth.getDate();
+      const selKey = dateKey(selectedDate), todayKey = dateKey(today);
+
+      let html = '';
+      for (let i = 0; i < startDay; i++) html += `<div></div>`;
+      for (let day = 1; day <= totalDays; day++) {
+        const d = new Date(viewYear, viewMonth, day), k = dateKey(d), hp = getHijriParts(d), st = analyzeDay(d);
+        const hasNote = !!(notes[k] && notes[k].trim());
+        let cls = 'day-cell';
+        if (st.hasEntry) cls += st.qadaCount > 2 ? ' day-qada' : ' day-good';
+        if (k === todayKey) cls += ' day-today';
+        if (k === selKey) cls += ' day-selected';
+        const hijriLabel = hp.dayNum === 1 ? `${toUr(1)} ${hp.shortMonth}` : hp.dayUr;
+        html += `<button type="button" class="${cls}" data-day="${day}"><span class="d-greg">${day}</span><span class="d-hijri ${hp.dayNum === 1 ? 'first-day' : ''}">${hijriLabel}</span><span class="d-dot ${hasNote ? 'has-note' : ''}"></span></button>`;
+      }
+      $('daysGrid').innerHTML = html;
+      renderDetail();
+    }
+
+    function renderDetail() {
+      const txt = L(), k = dateKey(selectedDate), hp = getHijriParts(selectedDate), st = analyzeDay(selectedDate), note = (notes[k] || '').trim();
+      $('selGregText').textContent = `${txt.days[selectedDate.getDay()]}، ${toUr(selectedDate.getDate())} ${txt.months[selectedDate.getMonth()]} ${toUr(selectedDate.getFullYear())}${txt.gregSuffix}`;
+      $('selHijriText').textContent = hp.full;
+
+      const badge = $('selStatusBadge');
+      badge.className = 'detail-badge';
+      if (!st.hasEntry) badge.textContent = txt.statusPending;
+      else if (st.qadaCount > 2) { badge.textContent = txt.statusQada; badge.classList.add('qada'); }
+      else { badge.textContent = txt.statusGood; badge.classList.add('good'); }
+
+      const nBtn = $('openNoteBtn');
+      nBtn.className = note ? 'note-btn filled' : 'note-btn';
+      nBtn.textContent = note ? `📝 ${note}` : txt.addNote;
+
+      if (!st.hasEntry) {
+        $('selSummaryBox').textContent = txt.noEntry;
+      } else {
+        const pills = [];
+        if (st.jamaat) pills.push(`<span class="sum-pill g">${txt.jamaat}: ${toUr(st.jamaat)}</span>`);
+        if (st.fard) pills.push(`<span class="sum-pill">${txt.fard}: ${toUr(st.fard)}</span>`);
+        if (st.qadaCount) pills.push(`<span class="sum-pill y">${txt.qada}: ${toUr(st.qadaCount)}</span>`);
+        if (st.witr === 'jamaat') pills.push(`<span class="sum-pill g">${txt.witrDone}</span>`);
+        if (st.fast) pills.push(`<span class="sum-pill g">${txt.fastDone}</span>`);
+        if (st.nawafilCount) pills.push(`<span class="sum-pill">${txt.nawafil}: ${toUr(st.nawafilCount)}</span>`);
+        $('selSummaryBox').innerHTML = `<div class="sum-pills">${pills.join('')}</div>`;
+      }
+
+      const pageLabels = { 'index.html': txt.applyHome, 'salah-times.html': txt.applySalah, 'namaz-entry.html': txt.applyEntry };
+      $('applyPageBtn').textContent = pageLabels[fromPage] || txt.applyHome;
+    }
+
+    function updateHijriPreview() {
+      const hp = getHijriParts(today, tempHijriOffset);
+      $('hijriPreviewMain').textContent = hp.full;
+      $('hijriPreviewSub').textContent = `${tempHijriOffset >= 0 ? '+' : ''}${toUr(tempHijriOffset)}`;
+    }
+
+    function saveGlobalHijriOffset(val) {
+      hijriOffset = val;
+      localStorage.setItem('muhasaba_hijri_offset_v1', String(hijriOffset));
+      const salahCfg = JSON.parse(localStorage.getItem('muhasaba_salah_settings_v1') || 'null');
+      if (salahCfg) { salahCfg.hijriAdj = hijriOffset; localStorage.setItem('muhasaba_salah_settings_v1', JSON.stringify(salahCfg)); }
+      window.MuhasabaFirebase?.saveAboutRemote?.({ hijriOffset });
+    }
+
+    $('backBtn').addEventListener('click', () => { window.location.href = fromPage; });
+    $('todayJumpBtn').addEventListener('click', () => { selectedDate = new Date(today); viewYear = today.getFullYear(); viewMonth = today.getMonth(); renderCalendar(); toast(L().jumpedToast); });
+    $('prevMonthBtn').addEventListener('click', () => { viewMonth -= 1; if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; } renderCalendar(); });
+    $('nextMonthBtn').addEventListener('click', () => { viewMonth += 1; if (viewMonth > 11) { viewMonth = 0; viewYear += 1; } renderCalendar(); });
+    $('daysGrid').addEventListener('click', (e) => { const btn = e.target.closest('[data-day]'); if (!btn) return; selectedDate = new Date(viewYear, viewMonth, parseInt(btn.dataset.day, 10)); renderCalendar(); });
+
+    $('openHijriEditBtn').addEventListener('click', () => { if (!canEditHijri) return; tempHijriOffset = hijriOffset; updateHijriPreview(); $('hijriModal').classList.add('open'); });
+    $('hijriMinusBtn').addEventListener('click', () => { tempHijriOffset = Math.max(-3, tempHijriOffset - 1); updateHijriPreview(); });
+    $('hijriPlusBtn').addEventListener('click', () => { tempHijriOffset = Math.min(3, tempHijriOffset + 1); updateHijriPreview(); });
+    $('saveHijriBtn').addEventListener('click', () => { saveGlobalHijriOffset(tempHijriOffset); $('hijriModal').classList.remove('open'); renderCalendar(); toast(L().hijriSavedToast); });
+    $('resetHijriBtn').addEventListener('click', () => { tempHijriOffset = 0; saveGlobalHijriOffset(0); $('hijriModal').classList.remove('open'); renderCalendar(); toast(L().resetToast); });
+
+    $('openNoteBtn').addEventListener('click', () => {
+      const k = dateKey(selectedDate);
+      $('noteModalTitle').textContent = `${toUr(selectedDate.getDate())} ${L().months[selectedDate.getMonth()]}`;
+      $('noteInput').value = notes[k] || '';
+      $('noteModal').classList.add('open');
+    });
+    $('saveNoteBtn').addEventListener('click', () => {
+      const k = dateKey(selectedDate), val = $('noteInput').value.trim();
+      if (val) notes[k] = val; else delete notes[k];
+      localStorage.setItem('muhasaba_notes_v1', JSON.stringify(notes));
+      window.MuhasabaFirebase?.publishEntryFeed?.(k, { calendarNote: val || null });
+      $('noteModal').classList.remove('open'); renderCalendar(); toast(L().noteSavedToast);
+    });
+    $('deleteNoteBtn').addEventListener('click', () => {
+      const k = dateKey(selectedDate);
+      delete notes[k];
+      localStorage.setItem('muhasaba_notes_v1', JSON.stringify(notes));
+      window.MuhasabaFirebase?.publishEntryFeed?.(k, { calendarNote: null });
+      $('noteModal').classList.remove('open'); renderCalendar(); toast(L().noteDeletedToast);
+    });
+
+    $('openDayEntryBtn').addEventListener('click', () => { sessionStorage.setItem('muhasaba_cal_target_offset', String(diffDaysFromToday(selectedDate))); window.location.href = 'namaz-entry.html'; });
+    $('applyPageBtn').addEventListener('click', () => { sessionStorage.setItem('muhasaba_cal_target_offset', String(diffDaysFromToday(selectedDate))); window.location.href = fromPage; });
+
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).classList.remove('open')));
+    document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); }));
+
+    renderCalendar();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme' || e.key === 'muhasaba_hijri_offset_v1') renderCalendar(); });
+  </script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

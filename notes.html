@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>میری یادداشت — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #ffffff; --ivory: #fffdf6; --surface-soft: #f7f3e8;
+      --ink: #15241c; --muted: #5a6b62; --green: #0c4f32; --green-2: #176b45;
+      --green-soft: #e6f5ec; --gold: #c89f41; --gold-dark: #8c6412; --gold-soft: #fdf4dc;
+      --red: #c0392b; --red-soft: #fdecea; --border: rgba(200, 159, 65, 0.42);
+      --shadow: 0 5px 15px rgba(12, 79, 50, 0.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Inter', sans-serif;
+      --font-nastaleeq: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+      --font-naskh: 'Noto Naskh Arabic', 'Amiri', serif;
+      --font-latin: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1511; --surface: #15221c; --ivory: #182620; --surface-soft: #1c2c24;
+      --ink: #eef4f0; --muted: #a6b7af; --green: #125b3a; --green-2: #1c7a50;
+      --green-soft: rgba(28, 122, 80, 0.22); --gold: #d6b25e; --gold-dark: #f7e8bf;
+      --gold-soft: rgba(214, 178, 94, 0.2); --red-soft: rgba(192, 57, 43, 0.25);
+      --border: rgba(214, 178, 94, 0.35); --shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.5; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+    .shell { max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 9px 10px 30px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .hero { position: relative; background: linear-gradient(155deg, #083b24 0%, #135f3d 58%, #0a432a 100%); color: #fff; padding: 13px 12px 15px; border: 2px solid var(--gold); border-radius: 22px; box-shadow: 0 8px 18px rgba(8, 59, 36, 0.22); overflow: hidden; }
+    .hero-arch { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill-top { border: 1.5px solid rgba(247, 232, 191, 0.72); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 4px 13px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pill-top.light { background: var(--ivory); color: var(--green); border-color: var(--gold); }
+    .hero-center { position: relative; z-index: 2; text-align: center; margin-top: 7px; }
+    .hero-center h1 { margin: 0; font-family: var(--font-banner); font-size: 24px; line-height: 1.25; color: #fff; }
+    .hero-center p { margin: 2px 0 0; font-size: 12px; color: #f7e8bf; }
+
+    .search-wrap { display: none; margin-top: 9px; position: relative; align-items: center; }
+    .search-wrap.open { display: flex; }
+    .search-inp { width: 100%; border: 1.5px solid var(--gold); background: var(--surface); color: var(--ink); border-radius: 14px; padding: 9px 36px 9px 34px; font-family: var(--font-ui); font-size: 13px; outline: none; box-shadow: 0 3px 10px rgba(12, 79, 50, 0.06); }
+    .search-inp:focus { border-color: var(--green); }
+    .s-ic { position: absolute; inset-inline-end: 11px; font-size: 15px; pointer-events: none; }
+    .s-clr { display: none; position: absolute; inset-inline-start: 8px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--surface-soft); color: var(--muted); font-size: 12px; cursor: pointer; }
+    .s-clr.show { display: inline-flex; align-items: center; justify-content: center; }
+
+    .intro-card { margin-top: 10px; background: linear-gradient(145deg, var(--ivory), var(--surface-soft)); border: 1.5px solid var(--gold); border-inline-start: 4px solid var(--green); border-radius: 17px; padding: 11px 13px; box-shadow: var(--shadow); }
+    .intro-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .intro-title { font-size: 14.5px; font-weight: 700; color: var(--green); }
+    .intro-body { font-size: 13px; color: var(--ink); line-height: 1.75; overflow-wrap: anywhere; }
+    .edit-pill { border: 1px solid var(--gold); background: var(--surface); color: var(--green); border-radius: 999px; padding: 2px 11px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    .new-note-btn { margin-top: 10px; width: 100%; border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 16px; padding: 11px 14px; font-family: var(--font-ui); font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 15px rgba(12, 79, 50, 0.22); }
+    .new-note-btn:active { transform: scale(0.985); }
+
+    .tabs-bar { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 15px; padding: 4px; }
+    .tab-btn { border: 0; background: transparent; color: var(--ink); border-radius: 11px; padding: 7px 6px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tab-btn.active { background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff7df; }
+    .tab-cnt { font-family: var(--font-latin); font-size: 11px; background: var(--surface-soft); color: var(--green); border-radius: 999px; padding: 0 6px; }
+    .tab-btn.active .tab-cnt { background: rgba(255, 255, 255, 0.22); color: #fff7df; }
+
+    .notes-list { margin-top: 10px; display: flex; flex-direction: column; gap: 9px; }
+    .n-card { position: relative; background: var(--surface); border: 1.5px solid var(--border); border-inline-start: 4.5px solid var(--green); border-radius: 17px; padding: 11px 13px; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.13s ease; }
+    .n-card:active { transform: scale(0.985); }
+    .n-card.pinned { background: linear-gradient(145deg, var(--surface), var(--gold-soft)); border-inline-start-color: var(--gold); }
+    .n-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .n-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+    .pin-chip { border: 1px solid var(--border); background: var(--surface-soft); border-radius: 8px; width: 28px; height: 28px; font-size: 13px; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+    .pin-chip.on { background: var(--gold-soft); border-color: var(--gold); }
+    .n-preview { margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .n-foot { margin-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .date-pill { background: var(--gold-soft); border: 1px solid rgba(200, 159, 65, 0.42); color: var(--gold-dark); border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 700; }
+    .word-mini { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .empty-card { margin-top: 10px; background: linear-gradient(180deg, var(--surface), var(--surface-soft)); border: 1.5px dashed var(--gold); border-radius: 18px; padding: 26px 16px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.9; }
+
+    .editor-card { margin-top: 10px; background: var(--ivory); border: 1.5px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: calc(100vh - 155px); }
+    .ed-title-inp { width: 100%; border: 0; border-bottom: 1.5px solid var(--border); background: transparent; padding: 14px 15px 11px; font-family: var(--font-ui); font-size: 17px; font-weight: 700; color: var(--ink); outline: none; }
+    .ed-date-row { padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--border); background: var(--surface-soft); flex-wrap: wrap; }
+    .ed-date-lbl { font-size: 12px; font-weight: 700; color: var(--green); }
+    .change-date-btn { border: 1.5px solid var(--border); background: var(--surface); color: var(--green); border-radius: 999px; padding: 3px 11px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    .ed-toolbar { padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 1px dashed var(--border); background: var(--surface); flex-wrap: wrap; }
+    .tb-grp { display: flex; align-items: center; gap: 5px; }
+    .tb-btn { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 9px; padding: 3px 9px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .tb-btn.active { background: var(--green); color: #fff7df; border-color: var(--gold); }
+    .tb-btn.danger { background: var(--red-soft); color: var(--red); border-color: rgba(192, 57, 43, 0.35); }
+
+    .ed-body-ta { flex: 1; width: 100%; min-height: 330px; border: 0; background: transparent; padding: 14px 15px 18px; font-family: var(--font-naskh); font-size: 15.5px; line-height: 1.9; color: var(--ink); outline: none; resize: none; }
+    .ed-body-ta.font-nastaleeq { font-family: var(--font-nastaleeq); font-size: 17px; line-height: 2.05; }
+    .ed-footer { padding: 9px 14px; border-top: 1px dashed var(--border); background: var(--surface-soft); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-weight: 600; gap: 6px; flex-wrap: wrap; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.58); backdrop-filter: blur(2px); z-index: 120; align-items: center; justify-content: center; padding: 12px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 395px; background: var(--surface); color: var(--ink); border: 2px solid var(--gold); border-radius: 20px; overflow: hidden; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34); }
+    .m-pad { padding: 15px; }
+    .m-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .m-head h3 { margin: 0; font-size: 16px; color: var(--green); }
+    .x-btn { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 15px; cursor: pointer; }
+    .m-ta { width: 100%; border: 1.5px solid var(--border); border-radius: 12px; padding: 9px 10px; font-family: var(--font-ui); font-size: 13px; color: var(--ink); background: var(--surface-soft); outline: none; }
+    .m-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+    .m-btn { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 11px; padding: 8px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .m-btn.pri { background: var(--green); color: #fff7df; border-color: var(--gold); }
+
+    .dp-head { background: linear-gradient(155deg, #083b24, #146340); color: #fff; padding: 11px 10px; border-bottom: 2px solid var(--gold); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .dp-nav { border: 1px solid rgba(247, 232, 191, 0.55); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 3px 10px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .dp-mid { text-align: center; flex: 1; }
+    .dp-greg { font-size: 14.5px; font-weight: 700; }
+    .dp-hijri { font-size: 11.5px; color: #f7e8bf; margin-top: 1px; }
+    .dp-body { padding: 10px 9px 11px; }
+    .dp-wdays, .dp-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+    .dp-wdays { margin-bottom: 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .dp-cell { height: 48px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 2px; }
+    .dp-cell.today { border: 2px solid var(--green); background: var(--green-soft); }
+    .dp-cell.sel { background: linear-gradient(155deg, var(--green), var(--green-2)); color: #fff; border-color: var(--gold); }
+    .dp-cg { font-family: var(--font-latin); font-size: 13px; font-weight: 700; line-height: 1.1; }
+    .dp-ch { font-size: 10.5px; color: var(--muted); line-height: 1.1; margin-top: 2px; }
+    .dp-cell.sel .dp-ch { color: #f7e8bf; }
+
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); padding: 6px 15px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 250; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="view active" id="listView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 135" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,132 L10,56 Q220,-20 430,56 L430,132 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button type="button" class="pill-top" id="backHomeBtn">→ واپس</button>
+          <button type="button" class="pill-top light" id="toggleSearchBtn">🔍 تلاش</button>
+        </div>
+        <div class="hero-center">
+          <h1 id="pageTitle">میری یادداشت</h1>
+          <p id="pageSub">ذاتی تحریریں اور اہم باتیں</p>
+        </div>
+      </header>
+
+      <div class="search-wrap" id="searchWrap">
+        <span class="s-ic">🔍</span>
+        <input type="text" id="searchInput" class="search-inp" autocomplete="off" />
+        <button type="button" id="clearSearchBtn" class="s-clr">✕</button>
+      </div>
+
+      <section class="intro-card">
+        <div class="intro-head">
+          <span class="intro-title" id="introTitle">✦ قلم اور یادداشت</span>
+          <button type="button" class="edit-pill" id="editIntroBtn" style="display:none;">✏️ ترمیم</button>
+        </div>
+        <div class="intro-body" id="introBody"></div>
+      </section>
+
+      <button type="button" class="new-note-btn" id="newNoteBtn">+ نئی یادداشت لکھیں</button>
+
+      <div class="tabs-bar" id="tabsBar">
+        <button type="button" class="tab-btn active" data-src="personal">
+          <span id="tabPersonalLbl">ذاتی یادداشتیں</span>
+          <span class="tab-cnt" id="cntPersonal">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-src="calendar">
+          <span id="tabCalendarLbl">کیلنڈر کی یادداشتیں</span>
+          <span class="tab-cnt" id="cntCalendar">0</span>
+        </button>
+      </div>
+
+      <div class="notes-list" id="notesHost"></div>
+    </div>
+
+    <div class="view" id="editorView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,128 L10,54 Q220,-20 430,54 L430,128 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button type="button" class="pill-top" id="backListBtn">→ واپس</button>
+          <button type="button" class="pill-top light" id="saveNoteBtn">محفوظ کریں</button>
+        </div>
+        <div class="hero-center">
+          <h1 id="edHeaderTitle">نئی یادداشت</h1>
+          <p id="edHeaderSub">آرام سے اپنا مضمون لکھیں</p>
+        </div>
+      </header>
+
+      <section class="editor-card">
+        <input type="text" id="edTitle" class="ed-title-inp" />
+        <div class="ed-date-row">
+          <span class="ed-date-lbl" id="edDateDisplay"></span>
+          <button type="button" class="change-date-btn" id="openDatePickerBtn">📅 تاریخ بدلیں</button>
+        </div>
+        <div class="ed-toolbar">
+          <div class="tb-grp">
+            <button type="button" class="tb-btn" id="edPinBtn">📌 پن</button>
+            <button type="button" class="tb-btn" id="edFontBtn">فونٹ: نسخ</button>
+          </div>
+          <div class="tb-grp">
+            <button type="button" class="tb-btn" id="edCopyBtn">📋 کاپی</button>
+            <button type="button" class="tb-btn danger" id="edDeleteBtn" style="display:none;">🗑️ حذف</button>
+          </div>
+        </div>
+        <textarea id="edBody" class="ed-body-ta"></textarea>
+        <div class="ed-footer">
+          <span id="edWordCount">0</span>
+          <span id="edPrivacyLabel">🔒</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="introModal">
+    <div class="modal-box m-pad">
+      <div class="m-head">
+        <h3 id="introModalTitle">✦ قلم اور یادداشت کی ترمیم</h3>
+        <button type="button" class="x-btn" data-close="introModal">✕</button>
+      </div>
+      <textarea id="introInput" class="m-ta" rows="4"></textarea>
+      <div class="m-actions">
+        <button type="button" class="m-btn pri" id="saveIntroBtn">محفوظ کریں</button>
+        <button type="button" class="m-btn" data-close="introModal" id="introCancelBtn">منسوخ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="datePickerModal">
+    <div class="modal-box">
+      <div class="dp-head">
+        <button type="button" class="dp-nav" id="dpPrev">‹</button>
+        <div class="dp-mid">
+          <div class="dp-greg" id="dpGregTitle"></div>
+          <div class="dp-hijri" id="dpHijriTitle"></div>
+        </div>
+        <button type="button" class="dp-nav" id="dpNext">›</button>
+      </div>
+      <div class="dp-body">
+        <div class="dp-wdays" id="dpWeekdays"></div>
+        <div class="dp-grid" id="dpGrid"></div>
+        <div class="m-actions">
+          <button type="button" class="m-btn pri" id="dpTodayBtn">آج</button>
+          <button type="button" class="m-btn" data-close="datePickerModal" id="dpCloseBtn">بند</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en', 'hi', 'kn', 'ta', 'te', 'ml'];
+    const RTL = new Set(['ur', 'ar']);
+    const DEFAULT_INTRO = 'لکھنے سے باتیں، علمی نکات اور اہم خیالات محفوظ رہتے ہیں۔';
+
+    const NOTES_I18N = {
+      ur: {
+        pageTitle: 'میری یادداشت', pageSub: 'ذاتی تحریریں اور اہم باتیں', backBtn: '→ واپس', searchBtn: '🔍 تلاش',
+        searchPh: 'عنوان یا یادداشت میں تلاش کریں...', introTitle: '✦ قلم اور یادداشت', editPill: '✏️ ترمیم',
+        newNoteBtn: '+ نئی یادداشت لکھیں', tabPersonal: 'ذاتی یادداشتیں', tabCalendar: 'کیلنڈر کی یادداشتیں',
+        saveBtn: 'محفوظ کریں', edNewTitle: 'نئی یادداشت', edEditTitle: 'یادداشت میں ترمیم', edCalTitle: 'کیلنڈر کی یادداشت',
+        edSub: 'آرام سے اپنا مضمون لکھیں', edCalSub: 'یہ تحریر کیلنڈر کے ساتھ جڑی رہے گی',
+        titlePh: 'مناسب عنوان لکھیں...', bodyPh: 'اپنا مضمون یا یادداشت یہاں لکھیں...',
+        changeDate: '📅 تاریخ بدلیں', pinBtn: '📌 پن', pinnedBtn: '📌 پن شدہ',
+        fontNaskh: 'فونٹ: نسخ', fontNastaleeq: 'فونٹ: نستعلیق', copyBtn: '📋 کاپی', deleteBtn: '🗑️ حذف',
+        wordsUnit: 'الفاظ', privacyPersonal: '🔒 صرف آپ کے اکاؤنٹ میں محفوظ', privacyCal: '📅 کیلنڈر سے منسلک',
+        untitled: 'بغیر عنوان', calTag: 'کیلنڈر یادداشت', cancel: 'منسوخ', today: 'آج', close: 'بند',
+        emptyPersonal: 'ابھی کوئی یادداشت محفوظ نہیں ہے۔', emptySearch: 'کوئی یادداشت نہیں ملی۔', emptyCal: 'کیلنڈر میں کوئی یادداشت نہیں۔',
+        months: ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
+        days: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
+        savedToast: 'یادداشت محفوظ ہو گئی', deletedToast: 'یادداشت حذف ہو گئی', copiedToast: 'تحریر کاپی ہو گئی',
+        pinnedToast: '📌 پن ہو گئی', unpinnedToast: 'پن ہٹا دیا گیا', introSavedToast: 'تعارفی متن محفوظ ہو گیا',
+        needTextToast: 'عنوان یا تحریر لکھیں', unsavedConfirm: 'تحریر محفوظ نہیں ہوئی، کیا واپس جانا ہے؟'
+      },
+      ar: {
+        pageTitle: 'مذكراتي', pageSub: 'كتابات شخصية وملاحظات', backBtn: '→ رجوع', searchBtn: '🔍 بحث',
+        searchPh: 'ابحث في العنوان أو النص...', introTitle: '✦ القلم والمذكرة', editPill: '✏️ تعديل',
+        newNoteBtn: '+ اكتب مذكرة جديدة', tabPersonal: 'مذكرات شخصية', tabCalendar: 'مذكرات التقويم',
+        saveBtn: 'حفظ', edNewTitle: 'مذكرة جديدة', edEditTitle: 'تعديل المذكرة', edCalTitle: 'مذكرة التقويم',
+        edSub: 'اكتب بحرية', edCalSub: 'مرتبطة بالتقويم',
+        titlePh: 'اكتب العنوان...', bodyPh: 'اكتب ملاحظاتك هنا...',
+        changeDate: '📅 تغيير التاريخ', pinBtn: '📌 تثبيت', pinnedBtn: '📌 مثبتة',
+        fontNaskh: 'الخط: نسخ', fontNastaleeq: 'الخط: نستعليق', copyBtn: '📋 نسخ', deleteBtn: '🗑️ حذف',
+        wordsUnit: 'كلمات', privacyPersonal: '🔒 محفوظة في حسابك', privacyCal: '📅 مرتبطة بالتقويم',
+        untitled: 'بدون عنوان', calTag: 'مذكرة تقويم', cancel: 'إلغاء', today: 'اليوم', close: 'إغلاق',
+        emptyPersonal: 'لا توجد مذكرات بعد.', emptySearch: 'لا توجد نتائج.', emptyCal: 'لا توجد مذكرات في التقويم.',
+        months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+        days: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+        savedToast: 'تم الحفظ', deletedToast: 'تم الحذف', copiedToast: 'تم النسخ',
+        pinnedToast: '📌 تم التثبيت', unpinnedToast: 'تم إلغاء التثبيت', introSavedToast: 'تم حفظ النص',
+        needTextToast: 'اكتب عنواناً أو نصاً', unsavedConfirm: 'لم يتم الحفظ، هل تريد الرجوع؟'
+      },
+      en: {
+        pageTitle: 'My Notes', pageSub: 'Personal writing & reminders', backBtn: '← Back', searchBtn: '🔍 Search',
+        searchPh: 'Search title or notes...', introTitle: '✦ Notes & Reflections', editPill: '✏️ Edit',
+        newNoteBtn: '+ Write a Note', tabPersonal: 'Personal Notes', tabCalendar: 'Calendar Notes',
+        saveBtn: 'Save', edNewTitle: 'New Note', edEditTitle: 'Edit Note', edCalTitle: 'Calendar Note',
+        edSub: 'Write freely', edCalSub: 'Linked to calendar',
+        titlePh: 'Note title...', bodyPh: 'Write your note here...',
+        changeDate: '📅 Change Date', pinBtn: '📌 Pin', pinnedBtn: '📌 Pinned',
+        fontNaskh: 'Font: Naskh', fontNastaleeq: 'Font: Nastaleeq', copyBtn: '📋 Copy', deleteBtn: '🗑️ Delete',
+        wordsUnit: 'words', privacyPersonal: '🔒 Saved in your account', privacyCal: '📅 Linked to calendar',
+        untitled: 'Untitled', calTag: 'Calendar Note', cancel: 'Cancel', today: 'Today', close: 'Close',
+        emptyPersonal: 'No notes saved yet.', emptySearch: 'No matching notes.', emptyCal: 'No calendar notes.',
+        months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        savedToast: 'Note saved', deletedToast: 'Note deleted', copiedToast: 'Copied',
+        pinnedToast: '📌 Pinned', unpinnedToast: 'Unpinned', introSavedToast: 'Intro saved',
+        needTextToast: 'Write a title or note', unsavedConfirm: 'Unsaved changes, go back?'
+      },
+      hi: {
+        pageTitle: 'मेरी डायरी', pageSub: 'ज़ाती तहरीरें व अहम बातें', backBtn: '← वापस', searchBtn: '🔍 तलाश',
+        searchPh: 'उनवान या डायरी में खोजें...', introTitle: '✦ क़लम व याददाश्त', editPill: '✏️ तरमीम',
+        newNoteBtn: '+ नई याददाश्त लिखें', tabPersonal: 'ज़ाती याददाश्त', tabCalendar: 'कैलेंडर की याददाश्त',
+        saveBtn: 'सहेजें', edNewTitle: 'नई याददाश्त', edEditTitle: 'तरमीम', edCalTitle: 'कैलेंडर नोट',
+        edSub: 'आराम से लिखें', edCalSub: 'कैलेंडर से जुड़ी हुई',
+        titlePh: 'उनवान लिखें...', bodyPh: 'यहाँ लिखें...',
+        changeDate: '📅 तारीख़ बदलें', pinBtn: '📌 पिन', pinnedBtn: '📌 पिन शुदा',
+        fontNaskh: 'फ़ॉन्ट: नस्ख़', fontNastaleeq: 'फ़ॉन्ट: नस्तअलीक़', copyBtn: '📋 कॉपी', deleteBtn: '🗑️ हटाएँ',
+        wordsUnit: 'अल्फ़ाज़', privacyPersonal: '🔒 आपके अकाउंट में महफ़ूज़', privacyCal: '📅 कैलेंडर से जुड़ी',
+        untitled: 'बे-उनवान', calTag: 'कैलेंडर नोट', cancel: 'रद्द करें', today: 'आज', close: 'बंद',
+        emptyPersonal: 'कोई याददाश्त नहीं है।', emptySearch: 'कोई नतीजा नहीं।', emptyCal: 'कोई नोट नहीं।',
+        months: ['जन', 'फ़र', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुला', 'अग', 'सित', 'अक्टू', 'नव', 'दिस'],
+        days: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],
+        savedToast: 'सहेजा गया', deletedToast: 'हटाया गया', copiedToast: 'कॉपी हो गया',
+        pinnedToast: '📌 पिन हो गई', unpinnedToast: 'पिन हटाया गया', introSavedToast: 'सहेजा गया',
+        needTextToast: 'उनवान या तहरीर लिखें', unsavedConfirm: 'बग़ैर सहेजे वापस जाएँ?'
+      },
+      kn: {
+        pageTitle: 'ನನ್ನ ಟಿಪ್ಪಣಿ', pageSub: 'ವೈಯಕ್ತಿಕ ಬರಹಗಳು', backBtn: '← ಹಿಂದೆ', searchBtn: '🔍 ಹುಡುಕು',
+        searchPh: 'ಹುಡುಕಿ...', introTitle: '✦ ಟಿಪ್ಪಣಿ', editPill: '✏️ ತಿದ್ದು',
+        newNoteBtn: '+ ಹೊಸ ಟಿಪ್ಪಣಿ', tabPersonal: 'ವೈಯಕ್ತಿಕ', tabCalendar: 'ಕ್ಯಾಲೆಂಡರ್',
+        saveBtn: 'ಉಳಿಸಿ', edNewTitle: 'ಹೊಸ ಟಿಪ್ಪಣಿ', edEditTitle: 'ತಿದ್ದು', edCalTitle: 'ಕ್ಯಾಲೆಂಡರ್',
+        edSub: 'ಬರೆಯಿರಿ', edCalSub: 'ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಲಿಂಕ್',
+        titlePh: 'ಶೀರ್ಷಿಕೆ...', bodyPh: 'ಇಲ್ಲಿ ಬರೆಯಿರಿ...',
+        changeDate: '📅 ದಿನಾಂಕ', pinBtn: '📌 ಪಿನ್', pinnedBtn: '📌 ಪಿನ್ ಆಗಿದೆ',
+        fontNaskh: 'ಫಾಂಟ್: ನಸ್ಖ್', fontNastaleeq: 'ಫಾಂಟ್: ನಸ್ತಾಲೀಖ್', copyBtn: '📋 ನಕಲು', deleteBtn: '🗑️ ಅಳಿಸಿ',
+        wordsUnit: 'ಪದಗಳು', privacyPersonal: '🔒 ಖಾತೆಯಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ', privacyCal: '📅 ಕ್ಯಾಲೆಂಡರ್',
+        untitled: 'ಶೀರ್ಷಿಕೆ ಇಲ್ಲ', calTag: 'ಕ್ಯಾಲೆಂಡರ್', cancel: 'ರದ್ದು', today: 'ಇಂದು', close: 'ಮುಚ್ಚು',
+        emptyPersonal: 'ಟಿಪ್ಪಣಿಗಳಿಲ್ಲ.', emptySearch: 'ಫಲಿತಾಂಶವಿಲ್ಲ.', emptyCal: 'ಇಲ್ಲ.',
+        months: ['ಜನ', 'ಫೆಬ್ರ', 'ಮಾರ್ಚ್', 'ಏಪ್ರಿ', 'ಮೇ', 'ಜೂನ್', 'ಜುಲೈ', 'ಆಗ', 'ಸೆಪ್ಟೆಂ', 'ಅಕ್ಟೋ', 'ನವೆಂ', 'ಡಿಸೆಂ'],
+        days: ['ಭಾನು', 'ಸೋಮ', 'ಮಂಗಳ', 'ಬುಧ', 'ಗುರು', 'ಶುಕ್ರ', 'ಶನಿ'],
+        savedToast: 'ಉಳಿಸಲಾಗಿದೆ', deletedToast: 'ಅಳಿಸಲಾಗಿದೆ', copiedToast: 'ನಕಲಾಗಿದೆ',
+        pinnedToast: '📌 ಪಿನ್ ಆಗಿದೆ', unpinnedToast: 'ತೆಗೆದುಹಾಕಲಾಗಿದೆ', introSavedToast: 'ಉಳಿಸಲಾಗಿದೆ',
+        needTextToast: 'ಬರೆಯಿರಿ', unsavedConfirm: 'ಹಿಂದಿರುಗಬೇಕೆ?'
+      },
+      ta: {
+        pageTitle: 'என் குறிப்புகள்', pageSub: 'தனிப்பட்ட குறிப்புகள்', backBtn: '← திரும்ப', searchBtn: '🔍 தேடு',
+        searchPh: 'தேடு...', introTitle: '✦ குறிப்பு', editPill: '✏️ திருத்து',
+        newNoteBtn: '+ புதிய குறிப்பு', tabPersonal: 'தனிப்பட்டவை', tabCalendar: 'நாட்காட்டி',
+        saveBtn: 'சேமி', edNewTitle: 'புதிய குறிப்பு', edEditTitle: 'திருத்து', edCalTitle: 'நாட்காட்டி',
+        edSub: 'எழுதுக', edCalSub: 'நாட்காட்டியுடன் இணைப்பு',
+        titlePh: 'தலைப்பு...', bodyPh: 'இங்கு எழுதுக...',
+        changeDate: '📅 தேதி', pinBtn: '📌 பின்', pinnedBtn: '📌 பின் செய்யப்பட்டது',
+        fontNaskh: 'எழுத்துரு: நஸ்க்', fontNastaleeq: 'எழுத்துரு: நஸ்தலீக்', copyBtn: '📋 நகல்', deleteBtn: '🗑️ நீக்கு',
+        wordsUnit: 'சொற்கள்', privacyPersonal: '🔒 சேமிக்கப்பட்டது', privacyCal: '📅 நாட்காட்டி',
+        untitled: 'தலைப்பில்லை', calTag: 'நாட்காட்டி', cancel: 'ரத்து', today: 'இன்று', close: 'மூடு',
+        emptyPersonal: 'குறிப்புகள் இல்லை.', emptySearch: 'இல்லை.', emptyCal: 'இல்லை.',
+        months: ['ஜன', 'பிப்', 'மார்', 'ஏப்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆக', 'செப்', 'அக்', 'நவ', 'டிச'],
+        days: ['ஞாயி', 'திங்க', 'செவ்', 'புத', 'வியா', 'வெள்', 'சனி'],
+        savedToast: 'சேமிக்கப்பட்டது', deletedToast: 'நீக்கப்பட்டது', copiedToast: 'நகலெடுக்கப்பட்டது',
+        pinnedToast: '📌 பின் செய்யப்பட்டது', unpinnedToast: 'நீக்கப்பட்டது', introSavedToast: 'சேமிக்கப்பட்டது',
+        needTextToast: 'எழுதுக', unsavedConfirm: 'திரும்ப வேண்டுமா?'
+      },
+      te: {
+        pageTitle: 'నా గమనికలు', pageSub: 'వ్యక్తిగత నోట్స్', backBtn: '← వెనక్కి', searchBtn: '🔍 వెతకండి',
+        searchPh: 'వెతకండి...', introTitle: '✦ నోట్స్', editPill: '✏️ మార్చు',
+        newNoteBtn: '+ కొత్త నోట్', tabPersonal: 'వ్యక్తిగతం', tabCalendar: 'క్యాలెండర్',
+        saveBtn: 'సేవ్', edNewTitle: 'కొత్త నోట్', edEditTitle: 'మార్చు', edCalTitle: 'క్యాలెండర్',
+        edSub: 'రాయండి', edCalSub: 'క్యాలెండర్ లింక్',
+        titlePh: 'శీర్షిక...', bodyPh: 'ఇక్కడ రాయండి...',
+        changeDate: '📅 తేదీ', pinBtn: '📌 పిన్', pinnedBtn: '📌 పిన్ అయింది',
+        fontNaskh: 'ఫాంట్: నస్ఖ్', fontNastaleeq: 'ఫాంట్: నస్తాలీక్', copyBtn: '📋 కాపీ', deleteBtn: '🗑️ తొలగించు',
+        wordsUnit: 'పదాలు', privacyPersonal: '🔒 సేవ్ అయింది', privacyCal: '📅 క్యాలెండర్',
+        untitled: 'శీర్షిక లేదు', calTag: 'క్యాలెండర్', cancel: 'రద్దు', today: 'నేడు', close: 'మూసివేయి',
+        emptyPersonal: 'నోట్స్ లేవు.', emptySearch: 'ఫలితాలు లేవు.', emptyCal: 'లేదు.',
+        months: ['జన', 'ఫిబ్ర', 'మార్చి', 'ఏప్రి', 'మే', 'జూన్', 'జూలై', 'ఆగ', 'సెప్టెం', 'అక్టో', 'నవెం', 'డిసెం'],
+        days: ['ఆది', 'సోమ', 'మంగళ', 'బుధ', 'గురు', 'శుక్ర', 'శని'],
+        savedToast: 'సేవ్ చేయబడింది', deletedToast: 'తొలగించబడింది', copiedToast: 'కాపీ అయింది',
+        pinnedToast: '📌 పిన్ అయింది', unpinnedToast: 'తీసివేయబడింది', introSavedToast: 'సేవ్ అయింది',
+        needTextToast: 'రాయండి', unsavedConfirm: 'వెనక్కి వెళ్ళాలా?'
+      },
+      ml: {
+        pageTitle: 'എന്റെ കുറിപ്പുകൾ', pageSub: 'വ്യക്തിഗത കുറിപ്പുകൾ', backBtn: '← തിരികെ', searchBtn: '🔍 തിരയുക',
+        searchPh: 'തിരയുക...', introTitle: '✦ കുറിപ്പ്', editPill: '✏️ തിരുത്തുക',
+        newNoteBtn: '+ പുതിയ കുറിപ്പ്', tabPersonal: 'വ്യക്തിഗതം', tabCalendar: 'കലണ്ടർ',
+        saveBtn: 'സേവ്', edNewTitle: 'പുതിയ കുറിപ്പ്', edEditTitle: 'തിരുത്തുക', edCalTitle: 'കലണ്ടർ',
+        edSub: 'എഴുതുക', edCalSub: 'കലണ്ടറുമായി ബന്ധിപ്പിച്ചു',
+        titlePh: 'തലക്കെട്ട്...', bodyPh: 'ഇവിടെ എഴുതുക...',
+        changeDate: '📅 തീയതി', pinBtn: '📌 പിൻ', pinnedBtn: '📌 പിൻ ചെയ്തു',
+        fontNaskh: 'ഫോണ്ട്: നസ്ഖ്', fontNastaleeq: 'ഫോണ്ട്: നസ്തലീഖ്', copyBtn: '📋 പകർത്തുക', deleteBtn: '🗑️ നീക്കം',
+        wordsUnit: 'വാക്കുകൾ', privacyPersonal: '🔒 സേവ് ചെയ്തു', privacyCal: '📅 കലണ്ടർ',
+        untitled: 'തലക്കെട്ടില്ല', calTag: 'കലണ്ടർ', cancel: 'റദ്ദാക്കുക', today: 'ഇന്ന്', close: 'അടയ്ക്കുക',
+        emptyPersonal: 'കുറിപ്പുകളില്ല.', emptySearch: 'ഫലമില്ല.', emptyCal: 'ഇല്ല.',
+        months: ['ജനു', 'ഫെബ്രു', 'മാർ', 'ഏപ്രി', 'മേയ്', 'ജൂൺ', 'ജൂലൈ', 'ഓഗ', 'സെപ്റ്റം', 'ഒക്ടോ', 'നവം', 'ഡിസം'],
+        days: ['ഞായർ', 'തിങ്കൾ', 'ചൊവ്വ', 'ബുധൻ', 'വ്യാഴം', 'വെള്ളി', 'ശനി'],
+        savedToast: 'സേവ് ചെയ്തു', deletedToast: 'നീക്കം ചെയ്തു', copiedToast: 'പകർത്തി',
+        pinnedToast: '📌 പിൻ ചെയ്തു', unpinnedToast: 'മാറ്റി', introSavedToast: 'സേവ് ചെയ്തു',
+        needTextToast: 'എഴുതുക', unsavedConfirm: 'മടങ്ങണോ?'
+      }
+    };
+
+    const activeUser = JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || 'null') || { name: 'محمد سمیع اللہ سوسلی', role: 'developer', phone: '9606374870', circle: '12135' };
+    const canEditIntro = activeUser.role === 'developer' || activeUser.role === 'special_admin';
+    const personalNotesKey = `muhasaba_personal_notes_v1_${activeUser.phone || 'local'}`;
+
+    let personalNotes = JSON.parse(localStorage.getItem(personalNotesKey) || '[]');
+    let calendarNotes = JSON.parse(localStorage.getItem('muhasaba_notes_v1') || '{}');
+    let introText = localStorage.getItem('muhasaba_notes_intro_v1') || DEFAULT_INTRO;
+    let noteFont = localStorage.getItem('muhasaba_notes_font_v1') || 'naskh';
+
+    let activeTab = 'personal', editorMode = 'personal', editingId = null, editingDateYMD = '', editingPinned = false, initialSnapshot = '';
+    let dpYear = new Date().getFullYear(), dpMonth = new Date().getMonth();
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => NOTES_I18N[getLang()] || NOTES_I18N.ur;
+    const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const toAsc = (s) => String(s).replace(/[۰-۹٠-٩]/g, c => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(c) > -1 ? '۰۱۲۳۴۵۶۷۸۹'.indexOf(c) : '٠١٢٣٤٥٦٧٨٩'.indexOf(c)]);
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800); };
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const normText = (s) => String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/[يیئ]/g, 'ی').replace(/[كک]/g, 'ک').replace(/[ةهھہ]/g, 'ہ').replace(/[\u064B-\u065F\u0670]/g, '').replace(/\s+/g, ' ').trim();
+    const toYMD = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const parseYMD = (str) => { if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) { const t = new Date(); t.setHours(0, 0, 0, 0); return t; } const [y, m, d] = str.split('-').map(Number); return new Date(y, m - 1, d); };
+    const countWords = (txt) => { const t = String(txt || '').trim(); return t ? t.split(/\s+/).filter(Boolean).length : 0; };
+
+    function getHijriInfo(d) {
+      const adj = parseInt(localStorage.getItem('muhasaba_hijri_offset_v1') || '0', 10) || 0;
+      const hd = new Date(d.getFullYear(), d.getMonth(), d.getDate() + adj);
+      try {
+        const parts = new Intl.DateTimeFormat('ur-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(hd);
+        const dayA = toAsc(parts.find(p => p.type === 'day')?.value || '1');
+        const month = parts.find(p => p.type === 'month')?.value || '';
+        const yearA = toAsc(parts.find(p => p.type === 'year')?.value || '');
+        return { dayNum: parseInt(dayA, 10) || 1, dayUr: toUr(dayA), month, shortMonth: month.split(' ')[0], full: `${toUr(dayA)} ${month} ${toUr(yearA)}ھ` };
+      } catch { return { dayNum: 1, dayUr: '۱', month: 'ہجری', shortMonth: 'ہجری', full: 'ہجری' }; }
+    }
+
+    function formatDualDate(ymd) {
+      const txt = L(), d = parseYMD(ymd), h = getHijriInfo(d);
+      return `📅 ${h.full} • ${toUr(d.getDate())} ${txt.months[d.getMonth()]} ${toUr(d.getFullYear())}`;
+    }
+
+    function persist() {
+      localStorage.setItem(personalNotesKey, JSON.stringify(personalNotes));
+      localStorage.setItem('muhasaba_notes_v1', JSON.stringify(calendarNotes));
+      localStorage.setItem('muhasaba_notes_intro_v1', introText);
+      localStorage.setItem('muhasaba_notes_font_v1', noteFont);
+    }
+
+    function applyNotesLang() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL.has(lang), txt = L();
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('backHomeBtn').textContent = txt.backBtn; $('toggleSearchBtn').textContent = txt.searchBtn;
+      $('pageTitle').textContent = txt.pageTitle; $('pageSub').textContent = txt.pageSub;
+      $('searchInput').placeholder = txt.searchPh; $('introTitle').textContent = txt.introTitle;
+      $('editIntroBtn').textContent = txt.editPill; $('newNoteBtn').textContent = txt.newNoteBtn;
+      $('tabPersonalLbl').textContent = txt.tabPersonal; $('tabCalendarLbl').textContent = txt.tabCalendar;
+      $('backListBtn').textContent = txt.backBtn; $('saveNoteBtn').textContent = txt.saveBtn;
+      $('edTitle').placeholder = txt.titlePh; $('edBody').placeholder = txt.bodyPh;
+      $('openDatePickerBtn').textContent = txt.changeDate; $('edCopyBtn').textContent = txt.copyBtn; $('edDeleteBtn').textContent = txt.deleteBtn;
+      $('introModalTitle').textContent = txt.editPill; $('saveIntroBtn').textContent = txt.saveBtn; $('introCancelBtn').textContent = txt.cancel;
+      $('dpTodayBtn').textContent = txt.today; $('dpCloseBtn').textContent = txt.close;
+      $('dpWeekdays').innerHTML = txt.days.map((d, i) => `<div ${i === 5 ? 'style="color:var(--green);"' : ''}>${d}</div>`).join('');
+
+      if ($('editorView').classList.contains('active')) {
+        $('edHeaderTitle').textContent = editorMode === 'calendar' ? txt.edCalTitle : (editingId ? txt.edEditTitle : txt.edNewTitle);
+        $('edHeaderSub').textContent = editorMode === 'calendar' ? txt.edCalSub : txt.edSub;
+        $('edPrivacyLabel').textContent = editorMode === 'calendar' ? txt.privacyCal : txt.privacyPersonal;
+        applyEditorFont(); updateEditorMeta();
+      } else {
+        renderList();
+      }
+    }
+
+    function renderList() {
+      const txt = L();
+      $('introBody').textContent = introText;
+      $('editIntroBtn').style.display = canEditIntro ? 'inline-block' : 'none';
+      const calEntries = Object.entries(calendarNotes).filter(([, text]) => text && text.trim()).sort((a, b) => b[0].localeCompare(a[0]));
+      $('cntPersonal').textContent = personalNotes.length; $('cntCalendar').textContent = calEntries.length;
+      $('tabsBar').querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.src === activeTab));
+
+      const rawQ = $('searchInput').value, q = normText(rawQ);
+      $('clearSearchBtn').classList.toggle('show', rawQ.length > 0);
+      const host = $('notesHost');
+
+      if (activeTab === 'personal') {
+        let list = [...personalNotes].sort((a, b) => (!!b.pinned !== !!a.pinned) ? (b.pinned ? 1 : -1) : new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));
+        if (q) list = list.filter(n => normText(`${n.title} ${n.body}`).includes(q));
+        if (!personalNotes.length) { host.innerHTML = `<div class="empty-card">${txt.emptyPersonal}</div>`; return; }
+        if (!list.length) { host.innerHTML = `<div class="empty-card">${txt.emptySearch}</div>`; return; }
+        host.innerHTML = list.map(n => `<article class="n-card ${n.pinned ? 'pinned' : ''}" data-open-personal="${n.id}"><div class="n-top"><h3 class="n-title">${esc(n.title || txt.untitled)}</h3><button type="button" class="pin-chip ${n.pinned ? 'on' : ''}" data-toggle-pin="${n.id}">📌</button></div>${n.body ? `<div class="n-preview">${esc(n.body)}</div>` : ''}<div class="n-foot"><span class="date-pill">${formatDualDate(n.dateYMD)}</span><span class="word-mini">${toUr(countWords(n.body))} ${txt.wordsUnit}</span></div></article>`).join('');
+      } else {
+        let list = calEntries;
+        if (q) list = list.filter(([ymd, t]) => normText(`${ymd} ${formatDualDate(ymd)} ${t}`).includes(q));
+        if (!calEntries.length) { host.innerHTML = `<div class="empty-card">${txt.emptyCal}</div>`; return; }
+        if (!list.length) { host.innerHTML = `<div class="empty-card">${txt.emptySearch}</div>`; return; }
+        host.innerHTML = list.map(([ymd, t]) => `<article class="n-card" data-open-cal="${ymd}"><div class="n-top"><h3 class="n-title">${formatDualDate(ymd)}</h3></div><div class="n-preview">${esc(t)}</div><div class="n-foot"><span class="date-pill">${txt.calTag}</span><span class="word-mini">${toUr(countWords(t))} ${txt.wordsUnit}</span></div></article>`).join('');
+      }
+    }
+
+    function applyEditorFont() { const txt = L(); $('edBody').classList.toggle('font-nastaleeq', noteFont === 'nastaleeq'); $('edFontBtn').textContent = noteFont === 'nastaleeq' ? txt.fontNastaleeq : txt.fontNaskh; }
+    function updateEditorMeta() { const txt = L(); $('edDateDisplay').textContent = formatDualDate(editingDateYMD); $('edWordCount').textContent = `${toUr(countWords($('edBody').value))} ${txt.wordsUnit}`; $('edPinBtn').classList.toggle('active', editingPinned); $('edPinBtn').textContent = editingPinned ? txt.pinnedBtn : txt.pinBtn; }
+    const currentEditorSnapshot = () => JSON.stringify({ t: $('edTitle').value.trim(), b: $('edBody').value.trim(), d: editingDateYMD, p: editingPinned });
+
+    function openPersonalEditor(noteObj = null) {
+      const txt = L(); editorMode = 'personal'; editingId = noteObj ? noteObj.id : null; editingDateYMD = noteObj ? noteObj.dateYMD : toYMD(new Date()); editingPinned = noteObj ? !!noteObj.pinned : false;
+      $('edHeaderTitle').textContent = noteObj ? txt.edEditTitle : txt.edNewTitle; $('edHeaderSub').textContent = txt.edSub;
+      $('edTitle').style.display = 'block'; $('edTitle').value = noteObj ? noteObj.title : ''; $('edBody').value = noteObj ? noteObj.body : '';
+      $('edPinBtn').style.display = 'inline-block'; $('openDatePickerBtn').style.display = 'inline-block'; $('edDeleteBtn').style.display = noteObj ? 'inline-block' : 'none';
+      $('edPrivacyLabel').textContent = txt.privacyPersonal; applyEditorFont(); updateEditorMeta(); initialSnapshot = currentEditorSnapshot();
+      $('listView').classList.remove('active'); $('editorView').classList.add('active'); window.scrollTo(0, 0);
+    }
+
+    function openCalendarEditor(ymd) {
+      const txt = L(); editorMode = 'calendar'; editingId = ymd; editingDateYMD = ymd; editingPinned = false;
+      $('edHeaderTitle').textContent = txt.edCalTitle; $('edHeaderSub').textContent = txt.edCalSub;
+      $('edTitle').style.display = 'none'; $('edTitle').value = ''; $('edBody').value = calendarNotes[ymd] || '';
+      $('edPinBtn').style.display = 'none'; $('openDatePickerBtn').style.display = 'none'; $('edDeleteBtn').style.display = 'inline-block';
+      $('edPrivacyLabel').textContent = txt.privacyCal; applyEditorFont(); updateEditorMeta(); initialSnapshot = currentEditorSnapshot();
+      $('listView').classList.remove('active'); $('editorView').classList.add('active'); window.scrollTo(0, 0);
+    }
+
+    function saveCurrentNote() {
+      const txt = L(), title = $('edTitle').value.trim(), body = $('edBody').value.trim();
+      if (editorMode === 'calendar') { if (body) calendarNotes[editingDateYMD] = body; else delete calendarNotes[editingDateYMD]; persist(); initialSnapshot = currentEditorSnapshot(); toast(txt.savedToast); closeEditorDirect(); return; }
+      if (!title && !body) return toast(txt.needTextToast);
+      const finalTitle = title || body.split('\n')[0].slice(0, 42), nowIso = new Date().toISOString();
+      if (editingId) { const idx = personalNotes.findIndex(n => n.id === editingId); if (idx > -1) personalNotes[idx] = { ...personalNotes[idx], title: finalTitle, body, dateYMD: editingDateYMD, pinned: editingPinned, updatedAt: nowIso }; }
+      else personalNotes.unshift({ id: 'note_' + Date.now(), title: finalTitle, body, dateYMD: editingDateYMD, pinned: editingPinned, createdAt: nowIso, updatedAt: nowIso });
+      persist(); initialSnapshot = currentEditorSnapshot(); toast(txt.savedToast); closeEditorDirect();
+    }
+
+    function closeEditorDirect() { $('editorView').classList.remove('active'); $('listView').classList.add('active'); renderList(); }
+
+    function renderDatePicker() {
+      const txt = L(), todayYMD = toYMD(new Date()), first = new Date(dpYear, dpMonth, 1), last = new Date(dpYear, dpMonth + 1, 0), h1 = getHijriInfo(first), h2 = getHijriInfo(last);
+      $('dpGregTitle').textContent = `${txt.months[dpMonth]} ${toUr(dpYear)}`;
+      $('dpHijriTitle').textContent = h1.month === h2.month ? h1.month : `${h1.month} / ${h2.month}`;
+      let html = ''; for (let i = 0; i < first.getDay(); i++) html += `<div></div>`;
+      for (let day = 1; day <= last.getDate(); day++) { const d = new Date(dpYear, dpMonth, day), ymd = toYMD(d), hp = getHijriInfo(d); html += `<button type="button" class="dp-cell ${ymd === todayYMD ? 'today' : ''} ${ymd === editingDateYMD ? 'sel' : ''}" data-pick-ymd="${ymd}"><span class="dp-cg">${day}</span><span class="dp-ch">${hp.dayUr}</span></button>`; }
+      $('dpGrid').innerHTML = html;
+    }
+
+    $('toggleSearchBtn').addEventListener('click', () => { const wrap = $('searchWrap'); wrap.classList.toggle('open'); if (wrap.classList.contains('open')) $('searchInput').focus(); else { $('searchInput').value = ''; renderList(); } });
+    $('searchInput').addEventListener('input', renderList); $('clearSearchBtn').addEventListener('click', () => { $('searchInput').value = ''; $('searchInput').focus(); renderList(); });
+    $('tabsBar').addEventListener('click', (e) => { const b = e.target.closest('[data-src]'); if (b) { activeTab = b.dataset.src; renderList(); } });
+    $('newNoteBtn').addEventListener('click', () => openPersonalEditor(null));
+
+    $('notesHost').addEventListener('click', (e) => {
+      const pinBtn = e.target.closest('[data-toggle-pin]');
+      if (pinBtn) { e.stopPropagation(); const n = personalNotes.find(x => x.id === pinBtn.dataset.togglePin); if (n) { n.pinned = !n.pinned; persist(); renderList(); toast(n.pinned ? L().pinnedToast : L().unpinnedToast); } return; }
+      const pCard = e.target.closest('[data-open-personal]'); if (pCard) { const n = personalNotes.find(x => x.id === pCard.dataset.openPersonal); if (n) openPersonalEditor(n); return; }
+      const cCard = e.target.closest('[data-open-cal]'); if (cCard) openCalendarEditor(cCard.dataset.openCal);
+    });
+
+    $('editIntroBtn').addEventListener('click', () => { if (!canEditIntro) return; $('introInput').value = introText; $('introModal').classList.add('open'); });
+    $('saveIntroBtn').addEventListener('click', () => {
+      const v = $('introInput').value.trim();
+      if (v) {
+        introText = v;
+        persist();
+        window.MuhasabaFirebase?.saveAboutRemote?.({ notesIntro: introText });
+        renderList();
+        toast(L().introSavedToast);
+      }
+      $('introModal').classList.remove('open');
+    });
+
+    $('edBody').addEventListener('input', updateEditorMeta); $('saveNoteBtn').addEventListener('click', saveCurrentNote);
+    $('edPinBtn').addEventListener('click', () => { editingPinned = !editingPinned; updateEditorMeta(); });
+    $('edFontBtn').addEventListener('click', () => { noteFont = noteFont === 'nastaleeq' ? 'naskh' : 'nastaleeq'; persist(); applyEditorFont(); });
+    $('edCopyBtn').addEventListener('click', async () => { const full = [$('edTitle').value.trim(), $('edBody').value.trim()].filter(Boolean).join('\n\n'); if (!full) return; try { await navigator.clipboard.writeText(full); toast(L().copiedToast); } catch {} });
+    $('edDeleteBtn').addEventListener('click', () => { if (editorMode === 'calendar') delete calendarNotes[editingDateYMD]; else personalNotes = personalNotes.filter(x => x.id !== editingId); persist(); toast(L().deletedToast); closeEditorDirect(); });
+
+    $('openDatePickerBtn').addEventListener('click', () => { const d = parseYMD(editingDateYMD); dpYear = d.getFullYear(); dpMonth = d.getMonth(); renderDatePicker(); $('datePickerModal').classList.add('open'); });
+    $('dpPrev').addEventListener('click', () => { dpMonth--; if (dpMonth < 0) { dpMonth = 11; dpYear--; } renderDatePicker(); });
+    $('dpNext').addEventListener('click', () => { dpMonth++; if (dpMonth > 11) { dpMonth = 0; dpYear++; } renderDatePicker(); });
+    $('dpTodayBtn').addEventListener('click', () => { editingDateYMD = toYMD(new Date()); updateEditorMeta(); $('datePickerModal').classList.remove('open'); });
+    $('dpGrid').addEventListener('click', (e) => { const c = e.target.closest('[data-pick-ymd]'); if (!c) return; editingDateYMD = c.dataset.pickYmd; updateEditorMeta(); $('datePickerModal').classList.remove('open'); });
+
+    $('backListBtn').addEventListener('click', () => { if (currentEditorSnapshot() !== initialSnapshot && !confirm(L().unsavedConfirm)) return; closeEditorDirect(); });
+    $('backHomeBtn').addEventListener('click', () => { window.location.href = 'index.html'; });
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).classList.remove('open')));
+    document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); }));
+
+    applyNotesLang();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applyNotesLang(); });
+  </script>
+  <script src="app-helper.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ویجٹس گیلری — محاسبۂ زندگی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Inter:wght@600;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #fdfbf5; --surface-soft: #f0eadb; --ink: #15231c;
+      --muted: #4b5d54; --green: #0c4f32; --green-2: #196e48; --gold: #c89f41;
+      --border: rgba(200, 159, 65, 0.52);
+    }
+    [data-theme="dark"] {
+      --bg: #0c1511; --surface: #15221c; --surface-soft: #1c2c24; --ink: #eef4f0;
+      --muted: #a6b7af; --green: #125b3a; --green-2: #1c7a50; --gold: #d6b25e;
+      --border: rgba(214, 178, 94, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Noto Naskh Arabic', 'Inter', sans-serif; }
+    body.ltr-mode { font-family: 'Inter', 'Noto Naskh Arabic', sans-serif; }
+    .wrap { width: 100%; max-width: 440px; margin: 0 auto; padding: 8px 10px 44px; overflow-x: hidden; }
+
+    .top-bar {
+      background: linear-gradient(155deg, #094128, #14633f); color: #fff;
+      border: 2px solid var(--gold); border-radius: 20px; padding: 10px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .pill { border: 1px solid var(--gold); background: rgba(255,255,255,.16); color: #fff7df; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .adj-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      background: var(--surface); border: 1.5px solid var(--gold); border-radius: 14px; padding: 7px 10px; margin-top: 8px; font-size: 12px; font-weight: 800;
+    }
+    .btn { border: 1px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 10px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn.soft { background: var(--surface-soft); color: var(--green); }
+    [data-theme="dark"] .btn.soft { color: var(--gold); }
+
+    #scaleRoot { width: 100%; max-width: 100%; overflow: hidden; }
+    .w-card { width: 100%; max-width: 100%; background: var(--surface); border: 1.5px solid var(--gold); border-radius: 18px; padding: 10px; margin-top: 10px; box-shadow: 0 4px 12px rgba(12,79,50,.08); overflow: hidden; }
+    .w-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+
+    .w-top-strip {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #0c4f32, #176944); color: #fff;
+      border: 1.5px solid var(--gold); border-radius: 12px; padding: 5px 8px; margin-bottom: 8px;
+      font-size: 10.5px; overflow: hidden;
+    }
+    .w-top-strip .side-ar { text-align: start; font-weight: 700; color: #f7e8bf; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .w-top-strip .center-time {
+      text-align: center; background: rgba(0,0,0,.22); border: 1px solid rgba(247,232,191,.5);
+      border-radius: 9px; padding: 2px 8px; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 13px; direction: ltr;
+    }
+    .w-top-strip .center-time small { display: block; font-family: 'Noto Naskh Arabic', sans-serif; font-size: 9.5px; color: #f7e8bf; font-weight: 700; }
+    .w-top-strip .side-en { text-align: end; font-family: 'Inter', sans-serif; font-weight: 700; color: #e8f5ee; direction: ltr; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .ring-wrap { position: relative; width: min(304px, 100%); aspect-ratio: 1 / 1; margin: 4px auto; overflow: hidden; border-radius: 50%; }
+    .ring-svg { width: 100%; height: 100%; display: block; overflow: hidden; border-radius: 50%; background: #083b24; }
+    .ring-center {
+      position: absolute; inset: 20.5%; border-radius: 50%; overflow: hidden;
+      background: radial-gradient(circle, #186b46 0%, #073822 100%);
+      border: 2px solid var(--gold); color: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px;
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.28);
+    }
+    .ring-brand { font-family: 'Amiri', serif; font-size: 18.5px; font-weight: 700; color: #fff7df; line-height: 1.15; max-width: 100%; }
+    .ring-city { font-size: 11.5px; font-weight: 800; color: #e8f5ee; max-width: 100%; margin-top: 1px; }
+    .ring-clock { font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 800; line-height: 1.08; margin: 3px 0; color: #ffffff; }
+    .ring-date { font-size: 10.5px; font-weight: 700; color: #f7e8bf; line-height: 1.25; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ring-next { margin-top: 4px; background: #f2cf78; color: #15231c; border-radius: 999px; padding: 2px 10px; font-size: 10.5px; font-weight: 800; max-width: 96%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ring-focus { margin-top: 3px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(247, 232, 191, 0.6); color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 10.5px; font-weight: 700; max-width: 96%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .row6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; text-align: center; }
+    .slot { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 9px; padding: 4px 2px; font-size: 10.5px; min-width: 0; overflow: hidden; }
+    .slot strong { display: block; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 800; }
+    .slot.current-salah { background: #16a34a; color: #fff; border-color: #0c4f32; font-weight: 800; }
+    .slot.next-salah { background: #f6df9e; color: #15231c; border-color: #c89f41; font-weight: 800; }
+
+    .next-box { border-radius: 14px; padding: 12px; color: #fff; background: linear-gradient(135deg, #0ea5e9, #0f172a); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .sehri-box { border-radius: 14px; padding: 11px; color: #fff; background: linear-gradient(135deg, #3b0764, #0f766e); display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 6px; }
+
+    .dhikr3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
+    .dbox { border: 1.5px solid var(--gold); border-radius: 12px; padding: 7px 4px; text-align: center; background: var(--surface-soft); cursor: pointer; min-width: 0; }
+    .dbox strong { display: block; background: var(--green); color: #fff; border-radius: 999px; font-family: 'Inter', sans-serif; margin-top: 4px; font-weight: 800; }
+
+    .pad { display: none; margin-top: 8px; border: 1.5px solid var(--gold); border-radius: 12px; padding: 8px; background: var(--surface-soft); }
+    .pad-controls { display: flex; direction: ltr; align-items: center; gap: 8px; margin-top: 6px; }
+    .count-tap { flex: 1; background: var(--surface); border: 1.5px solid var(--green); border-radius: 12px; padding: 8px; text-align: center; cursor: pointer; user-select: none; }
+    .count-tap strong { font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 800; color: var(--green); display: block; }
+    [data-theme="dark"] .count-tap strong { color: var(--gold); }
+    .btn-plus-right { width: 58px; height: 58px; font-size: 26px; font-weight: 800; border-radius: 14px; }
+    .btn-minus-left { width: 46px; height: 58px; font-size: 20px; border-radius: 14px; }
+
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #15231c; color: #fff; padding: 5px 14px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.2s; max-width: 90vw; text-align: center; z-index: 120; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <button class="pill" id="backBtn" onclick="location.href='index.html'">← واپس</button>
+      <strong id="galleryTitle">ویجٹس گیلری (۵ ماڈلز)</strong>
+      <button class="pill" id="modeToggle">سحری / افطار</button>
+    </div>
+
+    <div class="adj-bar">
+      <span><span id="scaleLbl">سائز ایڈجسٹ:</span> <strong id="scalePct">100%</strong></span>
+      <div style="display:flex;gap:5px;">
+        <button class="btn soft" id="szDown">−</button>
+        <button class="btn" id="szUp">+</button>
+        <button class="btn soft" id="szReset">برابر</button>
+      </div>
+    </div>
+
+    <div id="scaleRoot">
+      <div class="w-card">
+        <div class="w-head"><strong id="w1Title">۱. گول دائرہ ویجٹ</strong><button class="btn pin-btn" data-pin="ring">+ ہوم پر لگائیں</button></div>
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 300 300" id="ringSvg"></svg>
+          <div class="ring-center">
+            <div class="ring-brand" id="ringBrand">محاسبۂ زندگی</div>
+            <div class="ring-city" id="ringCity">میسور</div>
+            <div class="ring-date" id="ringHijri"></div>
+            <div class="ring-clock" id="ringClock">00:00</div>
+            <div class="ring-date" id="ringEnDate"></div>
+            <div class="ring-next" id="ringNext"></div>
+            <div class="ring-focus" id="ringModeBadge"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-card">
+        <div class="w-head"><strong id="w2Title">۲. نماز کے اوقات کی پٹی (4×1)</strong><button class="btn pin-btn" data-pin="strip">+ ہوم پر لگائیں</button></div>
+        <div class="w-top-strip"><span class="side-ar w-hijri"></span><span class="center-time"><small class="w-city"></small><span class="w-clock"></span></span><span class="side-en w-en-date"></span></div>
+        <div class="row6" id="rowStrip"></div>
+      </div>
+
+      <div class="w-card">
+        <div class="w-head"><strong id="w3Title">۳. اگلی نماز کارڈ (3×2)</strong><button class="btn pin-btn" data-pin="next">+ ہوم پر لگائیں</button></div>
+        <div class="w-top-strip"><span class="side-ar w-hijri"></span><span class="center-time"><small class="w-city"></small><span class="w-clock"></span></span><span class="side-en w-en-date"></span></div>
+        <div class="next-box"><span id="nextLbl"></span><strong style="font-family:'Inter',sans-serif;font-size:22px;" id="nextTime">12:17</strong><span id="nextRem"></span></div>
+      </div>
+
+      <div class="w-card">
+        <div class="w-head"><strong id="w4Title">۴. سحری و افطار پٹی (4×1)</strong><button class="btn pin-btn" data-pin="sehri">+ ہوم پر لگائیں</button></div>
+        <div class="w-top-strip"><span class="side-ar w-hijri"></span><span class="center-time"><small class="w-city"></small><span class="w-clock"></span></span><span class="side-en w-en-date"></span></div>
+        <div class="sehri-box"><span id="sehriLbl">سحری: <strong>05:20</strong></span><span id="sehriCd">00:00</span><span id="iftarLbl">افطار: <strong>05:58</strong></span></div>
+      </div>
+
+      <div class="w-card">
+        <div class="w-head"><strong id="w5Title">۵. ذکر ۲۴ گھنٹے + ۶ اوقات</strong><button class="btn pin-btn" data-pin="dhikr">+ ہوم پر لگائیں</button></div>
+        <div class="w-top-strip"><span class="side-ar w-hijri"></span><span class="center-time"><small class="w-city"></small><span class="w-clock"></span></span><span class="side-en w-en-date"></span></div>
+        <div class="row6" id="rowDhikr"></div>
+        <div class="dhikr3">
+          <div class="dbox" data-k="kalima"><span id="lblKalima">کلمہ</span><strong id="v_kalima">0</strong></div>
+          <div class="dbox" data-k="darood"><span id="lblDarood">درود</span><strong id="v_darood">0</strong></div>
+          <div class="dbox" data-k="istighfar"><span id="lblIstighfar">استغفار</span><strong id="v_istighfar">0</strong></div>
+        </div>
+        <div class="pad" id="pad">
+          <div class="w-head">
+            <button class="btn soft" id="rst">↺ صاف</button>
+            <strong id="ptitle">کلمہ شریف</strong>
+            <button class="btn" id="cls">واپس</button>
+          </div>
+          <div class="pad-controls">
+            <button class="btn soft btn-minus-left" id="minus">−</button>
+            <div class="count-tap" id="centerTap">
+              <strong id="pval">0</strong>
+              <span id="padHint" style="font-size:10.5px;color:var(--muted);">درمیان یا + دبا کر روزانہ ریکارڈ میں جوڑیں</span>
+            </div>
+            <button class="btn btn-plus-right" id="plus" title="+">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const HIJRI_MONTHS = {
+      ur: ['محرم الحرام', 'صفر المظفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاولیٰ', 'جمادی الثانیہ', 'رجب المرجب', 'شعبان المعظم', 'رمضان المبارک', 'شوال المکرم', 'ذوالقعدۃ الحرام', 'ذوالحجۃ الحرام'],
+      ar: ['المحرم', 'صفر', 'ربيع الأول', 'ربيع الثاني', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'],
+      en: ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Thani', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhul-Qadah', 'Dhul-Hijjah']
+    };
+    const HIJRI_SUFFIX = { ur: 'ھ', ar: 'هـ', en: ' AH' };
+
+    const WIDGETS_I18N = {
+      ur: {
+        pageTitle: 'ویجٹس گیلری', back: '→ واپس', galleryTitle: 'ویجٹس گیلری (۵ ماڈلز)',
+        modeToggle: 'سحری / افطار', scaleLbl: 'سائز ایڈجسٹ:', resetBtn: 'برابر', pinBtn: '+ ہوم پر لگائیں',
+        brand: 'محاسبۂ زندگی',
+        w1: '۱. گول دائرہ ویجٹ', w2: '۲. نماز کے اوقات کی پٹی (4×1)', w3: '۳. اگلی نماز کارڈ (3×2)',
+        w4: '۴. سحری و افطار پٹی (4×1)', w5: '۵. ذکر ۲۴ گھنٹے + ۶ اوقات',
+        nextSalah: 'اگلی نماز', remSuffix: 'باقی',
+        sehriEnd: 'سحری کا آخری وقت: 05:20', iftarTime: 'افطار کا وقت: 05:58',
+        sehriShort: 'سحری: <strong>05:20</strong>', iftarShort: 'افطار: <strong>05:58</strong>',
+        kalima: 'کلمہ', darood: 'درود', istighfar: 'استغفار',
+        kalimaFull: 'کلمہ شریف', daroodFull: 'درود شریف', istighfarFull: 'استغفار',
+        resetPad: '↺ صاف', closePad: 'واپس', padHint: 'درمیان یا + دبا کر روزانہ ریکارڈ میں جوڑیں',
+        pinnedToast: 'ہوم اسکرین پر لگ گیا',
+        days: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
+        salah: [
+          { id: 'fajr', label: 'فجر', time: '05:20', mins: 320, color: '#2563eb' },
+          { id: 'sunrise', label: 'طلوع', time: '06:36', mins: 396, color: '#eab308' },
+          { id: 'dhuhr', label: 'ظہر', time: '12:17', mins: 737, color: '#d97706' },
+          { id: 'asr', label: 'عصر', time: '04:21', mins: 1041, color: '#16a34a' },
+          { id: 'maghrib', label: 'مغرب', time: '05:58', mins: 1138, color: '#dc2626' },
+          { id: 'isha', label: 'عشاء', time: '07:14', mins: 1214, color: '#4338ca' }
+        ]
+      },
+      ar: {
+        pageTitle: 'معرض الأدوات', back: '→ رجوع', galleryTitle: 'معرض الأدوات (٥ نماذج)',
+        modeToggle: 'السحور / الإفطار', scaleLbl: 'الحجم:', resetBtn: 'افتراضي', pinBtn: '+ تثبيت بالرئيسية',
+        brand: 'محاسبة النفس',
+        w1: '١. الأداة الدائرية', w2: '٢. شريط المواقيت (4×1)', w3: '٣. الصلاة التالية (3×2)',
+        w4: '٤. السحور والإفطار (4×1)', w5: '٥. الذكر ٢٤ ساعة + ٦ مواقيت',
+        nextSalah: 'الصلاة التالية', remSuffix: 'متبقٍ',
+        sehriEnd: 'نهاية السحور: 05:20', iftarTime: 'وقت الإفطار: 05:58',
+        sehriShort: 'السحور: <strong>05:20</strong>', iftarShort: 'الإفطار: <strong>05:58</strong>',
+        kalima: 'الكلمة', darood: 'الصلاة', istighfar: 'الاستغفار',
+        kalimaFull: 'الكلمة الطيبة', daroodFull: 'الصلاة على النبي', istighfarFull: 'الاستغفار',
+        resetPad: '↺ مسح', closePad: 'إغلاق', padHint: 'اضغط للعد اليومي',
+        pinnedToast: 'تم التثبيت على الرئيسية',
+        days: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+        salah: [
+          { id: 'fajr', label: 'الفجر', time: '05:20', mins: 320, color: '#2563eb' },
+          { id: 'sunrise', label: 'الشروق', time: '06:36', mins: 396, color: '#eab308' },
+          { id: 'dhuhr', label: 'الظهر', time: '12:17', mins: 737, color: '#d97706' },
+          { id: 'asr', label: 'العصر', time: '04:21', mins: 1041, color: '#16a34a' },
+          { id: 'maghrib', label: 'المغرب', time: '05:58', mins: 1138, color: '#dc2626' },
+          { id: 'isha', label: 'العشاء', time: '07:14', mins: 1214, color: '#4338ca' }
+        ]
+      },
+      en: {
+        pageTitle: 'Widgets Gallery', back: '← Back', galleryTitle: 'Widgets Gallery (5 Models)',
+        modeToggle: 'Sehri / Iftar', scaleLbl: 'Scale:', resetBtn: 'Reset', pinBtn: '+ Pin to Home',
+        brand: 'Muhasaba-e-Nafs',
+        w1: '1. Ring Widget', w2: '2. Salah Strip (4×1)', w3: '3. Next Salah (3×2)',
+        w4: '4. Sehri & Iftar (4×1)', w5: '5. 24h Dhikr + 6 Times',
+        nextSalah: 'Next Salah', remSuffix: 'left',
+        sehriEnd: 'Sehri ends: 05:20', iftarTime: 'Iftar time: 05:58',
+        sehriShort: 'Sehri: <strong>05:20</strong>', iftarShort: 'Iftar: <strong>05:58</strong>',
+        kalima: 'Kalima', darood: 'Durood', istighfar: 'Istighfar',
+        kalimaFull: 'Kalima', daroodFull: 'Durood', istighfarFull: 'Istighfar',
+        resetPad: '↺ Reset', closePad: 'Close', padHint: 'Tap center or + to count',
+        pinnedToast: 'Pinned to Home',
+        days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        salah: [
+          { id: 'fajr', label: 'Fajr', time: '05:20', mins: 320, color: '#2563eb' },
+          { id: 'sunrise', label: 'Sunrise', time: '06:36', mins: 396, color: '#eab308' },
+          { id: 'dhuhr', label: 'Dhuhr', time: '12:17', mins: 737, color: '#d97706' },
+          { id: 'asr', label: 'Asr', time: '04:21', mins: 1041, color: '#16a34a' },
+          { id: 'maghrib', label: 'Maghrib', time: '05:58', mins: 1138, color: '#dc2626' },
+          { id: 'isha', label: 'Isha', time: '07:14', mins: 1214, color: '#4338ca' }
+        ]
+      }
+    };
+
+    const getWidgetLang = () => {
+      const l = localStorage.getItem('muhasaba_lang') || 'ur';
+      return (l === 'ar' || l === 'en') ? l : 'ur';
+    };
+    const L = () => WIDGETS_I18N[getWidgetLang()];
+    const toUr = (s) => getWidgetLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const toAsc = (s) => String(s).replace(/[۰-۹٠-٩]/g, c => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(c) > -1 ? '۰۱۲۳۴۵۶۷۸۹'.indexOf(c) : '٠١٢٣٤٥٦٧٨٩'.indexOf(c)]);
+
+    const $ = (id) => document.getElementById(id);
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1600); };
+
+    const getCity = () => {
+      try {
+        const user = JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || '{}');
+        return user.city || 'میسور';
+      } catch {
+        return 'میسور';
+      }
+    };
+
+    let scale = Math.min(1, Math.max(0.82, parseFloat(localStorage.getItem('muhasaba_widget_scale') || '1') || 1));
+    let mode = localStorage.getItem('muhasaba_ring_mode') || 'sehri';
+    let curK = 'kalima';
+
+    function polar(cx, cy, r, deg) { const rad = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)]; }
+    function sectorPath(cx, cy, rIn, rOut, a0, a1) {
+      const [x1, y1] = polar(cx, cy, rOut, a0), [x2, y2] = polar(cx, cy, rOut, a1), [x3, y3] = polar(cx, cy, rIn, a1), [x4, y4] = polar(cx, cy, rIn, a0);
+      return `M ${x1} ${y1} A ${rOut} ${rOut} 0 ${(a1 - a0) > 180 ? 1 : 0} 1 ${x2} ${y2} L ${x3} ${y3} A ${rIn} ${rIn} 0 ${(a1 - a0) > 180 ? 1 : 0} 0 ${x4} ${y4} Z`;
+    }
+    function getSalahInfo(now, salahList) {
+      const mins = now.getHours() * 60 + now.getMinutes();
+      let cur = 5; for (let i = 0; i < salahList.length; i++) if (mins >= salahList[i].mins) cur = i;
+      const next = (cur + 1) % salahList.length, startM = salahList[cur].mins, total = (salahList[next].mins - startM + 1440) % 1440 || 1;
+      const rem = (salahList[next].mins - mins + 1440) % 1440;
+      return { cur, next, rem, ratio: Math.max(0, Math.min(1, rem / total)) };
+    }
+    function getSehriIftarRemaining(now, salahList) {
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const fajrM = salahList[0]?.mins ?? 320;
+      const maghribM = salahList[4]?.mins ?? 1138;
+      const targetM = mode === 'sehri' ? fajrM : maghribM;
+      return (targetM - mins + 1440) % 1440;
+    }
+    function getHijri(now) {
+      const lang = getWidgetLang();
+      const months = HIJRI_MONTHS[lang] || HIJRI_MONTHS.ur;
+      const adj = parseInt(localStorage.getItem('muhasaba_hijri_offset_v1') || '0', 10) || 0;
+      const hd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + adj);
+      try {
+        const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(hd);
+        const dayNum = Math.min(30, Math.max(1, parseInt(toAsc(parts.find(p => p.type === 'day')?.value || '1'), 10) || 1));
+        const monthIdx = Math.min(11, Math.max(0, (parseInt(toAsc(parts.find(p => p.type === 'month')?.value || '1'), 10) || 1) - 1));
+        const yearNum = parseInt(toAsc(parts.find(p => p.type === 'year')?.value || '1448'), 10) || 1448;
+        return `${toUr(dayNum)} ${months[monthIdx]} ${toUr(yearNum)}${HIJRI_SUFFIX[lang] || HIJRI_SUFFIX.ur}`;
+      } catch {
+        return months[0];
+      }
+    }
+
+    function drawRing(curIdx, nextIdx, rem, ratio, salahList) {
+      const svg = $('ringSvg');
+      let out = '<defs>';
+      for (let i = 0; i < 6; i++) {
+        const [x1, y1] = polar(150, 150, 136, i * 60 + 7);
+        const [x2, y2] = polar(150, 150, 136, (i + 1) * 60 - 7);
+        out += `<path id="arcLbl${i}" d="M ${x1} ${y1} A 136 136 0 0 1 ${x2} ${y2}" />`;
+      }
+      out += '</defs>';
+
+      out += `<circle cx="150" cy="150" r="123" fill="#083b24"/>`;
+
+      for (let i = 0; i < 6; i++) {
+        const a0 = i * 60 + 1, a1 = (i + 1) * 60 - 1, s = salahList[i];
+        out += `<path d="${sectorPath(150,150,122,148,a0,a1)}" fill="${s.color}" stroke="${i === curIdx ? '#86efac' : (i === nextIdx ? '#fde68a' : 'rgba(255,255,255,0.45)')}" stroke-width="${(i === curIdx || i === nextIdx) ? 2 : 0.9}"/>`;
+        out += `<text fill="#fff" font-size="10.8" font-weight="800" text-anchor="middle"><textPath href="#arcLbl${i}" startOffset="50%">${s.label} ${s.time}</textPath></text>`;
+      }
+
+      const rArc = 117.5;
+      const circ = 2 * Math.PI * rArc;
+      const phaseColor = rem <= 5 ? '#ef4444' : (rem <= 30 ? '#eab308' : '#22c55e');
+      const dash = Math.max(0, Math.min(circ, circ * ratio));
+
+      out += `<circle cx="150" cy="150" r="${rArc}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8.5"/>`;
+      out += `<circle cx="150" cy="150" r="${rArc}" fill="none" stroke="${phaseColor}" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="${dash} ${circ}" transform="rotate(-90 150 150)"/>`;
+      svg.innerHTML = out;
+    }
+
+    function getDk() {
+      const today = new Date().toISOString().slice(0, 10), d = JSON.parse(localStorage.getItem('muhasaba_dhikr_24h_v1') || 'null');
+      if (!d || d.day !== today) { const fresh = { day: today, kalima: 0, darood: 0, istighfar: 0 }; localStorage.setItem('muhasaba_dhikr_24h_v1', JSON.stringify(fresh)); return fresh; }
+      return d;
+    }
+    function syncDhikrToDailyRecord(d) {
+      const today = new Date().toISOString().slice(0, 10), recs = JSON.parse(localStorage.getItem('muhasaba_records_v6') || '{}');
+      recs[today] = recs[today] || { extras: {} }; recs[today].dhikr = { kalima: d.kalima, darood: d.darood, istighfar: d.istighfar };
+      localStorage.setItem('muhasaba_records_v6', JSON.stringify(recs));
+      window.MuhasabaFirebase?.publishEntryFeed?.(today, { dhikrTotal: (d.kalima || 0) + (d.darood || 0) + (d.istighfar || 0) });
+    }
+    function applyScale() {
+      const root = $('scaleRoot');
+      $('scalePct').textContent = `${Math.round(scale * 100)}%`;
+      root.style.zoom = '';
+      if (scale < 1) {
+        root.style.transform = `scale(${scale})`;
+        root.style.transformOrigin = 'top center';
+        root.style.width = `${(100 / scale).toFixed(2)}%`;
+      } else {
+        root.style.transform = '';
+        root.style.transformOrigin = '';
+        root.style.width = '100%';
+      }
+      localStorage.setItem('muhasaba_widget_scale', String(scale));
+    }
+
+    function applyWidgetLang() {
+      const lang = getWidgetLang(), isRtl = lang !== 'en', txt = L(), theme = localStorage.getItem('muhasaba_theme') || 'light';
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('backBtn').textContent = txt.back; $('galleryTitle').textContent = txt.galleryTitle;
+      $('modeToggle').textContent = txt.modeToggle; $('scaleLbl').textContent = txt.scaleLbl; $('szReset').textContent = txt.resetBtn;
+      document.querySelectorAll('.pin-btn').forEach(b => b.textContent = txt.pinBtn);
+      $('ringBrand').textContent = txt.brand;
+      $('w1Title').textContent = txt.w1; $('w2Title').textContent = txt.w2; $('w3Title').textContent = txt.w3; $('w4Title').textContent = txt.w4; $('w5Title').textContent = txt.w5;
+      $('sehriLbl').innerHTML = txt.sehriShort; $('iftarLbl').innerHTML = txt.iftarShort;
+      $('lblKalima').textContent = txt.kalima; $('lblDarood').textContent = txt.darood; $('lblIstighfar').textContent = txt.istighfar;
+      $('rst').textContent = txt.resetPad; $('cls').textContent = txt.closePad; $('padHint').textContent = txt.padHint;
+      const padNames = { kalima: txt.kalimaFull, darood: txt.daroodFull, istighfar: txt.istighfarFull };
+      $('ptitle').textContent = padNames[curK] || txt.kalimaFull;
+      render();
+    }
+
+    function render() {
+      const txt = L(), salahList = txt.salah, now = new Date(), d = getDk(), { cur, next, rem, ratio } = getSalahInfo(now, salahList);
+      const city = getCity();
+      const clockStr = now.toTimeString().slice(0, 8), hijriStr = getHijri(now);
+      const enDateStr = `${txt.days[now.getDay()]}، ${now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+
+      document.querySelectorAll('.w-city').forEach(e => e.textContent = city);
+      document.querySelectorAll('.w-clock').forEach(e => e.textContent = clockStr);
+      document.querySelectorAll('.w-hijri').forEach(e => e.textContent = `${txt.days[now.getDay()]} • ${hijriStr}`);
+      document.querySelectorAll('.w-en-date').forEach(e => e.textContent = enDateStr);
+
+      $('ringCity').textContent = city; $('ringHijri').textContent = hijriStr; $('ringClock').textContent = now.toTimeString().slice(0, 5); $('ringEnDate').textContent = enDateStr;
+      $('ringNext').textContent = `${txt.nextSalah}: ${salahList[next].label} ${salahList[next].time}`;
+      $('ringModeBadge').textContent = mode === 'sehri' ? txt.sehriEnd : txt.iftarTime;
+
+      const remTxt = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
+      const siRem = getSehriIftarRemaining(now, salahList);
+      const siTxt = `${String(Math.floor(siRem / 60)).padStart(2, '0')}:${String(siRem % 60).padStart(2, '0')}`;
+      $('nextLbl').textContent = `${txt.nextSalah}: ${salahList[next].label}`; $('nextTime').textContent = salahList[next].time; $('nextRem').textContent = `${remTxt} ${txt.remSuffix}`; $('sehriCd').textContent = siTxt;
+
+      drawRing(cur, next, rem, ratio, salahList);
+      $('rowStrip').innerHTML = $('rowDhikr').innerHTML = salahList.map((s, i) => `<div class="slot ${i === cur ? 'current-salah' : (i === next ? 'next-salah' : '')}">${s.label}<strong>${s.time}</strong></div>`).join('');
+
+      $('v_kalima').textContent = d.kalima; $('v_darood').textContent = d.darood; $('v_istighfar').textContent = d.istighfar; $('pval').textContent = d[curK] || 0;
+      applyScale();
+    }
+
+    function addDhikrCount(delta) { const d = getDk(); d[curK] = Math.max(0, (d[curK] || 0) + delta); localStorage.setItem('muhasaba_dhikr_24h_v1', JSON.stringify(d)); syncDhikrToDailyRecord(d); render(); }
+
+    $('modeToggle').onclick = () => { mode = mode === 'sehri' ? 'iftar' : 'sehri'; localStorage.setItem('muhasaba_ring_mode', mode); render(); };
+    $('szUp').onclick = () => { scale = Math.min(1, +(scale + 0.05).toFixed(2)); render(); };
+    $('szDown').onclick = () => { scale = Math.max(0.82, +(scale - 0.05).toFixed(2)); render(); };
+    $('szReset').onclick = () => { scale = 1; render(); };
+
+    document.querySelectorAll('[data-pin]').forEach(b => b.onclick = () => {
+      localStorage.setItem('muhasaba_pinned_widget', b.dataset.pin); localStorage.setItem('muhasaba_widget_scale', String(Math.min(1, scale)));
+      toast(L().pinnedToast); setTimeout(() => location.href = 'index.html', 400);
+    });
+
+    document.querySelectorAll('.dbox').forEach(b => b.onclick = () => { curK = b.dataset.k; applyWidgetLang(); $('pad').style.display = 'block'; });
+    $('cls').onclick = () => $('pad').style.display = 'none';
+    $('plus').onclick = () => addDhikrCount(1); $('centerTap').onclick = () => addDhikrCount(1); $('minus').onclick = () => addDhikrCount(-1);
+    $('rst').onclick = () => { const d = getDk(); d[curK] = 0; localStorage.setItem('muhasaba_dhikr_24h_v1', JSON.stringify(d)); syncDhikrToDailyRecord(d); render(); };
+
+    applyWidgetLang();
+    setInterval(render, 1000);
+    window.addEventListener('storage', (e) => {
+      if (['muhasaba_lang', 'muhasaba_theme', 'muhasaba_hijri_offset_v1', 'muhasaba_active_user_v1'].includes(e.key)) applyWidgetLang();
+    });
+  </script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

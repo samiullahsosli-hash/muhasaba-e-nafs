@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اوزانِ شرعی و کیلکولیٹر — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #ffffff; --ivory: #fffdf6; --surface-soft: #f7f3e8;
+      --ink: #15241c; --muted: #5a6b62; --green: #0c4f32; --green-2: #176b45;
+      --green-soft: #e6f5ec; --teal: #0d6870; --teal-soft: #e8f6f7; --gold: #c89f41;
+      --gold-dark: #8c6412; --gold-soft: #fdf4dc; --amber: #b35c0a; --amber-soft: #fef2e6;
+      --red: #b82924; --red-soft: #fdeceb; --border: rgba(200, 159, 65, 0.42);
+      --shadow: 0 5px 15px rgba(12, 79, 50, 0.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1511; --surface: #15221c; --ivory: #182620; --surface-soft: #1c2c24;
+      --ink: #eef4f0; --muted: #a6b7af; --green: #125b3a; --green-2: #1c7a50;
+      --green-soft: rgba(28, 122, 80, 0.22); --gold: #d6b25e; --gold-dark: #f0d58c;
+      --gold-soft: rgba(214, 178, 94, 0.16); --border: rgba(214, 178, 94, 0.35);
+      --shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.55; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+    .shell { max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 9px 10px 30px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .hero { position: relative; background: linear-gradient(155deg, #083b24 0%, #135f3d 58%, #0a432a 100%); color: #fff; padding: 13px 12px 15px; border: 2px solid var(--gold); border-radius: 22px; box-shadow: 0 8px 18px rgba(8, 59, 36, 0.22); overflow: hidden; }
+    .hero-arch { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill-top { border: 1.5px solid rgba(247, 232, 191, 0.72); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 4px 13px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pill-top.light { background: var(--ivory); color: var(--green); border-color: var(--gold); }
+    .hero-center { position: relative; z-index: 2; text-align: center; margin-top: 6px; }
+    .hero-center h1 { margin: 0; font-family: var(--font-banner); font-size: 24px; line-height: 1.25; color: #fff; }
+    .hero-center p { margin: 2px 0 0; font-size: 12px; color: #f7e8bf; }
+
+    .hub-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .hub-card { background: linear-gradient(160deg, var(--surface) 0%, var(--surface-soft) 100%); border: 1.5px solid var(--border); border-top: 4px solid var(--green); border-radius: 19px; padding: 15px 11px 13px; text-align: center; box-shadow: var(--shadow); cursor: pointer; font-family: var(--font-ui); transition: transform 0.14s ease; min-width: 0; }
+    .hub-card:active { transform: scale(0.975); }
+    .hub-card.full { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: start; padding: 13px 15px; }
+    .hub-card.c-gold { border-top-color: var(--gold); }
+    .hub-card.c-teal { border-top-color: var(--teal); }
+    .hub-card.c-amber { border-top-color: var(--amber); }
+    .hub-ic { width: 52px; height: 52px; margin: 0 auto 8px; border-radius: 16px; background: linear-gradient(145deg, var(--green-soft), var(--gold-soft)); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 27px; flex-shrink: 0; }
+    .hub-card.full .hub-ic { margin: 0; width: 48px; height: 48px; font-size: 24px; }
+    .hub-title { font-size: 15.5px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+    .hub-sub { margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+
+    .card { margin-top: 10px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 13px; box-shadow: var(--shadow); }
+    .card.ivory { background: linear-gradient(180deg, var(--ivory), var(--surface-soft)); border-color: var(--gold); }
+    .card-title { margin: 0 0 9px; font-size: 15px; font-weight: 700; color: var(--green); display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 6px; border-bottom: 1px dashed var(--border); }
+
+    .f-group { margin-bottom: 9px; }
+    .f-group:last-child { margin-bottom: 0; }
+    .f-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .f-inp, .f-sel { width: 100%; border: 1.5px solid var(--border); border-radius: 12px; padding: 9px 11px; font-family: var(--font-ui); font-size: 13.5px; color: var(--ink); background: var(--ivory); outline: none; }
+    .f-inp.num { font-family: var(--font-latin); font-size: 16px; font-weight: 700; direction: ltr; text-align: center; }
+    .f-inp:focus, .f-sel:focus { border-color: var(--green); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+
+    .choice-btn { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 11px; padding: 7px 5px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .choice-btn.active { background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff7df; border-color: var(--gold); }
+
+    .btn-soft { border: 1.5px solid var(--border); background: var(--green-soft); color: var(--green); border-radius: 11px; padding: 6px 11px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    .res-box { margin-top: 10px; background: linear-gradient(155deg, #0b4a2e, #156642); color: #fff; border: 2px solid var(--gold); border-radius: 18px; padding: 14px 13px; box-shadow: 0 7px 18px rgba(12, 79, 50, 0.22); }
+    .res-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px dashed rgba(247, 232, 191, 0.4); }
+    .res-head strong { font-size: 14.5px; color: #f7e8bf; }
+    .res-copy { border: 1px solid rgba(247, 232, 191, 0.65); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 2px 10px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .res-main-num { font-family: var(--font-latin); font-size: 24px; font-weight: 700; color: #fff; direction: ltr; display: inline-block; }
+    .res-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; font-size: 12.5px; border-bottom: 1px dashed rgba(255, 255, 255, 0.16); }
+    .res-row:last-child { border-bottom: 0; }
+    .res-row span { color: #e8f5ee; min-width: 0; overflow-wrap: anywhere; }
+    .res-row strong { color: #fff7df; text-align: end; overflow-wrap: anywhere; }
+
+    .dalil-box { margin-top: 10px; background: linear-gradient(155deg, var(--ivory), var(--surface-soft)); border: 1.5px solid var(--gold); border-inline-start: 4.5px solid var(--green); border-radius: 16px; padding: 11px 13px; font-size: 12.5px; line-height: 1.85; color: var(--ink); overflow-wrap: anywhere; }
+    .dalil-title { font-size: 13.5px; font-weight: 700; color: var(--green); margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
+    .ayah-txt { font-family: var(--font-banner); font-size: 16px; color: var(--green); background: var(--green-soft); border-radius: 10px; padding: 7px 10px; margin: 6px 0; text-align: center; line-height: 1.9; overflow-wrap: anywhere; }
+    .dalil-ref { display: inline-block; margin-top: 4px; font-size: 11.5px; font-weight: 700; color: var(--gold-dark); }
+
+    .fid-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+    .fid-row:last-child { border-bottom: 0; }
+    .fid-lbl { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .stepper { display: flex; align-items: center; gap: 6px; direction: ltr; }
+    .st-btn { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--green); font-size: 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .st-btn:active { background: var(--green); color: #fff; }
+    .st-inp { width: 68px; height: 34px; border: 1.5px solid var(--border); border-radius: 10px; text-align: center; font-family: var(--font-latin); font-size: 15px; font-weight: 700; color: var(--ink); background: var(--ivory); outline: none; }
+
+    .ref-card { margin-top: 9px; background: var(--surface); border: 1.5px solid var(--border); border-inline-start: 4.5px solid var(--green); border-radius: 16px; padding: 11px 12px; box-shadow: 0 3px 10px rgba(12, 79, 50, 0.06); }
+    .ref-card.c-gold { border-inline-start-color: var(--gold); }
+    .ref-card.c-teal { border-inline-start-color: var(--teal); }
+    .ref-card.c-amber { border-inline-start-color: var(--amber); }
+    .ref-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+    .ref-head h3 { margin: 0; font-size: 15px; color: var(--green); }
+    .ref-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; border-top: 1px dashed var(--border); font-size: 12.5px; }
+    .ref-val { font-family: var(--font-latin); font-weight: 700; color: var(--ink); background: var(--gold-soft); border-radius: 999px; padding: 1px 9px; font-size: 11.5px; direction: ltr; white-space: nowrap; }
+    .ref-proof { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); line-height: 1.7; overflow-wrap: anywhere; }
+
+    .conv-out { margin-top: 9px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .conv-tile { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 7px 8px; text-align: center; }
+    .conv-tile strong { display: block; font-family: var(--font-latin); font-size: 14.5px; color: var(--green); direction: ltr; }
+    .conv-tile span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    .date-trigger { width: 100%; border: 1.5px solid var(--gold); background: var(--ivory); color: var(--ink); border-radius: 13px; padding: 10px 12px; font-family: var(--font-ui); cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: start; }
+    .dt-h { display: block; font-size: 13.5px; font-weight: 700; color: var(--green); overflow-wrap: anywhere; }
+    .dt-g { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.58); backdrop-filter: blur(2px); z-index: 140; align-items: center; justify-content: center; padding: 12px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 395px; background: var(--surface); color: var(--ink); border: 2px solid var(--gold); border-radius: 20px; overflow: hidden; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34); }
+    .dp-head { background: linear-gradient(155deg, #083b24, #146340); color: #fff; padding: 11px 10px; border-bottom: 2px solid var(--gold); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .dp-nav { border: 1px solid rgba(247, 232, 191, 0.55); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 3px 10px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .dp-mid { text-align: center; flex: 1; }
+    .dp-year-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 2px; }
+    .dp-yr-sel { border: 1px solid rgba(247, 232, 191, 0.6); background: rgba(255, 255, 255, 0.16); color: #fff; border-radius: 8px; padding: 2px 6px; font-family: var(--font-latin); font-size: 13px; font-weight: 700; outline: none; }
+    .dp-yr-sel option { color: #15241c; background: #fff; }
+    .dp-hijri { font-size: 11.5px; color: #f7e8bf; }
+    .dp-body { padding: 10px 9px 11px; }
+    .dp-wdays, .dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .dp-wdays { margin-bottom: 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .dp-cell { height: 46px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 2px; }
+    .dp-cell.today { border: 2px solid var(--green); background: var(--green-soft); }
+    .dp-cell.sel { background: linear-gradient(155deg, var(--green), var(--green-2)); color: #fff; border-color: var(--gold); }
+    .dp-cg { font-family: var(--font-latin); font-size: 13px; font-weight: 700; line-height: 1.1; }
+    .dp-ch { font-size: 10px; color: var(--muted); line-height: 1.1; margin-top: 2px; }
+    .dp-cell.sel .dp-ch { color: #f7e8bf; }
+    .dp-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); padding: 6px 15px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 250; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="view active" id="hubView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 135" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,132 L10,56 Q220,-20 430,56 L430,132 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button type="button" class="pill-top" id="backHomeBtn">→ واپس</button>
+          <span class="pill-top light" id="hubBadge">مع دلیل و حوالہ</span>
+        </div>
+        <div class="hero-center">
+          <h1 id="hubTitle">اوزانِ شرعی و کیلکولیٹر</h1>
+          <p id="hubSub">شرعی مقداریں، جدید پیمانے اور درست حساب</p>
+        </div>
+      </header>
+
+      <div class="hub-grid">
+        <button type="button" class="hub-card" data-open-view="awzanView">
+          <div class="hub-ic">⚖️</div>
+          <div class="hub-title" id="hAwzanTitle">اوزانِ شرعیہ</div>
+          <div class="hub-sub" id="hAwzanSub">نصاب، مہر، صاع، سفر، حوض اور کنورٹر</div>
+        </button>
+        <button type="button" class="hub-card c-gold" data-open-view="zakatView">
+          <div class="hub-ic">💰</div>
+          <div class="hub-title" id="hZakatTitle">زکوٰۃ کیلکولیٹر</div>
+          <div class="hub-sub" id="hZakatSub">سونا، چاندی، نقدی اور ۲.۵٪ حساب</div>
+        </button>
+        <button type="button" class="hub-card c-teal" data-open-view="fidyahView">
+          <div class="hub-ic">🤲</div>
+          <div class="hub-title" id="hFidyahTitle">فدیہ کیلکولیٹر</div>
+          <div class="hub-sub" id="hFidyahSub">نماز و روزوں کے فدیہ کا مکمل حساب</div>
+        </button>
+        <button type="button" class="hub-card c-amber" data-open-view="iddatView">
+          <div class="hub-ic">📅</div>
+          <div class="hub-title" id="hIddatTitle">عدت کیلکولیٹر</div>
+          <div class="hub-sub" id="hIddatSub">عدتِ وفات، طلاق و حمل (ہجری و عیسوی)</div>
+        </button>
+        <button type="button" class="hub-card full" data-open-view="ageView">
+          <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+            <div class="hub-ic">⏳</div>
+            <div style="min-width:0;">
+              <div class="hub-title" id="hAgeTitle">عمر کیلکولیٹر</div>
+              <div class="hub-sub" id="hAgeSub">ہجری (قمری) اور عیسوی (شمسی) عمر کا دقیق حساب</div>
+            </div>
+          </div>
+          <span style="font-size:18px;color:var(--green);font-weight:700;flex-shrink:0;">←</span>
+        </button>
+      </div>
+
+      <div class="dalil-box" style="margin-top:12px;">
+        <div class="dalil-title" id="hubNoteTitle">📖 معیار اور فقہی بنیاد</div>
+        <div id="hubNoteBody">اس سیکشن کے تمام اوزان، نصاب، فدیہ، عدت اور عمر کے حسابات فقہِ حنفی کے رائج معیار کے مطابق ہیں۔ ہر صفحے کے نیچے متعلقہ شرعی دلیل اور فائدہ درج ہے۔</div>
+        <div class="dalil-ref">حوالہ: اوزانِ شرعیہ، رد المحتار، ہدایہ</div>
+      </div>
+    </div>
+
+    <div class="view" id="awzanView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,128 L10,54 Q220,-20 430,54 L430,128 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button type="button" class="pill-top" data-back-hub>→ فہرست</button>
+          <span class="pill-top light" id="awzanBadge">حنفی معیار</span>
+        </div>
+        <div class="hero-center">
+          <h1 id="awzanTitle">اوزانِ شرعیہ</h1>
+          <p id="awzanSub">شرعی مقداریں اور فوری وزن کنورٹر</p>
+        </div>
+      </header>
+
+      <section class="card ivory">
+        <h2 class="card-title" id="convTitle">🔄 فوری شرعی وزن کنورٹر</h2>
+        <div class="grid-2">
+          <div>
+            <label class="f-label" for="convVal" id="convValLbl">مقدار درج کریں</label>
+            <input type="number" id="convVal" class="f-inp num" value="1" min="0" step="any" />
+          </div>
+          <div>
+            <label class="f-label" for="convUnit" id="convUnitLbl">اکائی منتخب کریں</label>
+            <select id="convUnit" class="f-sel">
+              <option value="tola">تولہ (11.664 g)</option>
+              <option value="dirham">درہم شرعی (3.0618 g)</option>
+              <option value="misqal">مثقال (4.374 g)</option>
+              <option value="half_saa">نصف صاع (1.633 kg)</option>
+              <option value="saa">صاع (3.266 kg)</option>
+              <option value="gram">گرام (g)</option>
+              <option value="kg">کلوگرام (kg)</option>
+            </select>
+          </div>
+        </div>
+        <div class="conv-out" id="convOut"></div>
+      </section>
+
+      <div style="margin-top:9px;">
+        <input type="text" id="awzanSearch" class="f-inp" autocomplete="off" />
+      </div>
+      <div id="awzanCardsHost"></div>
+
+      <div class="dalil-box">
+        <div class="dalil-title">📖 شرعی اوزان کی اہمیت و فائدہ</div>
+        <div>نصابِ زکوٰۃ، مہر، صدقۂ فطر اور مسافتِ سفر میں احتیاط ضروری ہے۔ کنورٹر کے ذریعے پرانے اوزان کو جدید گرام/کلوگرام میں آسانی سے جانچا جا سکتا ہے۔</div>
+        <div class="dalil-ref">حوالہ: اوزانِ شرعیہ، صحیح بخاری، سنن ابی داؤد</div>
+      </div>
+    </div>
+
+    <div class="view" id="zakatView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,128 L10,54 Q220,-20 430,54 L430,128 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button type="button" class="pill-top" data-back-hub>→ فہرست</button>
+          <button type="button" class="pill-top light" id="zakatResetBtn">صاف کریں</button>
+        </div>
+        <div class="hero-center">
+          <h1 id="zakatTitle">زکوٰۃ کیلکولیٹر</h1>
+          <p id="zakatSub">نصاب کی جانچ اور ۲.۵٪ واجب زکوٰۃ</p>
+        </div>
+      </header>
+
+      <section class="card ivory">
+        <h2 class="card-title" id="zRateTitle">📊 نصاب کا معیار اور نرخ (₹)</h2>
+        <div class="grid-2" style="margin-bottom:9px;">
+          <button type="button" class="choice-btn active" data-nisab="silver" id="nisabSilverBtn">چاندی (612.36 g)</button>
+          <button type="button" class="choice-btn" data-nisab="gold" id="nisabGoldBtn">سونا (87.48 g)</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="f-label" for="zSilverRate" id="zSilverLbl">چاندی (فی گرام ₹)</label>
+            <input type="number" id="zSilverRate" class="f-inp num" value="100" min="0" step="any" />
+          </div>
+          <div>
+            <label class="f-label" for="zGoldRate" id="zGoldLbl">سونا (فی گرام ₹)</label>
+            <input type="number" id="zGoldRate" class="f-inp num" value="8500" min="0" step="any" />
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title" id="zAssetsTitle">💼 قابلِ زکوٰۃ اموال (₹)</h2>
+        <div class="f-group"><label class="f-label" for="zCash" id="zCashLbl">نقد رقم اور بینک بیلنس</label><input type="number" id="zCash" class="f-inp num" min="0" step="any" /></div>
+        <div class="grid-2 f-group">
+          <div><label class="f-label" for="zGoldGram" id="zGoldGLbl">سونا (گرام)</label><input type="number" id="zGoldGram" class="f-inp num" min="0" step="any" /></div>
+          <div><label class="f-label" for="zSilverGram" id="zSilverGLbl">چاندی (گرام)</label><input type="number" id="zSilverGram" class="f-inp num" min="0" step="any" /></div>
+        </div>
+        <div class="f-group"><label class="f-label" for="zBusiness" id="zBizLbl">تجارتی مال</label><input type="number" id="zBusiness" class="f-inp num" min="0" step="any" /></div>
+        <div class="f-group"><label class="f-label" for="zReceivable" id="zRecLbl">دوسروں پر قرض</label><input type="number" id="zReceivable" class="f-inp num" min="0" step="any" /></div>
+        <div class="f-group"><label class="f-label" for="zDebt" id="zDebtLbl" style="color:var(--red);">واجب الادا قرضے و بل</label><input type="number" id="zDebt" class="f-inp num" min="0" step="any" /></div>
+      </section>
+
+      <section class="res-box" id="zakatResultBox"></section>
+
+      <div class="dalil-box">
+        <div class="dalil-title" id="zDalilTitle">📖 شرعی دلیل (زکوٰۃ)</div>
+        <div class="ayah-txt" data-sacred="true">خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا</div>
+        <span id="zDalilTxt">چاندی پر ۲۰۰ درہم (612.36 g) اور سونے پر ۲۰ مثقال (87.48 g) پر قمری سال گزرنے کے بعد ۲.۵٪ زکوٰۃ فرض ہے۔ فقراء کے حق میں چاندی کا نصاب زیادہ نفع بخش ہے۔</span>
+        <div class="dalil-ref">حوالہ: سورۃ التوبہ ۱۰۳، سنن ابی داؤد</div>
+      </div>
+    </div>
+
+    <div class="view" id="fidyahView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,128 L10,54 Q220,-20 430,54 L430,128 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button type="button" class="pill-top" data-back-hub>→ فہرست</button>
+          <button type="button" class="pill-top light" id="fidResetBtn">صاف کریں</button>
+        </div>
+        <div class="hero-center">
+          <h1 id="fidTitle">فدیہ کیلکولیٹر</h1>
+          <p id="fidSub">نماز و روزوں کے فدیہ کا حساب</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="card-title">
+          <span id="fidCountsTitle">🕌 نماز و روزوں کی تعداد</span>
+          <button type="button" class="btn-soft" id="importQadaBtn">📥 میزانِ قضا</button>
+        </div>
+        <div id="fidRowsHost"></div>
+      </section>
+
+      <section class="card ivory">
+        <h2 class="card-title" id="fidWheatTitle">🌾 گندم کی قیمت اور وزن</h2>
+        <div class="f-group">
+          <label class="f-label" for="fidWheatPrice" id="fidWheatLbl">ایک کلو گندم کی قیمت (₹)</label>
+          <input type="number" id="fidWheatPrice" class="f-inp num" value="35" min="0" step="any" />
+        </div>
+        <div class="f-group">
+          <div class="grid-3" id="fidWeightGroup">
+            <button type="button" class="choice-btn active" data-fw="1.633">1.633 kg</button>
+            <button type="button" class="choice-btn" data-fw="1.75">1.75 kg</button>
+            <button type="button" class="choice-btn" data-fw="2">2 kg</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="res-box" id="fidResultBox"></section>
+
+      <div class="dalil-box">
+        <div class="dalil-title" id="fDalilTitle">📖 شرعی دلیل و فائدہ</div>
+        <div class="ayah-txt" data-sacred="true">وَعَلَى الَّذِينَ يُطِيقُونَهُ فِدْيَةٌ طَعَامُ مِسْكِينٍ</div>
+        <span id="fDalilTxt">روزے کا فدیہ صرف اس شیخِ فانی یا دائمی مریض کے لیے ہے جسے صحت کی امید نہ ہو؛ نمازوں کی قضا فرض ہے اور فدیہ وصیت کے ذریعے ادا کیا جاتا ہے۔</span>
+        <div class="dalil-ref">حوالہ: سورۃ البقرۃ ۱۸۴، رد المحتار</div>
+      </div>
+    </div>
+
+    <div class="view" id="iddatView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,128 L10,54 Q220,-20 430,54 L430,128 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button type="button" class="pill-top" data-back-hub>→ فہرست</button>
+          <span class="pill-top light" id="iddatBadge">ہجری و عیسوی</span>
+        </div>
+        <div class="hero-center">
+          <h1 id="iddatTitle">عدت کیلکولیٹر</h1>
+          <p id="iddatSub">عدتِ وفات کا حساب (۱۳۰ دن)</p>
+        </div>
+      </header>
+
+      <section class="card ivory">
+        <h2 class="card-title" id="iddatPickTitle">🕊️ تاریخِ وفات منتخب کریں</h2>
+        <button type="button" class="date-trigger" id="pickDeathDateBtn"><span id="deathDateText"></span><span style="font-size:20px;">📅</span></button>
+      </section>
+
+      <section class="res-box" id="iddatResultBox"></section>
+
+      <div class="dalil-box">
+        <div class="dalil-title" id="iDalilTitle">📖 شرعی دلیل و فائدہ</div>
+        <div class="ayah-txt" data-sacred="true">وَالَّذِينَ يُتَوَفَّوْنَ مِنكُمْ وَيَذَرُونَ أَزْوَاجًا يَتَرَبَّصْنَ بِأَنفُسِهِنَّ أَرْبَعَةَ أَشْهُرٍ وَعَشْرًا</div>
+        <span id="iDalilTxt">عدت کا بنیادی مدار چاند (ہجری) کے مہینوں پر ہے؛ درمیانِ ماہ وفات ہو تو احتیاطاً ۱۳۰ دن شمار کیے جاتے ہیں۔ حاملہ کی عدت وضعِ حمل تک ہوتی ہے۔</span>
+        <div class="dalil-ref">حوالہ: سورۃ البقرۃ ۲۳۴، سورۃ الطلاق ۴</div>
+      </div>
+    </div>
+
+    <div class="view" id="ageView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,128 L10,54 Q220,-20 430,54 L430,128 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button type="button" class="pill-top" data-back-hub>→ فہرست</button>
+          <span class="pill-top light" id="ageBadge">ہجری و عیسوی</span>
+        </div>
+        <div class="hero-center">
+          <h1 id="ageTitle">عمر کیلکولیٹر</h1>
+          <p id="ageSub">قمری اور شمسی عمر</p>
+        </div>
+      </header>
+
+      <section class="card ivory">
+        <h2 class="card-title" id="agePickTitle">🗓️ تاریخِ پیدائش منتخب کریں</h2>
+        <button type="button" class="date-trigger" id="pickDobBtn"><span id="dobDateText"></span><span style="font-size:20px;">📅</span></button>
+      </section>
+
+      <section class="res-box" id="ageResultBox"></section>
+
+      <div class="dalil-box">
+        <div class="dalil-title" id="aDalilTitle">📖 شرعی دلیل و فائدہ</div>
+        <div class="ayah-txt" data-sacred="true">اِغْتَنِمْ خَمْسًا قَبْلَ خَمْسٍ: شَبَابَكَ قَبْلَ هَرَمِكَ وَحَيَاتَكَ قَبْلَ مَوْتِكَ</div>
+        <span id="aDalilTxt">قمری (ہجری) سال شمسی (عیسوی) سال سے تقریباً ۱۱ دن چھوٹا ہوتا ہے، اس لیے ہر ۳۳ شمسی سال میں ہجری عمر تقریباً ایک سال آگے بڑھ جاتی ہے۔ عمر کا محاسبہ نیکیوں میں اضافے کا ذریعہ ہے۔</span>
+        <div class="dalil-ref">حوالہ: مستدرک حاکم، شعب الایمان</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="datePickerModal">
+    <div class="modal-box">
+      <div class="dp-head">
+        <button type="button" class="dp-nav" id="dpPrev">‹</button>
+        <div class="dp-mid">
+          <div class="dp-year-row">
+            <select id="dpMonthSel" class="dp-yr-sel"></select>
+            <select id="dpYearSel" class="dp-yr-sel"></select>
+          </div>
+          <div class="dp-hijri" id="dpHijriTitle"></div>
+        </div>
+        <button type="button" class="dp-nav" id="dpNext">›</button>
+      </div>
+      <div class="dp-body">
+        <div class="dp-wdays"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div>
+        <div class="dp-grid" id="dpGrid"></div>
+        <div class="dp-foot">
+          <button type="button" class="choice-btn active" id="dpTodayBtn">آج</button>
+          <button type="button" class="choice-btn" id="dpCloseBtn">بند</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en', 'hi', 'kn', 'ta', 'te', 'ml'];
+    const RTL_LANGS = new Set(['ur', 'ar']);
+    const UR_MONTHS = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
+    const UR_DAYS = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
+
+    const AWZAN_I18N = {
+      ur: {
+        pageTitle: 'اوزانِ شرعی و کیلکولیٹر', backHome: '→ واپس', backHub: '→ فہرست', badge: 'مع دلیل و حوالہ',
+        hubSub: 'شرعی مقداریں، جدید پیمانے اور درست حساب',
+        awzan: 'اوزانِ شرعیہ', awzanSub: 'نصاب، مہر، صاع، سفر، حوض اور کنورٹر',
+        zakat: 'زکوٰۃ کیلکولیٹر', zakatSub: 'سونا، چاندی، نقدی اور ۲.۵٪ حساب',
+        fidyah: 'فدیہ کیلکولیٹر', fidyahSub: 'نماز و روزوں کے فدیہ کا حساب',
+        iddat: 'عدت کیلکولیٹر', iddatSub: 'عدتِ وفات، طلاق و حمل',
+        age: 'عمر کیلکولیٹر', ageSub: 'ہجری اور عیسوی عمر کا حساب',
+        reset: 'صاف کریں', copy: '📋 کاپی', copied: 'کاپی ہو گیا', cleared: 'صاف ہو گیا',
+        convTitle: '🔄 فوری شرعی وزن کنورٹر', convVal: 'مقدار', convUnit: 'اکائی',
+        searchPh: '🔍 تلاش کریں: مہر، نصاب، صاع، سفر...',
+        silverBtn: 'چاندی (612.36 g)', goldBtn: 'سونا (87.48 g)',
+        importQada: '📥 میزانِ قضا', wheatPrice: 'ایک کلو گندم کی قیمت (₹)',
+        fidItems: { fajr: 'فجر', dhuhr: 'ظہر', asr: 'عصر', maghrib: 'مغرب', isha: 'عشاء', witr: 'وتر', fasts: 'رمضان کے روزے' },
+        zLabels: { rate: 'نصاب اور نرخ (₹)', silver: 'چاندی (₹/g)', gold: 'سونا (₹/g)', assets: 'قابلِ زکوٰۃ اموال', cash: 'نقد و بینک', goldG: 'سونا (g)', silverG: 'چاندی (g)', biz: 'تجارتی مال', rec: 'قرض وصولی', debt: 'واجب الادا قرضے' },
+        ageLabels: {
+          hijriAge: 'ہجری عمر', gregAge: 'عیسوی عمر', totalDays: 'کل گزرے ایام',
+          nextBday: 'اگلی عیسوی سالگرہ', daysLeft: 'باقی دن',
+          ymFormat: (y, m, d) => `${y} سال، ${m} مہینے، ${d} دن`,
+          daysUnit: 'دن', todayLabel: 'آج ہی سالگرہ ہے!'
+        },
+        todayBtn: 'آج', closeBtn: 'بند'
+      },
+      ar: {
+        pageTitle: 'الأوزان الشرعية والحاسبات', backHome: '→ رجوع', backHub: '→ القائمة', badge: 'بالدليل',
+        hubSub: 'مقادير شرعية وحسابات دقيقة',
+        awzan: 'الأوزان الشرعية', awzanSub: 'النصاب والمهر والصاع والمحول',
+        zakat: 'حاسبة الزكاة', zakatSub: 'الذهب والفضة والنقد ٢.٥٪',
+        fidyah: 'حاسبة الفدية', fidyahSub: 'فدية الصلاة والصيام',
+        iddat: 'حاسبة العدة', iddatSub: 'عدة الوفاة والطلاق',
+        age: 'حاسبة العمر', ageSub: 'العمر الهجري والميلادي',
+        reset: 'مسح', copy: '📋 نسخ', copied: 'تم النسخ', cleared: 'تم المسح',
+        convTitle: '🔄 محول الأوزان الشرعية', convVal: 'المقدار', convUnit: 'الوحدة',
+        searchPh: '🔍 ابحث: نصاب، مهر، صاع...',
+        silverBtn: 'الفضة (612.36 g)', goldBtn: 'الذهب (87.48 g)',
+        importQada: '📥 جلب الفوائت', wheatPrice: 'سعر كيلو القمح (₹)',
+        fidItems: { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء', witr: 'الوتر', fasts: 'صيام رمضان' },
+        zLabels: { rate: 'النصاب والأسعار', silver: 'الفضة (₹/g)', gold: 'الذهب (₹/g)', assets: 'الأموال الزكوية', cash: 'النقد والبنك', goldG: 'الذهب (g)', silverG: 'الفضة (g)', biz: 'عروض التجارة', rec: 'ديون مرجوة', debt: 'ديون واجبة' },
+        ageLabels: {
+          hijriAge: 'العمر الهجري', gregAge: 'العمر الميلادي', totalDays: 'إجمالي الأيام',
+          nextBday: 'عيد الميلاد القادم', daysLeft: 'الأيام المتبقية',
+          ymFormat: (y, m, d) => `${y} سنة، ${m} أشهر، ${d} يوم`,
+          daysUnit: 'يوم', todayLabel: 'اليوم عيد الميلاد!'
+        },
+        todayBtn: 'اليوم', closeBtn: 'إغلاق'
+      },
+      en: {
+        pageTitle: 'Shariah Weights & Calculators', backHome: '← Back', backHub: '← Menu', badge: 'With Proof',
+        hubSub: 'Shariah measures, conversions & calculators',
+        awzan: 'Awzan-e-Sharia', awzanSub: 'Nisab, Mahr, Saa & converter',
+        zakat: 'Zakat Calculator', zakatSub: 'Gold, silver, cash & 2.5%',
+        fidyah: 'Fidyah Calculator', fidyahSub: 'Salah & fast fidyah calculation',
+        iddat: 'Iddat Calculator', iddatSub: 'Widowhood & waiting period',
+        age: 'Age Calculator', ageSub: 'Hijri & Gregorian age',
+        reset: 'Reset', copy: '📋 Copy', copied: 'Copied', cleared: 'Cleared',
+        convTitle: '🔄 Shariah Weight Converter', convVal: 'Amount', convUnit: 'Unit',
+        searchPh: '🔍 Search: Nisab, Mahr, Saa...',
+        silverBtn: 'Silver (612.36 g)', goldBtn: 'Gold (87.48 g)',
+        importQada: '📥 Import Qada', wheatPrice: 'Wheat price / kg (₹)',
+        fidItems: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha', witr: 'Witr', fasts: 'Ramadan Fasts' },
+        zLabels: { rate: 'Nisab & Rates', silver: 'Silver (₹/g)', gold: 'Gold (₹/g)', assets: 'Zakatable Assets', cash: 'Cash & Bank', goldG: 'Gold (g)', silverG: 'Silver (g)', biz: 'Business Stock', rec: 'Receivables', debt: 'Debts Due' },
+        ageLabels: {
+          hijriAge: 'Hijri Age', gregAge: 'Gregorian Age', totalDays: 'Total Days Lived',
+          nextBday: 'Next Gregorian Birthday', daysLeft: 'Days Remaining',
+          ymFormat: (y, m, d) => `${y}y, ${m}m, ${d}d`,
+          daysUnit: 'days', todayLabel: 'Birthday is today!'
+        },
+        todayBtn: 'Today', closeBtn: 'Close'
+      }
+    };
+
+    const FID_ITEMS = [
+      { id: 'fajr' }, { id: 'dhuhr' }, { id: 'asr' }, { id: 'maghrib' }, { id: 'isha' }, { id: 'witr' }, { id: 'fasts' }
+    ];
+
+    const AWZAN_DATA = [
+      {
+        title: 'نصابِ زکوٰۃ', cls: '',
+        items: [['سونا (20 مثقال)', '87.48 g'], ['چاندی (200 درہم)', '612.36 g'], ['شرح', '2.5%']],
+        proof: 'سنن ابی داؤد؛ اوزانِ شرعیہ۔'
+      },
+      {
+        title: 'مہرِ شرعی', cls: 'c-gold',
+        items: [['کم از کم مہر (10 درہم)', '30.618 g'], ['مہرِ فاطمی (500 درہم)', '1530.9 g']],
+        proof: 'ہدایہ؛ رد المحتار۔'
+      },
+      {
+        title: 'صاع و نصف صاع', cls: 'c-teal',
+        items: [['نصف صاع گندم', '1.633 kg'], ['ایک صاع', '3.266 kg']],
+        proof: 'صحیح بخاری؛ اوزانِ شرعیہ۔'
+      },
+      {
+        title: 'سفر و حوض', cls: 'c-amber',
+        items: [['مسافتِ سفر', '77.25 km'], ['حوضِ کبیر', '225 sq ft']],
+        proof: 'بدائع الصنائع؛ ہدایہ۔'
+      }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => AWZAN_I18N[getLang()] || AWZAN_I18N.ur;
+    const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const toAsc = (s) => String(s).replace(/[۰-۹٠-٩]/g, c => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(c) > -1 ? '۰۱۲۳۴۵۶۷۸۹'.indexOf(c) : '٠١٢٣٤٥٦٧٨٩'.indexOf(c)]);
+    const fmtINR = (n) => `₹ ${(Math.round((Number(n) || 0) * 100) / 100).toLocaleString('en-IN')}`;
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1900); };
+    const normText = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const toYMD = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const parseYMD = (str) => { if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) { const t = new Date(); t.setHours(0, 0, 0, 0); return t; } const [y, m, d] = str.split('-').map(Number); return new Date(y, m - 1, d); };
+
+    function getHijriInfo(d) {
+      const adj = parseInt(localStorage.getItem('muhasaba_hijri_offset_v1') || '0', 10) || 0;
+      const hd = new Date(d.getFullYear(), d.getMonth(), d.getDate() + adj);
+      try {
+        const locale = getLang() === 'en' ? 'en-u-ca-islamic-umalqura' : 'ar-u-ca-islamic-umalqura';
+        const parts = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(hd);
+        const dayA = toAsc(parts.find(p => p.type === 'day')?.value || '1');
+        const month = parts.find(p => p.type === 'month')?.value || '';
+        const yearA = toAsc(parts.find(p => p.type === 'year')?.value || '');
+        return { dayNum: parseInt(dayA, 10) || 1, dayUr: toUr(dayA), month, shortMonth: month.split(' ')[0], full: `${toUr(dayA)} ${month} ${toUr(yearA)}ھ` };
+      } catch { return { dayNum: 1, dayUr: '۱', month: 'ہجری', shortMonth: 'ہجری', full: 'ہجری' }; }
+    }
+    const formatGregFull = (d) => `${UR_DAYS[d.getDay()]}، ${toUr(d.getDate())} ${UR_MONTHS[d.getMonth()]} ${toUr(d.getFullYear())}ء`;
+    async function copyTxt(txt) { try { await navigator.clipboard.writeText(txt); toast(L().copied); } catch {} }
+
+    function openView(id) { document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); $(id).classList.add('active'); window.scrollTo(0, 0); }
+    document.querySelectorAll('[data-open-view]').forEach(b => b.addEventListener('click', () => openView(b.dataset.openView)));
+    document.querySelectorAll('[data-back-hub]').forEach(b => b.addEventListener('click', () => openView('hubView')));
+    $('backHomeBtn').addEventListener('click', () => { window.location.href = 'index.html'; });
+
+    const GRAMS_PER_UNIT = { gram: 1, kg: 1000, tola: 11.664, dirham: 3.0618, misqal: 4.374, half_saa: 1633, saa: 3266 };
+    function renderConverter() {
+      const val = Math.max(0, parseFloat($('convVal').value) || 0);
+      const g = val * GRAMS_PER_UNIT[$('convUnit').value];
+      const f = (n) => (Math.round(n * 1000) / 1000).toLocaleString('en-IN');
+      $('convOut').innerHTML = `
+        <div class="conv-tile"><strong>${f(g)} g</strong><span>g</span></div>
+        <div class="conv-tile"><strong>${f(g / 1000)} kg</strong><span>kg</span></div>
+        <div class="conv-tile"><strong>${f(g / 11.664)}</strong><span>Tola</span></div>
+        <div class="conv-tile"><strong>${f(g / 3.0618)}</strong><span>Dirham</span></div>
+      `;
+    }
+    function renderAwzanCards() {
+      const q = normText($('awzanSearch').value);
+      const list = AWZAN_DATA.filter(c => !q || normText(`${c.title} ${c.items.flat().join(' ')} ${c.proof}`).includes(q));
+      $('awzanCardsHost').innerHTML = list.map(c => `
+        <article class="ref-card ${c.cls}">
+          <div class="ref-head"><h3>${c.title}</h3></div>
+          ${c.items.map(([k, v]) => `<div class="ref-item"><span>${k}</span><span class="ref-val">${v}</span></div>`).join('')}
+          <div class="ref-proof">${c.proof}</div>
+        </article>
+      `).join('');
+    }
+    $('convVal').addEventListener('input', renderConverter);
+    $('convUnit').addEventListener('change', renderConverter);
+    $('awzanSearch').addEventListener('input', renderAwzanCards);
+
+    let nisabBasis = 'silver', lastZakatCopy = '';
+    function calcZakat() {
+      const sRate = Math.max(0, parseFloat($('zSilverRate').value) || 0);
+      const gRate = Math.max(0, parseFloat($('zGoldRate').value) || 0);
+      const cash = Math.max(0, parseFloat($('zCash').value) || 0);
+      const gGram = Math.max(0, parseFloat($('zGoldGram').value) || 0);
+      const sGram = Math.max(0, parseFloat($('zSilverGram').value) || 0);
+      const biz = Math.max(0, parseFloat($('zBusiness').value) || 0);
+      const rec = Math.max(0, parseFloat($('zReceivable').value) || 0);
+      const debt = Math.max(0, parseFloat($('zDebt').value) || 0);
+      const totalAssets = cash + gGram * gRate + sGram * sRate + biz + rec;
+      const netWorth = Math.max(0, totalAssets - debt);
+      const nisabVal = nisabBasis === 'silver' ? 612.36 * sRate : 87.48 * gRate;
+      const isSahib = nisabVal > 0 && netWorth >= nisabVal;
+      const zakatDue = isSahib ? netWorth * 0.025 : 0;
+      lastZakatCopy = `${L().zakat}: ${fmtINR(zakatDue)}`;
+      $('zakatResultBox').innerHTML = `
+        <div class="res-head"><strong>${L().zakat}</strong><button type="button" class="res-copy" id="copyZakatBtn">${L().copy}</button></div>
+        <div style="text-align:center;margin:4px 0 9px;"><div class="res-main-num">${fmtINR(zakatDue)}</div></div>
+        <div class="res-row"><span>${L().zLabels.assets}</span><strong dir="ltr">${fmtINR(totalAssets)}</strong></div>
+        <div class="res-row"><span>${L().zLabels.debt}</span><strong dir="ltr">${fmtINR(debt)}</strong></div>
+      `;
+      $('copyZakatBtn').onclick = () => copyTxt(lastZakatCopy);
+    }
+    document.querySelectorAll('[data-nisab]').forEach(b => b.addEventListener('click', () => { nisabBasis = b.dataset.nisab; document.querySelectorAll('[data-nisab]').forEach(x => x.classList.toggle('active', x.dataset.nisab === nisabBasis)); calcZakat(); }));
+    ['zSilverRate', 'zGoldRate', 'zCash', 'zGoldGram', 'zSilverGram', 'zBusiness', 'zReceivable', 'zDebt'].forEach(id => $(id).addEventListener('input', calcZakat));
+    $('zakatResetBtn').addEventListener('click', () => { ['zCash', 'zGoldGram', 'zSilverGram', 'zBusiness', 'zReceivable', 'zDebt'].forEach(id => $(id).value = ''); calcZakat(); toast(L().cleared); });
+
+    const fidCounts = { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, witr: 0, fasts: 0 };
+    let fidWeightKg = 1.633, lastFidCopy = '';
+    function renderFidRows() {
+      const labels = L().fidItems;
+      $('fidRowsHost').innerHTML = FID_ITEMS.map(it => `
+        <div class="fid-row">
+          <span class="fid-lbl">${labels[it.id] || it.id}</span>
+          <div class="stepper">
+            <button type="button" class="st-btn" data-fstep="-1" data-fid="${it.id}">−</button>
+            <input type="number" class="st-inp" data-finp="${it.id}" value="${fidCounts[it.id]}" min="0" />
+            <button type="button" class="st-btn" data-fstep="1" data-fid="${it.id}">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function calcFidyah() {
+      const totalCount = Object.values(fidCounts).reduce((s, v) => s + (parseInt(v, 10) || 0), 0);
+      const wheatPrice = Math.max(0, parseFloat($('fidWheatPrice').value) || 0);
+      const totalAmt = totalCount * fidWeightKg * wheatPrice;
+      lastFidCopy = `${L().fidyah}: ${fmtINR(totalAmt)}`;
+      $('fidResultBox').innerHTML = `
+        <div class="res-head"><strong>${L().fidyah}</strong><button type="button" class="res-copy" id="copyFidBtn">${L().copy}</button></div>
+        <div class="res-row"><span>${L().convVal}</span><strong>${toUr(totalCount)}</strong></div>
+        <div class="res-row"><span>${L().fidyah}</span><strong class="res-main-num" style="font-size:20px;">${fmtINR(totalAmt)}</strong></div>
+      `;
+      $('copyFidBtn').onclick = () => copyTxt(lastFidCopy);
+    }
+    $('fidRowsHost').addEventListener('click', (e) => { const btn = e.target.closest('[data-fstep]'); if (!btn) return; fidCounts[btn.dataset.fid] = Math.max(0, (fidCounts[btn.dataset.fid] || 0) + parseInt(btn.dataset.fstep, 10)); renderFidRows(); calcFidyah(); });
+    $('fidRowsHost').addEventListener('input', (e) => { const inp = e.target.closest('[data-finp]'); if (!inp) return; fidCounts[inp.dataset.finp] = Math.max(0, parseInt(inp.value, 10) || 0); calcFidyah(); });
+    $('fidWheatPrice').addEventListener('input', calcFidyah);
+    $('fidWeightGroup').addEventListener('click', (e) => { const b = e.target.closest('[data-fw]'); if (!b) return; fidWeightKg = parseFloat(b.dataset.fw); $('fidWeightGroup').querySelectorAll('[data-fw]').forEach(x => x.classList.toggle('active', parseFloat(x.dataset.fw) === fidWeightKg)); calcFidyah(); });
+    $('importQadaBtn').addEventListener('click', () => { const qd = JSON.parse(localStorage.getItem('muhasaba_qada_detail_v1') || 'null'); if (!qd) return; FID_ITEMS.forEach(it => { fidCounts[it.id] = Math.max(0, parseInt(qd[it.id], 10) || 0); }); renderFidRows(); calcFidyah(); });
+    $('fidResetBtn').addEventListener('click', () => { FID_ITEMS.forEach(it => { fidCounts[it.id] = 0; }); renderFidRows(); calcFidyah(); toast(L().cleared); });
+
+    let deathDateYMD = toYMD(new Date()), lastIddatCopy = '';
+    function calcIddat() {
+      const d = parseYMD(deathDateYMD), hStart = getHijriInfo(d);
+      $('deathDateText').innerHTML = `<span class="dt-h">${hStart.full}</span><span class="dt-g">${formatGregFull(d)}</span>`;
+      const endDate = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 130), hEnd = getHijriInfo(endDate);
+      lastIddatCopy = `${L().iddat}: ${hEnd.full}`;
+      $('iddatResultBox').innerHTML = `<div class="res-head"><strong>${L().iddat}</strong><button type="button" class="res-copy" id="copyIddatBtn">${L().copy}</button></div><div class="res-row"><span>${hStart.full}</span><strong>${hEnd.full}</strong></div>`;
+      $('copyIddatBtn').onclick = () => copyTxt(lastIddatCopy);
+    }
+
+    function diffYMD(start, end) {
+      let y = end.getFullYear() - start.getFullYear();
+      let m = end.getMonth() - start.getMonth();
+      let d = end.getDate() - start.getDate();
+      if (d < 0) {
+        m -= 1;
+        const prevMonthDays = new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+        d += prevMonthDays;
+      }
+      if (m < 0) { y -= 1; m += 12; }
+      return { y: Math.max(0, y), m: Math.max(0, m), d: Math.max(0, d) };
+    }
+
+    let dobYMD = '2000-01-01', lastAgeCopy = '';
+    function calcAge() {
+      const al = L().ageLabels;
+      const dob = parseYMD(dobYMD), hDob = getHijriInfo(dob);
+      $('dobDateText').innerHTML = `<span class="dt-h">${hDob.full}</span><span class="dt-g">${formatGregFull(dob)}</span>`;
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const totalDays = Math.max(0, Math.floor((today - dob) / 86400000));
+
+      const gDiff = diffYMD(dob, today);
+      const hijriTotalDays = totalDays;
+      const hY = Math.floor(hijriTotalDays / 354.367056);
+      const hRemAfterY = hijriTotalDays - Math.floor(hY * 354.367056);
+      const hM = Math.floor(hRemAfterY / 29.530588);
+      const hD = Math.max(0, Math.round(hRemAfterY - hM * 29.530588));
+
+      let nextBday = new Date(today.getFullYear(), dob.getMonth(), dob.getDate());
+      if (nextBday < today) nextBday = new Date(today.getFullYear() + 1, dob.getMonth(), dob.getDate());
+      const daysUntilBday = Math.round((nextBday - today) / 86400000);
+      const nextBdayStr = daysUntilBday === 0 ? al.todayLabel : `${formatGregFull(nextBday)} (${toUr(daysUntilBday)} ${al.daysUnit})`;
+
+      lastAgeCopy = `${al.hijriAge}: ${al.ymFormat(toUr(hY), toUr(hM), toUr(hD))} | ${al.gregAge}: ${al.ymFormat(toUr(gDiff.y), toUr(gDiff.m), toUr(gDiff.d))} | ${al.totalDays}: ${toUr(totalDays)} | ${al.nextBday}: ${nextBdayStr}`;
+
+      $('ageResultBox').innerHTML = `
+        <div class="res-head"><strong>${L().age}</strong><button type="button" class="res-copy" id="copyAgeBtn">${L().copy}</button></div>
+        <div class="res-row"><span>${al.hijriAge}</span><strong>${al.ymFormat(toUr(hY), toUr(hM), toUr(hD))}</strong></div>
+        <div class="res-row"><span>${al.gregAge}</span><strong>${al.ymFormat(toUr(gDiff.y), toUr(gDiff.m), toUr(gDiff.d))}</strong></div>
+        <div class="res-row"><span>${al.totalDays}</span><strong>${toUr(totalDays)} ${al.daysUnit}</strong></div>
+        <div class="res-row"><span>${al.nextBday}</span><strong>${nextBdayStr}</strong></div>
+      `;
+      $('copyAgeBtn').onclick = () => copyTxt(lastAgeCopy);
+    }
+
+    let dpTarget = null, dpYear = new Date().getFullYear(), dpMonth = new Date().getMonth();
+    function initPickerSelects() {
+      $('dpMonthSel').innerHTML = UR_MONTHS.map((m, idx) => `<option value="${idx}">${m}</option>`).join('');
+      const curY = new Date().getFullYear() + 2;
+      let yHtml = ''; for (let y = curY; y >= 1930; y--) yHtml += `<option value="${y}">${y}</option>`;
+      $('dpYearSel').innerHTML = yHtml;
+    }
+    function openPicker(target, currentYMD) { dpTarget = target; const d = parseYMD(currentYMD); dpYear = d.getFullYear(); dpMonth = d.getMonth(); renderPicker(currentYMD); $('datePickerModal').classList.add('open'); }
+    function renderPicker(selYMD) {
+      $('dpMonthSel').value = dpMonth; $('dpYearSel').value = dpYear;
+      const todayYMD = toYMD(new Date()), first = new Date(dpYear, dpMonth, 1), last = new Date(dpYear, dpMonth + 1, 0);
+      let html = '';
+      for (let i = 0; i < first.getDay(); i++) html += `<div></div>`;
+      for (let day = 1; day <= last.getDate(); day++) {
+        const d = new Date(dpYear, dpMonth, day), ymd = toYMD(d), hp = getHijriInfo(d);
+        html += `<button type="button" class="dp-cell ${ymd === todayYMD ? 'today' : ''} ${ymd === selYMD ? 'sel' : ''}" data-pick-ymd="${ymd}"><span class="dp-cg">${day}</span><span class="dp-ch">${hp.dayUr}</span></button>`;
+      }
+      $('dpGrid').innerHTML = html;
+    }
+    function applyPicked(ymd) { if (dpTarget === 'death') { deathDateYMD = ymd; calcIddat(); } else if (dpTarget === 'dob') { dobYMD = ymd; calcAge(); } $('datePickerModal').classList.remove('open'); }
+    $('pickDeathDateBtn').addEventListener('click', () => openPicker('death', deathDateYMD));
+    $('pickDobBtn').addEventListener('click', () => openPicker('dob', dobYMD));
+    $('dpMonthSel').addEventListener('change', (e) => { dpMonth = parseInt(e.target.value, 10); renderPicker(dpTarget === 'death' ? deathDateYMD : dobYMD); });
+    $('dpYearSel').addEventListener('change', (e) => { dpYear = parseInt(e.target.value, 10); renderPicker(dpTarget === 'death' ? deathDateYMD : dobYMD); });
+    $('dpPrev').addEventListener('click', () => { dpMonth--; if (dpMonth < 0) { dpMonth = 11; dpYear--; } renderPicker(dpTarget === 'death' ? deathDateYMD : dobYMD); });
+    $('dpNext').addEventListener('click', () => { dpMonth++; if (dpMonth > 11) { dpMonth = 0; dpYear++; } renderPicker(dpTarget === 'death' ? deathDateYMD : dobYMD); });
+    $('dpTodayBtn').addEventListener('click', () => applyPicked(toYMD(new Date())));
+    $('dpCloseBtn').addEventListener('click', () => $('datePickerModal').classList.remove('open'));
+    $('dpGrid').addEventListener('click', (e) => { const c = e.target.closest('[data-pick-ymd]'); if (c) applyPicked(c.dataset.pickYmd); });
+
+    function applyAwzanLang() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL_LANGS.has(lang), txt = L();
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('backHomeBtn').textContent = txt.backHome; $('hubBadge').textContent = txt.badge;
+      $('hubTitle').textContent = txt.pageTitle; $('hubSub').textContent = txt.hubSub;
+      $('hAwzanTitle').textContent = txt.awzan; $('hAwzanSub').textContent = txt.awzanSub;
+      $('hZakatTitle').textContent = txt.zakat; $('hZakatSub').textContent = txt.zakatSub;
+      $('hFidyahTitle').textContent = txt.fidyah; $('hFidyahSub').textContent = txt.fidyahSub;
+      $('hIddatTitle').textContent = txt.iddat; $('hIddatSub').textContent = txt.iddatSub;
+      $('hAgeTitle').textContent = txt.age; $('hAgeSub').textContent = txt.ageSub;
+
+      document.querySelectorAll('[data-back-hub]').forEach(b => b.textContent = txt.backHub);
+      $('awzanTitle').textContent = txt.awzan; $('awzanSub').textContent = txt.awzanSub;
+      $('convTitle').textContent = txt.convTitle; $('convValLbl').textContent = txt.convVal; $('convUnitLbl').textContent = txt.convUnit;
+      $('awzanSearch').placeholder = txt.searchPh;
+
+      $('zakatTitle').textContent = txt.zakat; $('zakatSub').textContent = txt.zakatSub; $('zakatResetBtn').textContent = txt.reset;
+      $('nisabSilverBtn').textContent = txt.silverBtn; $('nisabGoldBtn').textContent = txt.goldBtn;
+      $('zRateTitle').textContent = txt.zLabels.rate; $('zSilverLbl').textContent = txt.zLabels.silver; $('zGoldLbl').textContent = txt.zLabels.gold;
+      $('zAssetsTitle').textContent = txt.zLabels.assets; $('zCashLbl').textContent = txt.zLabels.cash; $('zGoldGLbl').textContent = txt.zLabels.goldG;
+      $('zSilverGLbl').textContent = txt.zLabels.silverG; $('zBizLbl').textContent = txt.zLabels.biz; $('zRecLbl').textContent = txt.zLabels.rec; $('zDebtLbl').textContent = txt.zLabels.debt;
+
+      $('fidTitle').textContent = txt.fidyah; $('fidSub').textContent = txt.fidyahSub; $('fidResetBtn').textContent = txt.reset;
+      $('importQadaBtn').textContent = txt.importQada; $('fidWheatLbl').textContent = txt.wheatPrice;
+
+      $('iddatTitle').textContent = txt.iddat; $('iddatSub').textContent = txt.iddatSub; $('iddatBadge').textContent = txt.badge;
+      $('ageTitle').textContent = txt.age; $('ageSub').textContent = txt.ageSub; $('ageBadge').textContent = txt.badge;
+      $('dpTodayBtn').textContent = txt.todayBtn; $('dpCloseBtn').textContent = txt.closeBtn;
+
+      renderConverter(); renderAwzanCards(); calcZakat(); renderFidRows(); calcFidyah(); calcIddat(); calcAge();
+    }
+
+    initPickerSelects();
+    applyAwzanLang();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applyAwzanLang(); });
+  </script>
+  <script src="app-helper.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

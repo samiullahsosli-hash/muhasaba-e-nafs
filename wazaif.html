@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وظائف اور اذکار — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #ffffff; --ivory: #fffdf6; --surface-soft: #f7f3e8;
+      --ink: #15241c; --muted: #5a6b62; --green: #0c4f32; --green-2: #176b45;
+      --green-soft: #e6f5ec; --gold: #c89f41; --gold-dark: #8c6412; --gold-soft: #fdf4dc;
+      --red: #b82924; --red-soft: #fdeceb; --border: rgba(200, 159, 65, 0.42);
+      --shadow: 0 5px 15px rgba(12, 79, 50, 0.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Inter', sans-serif;
+      --font-ar: 'Noto Naskh Arabic', 'Amiri', serif;
+      --font-urdu: 'Noto Naskh Arabic', 'Noto Sans Arabic', serif;
+      --font-latin: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif;
+      --ar-size: 22px;
+    }
+
+    body.night, [data-theme="dark"] {
+      --bg: #0f1a15; --surface: #17261f; --ivory: #1b2d24; --surface-soft: #20342a;
+      --ink: #eef4ef; --muted: #a6bbb0; --green-soft: #1d3b2c; --gold-soft: #2e2a1d;
+      --gold-dark: #e6c675; --border: rgba(200, 159, 65, 0.34); --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14.5px; line-height: 1.5; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; transition: background 0.2s, color 0.2s; }
+    body.ltr-mode { font-family: var(--font-latin); }
+    .shell { max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 9px 10px 30px; }
+    .shell.has-sticky-foot { padding-bottom: 86px; }
+    .shell.book-mode { max-width: 480px; height: 100vh; height: 100dvh; min-height: 0; padding: 4px 5px 5px; overflow: hidden; display: flex; flex-direction: column; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .hero { position: relative; background: linear-gradient(155deg, #083b24 0%, #135f3d 58%, #0a432a 100%); color: #fff; padding: 12px 11px 14px; border: 2px solid var(--gold); border-radius: 22px; box-shadow: 0 8px 18px rgba(8, 59, 36, 0.22); overflow: hidden; }
+    .hero-arch { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .hero-grp { display: flex; align-items: center; gap: 5px; }
+    .pill-top { border: 1.5px solid rgba(247, 232, 191, 0.72); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 4px 11px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pill-top.light { background: #fffdf6; color: #0c4f32; border-color: var(--gold); }
+    .pill-top.ic { padding: 4px 9px; font-family: var(--font-latin); }
+
+    .hero-center { position: relative; z-index: 2; text-align: center; margin-top: 6px; }
+    .hero-center h1 { margin: 0; font-family: var(--font-banner); font-size: 24px; line-height: 1.25; color: #fff; }
+    .hero-center p { margin: 2px 0 0; font-size: 12px; color: #f7e8bf; }
+
+    .hero-tabs { position: relative; z-index: 2; margin-top: 10px; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .hero-tabs::-webkit-scrollbar { display: none; }
+    .h-tab { border: 1px solid rgba(247, 232, 191, 0.55); background: rgba(255, 255, 255, 0.12); color: #fff7df; border-radius: 999px; padding: 5px 13px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .h-tab.active { background: #fffdf6; color: #0c4f32; border-color: var(--gold); }
+
+    .search-wrap { margin-top: 10px; position: relative; display: flex; align-items: center; }
+    .search-inp { width: 100%; border: 1.5px solid var(--gold); background: var(--surface); color: var(--ink); border-radius: 15px; padding: 10px 38px 10px 34px; font-family: var(--font-ui); font-size: 13.5px; outline: none; box-shadow: 0 3px 10px rgba(12, 79, 50, 0.06); }
+    .search-inp:focus { border-color: var(--green); }
+    .s-ic { position: absolute; inset-inline-end: 12px; font-size: 15px; pointer-events: none; }
+    .s-clr { display: none; position: absolute; inset-inline-start: 8px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--surface-soft); color: var(--muted); font-size: 12px; cursor: pointer; }
+    .s-clr.show { display: inline-flex; align-items: center; justify-content: center; }
+
+    .search-results { display: none; margin-top: 9px; flex-direction: column; gap: 7px; }
+    .search-results.open { display: flex; }
+    .sr-count { font-size: 12px; font-weight: 700; color: var(--muted); padding: 0 4px; }
+    .sr-card { background: var(--surface); border: 1.5px solid var(--border); border-inline-start: 4px solid var(--green); border-radius: 15px; padding: 10px 12px; cursor: pointer; box-shadow: var(--shadow); }
+    .sr-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .sr-title { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .sr-badge { background: var(--gold-soft); color: var(--gold-dark); border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    .sr-snippet { margin-top: 4px; font-size: 12px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    .hub-grid { margin-top: 11px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .w-tile { position: relative; background: var(--surface); border: 1.5px solid var(--border); border-top: 4.5px solid var(--tile-accent, var(--green)); border-radius: 18px; padding: 14px 10px 12px; text-align: center; box-shadow: var(--shadow); cursor: pointer; font-family: var(--font-ui); transition: transform 0.13s ease; min-width: 0; }
+    .w-tile:active { transform: scale(0.975); }
+    .w-tile.full { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; text-align: start; padding: 12px 14px; gap: 10px; }
+    .w-ic { width: 48px; height: 48px; margin: 0 auto 7px; border-radius: 15px; background: var(--surface-soft); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--tile-accent, var(--green)); flex-shrink: 0; }
+    .w-tile.full .w-ic { margin: 0; width: 44px; height: 44px; font-size: 22px; }
+    .w-title { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .w-sub { margin-top: 2px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .w-pill { display: inline-block; margin-top: 5px; background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    body.night .w-pill, [data-theme="dark"] .w-pill { color: #9de5be; }
+
+    .sub-bar { margin-top: 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .mini-btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 11px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .mini-btn.active { background: var(--green); color: #fff7df; border-color: var(--gold); }
+
+    .cards-list { margin-top: 9px; display: flex; flex-direction: column; gap: 10px; }
+    .dua-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 19px; padding: 13px; box-shadow: var(--shadow); }
+    .dua-card.done { border-color: #1f8a55; background: linear-gradient(180deg, var(--surface), var(--green-soft)); }
+    .dua-card.flash { box-shadow: 0 0 0 3px var(--gold); }
+    .dc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .dc-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--green); line-height: 1.5; }
+    body.night .dc-title, [data-theme="dark"] .dc-title { color: #9de5be; }
+    .dc-acts { display: flex; gap: 5px; flex-shrink: 0; }
+    .sm-chip { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 2px 9px; font-family: var(--font-ui); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    .dc-virtue { background: var(--gold-soft); border: 1px solid rgba(200, 159, 65, 0.42); border-radius: 12px; padding: 7px 10px; margin-bottom: 10px; font-size: 12.5px; line-height: 1.7; color: var(--ink); direction: rtl; text-align: right; }
+    .dc-virtue strong { color: var(--gold-dark); }
+
+    .dc-arabic { font-family: var(--font-ar); font-size: var(--ar-size); line-height: 2.0; text-align: center; color: var(--ink); padding: 6px 4px; white-space: pre-line; word-spacing: 2px; direction: rtl; }
+    .dc-arabic.font-amiri { font-family: 'Amiri', serif; line-height: 2.1; }
+
+    .tr-wrap { text-align: center; margin-top: 8px; }
+    .tr-toggle { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 4px 14px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .tr-panel { display: none; margin-top: 8px; background: var(--surface-soft); border: 1px dashed var(--border); border-radius: 13px; padding: 9px 11px; text-align: right; }
+    .tr-panel.open { display: block; }
+    .lang-strip { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+    .lang-strip::-webkit-scrollbar { display: none; }
+    .l-chip { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .l-chip.active { background: var(--green); color: #fff7df; border-color: var(--gold); }
+    .tr-text { font-size: 13.5px; line-height: 1.75; color: var(--ink); white-space: pre-line; }
+    .tr-text.ltr { direction: ltr; text-align: left; font-family: var(--font-latin); font-size: 13px; }
+    .tr-note { margin-top: 5px; font-size: 11px; color: var(--muted); }
+
+    .dc-foot { margin-top: 11px; padding-top: 9px; border-top: 1px dashed var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cnt-btn { flex: 1; border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 999px; padding: 7px 14px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .cnt-btn.done { background: var(--green-soft); color: var(--green); border-color: #1f8a55; }
+    body.night .cnt-btn.done, [data-theme="dark"] .cnt-btn.done { color: #9de5be; }
+    .cnt-dots { display: flex; gap: 4px; align-items: center; }
+    .c-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); }
+    .c-dot.on { background: #f7e8bf; }
+    .rst-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-soft); color: var(--muted); font-size: 15px; cursor: pointer; flex-shrink: 0; }
+
+    .resume-strip { display: none; margin-top: 8px; background: var(--green-soft); border: 1px solid var(--border); border-radius: 12px; padding: 6px 11px; font-size: 12px; font-weight: 700; color: var(--green); align-items: center; justify-content: space-between; gap: 6px; }
+    body.night .resume-strip, [data-theme="dark"] .resume-strip { color: #9de5be; }
+    .resume-strip.show { display: flex; }
+
+    .sticky-foot-wrap { display: none; position: fixed; bottom: 0; left: 0; right: 0; justify-content: center; background: var(--bg); border-top: 1.5px solid var(--border); padding: 8px 10px 11px; z-index: 60; }
+    .sticky-foot-wrap.show { display: flex; }
+    .sticky-foot { width: 100%; max-width: 420px; display: flex; align-items: center; gap: 8px; }
+
+    .today-manzil { margin-top: 10px; background: linear-gradient(145deg, #0b4a2e, #156742); color: #fff; border: 2px solid var(--gold); border-radius: 18px; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 7px 16px rgba(12, 79, 50, 0.22); }
+    .tm-tag { display: inline-block; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(247, 232, 191, 0.6); color: #f7e8bf; border-radius: 999px; padding: 1px 10px; font-size: 11px; font-weight: 700; }
+    .tm-title { margin: 5px 0 2px; font-size: 16px; font-weight: 700; }
+    .tm-sub { font-size: 12px; color: #f7e8bf; }
+    .tm-btn { border: 1.5px solid var(--gold); background: #fffdf6; color: #0c4f32; border-radius: 999px; padding: 8px 16px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    .manzil-grid { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .m-card { background: var(--surface); border: 1.5px solid var(--border); border-bottom: 4px solid var(--green); border-radius: 16px; padding: 11px 11px 10px; cursor: pointer; box-shadow: var(--shadow); }
+    .m-card.today { border: 2px solid var(--gold); background: linear-gradient(155deg, var(--surface), var(--gold-soft)); }
+    .m-card.done-day { border-bottom-color: var(--gold); }
+    .mc-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .mc-day { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .mc-pg { background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    body.night .mc-pg, [data-theme="dark"] .mc-pg { color: #9de5be; }
+    .m-card.today .mc-pg { background: var(--gold); color: #fff; }
+    .mc-sub { margin-top: 4px; font-size: 12px; color: var(--muted); }
+
+    #bookView.active { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    #bookView .hero { padding: 5px 8px; border-radius: 13px; border-width: 1.5px; flex-shrink: 0; box-shadow: 0 3px 9px rgba(8, 59, 36, 0.16); }
+    #bookView .hero-top { gap: 4px; }
+    #bookView .hero-grp { gap: 4px; }
+    #bookView .pill-top { padding: 2px 8px; font-size: 11px; border-width: 1px; }
+    #bookView .hero-center { margin-top: 2px; display: flex; align-items: baseline; justify-content: center; gap: 7px; flex-wrap: wrap; }
+    #bookView .hero-center h1 { font-size: 16px; line-height: 1.15; }
+    #bookView .hero-center p { margin: 0; font-size: 10.5px; line-height: 1.2; }
+
+    .reader-frame { margin-top: 4px; flex: 1; min-height: 0; overflow: hidden; touch-action: none; background: var(--ivory); border: 1.5px solid var(--gold); border-radius: 11px; box-shadow: var(--shadow); position: relative; display: flex; align-items: center; justify-content: center; padding: 2px; }
+    .reader-frame.zoomed { overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; align-items: flex-start; justify-content: flex-start; padding: 0; }
+    .page-stage { position: relative; width: 100%; height: 100%; perspective: 1550px; overflow: hidden; }
+    .reader-frame.zoomed .page-stage { height: auto; min-height: 100%; overflow: visible; perspective: none; }
+    .reader-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; transform-origin: right center; will-change: transform, opacity; }
+    .reader-frame.zoomed .reader-img { position: relative; inset: auto; width: 100%; height: auto; object-fit: initial; }
+    .flip-sheet { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; display: none; pointer-events: none; transform-origin: right center; backface-visibility: hidden; will-change: transform, opacity; filter: drop-shadow(-8px 4px 12px rgba(10, 26, 18, 0.24)); }
+    .flip-sheet.show { display: block; }
+    .flip-img { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
+    .flip-sheet.turn-next { animation: bookTurnNext 0.4s cubic-bezier(0.24, 0.78, 0.32, 1) forwards; }
+    .flip-sheet.turn-prev { animation: bookTurnPrev 0.4s cubic-bezier(0.22, 0.82, 0.34, 1) forwards; }
+    .reader-img.reveal-soft { animation: pageRevealSoft 0.38s ease-out; }
+    @keyframes bookTurnNext { 0% { transform: rotateY(0deg); opacity: 1; } 78% { transform: rotateY(86deg); opacity: 0.72; } 100% { transform: rotateY(108deg); opacity: 0; } }
+    @keyframes bookTurnPrev { 0% { transform: rotateY(104deg); opacity: 0.25; } 100% { transform: rotateY(0deg); opacity: 1; } }
+    @keyframes pageRevealSoft { 0% { opacity: 0.86; } 100% { opacity: 1; } }
+    body.night .reader-img, body.night .flip-img, [data-theme="dark"] .reader-img, [data-theme="dark"] .flip-img { filter: invert(0.9) hue-rotate(180deg) contrast(0.95); }
+    .img-err { position: relative; z-index: 8; padding: 24px 14px; margin: auto; text-align: center; color: var(--red); font-size: 13px; line-height: 1.9; direction: rtl; }
+
+    .reader-controls { flex-shrink: 0; margin-top: 3px; }
+    .reader-slider-row { display: flex; align-items: center; gap: 7px; padding: 0 3px; font-family: var(--font-latin); font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1; }
+    .reader-slider-row input[type="range"] { flex: 1; height: 16px; accent-color: var(--gold); cursor: pointer; margin: 0; }
+    .reader-nav-row { margin-top: 3px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 5px; align-items: center; }
+    .r-nav-btn { border: 1.2px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 10px; padding: 5px 8px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .r-nav-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .r-pg-sel { border: 1.2px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 4px 9px; font-family: var(--font-ui); font-size: 11px; font-weight: 700; cursor: pointer; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.62); backdrop-filter: blur(2px); z-index: 150; align-items: center; justify-content: center; padding: 12px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 405px; max-height: 86vh; overflow-y: auto; background: var(--surface); color: var(--ink); border: 2px solid var(--gold); border-radius: 20px; padding: 14px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36); }
+    .m-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+    .m-head h3 { margin: 0; font-size: 15.5px; color: var(--green); }
+    body.night .m-head h3, [data-theme="dark"] .m-head h3 { color: #9de5be; }
+    .x-btn { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 14px; cursor: pointer; }
+    .toc-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; max-height: 60vh; overflow-y: auto; }
+    .toc-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .toc-row.major { border-inline-start: 4px solid var(--green); background: var(--surface); }
+    .toc-pg { background: var(--green); color: #fff7df; border-radius: 999px; padding: 2px 9px; font-size: 11px; white-space: nowrap; }
+
+    .f-group { margin-bottom: 9px; }
+    .f-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 3px; }
+    .f-inp, .f-ta, .f-sel { width: 100%; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 11px; padding: 8px 10px; font-family: var(--font-ui); font-size: 13.5px; outline: none; }
+    .choice-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .c-btn { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 11px; padding: 8px 6px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .c-btn.active { background: var(--green); color: #fff7df; border-color: var(--gold); }
+    .color-dots { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .col-dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+    .col-dot.active { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+    .icon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .ic-opt { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 11px; padding: 7px 4px; text-align: center; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .ic-opt span { display: block; font-size: 19px; margin-bottom: 2px; }
+    .ic-opt.active { background: var(--green-soft); border-color: var(--green); }
+    .m-btn-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 7px; margin-top: 10px; }
+    .m-pri { border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 12px; padding: 9px; font-family: var(--font-ui); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .m-sec { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 12px; padding: 9px; font-family: var(--font-ui); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .m-del { width: 100%; margin-top: 7px; border: 1px solid rgba(184, 41, 36, 0.35); background: var(--red-soft); color: var(--red); border-radius: 11px; padding: 8px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .empty-box { margin-top: 10px; background: var(--surface); border: 1.5px dashed var(--gold); border-radius: 16px; padding: 24px 14px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); padding: 6px 15px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 260; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell" id="appShell">
+
+    <div class="view active" id="hubView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 135" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,132 L10,56 Q220,-20 430,56 L430,132 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button type="button" class="pill-top" id="backHomeBtn">→ واپس</button>
+          <div class="hero-grp">
+            <button type="button" class="pill-top ic" id="nightToggleHub">🌙</button>
+            <button type="button" class="pill-top light" id="newSectionBtn" style="display:none;">+ نیا</button>
+          </div>
+        </div>
+        <div class="hero-center">
+          <h1 id="hubTitle">وظائف اور اذکار</h1>
+          <p id="hubSub">روزمرہ اذکار، مسنون دعائیں اور اوراد</p>
+        </div>
+      </header>
+
+      <div class="search-wrap">
+        <span class="s-ic">🔍</span>
+        <input type="text" id="globalSearch" class="search-inp" autocomplete="off" />
+        <button type="button" id="clearGlobalSearch" class="s-clr">✕</button>
+      </div>
+
+      <div class="search-results" id="searchResults"></div>
+      <div class="hub-grid" id="hubGrid"></div>
+    </div>
+
+    <div class="view" id="textView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 145" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,142 L10,54 Q220,-20 430,54 L430,142 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button type="button" class="pill-top" data-back-hub>→ واپس</button>
+          <div class="hero-grp">
+            <button type="button" class="pill-top ic" id="fontDecBtn">A-</button>
+            <button type="button" class="pill-top ic" id="fontIncBtn">A+</button>
+            <button type="button" class="pill-top" id="arFontBtn">فونٹ</button>
+            <button type="button" class="pill-top ic" id="nightToggleText">🌙</button>
+          </div>
+        </div>
+        <div class="hero-center"><h1 id="tvTitle" data-sacred="true">عنوان</h1></div>
+        <div class="hero-tabs" id="tvTabs"></div>
+      </header>
+
+      <div class="sub-bar">
+        <button type="button" class="mini-btn" id="toggleAllTrBtn">ترجمہ سب دکھائیں</button>
+        <button type="button" class="mini-btn" id="adminMenuBtn" style="display:none;">⚙️ ترمیم و اضافہ</button>
+      </div>
+
+      <div class="resume-strip" id="resumeStrip">
+        <span id="resumeStripTxt">📌 پچھلی جگہ سے مطالعہ جاری</span>
+        <button type="button" class="sm-chip" id="scrollTopBtn">شروع سے پڑھیں ✕</button>
+      </div>
+
+      <div class="cards-list" id="tvContent"></div>
+    </div>
+
+    <div class="view" id="hizbHubView">
+      <header class="hero">
+        <svg class="hero-arch" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,128 L10,54 Q220,-20 430,54 L430,128 Z" fill="none" stroke="rgba(247,232,191,0.32)" stroke-width="1.8" />
+        </svg>
+        <div class="hero-top">
+          <button type="button" class="pill-top" data-back-hub>→ واپس</button>
+          <button type="button" class="pill-top ic" id="nightToggleHizb">🌙</button>
+        </div>
+        <div class="hero-center">
+          <h1 data-sacred="true">حزب الاعظم</h1>
+          <p id="hizbSub">سات روزہ مسنون دعاؤں کی منازل</p>
+        </div>
+      </header>
+      <section class="today-manzil" id="todayManzilCard"></section>
+      <div class="manzil-grid" id="manzilGrid"></div>
+    </div>
+
+    <div class="view" id="bookView">
+      <header class="hero">
+        <div class="hero-top">
+          <button type="button" class="pill-top" id="bookBackBtn">→ واپس</button>
+          <div class="hero-grp">
+            <button type="button" class="pill-top light" id="bookTocBtn" style="display:none;">☰ فہرست</button>
+            <button type="button" class="pill-top ic" id="bookBmBtn">☆</button>
+            <button type="button" class="pill-top ic" id="zoomOutBtn">−</button>
+            <button type="button" class="pill-top ic" id="zoomLblBtn">فٹ</button>
+            <button type="button" class="pill-top ic" id="zoomInBtn">+</button>
+            <button type="button" class="pill-top ic" id="nightToggleBook">🌙</button>
+          </div>
+        </div>
+        <div class="hero-center">
+          <h1 id="bookTitle" data-sacred="true">کتاب</h1>
+          <p id="bookSub">صفحہ ۱</p>
+        </div>
+      </header>
+
+      <div class="reader-frame" id="readerFrame">
+        <div class="page-stage" id="pageStage">
+          <img id="bookImg" class="reader-img" alt="Page" />
+          <div class="flip-sheet" id="flipSheet" aria-hidden="true"><img id="flipImg" class="flip-img" alt="" /></div>
+          <div id="bookImgErr" class="img-err" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="reader-controls">
+        <div class="reader-slider-row">
+          <span id="sliderMaxLbl">424</span>
+          <input type="range" id="bookSlider" min="1" max="424" value="1" dir="ltr" />
+          <span>1</span>
+        </div>
+        <div class="reader-nav-row">
+          <button type="button" class="r-nav-btn" id="prevPageBtn">→ پچھلا صفحہ</button>
+          <button type="button" class="r-pg-sel" id="jumpPageBtn">صفحہ نمبر</button>
+          <button type="button" class="r-nav-btn" id="nextPageBtn">اگلا صفحہ ←</button>
+        </div>
+        <button type="button" class="m-pri" id="hizbCompleteBtn" style="display:none;width:100%;margin-top:4px;padding:5px 8px;font-size:11.5px;border-radius:10px;">✓ آج کی منزل مکمل ہو گئی</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-foot-wrap" id="longFootWrap">
+    <div class="sticky-foot">
+      <button type="button" class="cnt-btn" id="longCountBtn">+ ایک بار پڑھ لیا</button>
+      <button type="button" class="rst-btn" id="longResetBtn">↺</button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="tocModal">
+    <div class="modal-box">
+      <div class="m-head"><h3 id="tocModalTitle">☰ فہرستِ مضامین</h3><button type="button" class="x-btn" data-close="tocModal">✕</button></div>
+      <div class="choice-2" style="margin-bottom:8px;"><button type="button" class="c-btn active" id="tocAllTab">مکمل فہرست</button><button type="button" class="c-btn" id="tocBmTab">⭐ بُک مارکس</button></div>
+      <input type="text" id="tocSearchInp" class="f-inp" autocomplete="off" />
+      <div class="toc-list" id="tocListHost"></div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="adminActionModal">
+    <div class="modal-box">
+      <div class="m-head"><h3 id="admModalTitle">⚙️ ترمیم و اضافہ</h3><button type="button" class="x-btn" data-close="adminActionModal">✕</button></div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="m-pri" id="actAddDuaBtn">+ نئی دعا شامل کریں</button>
+        <button type="button" class="m-sec" id="actAddTabBtn">+ نیا ٹیب شامل کریں</button>
+        <button type="button" class="m-sec" id="actRenameTabBtn">✏️ ٹیب کا نام بدلیں</button>
+        <button type="button" class="m-sec" id="actEditSectionBtn">✏️ خانے کی ترتیبات</button>
+        <button type="button" class="m-del" id="actDeleteSectionBtn" style="display:none;">🗑️ خانہ حذف کریں</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="sectionModal">
+    <div class="modal-box">
+      <div class="m-head"><h3 id="secModalTitle">نیا خانہ</h3><button type="button" class="x-btn" data-close="sectionModal">✕</button></div>
+      <div class="f-group"><label class="f-label" for="secNameInp">خانے کا نام *</label><input type="text" id="secNameInp" class="f-inp" /></div>
+      <div class="f-group"><label class="f-label" for="secSubInp">مختصر تعارف</label><input type="text" id="secSubInp" class="f-inp" /></div>
+      <div class="f-group"><div class="choice-2" id="secModeRow"><button type="button" class="c-btn active" data-smode="cards">کارڈز</button><button type="button" class="c-btn" data-smode="long">لمبا صفحہ</button></div></div>
+      <div class="f-group"><div class="color-dots" id="secColorsRow"></div></div>
+      <div class="f-group"><div class="icon-grid" id="secIconsRow"></div></div>
+      <div class="f-group" id="secFirstTabGroup"><label class="f-label" for="secFirstTabInp">پہلے ٹیب کا نام</label><input type="text" id="secFirstTabInp" class="f-inp" /></div>
+      <div class="m-btn-row"><button type="button" class="m-pri" id="saveSecBtn">محفوظ کریں</button><button type="button" class="m-sec" data-close="sectionModal">منسوخ</button></div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="duaModal">
+    <div class="modal-box">
+      <div class="m-head"><h3 id="duaModalTitle">+ نئی دعا</h3><button type="button" class="x-btn" data-close="duaModal">✕</button></div>
+      <div class="f-group"><label class="f-label" for="dTitleInp">دعا کا عنوان *</label><input type="text" id="dTitleInp" class="f-inp" /></div>
+      <div class="f-group"><label class="f-label" for="dVirtueInp">فضیلت و فائدہ</label><textarea id="dVirtueInp" class="f-ta" rows="2"></textarea></div>
+      <div class="f-group"><label class="f-label" for="dArabicInp">عربی متن *</label><textarea id="dArabicInp" class="f-ta" rows="4" data-sacred="true"></textarea></div>
+      <div class="f-group"><label class="f-label" for="dCountInp">پڑھنے کی تعداد</label><input type="number" id="dCountInp" class="f-inp" value="1" min="1" max="1000" /></div>
+      <div class="f-group"><select id="dTrLangSel" class="f-sel"></select><textarea id="dTrInp" class="f-ta" rows="3" style="margin-top:6px;"></textarea></div>
+      <div class="m-btn-row"><button type="button" class="m-pri" id="saveDuaBtn">محفوظ کریں</button><button type="button" class="m-sec" data-close="duaModal">منسوخ</button></div>
+      <button type="button" class="m-del" id="deleteDuaBtn" style="display:none;">🗑️ حذف کریں</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="zade-momin-toc.js"></script>
+  <script src="mumin-hathyar-toc.js"></script>
+  <script src="wazaif-data.js"></script>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en', 'hi', 'kn', 'ta', 'te', 'ml'];
+    const RTL = new Set(['ur', 'ar']);
+
+    const WAZAIF_I18N = {
+      ur: {
+        pageTitle: 'وظائف اور اذکار', sub: 'روزمرہ اذکار، مسنون دعائیں اور اوراد', back: '→ واپس', newBtn: '+ نیا',
+        searchPh: 'کوئی بھی دعا تلاش کریں (بیماری، سفر، قرض...)', showAllTr: 'ترجمہ سب دکھائیں', hideAllTr: 'ترجمہ سب چھپائیں',
+        adminBtn: '⚙️ ترمیم و اضافہ', resumeTxt: '📌 پچھلی جگہ سے مطالعہ جاری', fromTop: 'شروع سے پڑھیں ✕',
+        hizbSub: 'سات روزہ مسنون دعاؤں کی منازل', tocBtn: '☰ فہرست', fit: 'فٹ',
+        prevPage: '→ پچھلا صفحہ', nextPage: 'اگلا صفحہ ←', pageWord: 'صفحہ',
+        tocAll: 'مکمل فہرست', tocBm: '⭐ بُک مارکس', tocSearchPh: '🔍 فہرست میں تلاش کریں...',
+        showTr: 'ترجمہ دیکھیں ▼', hideTr: 'ترجمہ چھپائیں ▲', copyBtn: 'کاپی', editChip: '✏️ ترمیم',
+        readBtn: 'پڑھیں ←', pagesWord: 'صفحات', hizbDone: '✓ آج کی منزل مکمل ہو گئی', hizbMarked: '✓ آج کی منزل مکمل نشان زد ہے',
+        longAdd: '+ ایک بار پڑھ لیا', fontAmiri: 'فونٹ: امیری', fontNaskh: 'فونٹ: نسخ'
+      },
+      ar: {
+        pageTitle: 'الأوراد والأذكار', sub: 'الأذكار اليومية والأدعية المأثورة', back: '→ رجوع', newBtn: '+ جديد',
+        searchPh: 'ابحث عن دعاء أو باب...', showAllTr: 'إظهار الترجمة', hideAllTr: 'إخفاء الترجمة',
+        adminBtn: '⚙️ تعديل وإضافة', resumeTxt: '📌 متابعة من آخر موضع', fromTop: 'من البداية ✕',
+        hizbSub: 'منازل الأسبوع السبعة', tocBtn: '☰ الفهرس', fit: 'ملائم',
+        prevPage: '→ السابق', nextPage: 'التالي ←', pageWord: 'صفحة',
+        tocAll: 'الفهرس الكامل', tocBm: '⭐ المحفوظات', tocSearchPh: '🔍 ابحث في الفهرس...',
+        showTr: 'عرض الترجمة ▼', hideTr: 'إخفاء الترجمة ▲', copyBtn: 'نسخ', editChip: '✏️ تعديل',
+        readBtn: 'اقرأ ←', pagesWord: 'صفحات', hizbDone: '✓ اكتمل ورد اليوم', hizbMarked: '✓ تم وضع علامة الاكتمال',
+        longAdd: '+ تمت القراءة مرة', fontAmiri: 'الخط: أميري', fontNaskh: 'الخط: نسخ'
+      },
+      en: {
+        pageTitle: 'Wazaif & Adhkar', sub: 'Daily remembrances & masnoon duas', back: '← Back', newBtn: '+ New',
+        searchPh: 'Search any dua or topic...', showAllTr: 'Show all translations', hideAllTr: 'Hide translations',
+        adminBtn: '⚙️ Edit & Add', resumeTxt: '📌 Resume from last position', fromTop: 'From top ✕',
+        hizbSub: 'Seven daily stages of duas', tocBtn: '☰ Index', fit: 'Fit',
+        prevPage: '← Previous', nextPage: 'Next →', pageWord: 'Page',
+        tocAll: 'Full Index', tocBm: '⭐ Bookmarks', tocSearchPh: '🔍 Search index...',
+        showTr: 'Translation ▼', hideTr: 'Hide ▲', copyBtn: 'Copy', editChip: '✏️ Edit',
+        readBtn: 'Read →', pagesWord: 'pages', hizbDone: "✓ Mark today's stage complete", hizbMarked: "✓ Today's stage completed",
+        longAdd: '+ Read once', fontAmiri: 'Font: Amiri', fontNaskh: 'Font: Naskh'
+      },
+      hi: {
+        pageTitle: 'वज़ाइफ़ व अज़कार', sub: 'रोज़मर्रा अज़कार व मसनून दुआएँ', back: '← वापस', newBtn: '+ नया',
+        searchPh: 'कोई भी दुआ तलाश करें...', showAllTr: 'सब तर्जुमा दिखाएँ', hideAllTr: 'तर्जुमा छुपाएँ',
+        adminBtn: '⚙️ तरमीम व इज़ाफ़ा', resumeTxt: '📌 पिछली जगह से जारी', fromTop: 'शुरू से ✕',
+        hizbSub: 'सात रोज़ा मनाज़िल', tocBtn: '☰ फ़ेहरिस्त', fit: 'फ़िट',
+        prevPage: '← पिछला', nextPage: 'अगला →', pageWord: 'सफ़्हा',
+        tocAll: 'पूरी फ़ेहरिस्त', tocBm: '⭐ बुकमार्क्स', tocSearchPh: '🔍 फ़ेहरिस्त में खोजें...',
+        showTr: 'तर्जुमा ▼', hideTr: 'छुपाएँ ▲', copyBtn: 'कॉपी', editChip: '✏️ तरमीम',
+        readBtn: 'पढ़ें →', pagesWord: 'सफ़्हे', hizbDone: '✓ आज की मंज़िल मुकम्मल', hizbMarked: '✓ मुकम्मल निशान ज़द',
+        longAdd: '+ एक बार पढ़ लिया', fontAmiri: 'फ़ॉन्ट: अमीरी', fontNaskh: 'फ़ॉन्ट: नस्ख़'
+      },
+      kn: {
+        pageTitle: 'ವಝೀಫಾ ಮತ್ತು ಧಿಕ್ರ್', sub: 'ದೈನಂದಿನ ದುಆಗಳು', back: '← ಹಿಂದೆ', newBtn: '+ ಹೊಸದು',
+        searchPh: 'ಯಾವುದೇ ದುಆ ಹುಡುಕಿ...', showAllTr: 'ಅನುವಾದ ತೋರಿಸಿ', hideAllTr: 'ಮರೆಮಾಡಿ',
+        adminBtn: '⚙️ ತಿದ್ದು', resumeTxt: '📌 ಹಿಂದಿನಿಂದ ಮುಂದುವರಿಸಿ', fromTop: 'ಮೊದಲಿನಿಂದ ✕',
+        hizbSub: 'ಏಳು ದಿನದ ಮಂಜಿಲ್', tocBtn: '☰ ಪಟ್ಟಿ', fit: 'ಫಿಟ್',
+        prevPage: '← ಹಿಂದಿನ', nextPage: 'ಮುಂದಿನ →', pageWord: 'ಪುಟ',
+        tocAll: 'ಪೂರ್ಣ ಪಟ್ಟಿ', tocBm: '⭐ ಬುಕ್‌ಮಾರ್ಕ್', tocSearchPh: '🔍 ಹುಡುಕಿ...',
+        showTr: 'ಅನುವಾದ ▼', hideTr: 'ಮರೆಮಾಡಿ ▲', copyBtn: 'ನಕಲು', editChip: '✏️ ತಿದ್ದು',
+        readBtn: 'ಓದಿ →', pagesWord: 'ಪುಟಗಳು', hizbDone: '✓ ಇಂದಿನ ಮಂಜಿಲ್ ಪೂರ್ಣ', hizbMarked: '✓ ಪೂರ್ಣಗೊಂಡಿದೆ',
+        longAdd: '+ ಒಂದು ಬಾರಿ ಓದಿದೆ', fontAmiri: 'ಫಾಂಟ್: ಅಮೀರಿ', fontNaskh: 'ಫಾಂಟ್: ನಸ್ಖ್'
+      },
+      ta: {
+        pageTitle: 'வஸாயிஃப் & திக்ர்', sub: 'தினசரி துஆக்கள்', back: '← திரும்ப', newBtn: '+ புதியது',
+        searchPh: 'துஆவைத் தேடு...', showAllTr: 'மொழிபெயர்ப்பு காட்டு', hideAllTr: 'மறை',
+        adminBtn: '⚙️ திருத்து', resumeTxt: '📌 தொடரவும்', fromTop: 'முதலிலிருந்து ✕',
+        hizbSub: 'ஏழு நாள் நிலைகள்', tocBtn: '☰ பட்டியல்', fit: 'பொருத்து',
+        prevPage: '← முன்', nextPage: 'அடுத்து →', pageWord: 'பக்கம்',
+        tocAll: 'முழு பட்டியல்', tocBm: '⭐ புத்தகக்குறி', tocSearchPh: '🔍 தேடு...',
+        showTr: 'மொழிபெயர்ப்பு ▼', hideTr: 'மறை ▲', copyBtn: 'நகல்', editChip: '✏️ திருத்து',
+        readBtn: 'படி →', pagesWord: 'பக்கங்கள்', hizbDone: '✓ இன்றைய நிலை முடிந்தது', hizbMarked: '✓ முடிக்கப்பட்டது',
+        longAdd: '+ ஒரு முறை படித்தேன்', fontAmiri: 'எழுத்துரு: அமீரி', fontNaskh: 'எழுத்துரு: நஸ்க்'
+      },
+      te: {
+        pageTitle: 'వజాయిఫ్ & జిక్ర్', sub: 'రోజువారీ దుఆలు', back: '← వెనక్కి', newBtn: '+ కొత్తది',
+        searchPh: 'ఏదైనా దుఆ వెతకండి...', showAllTr: 'అనువాదం చూపు', hideAllTr: 'దాచు',
+        adminBtn: '⚙️ మార్చు', resumeTxt: '📌 కొనసాగించు', fromTop: 'మొదటి నుండి ✕',
+        hizbSub: 'ఏడు రోజుల మంజిల్', tocBtn: '☰ జాబితా', fit: 'ఫిట్',
+        prevPage: '← క్రితం', nextPage: 'తదుపరి →', pageWord: 'పేజీ',
+        tocAll: 'పూర్తి జాబితా', tocBm: '⭐ బుక్‌మార్క్', tocSearchPh: '🔍 వెతకండి...',
+        showTr: 'అనువాదం ▼', hideTr: 'దాచు ▲', copyBtn: 'కాపీ', editChip: '✏️ మార్చు',
+        readBtn: 'చదువు →', pagesWord: 'పేజీలు', hizbDone: '✓ నేటి మంజిల్ పూర్తి', hizbMarked: '✓ పూర్తయింది',
+        longAdd: '+ ఒకసారి చదివాను', fontAmiri: 'ఫాంట్: అమీరి', fontNaskh: 'ఫాంట్: నస్ఖ్'
+      },
+      ml: {
+        pageTitle: 'വസായിഫ് & ദിക്ർ', sub: 'ദൈനംദിന ദുആകൾ', back: '← തിരികെ', newBtn: '+ പുതിയത്',
+        searchPh: 'ദുആ തിരയുക...', showAllTr: 'വിവർത്തനം കാണിക്കുക', hideAllTr: 'മറയ്ക്കുക',
+        adminBtn: '⚙️ തിരുത്തുക', resumeTxt: '📌 തുടരുക', fromTop: 'ആദ്യം മുതൽ ✕',
+        hizbSub: 'ഏഴ് ദിവസത്തെ മൻസിൽ', tocBtn: '☰ പട്ടിക', fit: 'ഫിറ്റ്',
+        prevPage: '← മുൻപ്', nextPage: 'അടുത്തത് →', pageWord: 'പേജ്',
+        tocAll: 'പൂർണ്ണ പട്ടിക', tocBm: '⭐ ബുക്ക്മാർക്ക്', tocSearchPh: '🔍 തിരയുക...',
+        showTr: 'വിവർത്തനം ▼', hideTr: 'മറയ്ക്കുക ▲', copyBtn: 'പകർത്തുക', editChip: '✏️ തിരുത്തുക',
+        readBtn: 'വായിക്കുക →', pagesWord: 'പേജുകൾ', hizbDone: '✓ ഇന്നത്തെ മൻസിൽ പൂർത്തി', hizbMarked: '✓ പൂർത്തിയായി',
+        longAdd: '+ ഒരിക്കൽ വായിച്ചു', fontAmiri: 'ഫോണ്ട്: അമീരി', fontNaskh: 'ഫോണ്ട്: നസ്ഖ്'
+      }
+    };
+
+    const LANGS = [
+      { code: 'ur', label: 'اردو', dir: 'rtl' }, { code: 'ar', label: 'العربية', dir: 'rtl' },
+      { code: 'en', label: 'English', dir: 'ltr' }, { code: 'hi', label: 'हिन्दी', dir: 'ltr' },
+      { code: 'kn', label: 'ಕನ್ನಡ', dir: 'ltr' }, { code: 'ta', label: 'தமிழ்', dir: 'ltr' },
+      { code: 'te', label: 'తెలుగు', dir: 'ltr' }, { code: 'ml', label: 'മലയാളം', dir: 'ltr' }
+    ];
+    const SEC_COLORS = ['#0c4f32', '#1d56d8', '#0d7a73', '#b85c14', '#7e22ce', '#be185d', '#1e3a8a'];
+    const SEC_ICONS = [{ ic: '☀️', lbl: 'صبح و شام' }, { ic: '🛡️', lbl: 'حفاظت' }, { ic: '📖', lbl: 'سورت' }, { ic: '📿', lbl: 'تسبیح' }, { ic: '✨', lbl: 'دعا' }, { ic: '🌙', lbl: 'رات' }, { ic: '💚', lbl: 'ذکر' }, { ic: '🕌', lbl: 'مسجد' }];
+    const HIZB_DAYS = [
+      { key: 'sat', jsDay: 6, dayUr: 'ہفتہ', sub: 'پہلی منزل (السبت)', pages: 54 },
+      { key: 'sun', jsDay: 0, dayUr: 'اتوار', sub: 'دوسری منزل (الأحد)', pages: 25 },
+      { key: 'mon', jsDay: 1, dayUr: 'پیر', sub: 'تیسری منزل (الإثنين)', pages: 29 },
+      { key: 'tue', jsDay: 2, dayUr: 'منگل', sub: 'چوتھی منزل (الثلاثاء)', pages: 32 },
+      { key: 'wed', jsDay: 3, dayUr: 'بدھ', sub: 'پانچویں منزل (الأربعاء)', pages: 32 },
+      { key: 'thu', jsDay: 4, dayUr: 'جمعرات', sub: 'چھٹی منزل (الخميس)', pages: 33 },
+      { key: 'fri', jsDay: 5, dayUr: 'جمعہ', sub: 'ساتویں منزل (الجمعة)', pages: 75 }
+    ];
+    const ZADE_CONFIG = { folder: './zade-momin', totalFiles: 424, pageOffset: 1, ext: 'webp' };
+    const MUMIN_CONFIG = { folder: './mumin-ka-hathyar', totalFiles: 508, ext: 'jpg' };
+    const FALLBACK_ZADE_TOC = [{ title: 'سرورق — زادِ مومن', page: 0, major: true }, { title: 'منزل', page: 147, major: true }];
+    const FALLBACK_SECTIONS = [
+      { id: 'sec_morning_evening', title: 'صبح و شام کی دعائیں', sub: 'مسنون اذکار مع فضیلت و گنتی', mode: 'cards', color: '#0c4f32', icon: '☀️', builtin: true, tabs: [{ id: 't_subah', name: 'صبح کے اذکار', items: [] }, { id: 't_sham', name: 'شام کے اذکار', items: [] }] },
+      { id: 'sec_mumin_hathyar', title: 'مؤمن کا ہتھیار', sub: 'منجیات، آیاتِ شفاء، حفاظت و مسنون دعائیں', mode: 'cards', color: '#0d7a73', icon: '🛡️', builtin: true, tabs: [{ id: 't_munjiyat', name: 'منجیات و آیات', items: [] }] },
+      { id: 'sec_manzil', title: 'منزل (شیخ زکریاؒ)', sub: '۳۳ قرآنی آیات مع اردو ترجمہ', mode: 'long', color: '#1d56d8', icon: '📖', builtin: true, tabs: [{ id: 't_manzil', name: 'منزل', items: [] }] },
+      { id: 'sec_dua_anas', title: 'دعائے انس بن مالکؓ', sub: 'حوادث اور آفات سے حفاظت', mode: 'long', color: '#b85c14', icon: '✨', builtin: true, tabs: [{ id: 't_anas', name: 'دعائے انسؓ', items: [] }] },
+      { id: 'sec_chahal_durood', title: 'چہل درود شریف', sub: '۴۰ مستند درود شریف', mode: 'cards', color: '#7e22ce', icon: '📿', builtin: true, tabs: [{ id: 't_durood', name: 'چہل درود', items: [] }] }
+    ];
+
+    const activeUser = JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || 'null') || { name: 'محمد سمیع اللہ سوسلی', role: 'developer', phone: '9606374870' };
+    const canEdit = activeUser.role === 'developer' || activeUser.role === 'special_admin';
+
+    let overrides = JSON.parse(localStorage.getItem('muhasaba_wazaif_overrides_v1') || '{}');
+    let addedSections = JSON.parse(localStorage.getItem('muhasaba_wazaif_added_v1') || '[]');
+    let prefs = JSON.parse(localStorage.getItem('muhasaba_wazaif_prefs_v1') || '{}');
+    let bookmarks = JSON.parse(localStorage.getItem('muhasaba_zade_bookmarks_v1') || '[]');
+    let muminBookmarks = JSON.parse(localStorage.getItem('muhasaba_mumin_bookmarks_v1') || '[]');
+    let readerState = JSON.parse(localStorage.getItem('muhasaba_wazaif_reader_v1') || '{}');
+    const todayKey = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+    let dailyCounts = JSON.parse(localStorage.getItem(`muhasaba_wazaif_counts_${todayKey}`) || '{}');
+
+    let activeSectionId = null, activeTabId = null, showAllTr = false, activeTrLang = prefs.trLang || 'ur';
+    let bookCtx = { type: null, dayKey: null, page: 1, total: 1, zoom: 100 }, tocMode = 'all', flipTimer = null, pendingFlipFinalSrc = null;
+    const preloadCache = new Map();
+    let editingSecId = null, draftSecMode = 'cards', draftSecColor = SEC_COLORS[0], draftSecIcon = SEC_ICONS[4].ic, editingDuaId = null, draftTranslations = {};
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => WAZAIF_I18N[getLang()] || WAZAIF_I18N.ur;
+    const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const pad3 = (n) => String(Math.max(1, parseInt(n, 10) || 1)).padStart(3, '0');
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800); };
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const normText = (s) => String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/[يیئ]/g, 'ی').replace(/[كک]/g, 'ک').replace(/[ةهھہ]/g, 'ہ').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/\s+/g, ' ').trim();
+
+    const getZadeToc = () => (Array.isArray(window.ZADE_MOMIN_TOC) && window.ZADE_MOMIN_TOC.length) ? window.ZADE_MOMIN_TOC : FALLBACK_ZADE_TOC;
+    const getMuminToc = () => (Array.isArray(window.MUMIN_HATHYAR_TOC) && window.MUMIN_HATHYAR_TOC.length) ? window.MUMIN_HATHYAR_TOC : [];
+    const getMuminOffset = () => typeof window.MUMIN_PAGE_OFFSET === 'number' ? window.MUMIN_PAGE_OFFSET : 0;
+    const getBaseSections = () => (Array.isArray(window.WAZAIF_DEFAULT_SECTIONS) && window.WAZAIF_DEFAULT_SECTIONS.length) ? window.WAZAIF_DEFAULT_SECTIONS : FALLBACK_SECTIONS;
+    const getAllTextSections = () => [...getBaseSections().map(sec => overrides[sec.id] ? JSON.parse(JSON.stringify(overrides[sec.id])) : JSON.parse(JSON.stringify(sec))), ...addedSections.map(sec => JSON.parse(JSON.stringify(sec)))];
+    function saveSectionObject(secObj) {
+      if (getBaseSections().some(s => s.id === secObj.id)) { overrides[secObj.id] = secObj; localStorage.setItem('muhasaba_wazaif_overrides_v1', JSON.stringify(overrides)); }
+      else { const idx = addedSections.findIndex(s => s.id === secObj.id); if (idx > -1) addedSections[idx] = secObj; else addedSections.push(secObj); localStorage.setItem('muhasaba_wazaif_added_v1', JSON.stringify(addedSections)); }
+    }
+    const savePrefs = () => localStorage.setItem('muhasaba_wazaif_prefs_v1', JSON.stringify(prefs));
+    const saveCounts = () => {
+      localStorage.setItem(`muhasaba_wazaif_counts_${todayKey}`, JSON.stringify(dailyCounts));
+      window.MuhasabaFirebase?.publishEntryFeed?.(todayKey, { wazaifCompleted: Object.values(dailyCounts).filter(Boolean).length });
+    };
+    const saveReaderState = () => localStorage.setItem('muhasaba_wazaif_reader_v1', JSON.stringify(readerState));
+
+    function applyWazaifLang() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL.has(lang), txt = L();
+      const isNight = !!prefs.night || theme === 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.body.classList.toggle('night', isNight);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      const ic = isNight ? '☀️' : '🌙';
+      ['nightToggleHub', 'nightToggleText', 'nightToggleHizb', 'nightToggleBook'].forEach(id => { if ($(id)) $(id).textContent = ic; });
+      const sz = Math.min(36, Math.max(17, parseInt(prefs.arSize, 10) || 22));
+      document.documentElement.style.setProperty('--ar-size', `${sz}px`);
+      $('arFontBtn').textContent = prefs.arFont === 'amiri' ? txt.fontAmiri : txt.fontNaskh;
+
+      $('backHomeBtn').textContent = txt.back;
+      document.querySelectorAll('[data-back-hub]').forEach(b => b.textContent = txt.back);
+      $('bookBackBtn').textContent = txt.back;
+      $('newSectionBtn').textContent = txt.newBtn;
+      $('hubTitle').textContent = txt.pageTitle; $('hubSub').textContent = txt.sub;
+      $('globalSearch').placeholder = txt.searchPh;
+      $('toggleAllTrBtn').textContent = showAllTr ? txt.hideAllTr : txt.showAllTr;
+      $('adminMenuBtn').textContent = txt.adminBtn;
+      $('resumeStripTxt').textContent = txt.resumeTxt; $('scrollTopBtn').textContent = txt.fromTop;
+      $('hizbSub').textContent = txt.hizbSub; $('bookTocBtn').textContent = txt.tocBtn;
+      $('prevPageBtn').textContent = txt.prevPage; $('nextPageBtn').textContent = txt.nextPage;
+      $('tocAllTab').textContent = txt.tocAll; $('tocBmTab').textContent = txt.tocBm; $('tocSearchInp').placeholder = txt.tocSearchPh;
+
+      renderHub();
+      if ($('textView').classList.contains('active')) renderTextView();
+      if ($('hizbHubView').classList.contains('active')) renderHizbHub();
+      if ($('bookView').classList.contains('active')) renderBookPage();
+    }
+
+    function switchView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      $(id).classList.add('active');
+      const showLongFoot = (id === 'textView' && getActiveSection()?.mode === 'long');
+      $('longFootWrap').classList.toggle('show', showLongFoot);
+      $('appShell').classList.toggle('has-sticky-foot', showLongFoot);
+      $('appShell').classList.toggle('book-mode', id === 'bookView');
+      window.scrollTo(0, 0);
+    }
+
+    function renderHub() {
+      const txt = L();
+      $('newSectionBtn').style.display = canEdit ? 'inline-block' : 'none';
+      const todayJs = new Date().getDay(), todayHizb = HIZB_DAYS.find(d => d.jsDay === todayJs) || HIZB_DAYS[0];
+      const lastZadePage = readerState.zadeLastPage || 1, lastMuminPage = readerState.muminLastPage || 1;
+      const booksHtml = `
+        <button type="button" class="w-tile" style="--tile-accent:#0c4f32;" data-open-hizb>
+          <div class="w-ic">📚</div><div class="w-title" data-sacred="true">حزب الاعظم</div>
+          <div class="w-sub">${todayHizb.dayUr} (${toUr(todayHizb.pages)} ${txt.pagesWord})</div>
+        </button>
+        <button type="button" class="w-tile" style="--tile-accent:#8c6412;" data-open-zade>
+          <div class="w-ic">📗</div><div class="w-title" data-sacred="true">زادِ مومن</div>
+          <div class="w-sub">${toUr(ZADE_CONFIG.totalFiles)} ${txt.pagesWord}</div>
+          <span class="w-pill">${txt.pageWord} ${toUr(lastZadePage)}</span>
+        </button>`;
+      const secsHtml = getAllTextSections().map((s, idx, arr) => {
+        const isMuminBook = s.id === 'sec_mumin_hathyar';
+        const isLastOdd = (idx === arr.length - 1) && ((arr.length % 2) === 1);
+        const subText = isMuminBook ? `${toUr(MUMIN_CONFIG.totalFiles)} ${txt.pagesWord}` : (s.sub || '');
+        const pillText = isMuminBook ? `${txt.pageWord} ${toUr(lastMuminPage)}` : '';
+        return `<button type="button" class="w-tile ${isLastOdd ? 'full' : ''}" style="--tile-accent:${esc(s.color || '#0c4f32')};" data-open-sec="${esc(s.id)}">${isLastOdd ? `<div style="display:flex;align-items:center;gap:10px;"><div class="w-ic">${esc(s.icon || '✨')}</div><div><div class="w-title" data-sacred="true">${esc(s.title)}</div><div class="w-sub" data-sacred="true">${esc(subText)}</div></div></div>` : `<div class="w-ic">${esc(s.icon || '✨')}</div><div class="w-title" data-sacred="true">${esc(s.title)}</div><div class="w-sub" data-sacred="true">${esc(subText)}</div>${pillText ? `<span class="w-pill">${pillText}</span>` : ''}`}</button>`;
+      }).join('');
+      $('hubGrid').innerHTML = booksHtml + secsHtml;
+    }
+
+    function renderGlobalSearch() {
+      const raw = $('globalSearch').value, q = normText(raw);
+      $('clearGlobalSearch').classList.toggle('show', raw.length > 0);
+      const host = $('searchResults');
+      if (!q) { host.classList.remove('open'); $('hubGrid').style.display = 'grid'; return; }
+      $('hubGrid').style.display = 'none'; host.classList.add('open');
+      const terms = q.split(' ').filter(Boolean), hits = [];
+      getAllTextSections().forEach(sec => (sec.tabs || []).forEach(tab => (tab.items || []).forEach(item => {
+        const trAll = typeof item.tr === 'string' ? item.tr : Object.values(item.tr || {}).join(' ');
+        if (terms.every(t => normText(`${sec.title} ${tab.name} ${item.title} ${item.virtue} ${item.arabic} ${trAll}`).includes(t))) hits.push({ kind: 'dua', secId: sec.id, tabId: tab.id, duaId: item.id, title: item.title || sec.title, badge: sec.title, snippet: item.virtue || item.arabic });
+      })));
+      getZadeToc().forEach(row => { if (terms.every(t => normText(`${row.title} زاد مومن ${row.page}`).includes(t))) hits.push({ kind: 'zade', filePage: row.page === 0 ? 1 : Math.min(ZADE_CONFIG.totalFiles, row.page + ZADE_CONFIG.pageOffset), title: row.title, badge: `زادِ مومن • ${toUr(row.page || 1)}`, snippet: '' }); });
+      getMuminToc().forEach(row => { if (terms.every(t => normText(`${row.title} مومن کا ہتھیار ${row.page}`).includes(t))) hits.push({ kind: 'mumin', filePage: row.filePage || (row.page === 0 ? 1 : Math.min(MUMIN_CONFIG.totalFiles, row.page + getMuminOffset())), title: row.title, badge: `مؤمن کا ہتھیار • ${toUr(row.page || 1)}`, snippet: '' }); });
+      host.innerHTML = hits.length ? `<div class="sr-count">${toUr(hits.length)}</div>` + hits.slice(0, 60).map(h => h.kind === 'zade' ? `<article class="sr-card" data-jump-zade="${h.filePage}"><div class="sr-top"><span class="sr-title" data-sacred="true">${esc(h.title)}</span><span class="sr-badge" data-sacred="true">${esc(h.badge)}</span></div></article>` : (h.kind === 'mumin' ? `<article class="sr-card" data-jump-mumin="${h.filePage}"><div class="sr-top"><span class="sr-title" data-sacred="true">${esc(h.title)}</span><span class="sr-badge" data-sacred="true">${esc(h.badge)}</span></div></article>` : `<article class="sr-card" data-jump-dua="${esc(h.secId)}|${esc(h.tabId)}|${esc(h.duaId)}"><div class="sr-top"><span class="sr-title" data-sacred="true">${esc(h.title)}</span><span class="sr-badge" data-sacred="true">${esc(h.badge)}</span></div><div class="sr-snippet" data-sacred="true">${esc(h.snippet)}</div></article>`)).join('') : `<div class="empty-box">—</div>`;
+    }
+
+    const getActiveSection = () => getAllTextSections().find(s => s.id === activeSectionId) || null;
+    function getTranslationFor(item, langCode) {
+      if (!item.tr) return { text: '', fallback: false };
+      if (typeof item.tr === 'string') return { text: item.tr, fallback: langCode !== 'ur' };
+      if (item.tr[langCode] && item.tr[langCode].trim()) return { text: item.tr[langCode], fallback: false };
+      return { text: item.tr.ur || Object.values(item.tr).find(v => v && v.trim()) || '', fallback: langCode !== 'ur' };
+    }
+
+    function openTextSection(secId, tabId = null, focusDuaId = null) {
+      if (secId === 'sec_mumin_hathyar') { openMuminHathyar(); return; }
+      activeSectionId = secId; const sec = getActiveSection(); if (!sec) return;
+      const tabs = sec.tabs && sec.tabs.length ? sec.tabs : [{ id: 't_main', name: sec.title, items: [] }];
+      activeTabId = (tabId && tabs.some(t => t.id === tabId)) ? tabId : tabs[0].id;
+      renderTextView(); switchView('textView');
+      if (focusDuaId) setTimeout(() => { const el = document.querySelector(`[data-dua-card="${focusDuaId}"]`); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1700); } }, 80);
+      else if (sec.mode === 'long') { const savedY = readerState[`scroll_${sec.id}`] || 0; if (savedY > 120) { $('resumeStrip').classList.add('show'); setTimeout(() => window.scrollTo(0, savedY), 60); } else $('resumeStrip').classList.remove('show'); }
+    }
+
+    function renderTextView() {
+      const txt = L(), sec = getActiveSection(); if (!sec) return;
+      $('tvTitle').textContent = sec.title; $('adminMenuBtn').style.display = canEdit ? 'inline-block' : 'none';
+      $('toggleAllTrBtn').textContent = showAllTr ? txt.hideAllTr : txt.showAllTr; $('toggleAllTrBtn').classList.toggle('active', showAllTr);
+      const tabs = sec.tabs || [];
+      if (sec.mode === 'cards' && tabs.length > 0) { $('tvTabs').style.display = 'flex'; $('tvTabs').innerHTML = tabs.map(t => `<button type="button" class="h-tab ${t.id === activeTabId ? 'active' : ''}" data-sel-tab="${esc(t.id)}" data-sacred="true">${esc(t.name)}</button>`).join(''); }
+      else $('tvTabs').style.display = 'none';
+      const tab = tabs.find(t => t.id === activeTabId) || tabs[0], items = tab ? (tab.items || []) : [], host = $('tvContent');
+      if (!items.length) { host.innerHTML = `<div class="empty-box">—</div>`; }
+      else {
+        const arFontCls = prefs.arFont === 'amiri' ? 'font-amiri' : '';
+        host.innerHTML = items.map(item => {
+          const target = Math.max(1, parseInt(item.count, 10) || 1), cur = dailyCounts[item.id] || 0, isDone = cur >= target;
+          const trObj = getTranslationFor(item, activeTrLang), langMeta = LANGS.find(l => l.code === activeTrLang) || LANGS[0];
+          const dotsHtml = (target > 1 && target <= 10) ? `<span class="cnt-dots">${Array.from({ length: target }, (_, i) => `<span class="c-dot ${i < cur ? 'on' : ''}"></span>`).join('')}</span>` : '';
+          return `<article class="dua-card ${isDone ? 'done' : ''}" data-dua-card="${esc(item.id)}"><div class="dc-head"><h3 class="dc-title" data-sacred="true">${esc(item.title || '')}</h3><div class="dc-acts">${canEdit ? `<button type="button" class="sm-chip" data-edit-dua="${esc(item.id)}">${txt.editChip}</button>` : ''}<button type="button" class="sm-chip" data-copy-dua="${esc(item.id)}">${txt.copyBtn}</button></div></div>${item.virtue ? `<div class="dc-virtue" data-sacred="true">${esc(item.virtue)}</div>` : ''}<div class="dc-arabic ${arFontCls}" data-sacred="true">${esc(item.arabic || '')}</div>${trObj.text ? `<div class="tr-wrap"><button type="button" class="tr-toggle" data-toggle-tr="${esc(item.id)}">${showAllTr ? txt.hideTr : txt.showTr}</button><div class="tr-panel ${showAllTr ? 'open' : ''}" data-tr-panel="${esc(item.id)}"><div class="lang-strip">${LANGS.map(l => `<button type="button" class="l-chip ${l.code === activeTrLang ? 'active' : ''}" data-pick-lang="${l.code}">${l.label}</button>`).join('')}</div><div class="tr-text ${langMeta.dir === 'ltr' ? 'ltr' : ''}" data-sacred="true">${esc(trObj.text)}</div></div></div>` : ''}${sec.mode !== 'long' ? `<div class="dc-foot"><button type="button" class="cnt-btn ${isDone ? 'done' : ''}" data-inc-dua="${esc(item.id)}" data-target="${target}"><span>${isDone ? `✓ (${toUr(cur)} / ${toUr(target)})` : `+ (${toUr(cur)} / ${toUr(target)})`}</span>${dotsHtml}</button><button type="button" class="rst-btn" data-rst-dua="${esc(item.id)}">↺</button></div>` : ''}</article>`;
+        }).join('');
+      }
+      if (sec.mode === 'long') { const lc = dailyCounts[`long_${sec.id}`] || 0; $('longCountBtn').textContent = `${txt.longAdd} (${toUr(lc)})`; $('longCountBtn').classList.toggle('done', lc > 0); }
+    }
+
+    function renderHizbHub() {
+      const txt = L(), todayJs = new Date().getDay(), todayObj = HIZB_DAYS.find(d => d.jsDay === todayJs) || HIZB_DAYS[0];
+      $('todayManzilCard').innerHTML = `<div><div class="tm-title" data-sacred="true">${todayObj.dayUr} — ${todayObj.sub}</div><div class="tm-sub">${toUr(todayObj.pages)} ${txt.pagesWord}</div></div><button type="button" class="tm-btn" data-open-hizb-day="${todayObj.key}">${txt.readBtn}</button>`;
+      $('manzilGrid').innerHTML = HIZB_DAYS.map(d => { const isToday = d.jsDay === todayJs, isDone = !!dailyCounts[`hizb_done_${d.key}`]; return `<article class="m-card ${isToday ? 'today' : ''} ${isDone ? 'done-day' : ''}" data-open-hizb-day="${d.key}"><div class="mc-top"><span class="mc-day" data-sacred="true">${d.dayUr}</span><span class="mc-pg">${toUr(d.pages)}</span></div><div class="mc-sub" data-sacred="true">${d.sub}</div></article>`; }).join('');
+    }
+
+    const getBookPageSrc = (pg) => bookCtx.type === 'zade' ? `${ZADE_CONFIG.folder}/p${pad3(pg)}.${ZADE_CONFIG.ext}` : (bookCtx.type === 'mumin' ? `${MUMIN_CONFIG.folder}/p${pad3(pg)}.${MUMIN_CONFIG.ext}` : `./hizb/${bookCtx.dayKey}/p${pad3(pg)}.webp`);
+    function preloadBookNeighbors(pg) { [pg + 1, pg - 1, pg + 2, pg - 2].forEach(n => { if (n < 1 || n > bookCtx.total) return; const url = getBookPageSrc(n); if (preloadCache.has(url)) return; const pre = new Image(); pre.src = url; preloadCache.set(url, pre); }); }
+    function finishActiveFlip() { if (flipTimer) { clearTimeout(flipTimer); flipTimer = null; } if (pendingFlipFinalSrc) { $('bookImg').src = pendingFlipFinalSrc; pendingFlipFinalSrc = null; } $('flipSheet').classList.remove('show', 'turn-next', 'turn-prev'); $('bookImg').classList.remove('reveal-soft'); $('bookImg').style.transform = ''; }
+    function applyBookZoom(newZoom) {
+      finishActiveFlip(); const clamped = Math.round(Math.min(300, Math.max(100, newZoom))), frame = $('readerFrame'), stage = $('pageStage');
+      if (clamped === bookCtx.zoom) return;
+      bookCtx.zoom = clamped; const z = clamped > 100;
+      frame.classList.toggle('zoomed', z); stage.style.width = z ? `${clamped}%` : '100%'; $('zoomLblBtn').textContent = z ? `${clamped}%` : L().fit;
+    }
+    function goBookPage(targetPage, dir = null) { const clamped = Math.min(bookCtx.total, Math.max(1, targetPage)); finishActiveFlip(); const prevSrc = getBookPageSrc(bookCtx.page); bookCtx.page = clamped; bookCtx.zoom = 100; renderBookPage(dir, prevSrc); }
+    function openHizbDay(dayKey) { finishActiveFlip(); const d = HIZB_DAYS.find(x => x.key === dayKey); if (!d) return; bookCtx = { type: 'hizb', dayKey: d.key, title: `${d.dayUr} — ${d.sub}`, total: d.pages, page: Math.min(d.pages, Math.max(1, readerState[`hizb_pg_${d.key}`] || 1)), zoom: 100 }; renderBookPage(); switchView('bookView'); }
+    function openZadeMomin(filePage = null) { finishActiveFlip(); bookCtx = { type: 'zade', dayKey: null, title: 'زادِ مومن', total: ZADE_CONFIG.totalFiles, page: Math.min(ZADE_CONFIG.totalFiles, Math.max(1, filePage || readerState.zadeLastPage || 1)), zoom: 100 }; renderBookPage(); switchView('bookView'); }
+    function openMuminHathyar(filePage = null) { finishActiveFlip(); bookCtx = { type: 'mumin', dayKey: null, title: 'مؤمن کا ہتھیار', total: MUMIN_CONFIG.totalFiles, page: Math.min(MUMIN_CONFIG.totalFiles, Math.max(1, filePage || readerState.muminLastPage || 1)), zoom: 100 }; renderBookPage(); switchView('bookView'); }
+
+    function renderBookPage(turnDir = null, prevSrc = null) {
+      const txt = L(), isZade = bookCtx.type === 'zade', isMumin = bookCtx.type === 'mumin', isHizb = bookCtx.type === 'hizb';
+      $('bookTitle').textContent = bookCtx.title; $('bookTocBtn').style.display = (isZade || isMumin) ? 'inline-block' : 'none'; $('bookBmBtn').style.display = (isZade || isMumin) ? 'inline-block' : 'none'; $('hizbCompleteBtn').style.display = isHizb ? 'block' : 'none';
+      const pg = bookCtx.page, tot = bookCtx.total, newSrc = getBookPageSrc(pg);
+      if (isZade) { readerState.zadeLastPage = pg; $('bookBmBtn').textContent = bookmarks.includes(pg) ? '★' : '☆'; }
+      else if (isMumin) { readerState.muminLastPage = pg; $('bookBmBtn').textContent = muminBookmarks.includes(pg) ? '★' : '☆'; }
+      else { readerState[`hizb_pg_${bookCtx.dayKey}`] = pg; $('hizbCompleteBtn').textContent = dailyCounts[`hizb_done_${bookCtx.dayKey}`] ? txt.hizbMarked : txt.hizbDone; }
+      saveReaderState();
+      $('bookSub').textContent = `${txt.pageWord} ${toUr(pg)} / ${toUr(tot)}`;
+      $('bookSlider').max = tot; $('bookSlider').value = pg; $('sliderMaxLbl').textContent = toUr(tot);
+      $('jumpPageBtn').textContent = `${txt.pageWord} ${toUr(pg)}`; $('prevPageBtn').disabled = pg <= 1; $('nextPageBtn').disabled = pg >= tot;
+      $('zoomLblBtn').textContent = bookCtx.zoom > 100 ? `${bookCtx.zoom}%` : txt.fit;
+      const img = $('bookImg'), sheet = $('flipSheet'), flipImg = $('flipImg');
+      $('bookImgErr').style.display = 'none'; img.style.display = 'block';
+      img.onerror = () => {
+        finishActiveFlip();
+        img.style.display = 'none';
+        $('bookImgErr').style.display = 'block';
+        $('bookImgErr').innerHTML = `<strong>یہ صفحہ لوڈ نہیں ہو سکا</strong><br><small style="direction:ltr;display:inline-block;margin-top:6px;">${esc(newSrc)}</small><br><small>تصدیق کریں کہ یہ فولڈر اور فائل نام ریپو میں موجود ہے۔</small>`;
+      };
+      if ((turnDir === 'next' || turnDir === 'prev') && prevSrc && prevSrc !== newSrc && bookCtx.zoom === 100) {
+        if (turnDir === 'next') { flipImg.src = prevSrc; img.src = newSrc; sheet.classList.add('show'); void sheet.offsetWidth; sheet.classList.add('turn-next'); pendingFlipFinalSrc = null; }
+        else { img.src = prevSrc; flipImg.src = newSrc; sheet.classList.add('show'); void sheet.offsetWidth; sheet.classList.add('turn-prev'); pendingFlipFinalSrc = newSrc; }
+        flipTimer = setTimeout(finishActiveFlip, 410);
+      } else img.src = newSrc;
+      preloadBookNeighbors(pg);
+    }
+
+    function renderTocModal() {
+      const txt = L(), isMumin = bookCtx.type === 'mumin';
+      $('tocModalTitle').textContent = isMumin ? '☰ مؤمن کا ہتھیار' : '☰ زادِ مومن';
+      $('tocAllTab').classList.toggle('active', tocMode === 'all'); $('tocBmTab').classList.toggle('active', tocMode === 'bm');
+      const host = $('tocListHost'), activeBms = isMumin ? muminBookmarks : bookmarks, activeOffset = isMumin ? getMuminOffset() : ZADE_CONFIG.pageOffset, activeTotal = isMumin ? MUMIN_CONFIG.totalFiles : ZADE_CONFIG.totalFiles;
+      if (tocMode === 'bm') { host.innerHTML = activeBms.length ? [...activeBms].sort((a, b) => a - b).map(fp => `<div class="toc-row major" data-toc-file="${fp}"><span>⭐ ${txt.pageWord} ${toUr(fp)}</span><span class="toc-pg">${toUr(fp)}</span></div>`).join('') : `<div class="empty-box">—</div>`; return; }
+      const q = normText($('tocSearchInp').value), list = (isMumin ? getMuminToc() : getZadeToc()).filter(r => !q || normText(`${r.title} ${r.page}`).includes(q));
+      host.innerHTML = list.map(r => `<div class="toc-row ${r.major ? 'major' : ''}" data-toc-file="${r.filePage || (r.page === 0 ? 1 : Math.min(activeTotal, r.page + activeOffset))}"><span data-sacred="true">${esc(r.title)}</span><span class="toc-pg">${toUr(r.page || 1)}</span></div>`).join('');
+    }
+
+    ['nightToggleHub', 'nightToggleText', 'nightToggleHizb', 'nightToggleBook'].forEach(id => $(id).addEventListener('click', () => { prefs.night = !prefs.night; savePrefs(); applyWazaifLang(); }));
+    $('globalSearch').addEventListener('input', renderGlobalSearch);
+    $('clearGlobalSearch').addEventListener('click', () => { $('globalSearch').value = ''; $('globalSearch').focus(); renderGlobalSearch(); });
+    $('searchResults').addEventListener('click', (e) => { const z = e.target.closest('[data-jump-zade]'); if (z) return openZadeMomin(parseInt(z.dataset.jumpZade, 10)); const m = e.target.closest('[data-jump-mumin]'); if (m) return openMuminHathyar(parseInt(m.dataset.jumpMumin, 10)); const d = e.target.closest('[data-jump-dua]'); if (d) { const [s, t, id] = d.dataset.jumpDua.split('|'); openTextSection(s, t, id); } });
+    $('hubGrid').addEventListener('click', (e) => { if (e.target.closest('[data-open-hizb]')) { renderHizbHub(); switchView('hizbHubView'); return; } if (e.target.closest('[data-open-zade]')) return openZadeMomin(); const s = e.target.closest('[data-open-sec]'); if (s) openTextSection(s.dataset.openSec); });
+    $('todayManzilCard').addEventListener('click', (e) => { const b = e.target.closest('[data-open-hizb-day]'); if (b) openHizbDay(b.dataset.openHizbDay); });
+    $('manzilGrid').addEventListener('click', (e) => { const c = e.target.closest('[data-open-hizb-day]'); if (c) openHizbDay(c.dataset.openHizbDay); });
+    $('fontIncBtn').addEventListener('click', () => { prefs.arSize = Math.min(36, (prefs.arSize || 22) + 2); savePrefs(); applyWazaifLang(); });
+    $('fontDecBtn').addEventListener('click', () => { prefs.arSize = Math.max(17, (prefs.arSize || 22) - 2); savePrefs(); applyWazaifLang(); });
+    $('arFontBtn').addEventListener('click', () => { prefs.arFont = prefs.arFont === 'amiri' ? 'naskh' : 'amiri'; savePrefs(); applyWazaifLang(); });
+    $('toggleAllTrBtn').addEventListener('click', () => { showAllTr = !showAllTr; renderTextView(); });
+    $('tvTabs').addEventListener('click', (e) => { const b = e.target.closest('[data-sel-tab]'); if (b) { activeTabId = b.dataset.selTab; renderTextView(); } });
+    $('tvContent').addEventListener('click', async (e) => {
+      const trBtn = e.target.closest('[data-toggle-tr]'); if (trBtn) { const p = $('tvContent').querySelector(`[data-tr-panel="${trBtn.dataset.toggleTr}"]`); if (p) { const o = p.classList.toggle('open'); trBtn.textContent = o ? L().hideTr : L().showTr; } return; }
+      const lBtn = e.target.closest('[data-pick-lang]'); if (lBtn) { activeTrLang = lBtn.dataset.pickLang; prefs.trLang = activeTrLang; savePrefs(); renderTextView(); return; }
+      const inc = e.target.closest('[data-inc-dua]'); if (inc) { const id = inc.dataset.incDua; dailyCounts[id] = (dailyCounts[id] || 0) + 1; saveCounts(); renderTextView(); return; }
+      const rst = e.target.closest('[data-rst-dua]'); if (rst) { dailyCounts[rst.dataset.rstDua] = 0; saveCounts(); renderTextView(); return; }
+      const cp = e.target.closest('[data-copy-dua]'); if (cp) { const sec = getActiveSection(), tab = sec?.tabs?.find(t => t.id === activeTabId), item = tab?.items?.find(i => i.id === cp.dataset.copyDua); if (item) { try { await navigator.clipboard.writeText(`${item.title}\n\n${item.arabic}`); toast('✓'); } catch {} } return; }
+      const ed = e.target.closest('[data-edit-dua]'); if (ed && canEdit) { const sec = getActiveSection(), tab = sec?.tabs?.find(t => t.id === activeTabId), item = tab?.items?.find(i => i.id === ed.dataset.editDua); if (item) { editingDuaId = item.id; $('dTitleInp').value = item.title || ''; $('dVirtueInp').value = item.virtue || ''; $('dArabicInp').value = item.arabic || ''; $('dCountInp').value = item.count || 1; draftTranslations = typeof item.tr === 'object' ? { ...item.tr } : {}; $('dTrLangSel').innerHTML = LANGS.map(l => `<option value="${l.code}">${l.label}</option>`).join(''); $('dTrInp').value = draftTranslations.ur || ''; $('deleteDuaBtn').style.display = 'block'; $('duaModal').classList.add('open'); } }
+    });
+    $('longCountBtn').addEventListener('click', () => { const sec = getActiveSection(); if (!sec) return; dailyCounts[`long_${sec.id}`] = (dailyCounts[`long_${sec.id}`] || 0) + 1; saveCounts(); renderTextView(); });
+    $('longResetBtn').addEventListener('click', () => { const sec = getActiveSection(); if (!sec) return; dailyCounts[`long_${sec.id}`] = 0; saveCounts(); renderTextView(); });
+    $('prevPageBtn').addEventListener('click', () => goBookPage(bookCtx.page - 1, 'prev'));
+    $('nextPageBtn').addEventListener('click', () => goBookPage(bookCtx.page + 1, 'next'));
+    $('bookSlider').addEventListener('input', (e) => goBookPage(parseInt(e.target.value, 10) || 1));
+    $('zoomInBtn').addEventListener('click', () => applyBookZoom(bookCtx.zoom + 25));
+    $('zoomOutBtn').addEventListener('click', () => applyBookZoom(bookCtx.zoom - 25));
+    $('zoomLblBtn').addEventListener('click', () => applyBookZoom(100));
+    $('jumpPageBtn').addEventListener('click', () => { const n = parseInt(prompt(`1 - ${bookCtx.total}`, bookCtx.page), 10); if (n >= 1 && n <= bookCtx.total) goBookPage(n); });
+    $('bookBmBtn').addEventListener('click', () => { const arr = bookCtx.type === 'mumin' ? muminBookmarks : bookmarks, idx = arr.indexOf(bookCtx.page); if (idx > -1) arr.splice(idx, 1); else arr.push(bookCtx.page); localStorage.setItem(bookCtx.type === 'mumin' ? 'muhasaba_mumin_bookmarks_v1' : 'muhasaba_zade_bookmarks_v1', JSON.stringify(arr)); renderBookPage(); });
+    $('hizbCompleteBtn').addEventListener('click', () => { if (bookCtx.type !== 'hizb') return; const k = `hizb_done_${bookCtx.dayKey}`; dailyCounts[k] = !dailyCounts[k]; saveCounts(); renderBookPage(); });
+    $('bookTocBtn').addEventListener('click', () => { tocMode = 'all'; $('tocSearchInp').value = ''; renderTocModal(); $('tocModal').classList.add('open'); });
+    $('tocAllTab').addEventListener('click', () => { tocMode = 'all'; renderTocModal(); });
+    $('tocBmTab').addEventListener('click', () => { tocMode = 'bm'; renderTocModal(); });
+    $('tocSearchInp').addEventListener('input', renderTocModal);
+    $('tocListHost').addEventListener('click', (e) => { const r = e.target.closest('[data-toc-file]'); if (r) { $('tocModal').classList.remove('open'); goBookPage(parseInt(r.dataset.tocFile, 10) || 1); } });
+    document.querySelectorAll('[data-back-hub]').forEach(b => b.addEventListener('click', () => { renderHub(); switchView('hubView'); }));
+    $('bookBackBtn').addEventListener('click', () => { finishActiveFlip(); if (bookCtx.type === 'hizb') { renderHizbHub(); switchView('hizbHubView'); } else { renderHub(); switchView('hubView'); } });
+    $('backHomeBtn').addEventListener('click', () => { window.location.href = 'index.html'; });
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).classList.remove('open')));
+    document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); }));
+
+    applyWazaifLang();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applyWazaifLang(); });
+  </script>
+  <script src="app-helper.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

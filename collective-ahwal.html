@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اجتماعی احوال — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #ffffff; --surface-soft: #f7f3e8; --ink: #14241c; --muted: #5a6b62;
+      --green: #0c4f32; --green-2: #176b45; --green-soft: #e8f6ee; --blue: #1565c0; --blue-soft: #eaf2fd;
+      --red: #c0392b; --red-soft: #fdecea; --gray-bar: #d8ddd9; --teal: #0d6870; --teal-soft: #e8f6f7;
+      --gold: #c89f41; --gold-dark: #8c6412; --gold-soft: #fdf4dc; --amber: #b35c0a; --amber-soft: #fef2e6;
+      --border: rgba(200, 159, 65, 0.38); --shadow: 0 5px 15px rgba(12, 79, 50, 0.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1511; --surface: #15221c; --surface-soft: #1c2c24; --ink: #eef4f0; --muted: #a6b7af;
+      --green: #125b3a; --green-2: #1c7a50; --green-soft: rgba(28, 122, 80, 0.22); --blue-soft: rgba(21, 101, 192, 0.25);
+      --red-soft: rgba(192, 57, 43, 0.25); --gray-bar: #283a32; --teal-soft: rgba(13, 104, 112, 0.25);
+      --gold: #d6b25e; --gold-dark: #f7e8bf; --gold-soft: rgba(214, 178, 94, 0.2); --amber-soft: rgba(179, 92, 10, 0.25);
+      --border: rgba(214, 178, 94, 0.35); --shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.5; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+    .shell { max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 9px 10px 28px; }
+
+    .hero { position: relative; background: linear-gradient(155deg, #083b24 0%, #135f3d 58%, #0a432a 100%); color: #fff; padding: 13px 12px 14px; border: 2px solid var(--gold); border-radius: 22px; box-shadow: 0 8px 18px rgba(8, 59, 36, 0.22); overflow: hidden; }
+    .hero-arch { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill-top { border: 1.5px solid rgba(247, 232, 191, 0.72); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 4px 13px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .icon-round { width: 35px; height: 35px; border-radius: 50%; border: 1.5px solid rgba(247, 232, 191, 0.7); background: rgba(255, 255, 255, 0.14); color: #fff7df; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .hero-mid { position: relative; z-index: 2; text-align: center; flex: 1; min-width: 0; }
+    .hero-mid h1 { margin: 0; font-family: var(--font-banner); font-size: 24px; line-height: 1.25; color: #fff; }
+    .hero-mid p { margin: 2px 0 0; font-size: 12px; color: #f7e8bf; }
+
+    .period-bar { margin-top: 10px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 5px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; box-shadow: 0 3px 10px rgba(12, 79, 50, 0.05); }
+    .per-btn { border: 0; background: transparent; color: var(--ink); border-radius: 12px; padding: 7px 3px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .per-btn.active { background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff7df; box-shadow: 0 3px 8px rgba(12, 79, 50, 0.22); }
+
+    .custom-date-box { display: none; margin-top: 8px; background: linear-gradient(180deg, var(--surface), var(--surface-soft)); border: 1.5px solid var(--gold); border-radius: 16px; padding: 10px 11px; }
+    .custom-date-box.open { display: block; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .ms-btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 6px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .ms-btn.active { background: var(--green); color: #fff7df; border-color: var(--gold); }
+    .date-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .date-inputs.single { grid-template-columns: 1fr; }
+    .di-wrap label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    .di-wrap input { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; background: var(--surface); color: var(--ink); font-family: var(--font-latin); }
+
+    .city-filter-row { margin-top: 8px; display: flex; align-items: center; gap: 7px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 6px 10px; }
+    .city-filter-row label { font-size: 12.5px; font-weight: 700; color: var(--green); white-space: nowrap; }
+    .city-filter-row select { flex: 1; border: 0; background: transparent; font-family: var(--font-ui); font-size: 13px; font-weight: 700; color: var(--ink); outline: none; min-width: 0; }
+
+    .sum-card { margin-top: 10px; background: linear-gradient(145deg, var(--surface) 0%, var(--surface-soft) 100%); border: 1.5px solid var(--border); border-inline-start: 5px solid var(--green); border-radius: 18px; padding: 12px 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: var(--shadow); }
+    .sum-title { font-size: 15px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+    .sum-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .cmp-pill { border-radius: 999px; padding: 4px 11px; font-size: 11.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .cmp-up { background: var(--green-soft); color: var(--green); }
+    .cmp-down { background: var(--red-soft); color: var(--red); }
+    .cmp-eq { background: var(--gold-soft); color: var(--gold-dark); }
+
+    .main-card { margin-top: 10px; background: var(--surface); border: 1.5px solid var(--border); border-top: 4px solid var(--green); border-radius: 19px; padding: 13px; box-shadow: var(--shadow); }
+    .mc-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .mc-title { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .mc-hint { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .legend-row { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 9px; margin-bottom: 9px; border-bottom: 1px dashed var(--border); font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .lg-it { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .d-green { background: var(--green-2); }
+    .d-blue { background: var(--blue); }
+    .d-red { background: var(--red); }
+    .d-gray { background: #b8c2bc; }
+
+    .p-block { margin-bottom: 11px; }
+    .p-block:last-child { margin-bottom: 0; }
+    .p-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
+    .p-label { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .p-label small { font-size: 11.5px; color: var(--green); font-weight: 700; }
+    .p-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+    .c-tap { border: 0; border-radius: 999px; padding: 2px 8px; font-family: var(--font-ui); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .c-tap.tg { background: var(--green-soft); color: var(--green); }
+    .c-tap.tb { background: var(--blue-soft); color: var(--blue); }
+    .c-tap.tr { background: var(--red-soft); color: var(--red); }
+    .c-tap.tm { background: var(--surface-soft); color: var(--muted); }
+
+    .bar-wrap { width: 100%; height: 14px; border-radius: 999px; background: var(--gray-bar); overflow: hidden; display: flex; border: 1px solid rgba(0, 0, 0, 0.05); }
+    .bar-seg { height: 100%; border: 0; padding: 0; cursor: pointer; transition: width 0.25s ease; }
+    .seg-g { background: linear-gradient(90deg, var(--green), var(--green-2)); }
+    .seg-b { background: var(--blue); }
+    .seg-r { background: var(--red); }
+    .seg-m { background: #cfd6d2; }
+
+    .tiles-3 { margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .tiles-2 { margin-top: 7px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .m-tile { border: 1.5px solid var(--border); border-radius: 16px; padding: 10px 7px; text-align: center; background: var(--surface); box-shadow: 0 3px 10px rgba(12, 79, 50, 0.06); cursor: pointer; font-family: var(--font-ui); }
+    .m-tile:active { transform: scale(0.97); }
+    .m-tile.t-teal { background: linear-gradient(180deg, var(--surface), var(--teal-soft)); }
+    .m-tile.t-gold { background: linear-gradient(180deg, var(--surface), var(--gold-soft)); }
+    .m-tile.t-amber { background: linear-gradient(180deg, var(--surface), var(--amber-soft)); }
+    .m-tile.t-green { background: linear-gradient(180deg, var(--surface), var(--green-soft)); }
+    .m-tile.t-blue { background: linear-gradient(180deg, var(--surface), var(--blue-soft)); }
+
+    .mt-lbl { font-size: 12px; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mt-val { font-family: var(--font-latin); font-size: 17px; font-weight: 700; color: var(--green); margin: 3px 0; }
+    .mt-cmp { display: inline-block; border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 700; }
+
+    .focus-card { margin-top: 10px; background: linear-gradient(145deg, var(--surface), var(--gold-soft)); border: 1.5px solid var(--gold); border-radius: 18px; padding: 12px 13px; box-shadow: var(--shadow); }
+    .focus-text { font-size: 13px; color: var(--ink); line-height: 1.75; margin-bottom: 10px; }
+    .broadcast-btn { width: 100%; border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 13px; padding: 10px 12px; font-family: var(--font-ui); font-size: 13.5px; font-weight: 700; cursor: pointer; box-shadow: 0 5px 14px rgba(12, 79, 50, 0.22); }
+
+    .empty-card { margin-top: 12px; background: linear-gradient(180deg, var(--surface), var(--surface-soft)); border: 1.5px dashed var(--gold); border-radius: 18px; padding: 24px 16px; text-align: center; color: var(--muted); font-size: 13.5px; line-height: 1.85; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.58); backdrop-filter: blur(2px); z-index: 100; align-items: center; justify-content: center; padding: 12px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 410px; max-height: 86vh; overflow-y: auto; background: var(--surface); color: var(--ink); border: 2px solid var(--gold); border-radius: 21px; padding: 15px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+    .modal-head h3 { margin: 0; font-size: 16.5px; color: var(--green); }
+    .x-btn { width: 31px; height: 31px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 15px; cursor: pointer; }
+
+    .name-list { display: flex; flex-direction: column; gap: 7px; max-height: 300px; overflow-y: auto; }
+    .name-row { border: 1.5px solid var(--border); background: linear-gradient(145deg, var(--surface), var(--surface-soft)); border-radius: 13px; padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: start; font-family: var(--font-ui); }
+    .nr-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .nr-city { font-size: 11.5px; color: var(--muted); }
+    .nr-tag { border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 700; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+
+    .grp-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .grp-chip { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 5px 11px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .grp-chip.active { background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff7df; border-color: var(--gold); }
+    .recip-bar { background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 11px; padding: 6px 10px; font-size: 12px; font-weight: 700; color: var(--gold-dark); margin-bottom: 9px; }
+    .tpl-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .tpl-btn { border: 1px dashed var(--green); background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 3px 9px; font-family: var(--font-ui); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .msg-ta { width: 100%; border: 1.5px solid var(--border); border-radius: 13px; padding: 9px 11px; font-family: var(--font-ui); font-size: 13.5px; color: var(--ink); background: var(--surface-soft); outline: none; margin-bottom: 10px; }
+    .modal-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 7px; }
+    .m-sec-btn { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 13px; padding: 10px; font-family: var(--font-ui); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); padding: 6px 15px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 250; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <svg class="hero-arch" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M10,128 L10,54 Q220,-20 430,54 L430,128 Z" fill="none" stroke="rgba(247,232,191,0.3)" stroke-width="1.8" />
+      </svg>
+      <div class="hero-top">
+        <button class="pill-top" id="backBtn">→ واپس</button>
+        <div class="hero-mid">
+          <h1 id="pageTitle">اجتماعی احوال</h1>
+          <p id="hdrSub">مجموعی کارکردگی اور موازنہ</p>
+        </div>
+        <button class="icon-round" id="copyBtn" title="Copy">📋</button>
+      </div>
+    </header>
+
+    <div class="period-bar" id="periodBar">
+      <button class="per-btn active" data-per="today" id="perToday">آج</button>
+      <button class="per-btn" data-per="week" id="perWeek">ہفتہ</button>
+      <button class="per-btn" data-per="month" id="perMonth">مہینہ</button>
+      <button class="per-btn" data-per="custom" id="perCustom">متعین تاریخ</button>
+    </div>
+
+    <div class="custom-date-box" id="customDateBox">
+      <div class="mode-switch">
+        <button type="button" class="ms-btn active" data-cmode="single" id="modeSingle">ایک خاص تاریخ</button>
+        <button type="button" class="ms-btn" data-cmode="range" id="modeRange">از تاریخ تا تاریخ</button>
+      </div>
+      <div class="date-inputs single" id="dateInputsWrap">
+        <div class="di-wrap">
+          <label id="fromDateLabel" for="dateFrom">تاریخ منتخب کریں</label>
+          <input type="date" id="dateFrom" />
+        </div>
+        <div class="di-wrap" id="toDateWrap" style="display:none;">
+          <label for="dateTo" id="toDateLabel">تا تاریخ</label>
+          <input type="date" id="dateTo" />
+        </div>
+      </div>
+    </div>
+
+    <div class="city-filter-row">
+      <label for="cityFilter" id="cityLabel">📍 شہر:</label>
+      <select id="cityFilter"></select>
+    </div>
+
+    <div id="dashHost"></div>
+  </div>
+
+  <div class="modal-bg" id="namesModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="nmTitle">افراد کی فہرست</h3>
+        <button class="x-btn" data-close="namesModal">✕</button>
+      </div>
+      <div class="name-list" id="nmList"></div>
+      <button type="button" class="broadcast-btn" id="msgDrillBtn" style="margin-top:10px;display:none;"></button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="msgModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="msgModalTitle">📢 اجتماعی پیغام</h3>
+        <button class="x-btn" data-close="msgModal">✕</button>
+      </div>
+      <div id="msgGroupsLead" style="font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink);"></div>
+      <div class="grp-grid" id="msgGroupsHost"></div>
+      <div class="recip-bar" id="recipSummary"></div>
+
+      <div class="tpl-row" id="tplRow">
+        <button type="button" class="tpl-btn" data-tpl="السلام علیکم! براہِ کرم آج کی نمازوں اور معمولات کا اندراج مکمل فرما لیں۔" id="tpl1">اندراج کی یاددہانی</button>
+        <button type="button" class="tpl-btn" data-tpl="السلام علیکم! قضا نمازوں کی بروقت ادائیگی اور آئندہ باجماعت اہتمام کی کوشش فرمائیں۔" id="tpl2">قضا کی توجہ</button>
+        <button type="button" class="tpl-btn" data-tpl="ماشاءاللہ! آپ کی باجماعت نماز اور استقامت قابلِ تحسین ہے، اللہ مزید توفیق عطا فرمائے۔" id="tpl3">حوصلہ افزائی</button>
+      </div>
+
+      <textarea id="broadcastText" class="msg-ta" rows="4"></textarea>
+      <div class="modal-actions">
+        <button type="button" class="broadcast-btn" id="sendBroadcastBtn">📩 بھیجیں</button>
+        <button type="button" class="m-sec-btn" data-close="msgModal" id="msgCancelBtn">منسوخ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en', 'hi', 'kn', 'ta', 'te', 'ml'];
+    const RTL_LANGS = new Set(['ur', 'ar']);
+
+    const COL_I18N = {
+      ur: {
+        pageTitle: 'اجتماعی احوال', hdrSub: 'مجموعی کارکردگی اور موازنہ', backBtn: '→ واپس',
+        today: 'آج', week: 'ہفتہ', month: 'مہینہ', custom: 'متعین تاریخ',
+        single: 'ایک خاص تاریخ', range: 'از تاریخ تا تاریخ', fromLbl: 'تاریخ منتخب کریں', toLbl: 'تا تاریخ',
+        cityLbl: '📍 شہر:', allCities: 'تمام شہر', circle: 'حلقہ',
+        prayers: [{ id: 'fajr', name: 'فجر' }, { id: 'dhuhr', name: 'ظہر' }, { id: 'asr', name: 'عصر' }, { id: 'maghrib', name: 'مغرب' }, { id: 'isha', name: 'عشاء' }],
+        witr: 'وتر', jamaat: 'جماعت', fard: 'انفرادی', qada: 'قضا', missing: 'باقی', done: 'ادا',
+        legend: ['جماعت / ادا', 'انفرادی', 'قضا', 'باقی'],
+        mainTitle: '🕌 نمازوں کی اجتماعی کیفیت', hint: 'نام دیکھنے کے لیے رنگ دبائیں',
+        totalMembers: 'کل متعلقین', active: 'فعال', absent: 'غیر حاضر', hidden: 'خفیہ',
+        eqPrev: '• گزشتہ کے برابر', diffPrev: (s) => `${s} (گزشتہ سے)`,
+        quran: '📖 تلاوتِ قرآن', azkar: '📿 اذکار و وظائف', qadaPaid: '⏳ قضا ادائیگی', fasts: '🌙 روزے', takbeer: '✨ تکبیرِ اولیٰ',
+        broadcastBtn: '📢 اجتماعی پیغام بھیجیں', sendBtn: '📩 بھیجیں', cancel: 'منسوخ',
+        msgTitle: '📢 اجتماعی پیغام', groupsLead: 'وصول کنندگان منتخب کریں:',
+        tpl1: 'اندراج کی یاددہانی', tpl2: 'قضا کی توجہ', tpl3: 'حوصلہ افزائی',
+        msgPh: 'اصلاحی پیغام لکھیں...', emptyScope: 'اس حلقے میں کوئی متعلق شامل نہیں ہے۔',
+        addMember: '+ نیا ساتھی جوڑیں', copiedToast: 'رپورٹ کاپی ہو گئی', sentToast: 'پیغام بھیج دیا گیا',
+        days: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ']
+      },
+      ar: {
+        pageTitle: 'الأحوال الجماعية', hdrSub: 'الأداء العام والمقارنة', backBtn: '→ رجوع',
+        today: 'اليوم', week: 'الأسبوع', month: 'الشهر', custom: 'تاريخ محدد',
+        single: 'تاريخ واحد', range: 'من تاريخ إلى تاريخ', fromLbl: 'اختر التاريخ', toLbl: 'إلى التاريخ',
+        cityLbl: '📍 المدينة:', allCities: 'كل المدن', circle: 'الحلقة',
+        prayers: [{ id: 'fajr', name: 'الفجر' }, { id: 'dhuhr', name: 'الظهر' }, { id: 'asr', name: 'العصر' }, { id: 'maghrib', name: 'المغرب' }, { id: 'isha', name: 'العشاء' }],
+        witr: 'الوتر', jamaat: 'جماعة', fard: 'منفرد', qada: 'فوائت', missing: 'متبقٍ', done: 'مؤدى',
+        legend: ['جماعة / مؤدى', 'منفرد', 'فوائت', 'متبقٍ'],
+        mainTitle: '🕌 الحالة الجماعية للصلوات', hint: 'اضغط للأسماء',
+        totalMembers: 'إجمالي الأعضاء', active: 'نشط', absent: 'غائب', hidden: 'مخفي',
+        eqPrev: '• مساوٍ للسابق', diffPrev: (s) => `${s} (من السابق)`,
+        quran: '📖 تلاوة القرآن', azkar: '📿 الأذكار', qadaPaid: '⏳ قضاء مؤدى', fasts: '🌙 الصيام', takbeer: '✨ تكبيرة الإحرام',
+        broadcastBtn: '📢 إرسال رسالة جماعية', sendBtn: '📩 إرسال', cancel: 'إلغاء',
+        msgTitle: '📢 رسالة جماعية', groupsLead: 'اختر المستلمين:',
+        tpl1: 'تذكير بالإدخال', tpl2: 'تنبيه القضاء', tpl3: 'تشجيع',
+        msgPh: 'اكتب الرسالة...', emptyScope: 'لا يوجد أعضاء في هذه الحلقة.',
+        addMember: '+ إضافة عضو', copiedToast: 'تم النسخ', sentToast: 'تم الإرسال',
+        days: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
+      },
+      en: {
+        pageTitle: 'Collective Reports', hdrSub: 'Group performance & comparison', backBtn: '← Back',
+        today: 'Today', week: 'Week', month: 'Month', custom: 'Custom',
+        single: 'Single Date', range: 'Date Range', fromLbl: 'Select Date', toLbl: 'To Date',
+        cityLbl: '📍 City:', allCities: 'All Cities', circle: 'Circle',
+        prayers: [{ id: 'fajr', name: 'Fajr' }, { id: 'dhuhr', name: 'Dhuhr' }, { id: 'asr', name: 'Asr' }, { id: 'maghrib', name: 'Maghrib' }, { id: 'isha', name: 'Isha' }],
+        witr: 'Witr', jamaat: 'Jamaat', fard: 'Fard', qada: 'Qada', missing: 'Pending', done: 'Done',
+        legend: ['Jamaat / Done', 'Fard', 'Qada', 'Pending'],
+        mainTitle: '🕌 Collective Salah Overview', hint: 'Tap counts for names',
+        totalMembers: 'Total Members', active: 'Active', absent: 'Inactive', hidden: 'Hidden',
+        eqPrev: '• Same as previous', diffPrev: (s) => `${s} (vs prev)`,
+        quran: '📖 Quran', azkar: '📿 Dhikr', qadaPaid: '⏳ Qada Paid', fasts: '🌙 Fasts', takbeer: '✨ Takbeer',
+        broadcastBtn: '📢 Send Broadcast', sendBtn: '📩 Send', cancel: 'Cancel',
+        msgTitle: '📢 Broadcast Message', groupsLead: 'Select recipients:',
+        tpl1: 'Entry Reminder', tpl2: 'Qada Focus', tpl3: 'Encouragement',
+        msgPh: 'Write message...', emptyScope: 'No members in this circle yet.',
+        addMember: '+ Add Member', copiedToast: 'Copied', sentToast: 'Sent',
+        days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+      },
+      hi: {
+        pageTitle: 'सामूहिक अहवाल', hdrSub: 'कुल कारकर्दगी व मुवाज़ना', backBtn: '← वापस',
+        today: 'आज', week: 'हफ़्ता', month: 'महीना', custom: 'तय तारीख़',
+        single: 'एक तारीख़', range: 'तारीख़ से तारीख़', fromLbl: 'तारीख़ चुनें', toLbl: 'तक',
+        cityLbl: '📍 शहर:', allCities: 'सभी शहर', circle: 'हल्क़ा',
+        prayers: [{ id: 'fajr', name: 'फ़ज्र' }, { id: 'dhuhr', name: 'ज़ुहर' }, { id: 'asr', name: 'अस्र' }, { id: 'maghrib', name: 'मग़रिब' }, { id: 'isha', name: 'इशा' }],
+        witr: 'वित्र', jamaat: 'जमाअत', fard: 'इनफ़िरादी', qada: 'क़ज़ा', missing: 'बाक़ी', done: 'अदा',
+        legend: ['जमाअत / अदा', 'इनफ़िरादी', 'क़ज़ा', 'बाक़ी'],
+        mainTitle: '🕌 नमाज़ों की सामूहिक कैफ़ियत', hint: 'नाम के लिए दबाएँ',
+        totalMembers: 'कुल साथी', active: 'सक्रिय', absent: 'ग़ैर-हाज़िर', hidden: 'ख़ुफ़िया',
+        eqPrev: '• गुज़िश्ता के बराबर', diffPrev: (s) => `${s} (पिछले से)`,
+        quran: '📖 क़ुरआन', azkar: '📿 अज़कार', qadaPaid: '⏳ क़ज़ा अदा', fasts: '🌙 रोज़े', takbeer: '✨ तकबीर',
+        broadcastBtn: '📢 सामूहिक पैग़ाम', sendBtn: '📩 भेजें', cancel: 'रद्द करें',
+        msgTitle: '📢 सामूहिक पैग़ाम', groupsLead: 'साथी चुनें:',
+        tpl1: 'याददिहानी', tpl2: 'क़ज़ा तवज्जोह', tpl3: 'हौसला अफ़ज़ाई',
+        msgPh: 'पैग़ाम लिखें...', emptyScope: 'कोई साथी नहीं है।',
+        addMember: '+ नया साथी', copiedToast: 'कॉपी हो गया', sentToast: 'भेजा गया',
+        days: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि']
+      },
+      kn: {
+        pageTitle: 'ಸಾಮೂಹಿಕ ವರದಿ', hdrSub: 'ಒಟ್ಟು ಸಾಧನೆ', backBtn: '← ಹಿಂದೆ',
+        today: 'ಇಂದು', week: 'ವಾರ', month: 'ತಿಂಗಳು', custom: 'ದಿನಾಂಕ',
+        single: 'ಒಂದು ದಿನ', range: 'ವ್ಯಾಪ್ತಿ', fromLbl: 'ದಿನಾಂಕ', toLbl: 'ವರೆಗೆ',
+        cityLbl: '📍 ನಗರ:', allCities: 'ಎಲ್ಲಾ ನಗರ', circle: 'ವಲಯ',
+        prayers: [{ id: 'fajr', name: 'ಫಜ್ರ್' }, { id: 'dhuhr', name: 'ಝುಹ್ರ್' }, { id: 'asr', name: 'ಅಸ್ರ್' }, { id: 'maghrib', name: 'ಮಗ್ರಿಬ್' }, { id: 'isha', name: 'ಇಶಾ' }],
+        witr: 'ವಿತ್ರ್', jamaat: 'ಜಮಾಅತ್', fard: 'ವೈಯಕ್ತಿಕ', qada: 'ಖಳಾ', missing: 'ಬಾಕಿ', done: 'ಪೂರ್ಣ',
+        legend: ['ಜಮಾಅತ್', 'ವೈಯಕ್ತಿಕ', 'ಖಳಾ', 'ಬಾಕಿ'],
+        mainTitle: '🕌 ನಮಾಝ್ ಸ್ಥಿತಿ', hint: 'ಹೆಸರಿಗೆ ಒತ್ತಿ',
+        totalMembers: 'ಒಟ್ಟು ಸದಸ್ಯರು', active: 'ಸಕ್ರಿಯ', absent: 'ಗೈರು', hidden: 'ಗುಪ್ತ',
+        eqPrev: '• ಸಮಾನ', diffPrev: (s) => s,
+        quran: '📖 ಕುರ್ಆನ್', azkar: '📿 ಧಿಕ್ರ್', qadaPaid: '⏳ ಖಳಾ', fasts: '🌙 ಉಪವಾಸ', takbeer: '✨ ತಕ್ಬೀರ್',
+        broadcastBtn: '📢 ಸಂದೇಶ ಕಳುಹಿಸಿ', sendBtn: '📩 ಕಳುಹಿಸಿ', cancel: 'ರದ್ದು',
+        msgTitle: '📢 ಸಾಮೂಹಿಕ ಸಂದೇಶ', groupsLead: 'ಆಯ್ಕೆ ಮಾಡಿ:',
+        tpl1: 'ನೆನಪಿಸುವಿಕೆ', tpl2: 'ಖಳಾ ಗಮನ', tpl3: 'ಪ್ರೋತ್ಸಾಹ',
+        msgPh: 'ಸಂದೇಶ ಬರೆಯಿರಿ...', emptyScope: 'ಸದಸ್ಯರಿಲ್ಲ.',
+        addMember: '+ ಹೊಸ ಸದಸ್ಯ', copiedToast: 'ನಕಲಾಗಿದೆ', sentToast: 'ಕಳುಹಿಸಲಾಗಿದೆ',
+        days: ['ಭಾನು', 'ಸೋಮ', 'ಮಂಗಳ', 'ಬುಧ', 'ಗುರು', 'ಶುಕ್ರ', 'ಶನಿ']
+      },
+      ta: {
+        pageTitle: 'கூட்டு அறிக்கை', hdrSub: 'ஒட்டுமொத்த நிலை', backBtn: '← திரும்ப',
+        today: 'இன்று', week: 'வாரம்', month: 'மாதம்', custom: 'தேதி',
+        single: 'ஒரு தேதி', range: 'வரம்பு', fromLbl: 'தேதி', toLbl: 'வரை',
+        cityLbl: '📍 நகரம்:', allCities: 'அனைத்து நகரம்', circle: 'வட்டம்',
+        prayers: [{ id: 'fajr', name: 'ஃபஜ்ர்' }, { id: 'dhuhr', name: 'லுஹ்ர்' }, { id: 'asr', name: 'அஸ்ர்' }, { id: 'maghrib', name: 'மக்ரிப்' }, { id: 'isha', name: 'இஷா' }],
+        witr: 'வித்ர்', jamaat: 'ஜமாஅத்', fard: 'தனி', qada: 'கழா', missing: 'மீதம்', done: 'முடிந்தது',
+        legend: ['ஜமாஅத்', 'தனி', 'கழா', 'மீதம்'],
+        mainTitle: '🕌 தொழுகை நிலை', hint: 'பெயர்களுக்கு தட்டுக',
+        totalMembers: 'உறுப்பினர்கள்', active: 'செயலில்', absent: 'இல்லை', hidden: 'மறைப்பு',
+        eqPrev: '• சமம்', diffPrev: (s) => s,
+        quran: '📖 குர்ஆன்', azkar: '📿 திக்ர்', qadaPaid: '⏳ கழா', fasts: '🌙 நோன்பு', takbeer: '✨ தக்பீர்',
+        broadcastBtn: '📢 குழு செய்தி', sendBtn: '📩 அனுப்பு', cancel: 'ரத்து',
+        msgTitle: '📢 குழு செய்தி', groupsLead: 'தேர்ந்தெடுக்கவும்:',
+        tpl1: 'நினைவூட்டல்', tpl2: 'கழா கவனம்', tpl3: 'ஊக்கம்',
+        msgPh: 'செய்தி எழுதுக...', emptyScope: 'உறுப்பினர்கள் இல்லை.',
+        addMember: '+ உறுப்பினர்', copiedToast: 'நகலெடுக்கப்பட்டது', sentToast: 'அனுப்பப்பட்டது',
+        days: ['ஞாயி', 'திங்க', 'செவ்', 'புத', 'வியா', 'வெள்', 'சனி']
+      },
+      te: {
+        pageTitle: 'సమిష్టి నివేదిక', hdrSub: 'మొత్తం పనితీరు', backBtn: '← వెనక్కి',
+        today: 'నేడు', week: 'వారం', month: 'నెల', custom: 'తేదీ',
+        single: 'ఒకే తేదీ', range: 'పరిధి', fromLbl: 'తేదీ', toLbl: 'వరకు',
+        cityLbl: '📍 నగరం:', allCities: 'అన్ని నగరాలు', circle: 'సర్కిల్',
+        prayers: [{ id: 'fajr', name: 'ఫజర్' }, { id: 'dhuhr', name: 'జుహర్' }, { id: 'asr', name: 'అసర్' }, { id: 'maghrib', name: 'మగ్రిబ్' }, { id: 'isha', name: 'ఇషా' }],
+        witr: 'వితర్', jamaat: 'జమాఅత్', fard: 'వ్యక్తిగతం', qada: 'ఖజా', missing: 'బాకీ', done: 'పూర్తి',
+        legend: ['జమాఅత్', 'వ్యక్తిగతం', 'ఖజా', 'బాకీ'],
+        mainTitle: '🕌 నమాజ్ స్థితి', hint: 'పేర్ల కోసం నొక్కండి',
+        totalMembers: 'సభ్యులు', active: 'చురుకుగా', absent: 'లేరు', hidden: 'దాచబడింది',
+        eqPrev: '• సమానం', diffPrev: (s) => s,
+        quran: '📖 ఖుర్ఆన్', azkar: '📿 జిక్ర్', qadaPaid: '⏳ ఖజా', fasts: '🌙 ఉపవాసం', takbeer: '✨ తక్బీర్',
+        broadcastBtn: '📢 సందేశం పంపండి', sendBtn: '📩 పంపండి', cancel: 'రద్దు',
+        msgTitle: '📢 సమిష్టి సందేశం', groupsLead: 'ఎంచుకోండి:',
+        tpl1: 'జ్ఞాపిక', tpl2: 'ఖజా దృష్టి', tpl3: 'ప్రోత్సాహం',
+        msgPh: 'సందేశం రాయండి...', emptyScope: 'సభ్యులు లేరు.',
+        addMember: '+ సభ్యుడు', copiedToast: 'కాపీ అయింది', sentToast: 'పంపబడింది',
+        days: ['ఆది', 'సోమ', 'మంగళ', 'బుధ', 'గురు', 'శుక్ర', 'శని']
+      },
+      ml: {
+        pageTitle: 'കൂട്ടായ റിപ്പോർട്ട്', hdrSub: 'മൊത്തം പ്രകടനം', backBtn: '← തിരികെ',
+        today: 'ഇന്ന്', week: 'ആഴ്ച', month: 'മാസം', custom: 'തീയതി',
+        single: 'ഒരു തീയതി', range: 'പരിധി', fromLbl: 'തീയതി', toLbl: 'വരെ',
+        cityLbl: '📍 നഗരം:', allCities: 'എല്ലാ നഗരങ്ങളും', circle: 'സർക്കിൾ',
+        prayers: [{ id: 'fajr', name: 'ഫജ്ർ' }, { id: 'dhuhr', name: 'ളുഹർ' }, { id: 'asr', name: 'അസ്ർ' }, { id: 'maghrib', name: 'മഗ്‌രിബ്' }, { id: 'isha', name: 'ഇശാ' }],
+        witr: 'വിത്ർ', jamaat: 'ജമാഅത്ത്', fard: 'വ്യക്തിഗതം', qada: 'ഖളാഅ്', missing: 'ബാക്കി', done: 'പൂർണ്ണം',
+        legend: ['ജമാഅത്ത്', 'വ്യക്തിഗതം', 'ഖളാഅ്', 'ബാക്കി'],
+        mainTitle: '🕌 നമസ്കാര നില', hint: 'പേരുകൾക്ക് അമർത്തുക',
+        totalMembers: 'അംഗങ്ങൾ', active: 'സജീവം', absent: 'ഇല്ല', hidden: 'മറച്ചത്',
+        eqPrev: '• തുല്യം', diffPrev: (s) => s,
+        quran: '📖 ഖുർആൻ', azkar: '📿 ദിക്ർ', qadaPaid: '⏳ ഖളാഅ്', fasts: '🌙 നോമ്പ്', takbeer: '✨ തക്ബീർ',
+        broadcastBtn: '📢 സന്ദേശം അയയ്ക്കുക', sendBtn: '📩 അയയ്ക്കുക', cancel: 'റദ്ദാക്കുക',
+        msgTitle: '📢 കൂട്ടായ സന്ദേശം', groupsLead: 'തിരഞ്ഞെടുക്കുക:',
+        tpl1: 'ഓർമ്മപ്പെടുത്തൽ', tpl2: 'ഖളാഅ് ശ്രദ്ധ', tpl3: 'പ്രോത്സാഹനം',
+        msgPh: 'സന്ദേശം എഴുതുക...', emptyScope: 'അംഗങ്ങളില്ല.',
+        addMember: '+ അംഗം', copiedToast: 'പകർത്തി', sentToast: 'അയച്ചു',
+        days: ['ഞായർ', 'തിങ്കൾ', 'ചൊവ്വ', 'ബുധൻ', 'വ്യാഴം', 'വെള്ളി', 'ശനി']
+      }
+    };
+
+    const PRAYER_IDS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+    const activeUser = JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || 'null') || { name: 'محمد سمیع اللہ سوسلی', role: 'developer', phone: '9606374870', circle: '12135' };
+
+    let members = JSON.parse(localStorage.getItem('muhasaba_members_v1') || '[]');
+    let memberRecordsMap = JSON.parse(localStorage.getItem('muhasaba_member_records_v1') || '{}');
+    let localSelfRecords = JSON.parse(localStorage.getItem('muhasaba_records_v6') || '{}');
+    let messages = JSON.parse(localStorage.getItem('muhasaba_messages_v1') || '[]');
+
+    let currentPeriod = 'today', customMode = 'single', selectedCity = 'all', lastReport = null, drillMembers = [], selectedMsgGroups = new Set(['all']), customDrillGroup = null;
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => COL_I18N[getLang()] || COL_I18N.ur;
+    const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1900); };
+
+    function dateKey(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function getScopedMembers() { return members.filter(m => m.createdByCircle === activeUser.circle && m.createdByPhone === activeUser.phone); }
+    function getMemberRecords(m) { return memberRecordsMap[m.id] || (m.phone === activeUser.phone ? localSelfRecords : {}); }
+
+    function populateCities() {
+      const txt = L(), scoped = getScopedMembers();
+      const cities = [...new Set(scoped.map(m => (m.city || '').trim()).filter(Boolean))];
+      $('cityFilter').innerHTML = `<option value="all">${txt.allCities} (${toUr(scoped.length)})</option>` + cities.map(c => `<option value="${c}">${c}</option>`).join('');
+      $('cityFilter').value = selectedCity;
+    }
+
+    function getPeriodKeys() {
+      const txt = L(), today = new Date(); today.setHours(0, 0, 0, 0);
+      const keys = [], prevKeys = [];
+      let label = '';
+      if (currentPeriod === 'today') {
+        keys.push(dateKey(today)); const y = new Date(today); y.setDate(y.getDate() - 1); prevKeys.push(dateKey(y));
+        label = `${txt.today} (${txt.days[today.getDay()]})`;
+      } else if (currentPeriod === 'week') {
+        for (let i = 0; i < 7; i++) { const d = new Date(today); d.setDate(d.getDate() - i); keys.push(dateKey(d)); const p = new Date(today); p.setDate(p.getDate() - 7 - i); prevKeys.push(dateKey(p)); }
+        label = txt.week;
+      } else if (currentPeriod === 'month') {
+        for (let i = 0; i < 30; i++) { const d = new Date(today); d.setDate(d.getDate() - i); keys.push(dateKey(d)); const p = new Date(today); p.setDate(p.getDate() - 30 - i); prevKeys.push(dateKey(p)); }
+        label = txt.month;
+      } else {
+        const fVal = $('dateFrom').value || dateKey(today);
+        if (customMode === 'single') { keys.push(fVal); const p = new Date(fVal + 'T00:00:00'); p.setDate(p.getDate() - 1); prevKeys.push(dateKey(p)); label = fVal; }
+        else {
+          const tVal = $('dateTo').value || fVal; let d1 = new Date(fVal + 'T00:00:00'), d2 = new Date(tVal + 'T00:00:00');
+          if (d1 > d2) [d1, d2] = [d2, d1]; const cur = new Date(d1);
+          while (cur <= d2 && keys.length < 366) { keys.push(dateKey(cur)); cur.setDate(cur.getDate() + 1); }
+          for (let i = 1; i <= keys.length; i++) { const p = new Date(d1); p.setDate(p.getDate() - i); prevKeys.push(dateKey(p)); }
+          label = `${toUr(keys.length)}`;
+        }
+      }
+      return { keys, prevKeys, label };
+    }
+
+    function analyzeCohort(list, keys) {
+      const visible = list.filter(m => !(m.allowHideReport === 'yes' && m.reportHidden === true));
+      const hiddenCount = list.length - visible.length;
+      const prayers = {};
+      PRAYER_IDS.forEach(id => { prayers[id] = { counts: { jamaat: 0, fard: 0, qada: 0, missing: 0 }, members: { jamaat: new Map(), fard: new Map(), qada: new Map(), missing: new Map() } }; });
+      const witr = { counts: { done: 0, qada: 0, missing: 0 }, members: { done: new Map(), qada: new Map(), missing: new Map() } };
+      const activeMembers = new Set(), jamaatMembers = new Set(), qadaMembers = new Set(), quranMembers = new Map(), azkarMembers = new Map(), qadaPaidMembers = new Map(), fastMembers = new Map(), takbeerMembers = new Map();
+      let totalJamaatSlots = 0, totalPossible = visible.length * keys.length * 5, totalQadaPaid = 0, totalTakbeer = 0;
+      const bump = (map, m) => map.set(m.id, { member: m, count: (map.get(m.id)?.count || 0) + 1 });
+
+      visible.forEach(m => {
+        const recs = getMemberRecords(m);
+        keys.forEach(k => {
+          const r = recs[k]; let dayActive = false;
+          PRAYER_IDS.forEach(pid => {
+            const v = r?.[pid];
+            if (v === 'jamaat') { prayers[pid].counts.jamaat++; bump(prayers[pid].members.jamaat, m); totalJamaatSlots++; jamaatMembers.add(m); dayActive = true; }
+            else if (v === 'fard') { prayers[pid].counts.fard++; bump(prayers[pid].members.fard, m); dayActive = true; }
+            else if (v === 'qada-rem' || v === 'qada-done') { prayers[pid].counts.qada++; bump(prayers[pid].members.qada, m); qadaMembers.add(m); dayActive = true; if (v === 'qada-done') { totalQadaPaid++; bump(qadaPaidMembers, m); } }
+            else { prayers[pid].counts.missing++; bump(prayers[pid].members.missing, m); }
+            if (r?.extras?.[pid]?.takbeer) { totalTakbeer++; bump(takbeerMembers, m); }
+          });
+          const wv = r?.witr;
+          if (wv === 'jamaat') { witr.counts.done++; bump(witr.members.done, m); dayActive = true; }
+          else if (wv === 'qada-rem') { witr.counts.qada++; bump(witr.members.qada, m); qadaMembers.add(m); dayActive = true; }
+          else { witr.counts.missing++; bump(witr.members.missing, m); }
+          if (r?.fast || r?.fastType) { bump(fastMembers, m); dayActive = true; }
+          if ((r?.quranLevel && r.quranLevel !== 'none') || (r?.quranPages > 0) || Object.values(r?.surahs || {}).some(Boolean)) { bump(quranMembers, m); dayActive = true; }
+          if (Object.values(r?.tasbeeh || {}).some(v => Number(v) > 0)) { bump(azkarMembers, m); dayActive = true; }
+          if (dayActive) activeMembers.add(m);
+        });
+      });
+
+      return {
+        visible, hiddenCount, prayers, witr, activeMembers: [...activeMembers],
+        absentMembers: visible.filter(m => !activeMembers.has(m)), jamaatMembers: [...jamaatMembers], qadaMembers: [...qadaMembers],
+        noQuranOrAzkar: visible.filter(m => !quranMembers.has(m.id) && !azkarMembers.has(m.id)),
+        quranMembers, azkarMembers, qadaPaidMembers, fastMembers, takbeerMembers, totalQadaPaid, totalTakbeer,
+        jamaatPct: totalPossible ? Math.round((totalJamaatSlots / totalPossible) * 100) : 0
+      };
+    }
+
+    function cmpBadge(cur, prev, isPct = false) {
+      const diff = cur - prev;
+      if (diff > 0) return { cls: 'cmp-up', txt: `↑ +${toUr(diff)}${isPct ? '%' : ''}` };
+      if (diff < 0) return { cls: 'cmp-down', txt: `↓ ${toUr(Math.abs(diff))}${isPct ? '%' : ''}` };
+      return { cls: 'cmp-eq', txt: L().eqPrev };
+    }
+
+    function renderDashboard() {
+      const txt = L(), allScoped = getScopedMembers(), filtered = selectedCity === 'all' ? allScoped : allScoped.filter(m => m.city === selectedCity);
+      $('hdrSub').textContent = `${txt.circle}: ${activeUser.circle} • ${selectedCity === 'all' ? txt.hdrSub : selectedCity}`;
+      const host = $('dashHost');
+
+      if (!allScoped.length) {
+        host.innerHTML = `<div class="empty-card"><div>${txt.emptyScope}</div><div style="margin-top:10px;"><button class="broadcast-btn" style="width:auto;padding:7px 20px;" onclick="location.href='add-member.html'">${txt.addMember}</button></div></div>`;
+        return;
+      }
+
+      const { keys, prevKeys, label } = getPeriodKeys();
+      const cur = analyzeCohort(filtered, keys), prev = analyzeCohort(filtered, prevKeys);
+      lastReport = { cur, prev, label, daysCount: keys.length, filtered };
+
+      const mainCmp = cmpBadge(cur.jamaatPct, prev.jamaatPct, true);
+      const mainCmpTxt = cur.jamaatPct === prev.jamaatPct ? txt.eqPrev : txt.diffPrev(mainCmp.txt);
+      const totalSlotsPerPrayer = Math.max(1, cur.visible.length * keys.length);
+
+      const prayerBlocks = txt.prayers.map(p => {
+        const c = cur.prayers[p.id].counts, jPct = Math.round((c.jamaat / totalSlotsPerPrayer) * 100);
+        const wG = (c.jamaat / totalSlotsPerPrayer) * 100, wB = (c.fard / totalSlotsPerPrayer) * 100, wR = (c.qada / totalSlotsPerPrayer) * 100, wM = Math.max(0, 100 - wG - wB - wR);
+        return `
+          <div class="p-block">
+            <div class="p-top">
+              <span class="p-label">${p.name} <small>(${toUr(jPct)}%)</small></span>
+              <div class="p-chips">
+                <button type="button" class="c-tap tg" data-dp="${p.id}" data-ds="jamaat">${toUr(c.jamaat)} ${txt.jamaat}</button>
+                <button type="button" class="c-tap tb" data-dp="${p.id}" data-ds="fard">${toUr(c.fard)} ${txt.fard}</button>
+                <button type="button" class="c-tap tr" data-dp="${p.id}" data-ds="qada">${toUr(c.qada)} ${txt.qada}</button>
+                <button type="button" class="c-tap tm" data-dp="${p.id}" data-ds="missing">${toUr(c.missing)} ${txt.missing}</button>
+              </div>
+            </div>
+            <div class="bar-wrap">
+              ${wG > 0 ? `<button type="button" class="bar-seg seg-g" style="width:${wG}%" data-dp="${p.id}" data-ds="jamaat"></button>` : ''}
+              ${wB > 0 ? `<button type="button" class="bar-seg seg-b" style="width:${wB}%" data-dp="${p.id}" data-ds="fard"></button>` : ''}
+              ${wR > 0 ? `<button type="button" class="bar-seg seg-r" style="width:${wR}%" data-dp="${p.id}" data-ds="qada"></button>` : ''}
+              ${wM > 0 ? `<button type="button" class="bar-seg seg-m" style="width:${wM}%" data-dp="${p.id}" data-ds="missing"></button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+
+      const wc = cur.witr.counts, wDonePct = Math.round((wc.done / totalSlotsPerPrayer) * 100);
+      const wwG = (wc.done / totalSlotsPerPrayer) * 100, wwR = (wc.qada / totalSlotsPerPrayer) * 100, wwM = Math.max(0, 100 - wwG - wwR);
+      const quranCmp = cmpBadge(cur.quranMembers.size, prev.quranMembers.size), azkarCmp = cmpBadge(cur.azkarMembers.size, prev.azkarMembers.size), paidCmp = cmpBadge(cur.totalQadaPaid, prev.totalQadaPaid);
+
+      host.innerHTML = `
+        <section class="sum-card">
+          <div>
+            <div class="sum-title">${txt.totalMembers}: ${toUr(filtered.length)} • ${label}</div>
+            <div class="sum-sub">${toUr(cur.activeMembers.length)} ${txt.active} • ${toUr(cur.absentMembers.length)} ${txt.absent}${cur.hiddenCount ? ` • ${toUr(cur.hiddenCount)} ${txt.hidden}` : ''}</div>
+          </div>
+          <span class="cmp-pill ${mainCmp.cls}">${mainCmpTxt}</span>
+        </section>
+
+        <section class="main-card">
+          <div class="mc-head"><span class="mc-title">${txt.mainTitle}</span><span class="mc-hint">${txt.hint}</span></div>
+          <div class="legend-row">
+            <span class="lg-it"><span class="dot d-green"></span>${txt.legend[0]}</span>
+            <span class="lg-it"><span class="dot d-blue"></span>${txt.legend[1]}</span>
+            <span class="lg-it"><span class="dot d-red"></span>${txt.legend[2]}</span>
+            <span class="lg-it"><span class="dot d-gray"></span>${txt.legend[3]}</span>
+          </div>
+          ${prayerBlocks}
+          <div class="p-block" style="padding-top:8px;border-top:1px dashed var(--border);">
+            <div class="p-top">
+              <span class="p-label">${txt.witr} <small>(${toUr(wDonePct)}%)</small></span>
+              <div class="p-chips">
+                <button type="button" class="c-tap tg" data-dp="witr" data-ds="done">${toUr(wc.done)} ${txt.done}</button>
+                <button type="button" class="c-tap tr" data-dp="witr" data-ds="qada">${toUr(wc.qada)} ${txt.qada}</button>
+                <button type="button" class="c-tap tm" data-dp="witr" data-ds="missing">${toUr(wc.missing)} ${txt.missing}</button>
+              </div>
+            </div>
+            <div class="bar-wrap">
+              ${wwG > 0 ? `<button type="button" class="bar-seg seg-g" style="width:${wwG}%" data-dp="witr" data-ds="done"></button>` : ''}
+              ${wwR > 0 ? `<button type="button" class="bar-seg seg-r" style="width:${wwR}%" data-dp="witr" data-ds="qada"></button>` : ''}
+              ${wwM > 0 ? `<button type="button" class="bar-seg seg-m" style="width:${wwM}%" data-dp="witr" data-ds="missing"></button>` : ''}
+            </div>
+          </div>
+        </section>
+
+        <section class="tiles-3">
+          <button type="button" class="m-tile t-teal" data-tile="quran"><div class="mt-lbl">${txt.quran}</div><div class="mt-val">${toUr(cur.quranMembers.size)} / ${toUr(cur.visible.length)}</div><span class="mt-cmp ${quranCmp.cls}">${quranCmp.txt}</span></button>
+          <button type="button" class="m-tile t-gold" data-tile="azkar"><div class="mt-lbl">${txt.azkar}</div><div class="mt-val">${toUr(cur.azkarMembers.size)} / ${toUr(cur.visible.length)}</div><span class="mt-cmp ${azkarCmp.cls}">${azkarCmp.txt}</span></button>
+          <button type="button" class="m-tile t-amber" data-tile="qadaPaid"><div class="mt-lbl">${txt.qadaPaid}</div><div class="mt-val">${toUr(cur.totalQadaPaid)}</div><span class="mt-cmp ${paidCmp.cls}">${paidCmp.txt}</span></button>
+        </section>
+
+        <section class="tiles-2">
+          <button type="button" class="m-tile t-green" data-tile="fasts"><div class="mt-lbl">${txt.fasts}</div><div class="mt-val">${toUr(cur.fastMembers.size)} / ${toUr(cur.visible.length)}</div></button>
+          <button type="button" class="m-tile t-blue" data-tile="takbeer"><div class="mt-lbl">${txt.takbeer}</div><div class="mt-val">${toUr(cur.totalTakbeer)}</div></button>
+        </section>
+
+        <section class="focus-card">
+          <div class="focus-text">${txt.active}: ${toUr(cur.activeMembers.length)} • ${txt.absent}: ${toUr(cur.absentMembers.length)}</div>
+          <button type="button" class="broadcast-btn" id="openBroadcastBtn">${txt.broadcastBtn}</button>
+        </section>`;
+
+      $('openBroadcastBtn').addEventListener('click', () => openBroadcastModal(null));
+    }
+
+    function openNamesModal(title, mapOrArr, unitLabel) {
+      const rows = mapOrArr instanceof Map ? [...mapOrArr.values()].sort((a, b) => b.count - a.count) : mapOrArr.map(m => ({ member: m, count: 0 }));
+      drillMembers = rows.map(r => r.member);
+      $('nmTitle').textContent = `${title} (${toUr(rows.length)})`;
+      $('nmList').innerHTML = rows.length ? rows.map(r => `<button type="button" class="name-row" data-jump-member="${r.member.id}"><div><div class="nr-name">${r.member.name}</div><div class="nr-city">${r.member.city}</div></div><span class="nr-tag">${r.count ? `${toUr(r.count)} ${unitLabel}` : '◂'}</span></button>`).join('') : `<div class="empty-card">—</div>`;
+      $('msgDrillBtn').style.display = rows.length ? 'block' : 'none';
+      $('msgDrillBtn').textContent = `${L().broadcastBtn} (${toUr(rows.length)})`;
+      $('namesModal').classList.add('open');
+    }
+
+    function getGroupCatalog() {
+      const txt = L(), c = lastReport.cur;
+      const groups = [
+        { id: 'all', label: txt.allCities, list: lastReport.filtered },
+        { id: 'jamaat', label: txt.jamaat, list: c.jamaatMembers },
+        { id: 'qada', label: txt.qada, list: c.qadaMembers },
+        { id: 'absent', label: txt.absent, list: c.absentMembers }
+      ];
+      if (customDrillGroup) groups.unshift({ id: 'drill', label: customDrillGroup.label, list: customDrillGroup.list });
+      return groups;
+    }
+
+    function computeSelectedRecipients() {
+      const unique = new Map();
+      getGroupCatalog().forEach(g => { if (selectedMsgGroups.has(g.id)) g.list.forEach(m => unique.set(m.id, m)); });
+      return [...unique.values()];
+    }
+
+    function renderMsgGroups() {
+      const groups = getGroupCatalog();
+      $('msgGroupsHost').innerHTML = groups.map(g => `<button type="button" class="grp-chip ${selectedMsgGroups.has(g.id) ? 'active' : ''}" data-mgrp="${g.id}">${g.label} (${toUr(g.list.length)})</button>`).join('');
+      $('recipSummary').textContent = `${toUr(computeSelectedRecipients().length)}`;
+    }
+
+    function openBroadcastModal(drillObj) {
+      if (!lastReport) return;
+      customDrillGroup = drillObj;
+      selectedMsgGroups = new Set(drillObj ? ['drill'] : ['all']);
+      $('broadcastText').value = '';
+      renderMsgGroups();
+      $('msgModal').classList.add('open');
+    }
+
+    function applyCollectiveLang() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL_LANGS.has(lang), txt = L();
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('backBtn').textContent = txt.backBtn; $('pageTitle').textContent = txt.pageTitle;
+      $('perToday').textContent = txt.today; $('perWeek').textContent = txt.week; $('perMonth').textContent = txt.month; $('perCustom').textContent = txt.custom;
+      $('modeSingle').textContent = txt.single; $('modeRange').textContent = txt.range;
+      $('fromDateLabel').textContent = txt.fromLbl; $('toDateLabel').textContent = txt.toLbl; $('cityLabel').textContent = txt.cityLbl;
+      $('msgModalTitle').textContent = txt.msgTitle; $('msgGroupsLead').textContent = txt.groupsLead;
+      $('tpl1').textContent = txt.tpl1; $('tpl2').textContent = txt.tpl2; $('tpl3').textContent = txt.tpl3;
+      $('broadcastText').placeholder = txt.msgPh; $('sendBroadcastBtn').textContent = txt.sendBtn; $('msgCancelBtn').textContent = txt.cancel;
+
+      populateCities();
+      renderDashboard();
+    }
+
+    $('dashHost').addEventListener('click', (e) => {
+      if (!lastReport) return;
+      const txt = L(), dpEl = e.target.closest('[data-dp]');
+      if (dpEl) {
+        const pid = dpEl.dataset.dp, st = dpEl.dataset.ds;
+        const pName = pid === 'witr' ? txt.witr : (txt.prayers.find(p => p.id === pid)?.name || pid);
+        const map = pid === 'witr' ? lastReport.cur.witr.members[st] : lastReport.cur.prayers[pid].members[st];
+        openNamesModal(`${pName} — ${st}`, map, '');
+        return;
+      }
+      const tile = e.target.closest('[data-tile]');
+      if (tile) {
+        const k = tile.dataset.tile, c = lastReport.cur;
+        const map = { quran: [txt.quran, c.quranMembers], azkar: [txt.azkar, c.azkarMembers], qadaPaid: [txt.qadaPaid, c.qadaPaidMembers], fasts: [txt.fasts, c.fastMembers], takbeer: [txt.takbeer, c.takbeerMembers] };
+        if (map[k]) openNamesModal(map[k][0], map[k][1], '');
+      }
+    });
+
+    $('nmList').addEventListener('click', (e) => { const btn = e.target.closest('[data-jump-member]'); if (btn) { sessionStorage.setItem('muhasaba_open_member_id', btn.dataset.jumpMember); window.location.href = 'individual-ahwal.html'; } });
+    $('msgDrillBtn').addEventListener('click', () => { const title = $('nmTitle').textContent.split('(')[0].trim(); $('namesModal').classList.remove('open'); openBroadcastModal({ label: title, list: drillMembers }); });
+    $('msgGroupsHost').addEventListener('click', (e) => { const ch = e.target.closest('[data-mgrp]'); if (!ch) return; const id = ch.dataset.mgrp; if (id === 'all') selectedMsgGroups = new Set(['all']); else { selectedMsgGroups.delete('all'); if (selectedMsgGroups.has(id)) selectedMsgGroups.delete(id); else selectedMsgGroups.add(id); } renderMsgGroups(); });
+    $('tplRow').addEventListener('click', (e) => { const b = e.target.closest('[data-tpl]'); if (b) $('broadcastText').value = b.dataset.tpl; });
+
+    $('sendBroadcastBtn').addEventListener('click', () => {
+      const text = $('broadcastText').value.trim(), recips = computeSelectedRecipients();
+      if (!text || !recips.length) return;
+      const now = new Date(), batchId = 'b_' + Date.now();
+      recips.forEach((m, idx) => messages.unshift({ id: `msg_${Date.now()}_${idx}`, batchId, isCollective: true, toMemberId: m.id, toName: m.name, toPhone: m.phone, toCircle: m.circle, fromName: activeUser.name, fromRole: activeUser.role, fromPhone: activeUser.phone, text, createdAt: now.toISOString(), read: false }));
+      localStorage.setItem('muhasaba_messages_v1', JSON.stringify(messages));
+      const todayKey = dateKey(now);
+      window.MuhasabaFirebase?.publishEntryFeed?.(todayKey, { lastBroadcastBatch: batchId, broadcastCount: recips.length });
+      $('msgModal').classList.remove('open'); toast(L().sentToast);
+    });
+
+    $('periodBar').querySelectorAll('.per-btn').forEach(b => b.addEventListener('click', () => { currentPeriod = b.dataset.per; $('periodBar').querySelectorAll('.per-btn').forEach(x => x.classList.toggle('active', x.dataset.per === currentPeriod)); $('customDateBox').classList.toggle('open', currentPeriod === 'custom'); renderDashboard(); }));
+    document.querySelectorAll('[data-cmode]').forEach(b => b.addEventListener('click', () => { customMode = b.dataset.cmode; document.querySelectorAll('[data-cmode]').forEach(x => x.classList.toggle('active', x.dataset.cmode === customMode)); $('toDateWrap').style.display = customMode === 'range' ? 'block' : 'none'; $('dateInputsWrap').classList.toggle('single', customMode !== 'range'); renderDashboard(); }));
+    $('dateFrom').addEventListener('change', renderDashboard);
+    $('dateTo').addEventListener('change', renderDashboard);
+    $('cityFilter').addEventListener('change', (e) => { selectedCity = e.target.value; renderDashboard(); });
+
+    $('copyBtn').addEventListener('click', async () => {
+      if (!lastReport) return;
+      const c = lastReport.cur;
+      try { await navigator.clipboard.writeText(`${L().pageTitle}: ${lastReport.label} | ${c.jamaatPct}%`); toast(L().copiedToast); } catch {}
+    });
+
+    $('backBtn').addEventListener('click', () => { window.location.href = 'index.html'; });
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).classList.remove('open')));
+    document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); }));
+
+    const todayStr = dateKey(new Date());
+    $('dateFrom').value = todayStr; $('dateTo').value = todayStr;
+    applyCollectiveLang();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applyCollectiveLang(); });
+  </script>
+  <script src="app-helper.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

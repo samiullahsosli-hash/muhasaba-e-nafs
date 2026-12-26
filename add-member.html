@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نیا ساتھی — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4;
+      --surface: #fdfbf5;
+      --surface-soft: #f2ecdc;
+      --ink: #14241c;
+      --muted: #52645b;
+      --green: #0c4f32;
+      --green-2: #19724a;
+      --green-tint: rgba(12, 79, 50, 0.1);
+      --teal: #0e6b74;
+      --teal-tint: rgba(14, 107, 116, 0.12);
+      --gold: #c89f41;
+      --gold-dark: #9c7723;
+      --gold-tint: rgba(200, 159, 65, 0.18);
+      --red: #c0392b;
+      --red-tint: rgba(192, 57, 43, 0.12);
+      --border: rgba(200, 159, 65, 0.45);
+      --shadow: 0 6px 18px rgba(12, 79, 50, 0.1);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'Noto Naskh Arabic', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1511;
+      --surface: #15221c;
+      --surface-soft: #1c2c24;
+      --ink: #eef4f0;
+      --muted: #a6b7af;
+      --green: #125b3a;
+      --green-2: #1c7a50;
+      --green-tint: rgba(28, 122, 80, 0.22);
+      --teal-tint: rgba(14, 107, 116, 0.25);
+      --gold: #d6b25e;
+      --gold-dark: #f7e8bf;
+      --gold-tint: rgba(214, 178, 94, 0.2);
+      --red-tint: rgba(192, 57, 43, 0.25);
+      --border: rgba(214, 178, 94, 0.35);
+      --shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+
+    .shell {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 8px 10px 26px;
+    }
+
+    /* Islamic Mihrab Top Header */
+    .top-bar {
+      position: relative;
+      background: linear-gradient(145deg, #094128, #166a44 60%, #0c4f32);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 12px 12px 14px;
+      color: #fff;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .top-pattern {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .top-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .back-btn {
+      border: 1.5px solid var(--gold);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff7df;
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .top-title-wrap { text-align: center; flex: 1; min-width: 0; }
+    .top-title-wrap h1 {
+      margin: 0;
+      font-family: var(--font-banner);
+      font-size: 24px;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .top-title-wrap p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #f7e8bf;
+    }
+    .add-fab {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #fff3c7;
+      background: linear-gradient(135deg, #e7c25f, #bd922d);
+      color: #14241c;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      flex: 0 0 40px;
+    }
+
+    /* Quick Stats Strip */
+    .stats-strip {
+      position: relative;
+      z-index: 2;
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .stat-pill {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(247, 232, 191, 0.35);
+      border-radius: 12px;
+      padding: 4px 6px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #f7e8bf;
+    }
+    .stat-pill strong {
+      display: block;
+      font-size: 15px;
+      color: #fff;
+      font-family: var(--font-latin);
+      line-height: 1.2;
+    }
+
+    /* Search & Filter Bar */
+    .search-wrap {
+      margin-top: 10px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 9px 36px 9px 12px;
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      outline: none;
+      box-shadow: 0 2px 8px rgba(12, 79, 50, 0.05);
+    }
+    .search-input:focus { border-color: var(--green); }
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      inset-inline-end: 12px;
+      transform: translateY(-50%);
+      font-size: 15px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .filters-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 2px 4px;
+      scrollbar-width: none;
+    }
+    .filters-row::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .filter-chip.active {
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      color: #fff7df;
+      border-color: var(--gold);
+      box-shadow: 0 3px 8px rgba(12, 79, 50, 0.22);
+    }
+
+    /* Empty State Card */
+    .empty-card {
+      margin-top: 12px;
+      background: linear-gradient(180deg, var(--surface), var(--surface-soft));
+      border: 1.5px dashed var(--gold);
+      border-radius: 18px;
+      padding: 26px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.9;
+    }
+    .empty-card .empty-icon { font-size: 34px; margin-bottom: 6px; }
+
+    /* Beautiful Colored Member Cards */
+    .members-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .member-card {
+      position: relative;
+      background: linear-gradient(145deg, var(--surface) 0%, var(--surface-soft) 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 13px 10px;
+      box-shadow: 0 5px 15px rgba(12, 79, 50, 0.08);
+      overflow: hidden;
+      transition: transform 0.15s ease;
+    }
+    .member-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      inset-inline-start: 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--green), var(--green-2));
+    }
+    .member-card.is-admin {
+      border-color: rgba(14, 107, 116, 0.4);
+    }
+    .member-card.is-admin::before {
+      background: linear-gradient(180deg, var(--gold), var(--teal));
+    }
+    .member-card.is-suspended {
+      border-color: rgba(192, 57, 43, 0.38);
+      opacity: 0.92;
+    }
+    .member-card.is-suspended::before {
+      background: linear-gradient(180deg, #d64541, #9b241d);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-inline-start: 4px;
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      border: 2px solid var(--gold);
+      color: #fff7df;
+      font-family: var(--font-banner);
+      font-size: 21px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 44px;
+      box-shadow: 0 3px 8px rgba(12, 79, 50, 0.18);
+    }
+    .member-card.is-admin .avatar {
+      background: linear-gradient(135deg, var(--teal), #0a4e55);
+    }
+    .member-card.is-suspended .avatar {
+      background: linear-gradient(135deg, #b83b32, #8c231b);
+    }
+
+    .card-identity { flex: 1; min-width: 0; }
+    .card-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-city { color: var(--green-2); font-size: 12.5px; font-weight: 600; }
+    [data-theme="dark"] .card-city { color: var(--gold); }
+    .card-phone {
+      font-family: var(--font-latin);
+      font-size: 12.5px;
+      color: var(--muted);
+      direction: ltr;
+      display: inline-block;
+      margin-top: 1px;
+    }
+
+    .role-badge {
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--green-tint);
+      color: var(--green);
+      border: 1px solid rgba(12, 79, 50, 0.25);
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .role-badge { color: #9de5be; }
+    .role-badge.admin {
+      background: var(--teal-tint);
+      color: var(--teal);
+      border-color: rgba(14, 107, 116, 0.3);
+    }
+    .role-badge.special-admin {
+      background: var(--gold-tint);
+      color: var(--gold-dark);
+      border-color: var(--gold);
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+      padding-inline-start: 4px;
+    }
+    .info-pill {
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .info-pill.gold { background: var(--gold-tint); border-color: var(--gold); color: var(--gold-dark); }
+    .info-pill.green { background: var(--green-tint); border-color: rgba(12, 79, 50, 0.28); color: var(--green); }
+    [data-theme="dark"] .info-pill.green { color: #9de5be; }
+    .info-pill.red { background: var(--red-tint); border-color: rgba(192, 57, 43, 0.35); color: var(--red); }
+    .ltr-num { font-family: var(--font-latin); direction: ltr; display: inline-block; font-weight: 700; }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .act-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 5px 6px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .act-btn.wa {
+      background: rgba(25, 135, 84, 0.12);
+      border-color: rgba(25, 135, 84, 0.38);
+      color: #0f683f;
+    }
+    [data-theme="dark"] .act-btn.wa { color: #86efac; }
+    .act-btn.edit {
+      background: var(--gold-tint);
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    /* Modal Form */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 24, 18, 0.56);
+      backdrop-filter: blur(2px);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 416px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 16px 15px 14px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-family: var(--font-banner);
+      font-size: 21px;
+      color: var(--green);
+    }
+    [data-theme="dark"] .modal-head h2 { color: var(--gold); }
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .field { margin-bottom: 9px; }
+    .field label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--green); }
+    .field input[readonly] {
+      opacity: 0.78;
+      color: var(--green);
+      font-weight: 700;
+      cursor: not-allowed;
+    }
+    [data-theme="dark"] .field input[readonly] { color: var(--gold); }
+    .ltr-input { direction: ltr; text-align: start; font-family: var(--font-latin) !important; }
+    .hint-text {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.6;
+    }
+    .lock-tag {
+      font-size: 10.5px;
+      background: var(--gold-tint);
+      color: var(--gold-dark);
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+    }
+
+    .seg-grid { display: grid; gap: 6px; }
+    .seg-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      color: #fff7df;
+      border-color: var(--gold);
+      box-shadow: 0 3px 10px rgba(12, 79, 50, 0.2);
+    }
+    .seg-btn.active-warn {
+      background: linear-gradient(135deg, #c0392b, #96281b);
+      color: #fff;
+      border-color: #c0392b;
+    }
+
+    .error-box {
+      display: none;
+      margin-bottom: 9px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--red-tint);
+      border: 1px solid rgba(192, 57, 43, 0.4);
+      color: var(--red);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .error-box.show { display: block; }
+
+    .modal-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn-save {
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      color: #fff;
+      border-radius: 13px;
+      padding: 10px;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-cancel {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 13px;
+      padding: 10px;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #14241c;
+      color: #fff7df;
+      border: 1px solid var(--gold);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s;
+      z-index: 120;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <svg class="top-pattern" viewBox="0 0 440 140" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M8,136 L8,55 Q220,-24 432,55 L432,136 Z" fill="none" stroke="rgba(247,232,191,0.3)" stroke-width="1.6" />
+      </svg>
+      <div class="top-row">
+        <button class="back-btn" id="backBtn">→ واپس</button>
+        <div class="top-title-wrap">
+          <h1 id="pageTitle">نیا ساتھی</h1>
+          <p id="subTitle">اکاؤنٹ، حلقہ کوڈ اور احوال کی اجازت</p>
+        </div>
+        <button class="add-fab" id="openAddBtn" aria-label="Add">+</button>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-pill"><strong id="stTotal">0</strong><span id="lblTotal">کل ساتھی</span></div>
+        <div class="stat-pill"><strong id="stActive">0</strong><span id="lblActive">فعال</span></div>
+        <div class="stat-pill"><strong id="stPaused">0</strong><span id="lblPaused">موقوف</span></div>
+      </div>
+    </header>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" />
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-row" id="filtersRow">
+      <button class="filter-chip active" data-filter="all" id="fltAll">سب</button>
+      <button class="filter-chip" data-filter="users" id="fltUsers">صارفین</button>
+      <button class="filter-chip" data-filter="admins" id="fltAdmins">ایڈمن</button>
+      <button class="filter-chip" data-filter="privacy" id="fltPrivacy">اختیار یافتہ</button>
+      <button class="filter-chip" data-filter="suspended" id="fltSuspended">موقوف</button>
+    </div>
+
+    <!-- Members List -->
+    <div id="membersHost"></div>
+  </div>
+
+  <!-- Add / Edit Member Modal -->
+  <div class="modal-backdrop" id="memberModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="modalTitle">نیا ساتھی شامل کریں</h2>
+        <button class="modal-close" id="closeModalBtn">✕</button>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+
+      <div class="field">
+        <label for="fName" id="lblName">نام</label>
+        <input id="fName" type="text" />
+      </div>
+
+      <div class="field">
+        <label for="fCity" id="lblCity">شہر</label>
+        <input id="fCity" type="text" />
+      </div>
+
+      <div class="field">
+        <label for="fPhone" id="lblPhone">موبائل نمبر</label>
+        <input id="fPhone" type="tel" class="ltr-input" placeholder="+91 98450 00000" />
+      </div>
+
+      <div class="field">
+        <label id="lblRole">حیثیت</label>
+        <div class="seg-grid" id="roleGrid"></div>
+      </div>
+
+      <div class="field">
+        <label for="fCircle">
+          <span id="lblCircle">حلقہ نمبر</span>
+          <span class="lock-tag" id="circleLockTag">متعین و محفوظ</span>
+        </label>
+        <input id="fCircle" type="text" class="ltr-input" placeholder="12136" />
+        <div class="hint-text" id="circleHint"></div>
+      </div>
+
+      <div class="field">
+        <label for="fPass" id="lblPass">کوڈ (لاگ ان پاس ورڈ)</label>
+        <input id="fPass" type="text" class="ltr-input" placeholder="1024" />
+      </div>
+
+      <div class="field">
+        <label id="lblPrivacy">احوال چھپانے کا اختیار دیں؟</label>
+        <div class="seg-grid cols-2" id="privacyGrid">
+          <button type="button" class="seg-btn active" data-privacy="no" id="privNo">نہیں (ایڈمن لازمی دیکھیں)</button>
+          <button type="button" class="seg-btn" data-privacy="yes" id="privYes">ہاں (ساتھی کو اختیار ملے)</button>
+        </div>
+        <div class="hint-text" id="privHint"></div>
+      </div>
+
+      <div class="field">
+        <label id="lblStatus">اکاؤنٹ کی حالت</label>
+        <div class="seg-grid cols-2" id="statusGrid">
+          <button type="button" class="seg-btn active" data-status="active" id="stActiveBtn">فعال</button>
+          <button type="button" class="seg-btn" data-status="suspended" id="stPausedBtn">عارضی موقوف</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-save" id="saveMemberBtn">محفوظ کریں</button>
+        <button type="button" class="btn-cancel" id="cancelModalBtn">منسوخ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en'];
+    const RTL_LANGS = new Set(['ur', 'ar']);
+    const DEV_CIRCLE = '12135';
+
+    const MEMBER_I18N = {
+      ur: {
+        pageTitle: 'نیا ساتھی', back: '→ واپس', stTotal: 'کل ساتھی', stActive: 'فعال', stPaused: 'موقوف',
+        sub: (c, r) => `آپ کا حلقہ: ${c} • ${r}`,
+        searchPh: 'نام، شہر، فون یا حلقہ نمبر تلاش کریں...',
+        flt: { all: 'سب', users: 'صارفین', admins: 'ایڈمن', privacy: 'اختیار یافتہ', suspended: 'موقوف' },
+        roles: { developer: 'ڈیولپر', special_admin: 'خاص ایڈمن', general_admin: 'عام ایڈمن', special_user: 'خاص صارف' },
+        emptyTitle: 'ابھی کوئی ساتھی شامل نہیں ہے۔', emptySub: 'اوپر + دبا کر نیا ساتھی شامل کریں۔',
+        privYesPill: 'احوال اختیار: ہاں', privNoPill: 'احوال لازمی',
+        statusActivePill: '● فعال', statusPausedPill: 'عارضی موقوف',
+        circleLbl: 'حلقہ', codeLbl: 'کوڈ',
+        editBtn: '✏️ ترمیم', copyBtn: '📋 کاپی', waBtn: '📤 واٹس ایپ',
+        modalAdd: 'نیا ساتھی شامل کریں', modalEdit: 'ساتھی کی تفصیل میں ترمیم',
+        fName: 'نام', fNamePh: 'پورا نام درج کریں...', fCity: 'شہر', fCityPh: 'شہر کا نام...',
+        fPhone: 'موبائل نمبر', fRole: 'حیثیت', fCircle: 'حلقہ نمبر', fPass: 'کوڈ (لاگ ان پاس ورڈ)',
+        fPriv: 'احوال چھپانے کا اختیار دیں؟', privNo: 'نہیں (ایڈمن لازمی دیکھیں)', privYes: 'ہاں (ساتھی کو اختیار ملے)',
+        privHint: 'اگر «نہیں» منتخب ہو تو ایڈمن کو احوال خود بخود نظر آئیں گے اور ساتھی کے پاس چھپانے کا آپشن نہیں آئے گا۔',
+        fStatus: 'اکاؤنٹ کی حالت', stActiveBtn: 'فعال', stPausedBtn: 'عارضی موقوف',
+        saveBtn: 'محفوظ کریں', cancelBtn: 'منسوخ',
+        lockFixed: '🔒 حلقہ نمبر متعین', lockUnique: '✨ نیا منفرد حلقہ',
+        hintFixed: (c) => `آپ کے حلقہ نمبر (${c}) میں یہ ساتھی جڑے گا؛ اس میں تبدیلی ممکن نہیں۔`,
+        hintUnique: 'نئے ایڈمن کے لیے الگ اور منفرد حلقہ نمبر درج کریں۔',
+        errFill: 'براہِ کرم نام، شہر، موبائل نمبر، حلقہ نمبر اور پاس ورڈ مکمل درج کریں۔',
+        errCircle: (c) => `حلقہ نمبر (${c}) پہلے سے استعمال میں ہے، دوسرا منفرد نمبر درج کریں۔`,
+        errDupPhone: 'اس حلقے میں یہ موبائل نمبر پہلے سے درج ہے۔',
+        toastUpdated: 'ساتھی کی تفصیل اپ ڈیٹ ہو گئی', toastAdded: 'نیا ساتھی کامیابی سے شامل ہو گیا', toastCopied: 'تفصیل کاپی ہو گئی',
+        share: (m, role) => `السلام علیکم ورحمۃ اللہ وبرکاتہ\nمحاسبۂ زندگی ایپ میں آپ کا اکاؤنٹ تیار ہے:\n\nنام: ${m.name}\nحیثیت: ${role}\nحلقہ نمبر: ${m.circle}\nفون نمبر: ${m.phone}\nپاس ورڈ: ${m.password}\n\nایپ کھول کر "کوڈ کے ذریعے داخل ہوں" پر کلک کریں اور یہ تفصیل درج کر دیں۔`
+      },
+      ar: {
+        pageTitle: 'عضو جديد', back: '→ رجوع', stTotal: 'الإجمالي', stActive: 'نشط', stPaused: 'موقوف',
+        sub: (c, r) => `حلقتك: ${c} • ${r}`,
+        searchPh: 'ابحث بالاسم أو المدينة أو الهاتف أو الحلقة...',
+        flt: { all: 'الكل', users: 'المستخدمون', admins: 'المشرفون', privacy: 'بصلاحية الإخفاء', suspended: 'موقوف' },
+        roles: { developer: 'المطور', special_admin: 'مشرف خاص', general_admin: 'مشرف عام', special_user: 'مستخدم خاص' },
+        emptyTitle: 'لم يتم إضافة أي عضو بعد.', emptySub: 'اضغط على + بالأعلى لإضافة عضو جديد.',
+        privYesPill: 'خيار الإخفاء: نعم', privNoPill: 'الإطلاع إلزامي',
+        statusActivePill: '● نشط', statusPausedPill: 'موقوف مؤقتاً',
+        circleLbl: 'الحلقة', codeLbl: 'الرمز',
+        editBtn: '✏️ تعديل', copyBtn: '📋 نسخ', waBtn: '📤 واتساب',
+        modalAdd: 'إضافة عضو جديد', modalEdit: 'تعديل بيانات العضو',
+        fName: 'الاسم', fNamePh: 'أدخل الاسم الكامل...', fCity: 'المدينة', fCityPh: 'اسم المدينة...',
+        fPhone: 'رقم الجوال', fRole: 'الصفة', fCircle: 'رقم الحلقة', fPass: 'الرمز (كلمة المرور)',
+        fPriv: 'منح صلاحية إخفاء التقرير؟', privNo: 'لا (يظهر للمشرف إلزامياً)', privYes: 'نعم (للعضو حرية الاختيار)',
+        privHint: 'عند اختيار «لا» ستظهر التقارير للمشرف تلقائياً ولن يظهر خيار الإخفاء للعضو.',
+        fStatus: 'حالة الحساب', stActiveBtn: 'نشط', stPausedBtn: 'موقوف مؤقتاً',
+        saveBtn: 'حفظ', cancelBtn: 'إلغاء',
+        lockFixed: '🔒 حلقة ثابتة', lockUnique: '✨ حلقة فريدة',
+        hintFixed: (c) => `سيتم ربط العضو بحلقتك (${c})؛ ولا يمكن تغييرها.`,
+        hintUnique: 'أدخل رقم حلقة مختلف وفريد للمشرف الجديد.',
+        errFill: 'يرجى تعبئة الاسم والمدينة والجوال والحلقة وكلمة المرور.',
+        errCircle: (c) => `رقم الحلقة (${c}) مستخدم مسبقاً، اختر رقماً آخر.`,
+        errDupPhone: 'رقم الجوال مسجل مسبقاً في هذه الحلقة.',
+        toastUpdated: 'تم تحديث بيانات العضو', toastAdded: 'تم إضافة العضو بنجاح', toastCopied: 'تم نسخ البيانات',
+        share: (m, role) => `السلام عليكم ورحمة الله وبركاته\nحسابك جاهز في تطبيق محاسبة النفس:\n\nالاسم: ${m.name}\nالصفة: ${role}\nرقم الحلقة: ${m.circle}\nرقم الجوال: ${m.phone}\nكلمة المرور: ${m.password}\n\nافتح التطبيق واختر "الدخول بالرمز" ثم أدخل هذه البيانات.`
+      },
+      en: {
+        pageTitle: 'Add Member', back: '← Back', stTotal: 'Total', stActive: 'Active', stPaused: 'Paused',
+        sub: (c, r) => `Your Circle: ${c} • ${r}`,
+        searchPh: 'Search name, city, phone or circle...',
+        flt: { all: 'All', users: 'Users', admins: 'Admins', privacy: 'Privacy Allowed', suspended: 'Paused' },
+        roles: { developer: 'Developer', special_admin: 'Special Admin', general_admin: 'General Admin', special_user: 'Special User' },
+        emptyTitle: 'No members added yet.', emptySub: 'Tap + above to add a new member.',
+        privYesPill: 'Hide Report: Yes', privNoPill: 'Report Required',
+        statusActivePill: '● Active', statusPausedPill: 'Paused',
+        circleLbl: 'Circle', codeLbl: 'Code',
+        editBtn: '✏️ Edit', copyBtn: '📋 Copy', waBtn: '📤 WhatsApp',
+        modalAdd: 'Add New Member', modalEdit: 'Edit Member Details',
+        fName: 'Name', fNamePh: 'Enter full name...', fCity: 'City', fCityPh: 'Enter city...',
+        fPhone: 'Mobile Number', fRole: 'Role', fCircle: 'Circle Number', fPass: 'Code (Login Password)',
+        fPriv: 'Allow hiding reports?', privNo: 'No (Admin must view)', privYes: 'Yes (Member chooses)',
+        privHint: 'If "No", admins automatically view reports and the member cannot hide them.',
+        fStatus: 'Account Status', stActiveBtn: 'Active', stPausedBtn: 'Temporarily Paused',
+        saveBtn: 'Save', cancelBtn: 'Cancel',
+        lockFixed: '🔒 Fixed Circle', lockUnique: '✨ Unique Circle',
+        hintFixed: (c) => `Linked to your circle (${c}); cannot be changed.`,
+        hintUnique: 'Enter a unique circle number for the new admin.',
+        errFill: 'Please fill in name, city, mobile number, circle, and password.',
+        errCircle: (c) => `Circle (${c}) is already in use; enter another unique number.`,
+        errDupPhone: 'This mobile number is already registered in this circle.',
+        toastUpdated: 'Member details updated', toastAdded: 'New member added successfully', toastCopied: 'Details copied',
+        share: (m, role) => `Assalamu Alaikum,\nYour Muhasaba account is ready:\n\nName: ${m.name}\nRole: ${role}\nCircle: ${m.circle}\nPhone: ${m.phone}\nPassword: ${m.password}\n\nOpen the app, tap "Login with Code", and enter these details.`
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => MEMBER_I18N[getLang()] || MEMBER_I18N.ur;
+
+    const activeUser = JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || 'null') || {
+      name: 'محمد سمیع اللہ سوسلی',
+      role: 'developer',
+      phone: '9606374870',
+      circle: DEV_CIRCLE
+    };
+
+    let members = JSON.parse(localStorage.getItem('muhasaba_members_v1') || '[]');
+    let currentFilter = 'all';
+    let editingId = null;
+    let formRole = 'special_user';
+    let formPrivacy = 'no';
+    let formStatus = 'active';
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove('show'), 1900);
+    }
+
+    function persistMembers() {
+      localStorage.setItem('muhasaba_members_v1', JSON.stringify(members));
+      window.MuhasabaFirebase?.saveAboutRemote?.({ membersCount: members.length });
+    }
+
+    function getAllowedRoles() {
+      const roles = L().roles;
+      if (activeUser.role === 'developer') {
+        return [
+          { key: 'special_user', label: roles.special_user },
+          { key: 'general_admin', label: roles.general_admin },
+          { key: 'special_admin', label: roles.special_admin }
+        ];
+      }
+      if (activeUser.role === 'special_admin') {
+        return [
+          { key: 'special_user', label: roles.special_user },
+          { key: 'general_admin', label: roles.general_admin }
+        ];
+      }
+      return [{ key: 'special_user', label: roles.special_user }];
+    }
+
+    function getScopedMembers() {
+      return members.filter(m => m.createdByCircle === activeUser.circle && m.createdByPhone === activeUser.phone);
+    }
+
+    function isCircleTakenByAnotherAdmin(circleVal, excludeId) {
+      const c = circleVal.trim();
+      if (!c) return false;
+      if (c === DEV_CIRCLE || c === activeUser.circle) return true;
+      return members.some(m => {
+        if (excludeId && m.id === excludeId) return false;
+        const isAdminRole = m.role === 'general_admin' || m.role === 'special_admin';
+        return isAdminRole && m.circle === c;
+      });
+    }
+
+    function renderRoleButtons() {
+      const allowed = getAllowedRoles();
+      const grid = $('roleGrid');
+      grid.className = `seg-grid ${allowed.length === 3 ? 'cols-3' : allowed.length === 2 ? 'cols-2' : ''}`;
+      grid.innerHTML = allowed.map(r => `
+        <button type="button" class="seg-btn ${formRole === r.key ? 'active' : ''}" data-role="${r.key}">${r.label}</button>
+      `).join('');
+
+      grid.querySelectorAll('[data-role]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          formRole = btn.dataset.role;
+          renderRoleButtons();
+          syncCircleInputState();
+        });
+      });
+    }
+
+    function syncCircleInputState() {
+      const txt = L();
+      const inp = $('fCircle');
+      const tag = $('circleLockTag');
+      const hint = $('circleHint');
+
+      if (formRole === 'special_user') {
+        inp.value = activeUser.circle;
+        inp.readOnly = true;
+        tag.textContent = txt.lockFixed;
+        hint.textContent = txt.hintFixed(activeUser.circle);
+      } else {
+        inp.readOnly = false;
+        if (inp.value.trim() === activeUser.circle) inp.value = '';
+        tag.textContent = txt.lockUnique;
+        hint.textContent = txt.hintUnique;
+      }
+    }
+
+    function syncSegButtons() {
+      $('privacyGrid').querySelectorAll('[data-privacy]').forEach(b => {
+        b.classList.toggle('active', b.dataset.privacy === formPrivacy);
+      });
+      $('statusGrid').querySelectorAll('[data-status]').forEach(b => {
+        b.classList.remove('active', 'active-warn');
+        if (b.dataset.status === formStatus) {
+          b.classList.add(formStatus === 'suspended' ? 'active-warn' : 'active');
+        }
+      });
+    }
+
+    function showError(msg) {
+      const box = $('errorBox');
+      if (!msg) {
+        box.classList.remove('show');
+        box.textContent = '';
+      } else {
+        box.textContent = msg;
+        box.classList.add('show');
+      }
+    }
+
+    function openModal(member = null) {
+      const txt = L();
+      showError('');
+      editingId = member ? member.id : null;
+      $('modalTitle').textContent = member ? txt.modalEdit : txt.modalAdd;
+
+      const allowedKeys = getAllowedRoles().map(r => r.key);
+      formRole = member && allowedKeys.includes(member.role) ? member.role : 'special_user';
+      formPrivacy = member ? member.allowHideReport : 'no';
+      formStatus = member ? member.status : 'active';
+
+      $('fName').value = member ? member.name : '';
+      $('fCity').value = member ? member.city : '';
+      $('fPhone').value = member ? member.phone : '';
+      $('fCircle').value = member ? member.circle : activeUser.circle;
+      $('fPass').value = member ? member.password : '';
+
+      renderRoleButtons();
+      syncCircleInputState();
+      if (member && formRole !== 'special_user') $('fCircle').value = member.circle;
+      syncSegButtons();
+
+      $('memberModal').classList.add('open');
+    }
+
+    function closeModal() {
+      $('memberModal').classList.remove('open');
+      editingId = null;
+    }
+
+    function buildShareText(m) {
+      const txt = L();
+      return txt.share(m, txt.roles[m.role] || m.role);
+    }
+
+    function applyLang() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL_LANGS.has(lang), txt = L();
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('backBtn').textContent = txt.back;
+      $('pageTitle').textContent = txt.pageTitle;
+      $('lblTotal').textContent = txt.stTotal;
+      $('lblActive').textContent = txt.stActive;
+      $('lblPaused').textContent = txt.stPaused;
+      $('searchInput').placeholder = txt.searchPh;
+
+      $('fltAll').textContent = txt.flt.all;
+      $('fltUsers').textContent = txt.flt.users;
+      $('fltAdmins').textContent = txt.flt.admins;
+      $('fltPrivacy').textContent = txt.flt.privacy;
+      $('fltSuspended').textContent = txt.flt.suspended;
+
+      $('lblName').textContent = txt.fName; $('fName').placeholder = txt.fNamePh;
+      $('lblCity').textContent = txt.fCity; $('fCity').placeholder = txt.fCityPh;
+      $('lblPhone').textContent = txt.fPhone;
+      $('lblRole').textContent = txt.fRole;
+      $('lblCircle').textContent = txt.fCircle;
+      $('lblPass').textContent = txt.fPass;
+      $('lblPrivacy').textContent = txt.fPriv;
+      $('privNo').textContent = txt.privNo;
+      $('privYes').textContent = txt.privYes;
+      $('privHint').textContent = txt.privHint;
+      $('lblStatus').textContent = txt.fStatus;
+      $('stActiveBtn').textContent = txt.stActiveBtn;
+      $('stPausedBtn').textContent = txt.stPausedBtn;
+      $('saveMemberBtn').textContent = txt.saveBtn;
+      $('cancelModalBtn').textContent = txt.cancelBtn;
+
+      renderList();
+    }
+
+    function renderList() {
+      const txt = L();
+      const scoped = getScopedMembers();
+      const q = $('searchInput').value.trim().toLowerCase();
+
+      $('stTotal').textContent = scoped.length;
+      $('stActive').textContent = scoped.filter(m => m.status === 'active').length;
+      $('stPaused').textContent = scoped.filter(m => m.status === 'suspended').length;
+      $('subTitle').textContent = txt.sub(activeUser.circle, txt.roles[activeUser.role] || activeUser.role);
+
+      const filtered = scoped.filter(m => {
+        if (currentFilter === 'users' && m.role !== 'special_user') return false;
+        if (currentFilter === 'admins' && m.role === 'special_user') return false;
+        if (currentFilter === 'privacy' && m.allowHideReport !== 'yes') return false;
+        if (currentFilter === 'suspended' && m.status !== 'suspended') return false;
+
+        if (!q) return true;
+        return (
+          m.name.toLowerCase().includes(q) ||
+          m.city.toLowerCase().includes(q) ||
+          m.phone.toLowerCase().includes(q) ||
+          m.circle.toLowerCase().includes(q) ||
+          m.password.toLowerCase().includes(q)
+        );
+      });
+
+      const host = $('membersHost');
+      if (filtered.length === 0) {
+        host.innerHTML = `
+          <div class="empty-card">
+            <div class="empty-icon">🕌</div>
+            <strong>${txt.emptyTitle}</strong><br />
+            ${txt.emptySub}
+          </div>
+        `;
+        return;
+      }
+
+      host.innerHTML = `<div class="members-list">${filtered.map(m => {
+        const isAdmin = m.role === 'general_admin' || m.role === 'special_admin';
+        const isSuspended = m.status === 'suspended';
+        const cardCls = isSuspended ? 'is-suspended' : (isAdmin ? 'is-admin' : '');
+        const badgeCls = m.role === 'special_admin' ? 'special-admin' : (isAdmin ? 'admin' : '');
+        const firstLetter = (m.name.trim()[0] || 'س');
+        const privPill = m.allowHideReport === 'yes'
+          ? `<span class="info-pill gold">${txt.privYesPill}</span>`
+          : `<span class="info-pill green">${txt.privNoPill}</span>`;
+        const statusPill = isSuspended
+          ? `<span class="info-pill red">${txt.statusPausedPill}</span>`
+          : `<span class="info-pill green">${txt.statusActivePill}</span>`;
+
+        return `
+          <article class="member-card ${cardCls}" data-id="${m.id}">
+            <div class="card-top">
+              <div class="avatar">${firstLetter}</div>
+              <div class="card-identity">
+                <div class="card-name">${m.name} <span class="card-city">• ${m.city}</span></div>
+                <div class="card-phone">${m.phone}</div>
+              </div>
+              <span class="role-badge ${badgeCls}">${txt.roles[m.role] || m.role}</span>
+            </div>
+
+            <div class="badges-row">
+              <span class="info-pill gold">${txt.circleLbl}: <span class="ltr-num">${m.circle}</span></span>
+              <span class="info-pill">${txt.codeLbl}: <span class="ltr-num">${m.password}</span></span>
+              ${privPill}
+              ${statusPill}
+            </div>
+
+            <div class="card-actions">
+              <button type="button" class="act-btn edit" data-act="edit" data-id="${m.id}">${txt.editBtn}</button>
+              <button type="button" class="act-btn" data-act="copy" data-id="${m.id}">${txt.copyBtn}</button>
+              <button type="button" class="act-btn wa" data-act="wa" data-id="${m.id}">${txt.waBtn}</button>
+            </div>
+          </article>
+        `;
+      }).join('')}</div>`;
+    }
+
+    $('saveMemberBtn').addEventListener('click', () => {
+      const txt = L();
+      const name = $('fName').value.trim();
+      const city = $('fCity').value.trim();
+      const phone = $('fPhone').value.replace(/\s+/g, '').replace(/^\+91/, '');
+      const circle = formRole === 'special_user' ? activeUser.circle : $('fCircle').value.trim();
+      const password = $('fPass').value.trim();
+
+      if (!name || !city || !phone || !circle || !password) {
+        return showError(txt.errFill);
+      }
+
+      if (formRole !== 'special_user' && isCircleTakenByAnotherAdmin(circle, editingId)) {
+        return showError(txt.errCircle(circle));
+      }
+
+      const duplicatePhone = members.some(m => m.id !== editingId && m.circle === circle && m.phone === phone);
+      if (duplicatePhone) {
+        return showError(txt.errDupPhone);
+      }
+
+      if (editingId) {
+        const idx = members.findIndex(m => m.id === editingId);
+        if (idx > -1) {
+          members[idx] = {
+            ...members[idx],
+            name, city, phone, circle, password,
+            role: formRole, allowHideReport: formPrivacy, status: formStatus,
+            updatedAt: new Date().toISOString()
+          };
+        }
+        showToast(txt.toastUpdated);
+      } else {
+        members.unshift({
+          id: 'm_' + Date.now(),
+          name, city, phone, circle, password,
+          role: formRole, allowHideReport: formPrivacy, status: formStatus,
+          createdByCircle: activeUser.circle,
+          createdByPhone: activeUser.phone,
+          createdAt: new Date().toISOString()
+        });
+        showToast(txt.toastAdded);
+      }
+
+      persistMembers();
+      closeModal();
+      renderList();
+    });
+
+    $('membersHost').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const m = members.find(x => x.id === btn.dataset.id);
+      if (!m) return;
+
+      if (btn.dataset.act === 'edit') {
+        openModal(m);
+      } else if (btn.dataset.act === 'copy') {
+        const txt = buildShareText(m);
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast(L().toastCopied);
+        } catch {
+          showToast(`${L().circleLbl}: ${m.circle} | ${L().codeLbl}: ${m.password}`);
+        }
+      } else if (btn.dataset.act === 'wa') {
+        const txt = encodeURIComponent(buildShareText(m));
+        const waPhone = m.phone.startsWith('91') ? m.phone : `91${m.phone}`;
+        window.open(`https://wa.me/${waPhone}?text=${txt}`, '_blank');
+      }
+    });
+
+    $('privacyGrid').querySelectorAll('[data-privacy]').forEach(b => {
+      b.addEventListener('click', () => { formPrivacy = b.dataset.privacy; syncSegButtons(); });
+    });
+
+    $('statusGrid').querySelectorAll('[data-status]').forEach(b => {
+      b.addEventListener('click', () => { formStatus = b.dataset.status; syncSegButtons(); });
+    });
+
+    $('filtersRow').querySelectorAll('.filter-chip').forEach(b => {
+      b.addEventListener('click', () => {
+        $('filtersRow').querySelectorAll('.filter-chip').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        currentFilter = b.dataset.filter;
+        renderList();
+      });
+    });
+
+    $('searchInput').addEventListener('input', renderList);
+    $('openAddBtn').addEventListener('click', () => openModal(null));
+    $('closeModalBtn').addEventListener('click', closeModal);
+    $('cancelModalBtn').addEventListener('click', closeModal);
+    $('memberModal').addEventListener('click', (e) => { if (e.target === $('memberModal')) closeModal(); });
+    $('backBtn').addEventListener('click', () => { window.location.href = 'index.html'; });
+
+    applyLang();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applyLang(); });
+  </script>
+  <script src="i18n.js"></script>
+  <script>if (window.MuhasabaI18n) MuhasabaI18n.applyI18n();</script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

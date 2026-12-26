@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نمازیں، نوافل و قرآن — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #ffffff; --surface-soft: #f7f3e8; --ink: #14241c; --muted: #5a6b62;
+      --green: #0c4f32; --green-2: #176b45; --green-tint: #ebf5ef; --gold: #c89f41; --gold-tint: #fcf6e4;
+      --border: rgba(200, 159, 65, 0.42); --st-jamaat: #198754; --st-fard: #0d6efd;
+      --st-qada-done: #e67e22; --st-qada-rem: #c0392b; --shadow: 0 5px 15px rgba(12, 79, 50, 0.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1511; --surface: #15221c; --surface-soft: #1c2c24; --ink: #eef4f0; --muted: #a6b7af;
+      --green: #125b3a; --green-2: #1c7a50; --green-tint: rgba(28, 122, 80, 0.22); --gold: #d6b25e;
+      --gold-tint: rgba(214, 178, 94, 0.18); --border: rgba(214, 178, 94, 0.35); --shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.5; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+
+    .shell { max-width: 440px; margin: 0 auto; min-height: 100vh; padding-bottom: 84px; }
+
+    .hero { position: relative; background: linear-gradient(155deg, #083b24 0%, #125c3b 55%, #0a432a 100%); color: #fff; padding: 13px 13px 15px; border-bottom: 2.5px solid var(--gold); border-radius: 0 0 24px 24px; box-shadow: 0 8px 20px rgba(8, 59, 36, 0.22); overflow: hidden; }
+    .hero-arch { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .back-btn { border: 1.5px solid rgba(247, 232, 191, 0.7); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 4px 13px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .hero-title { margin: 0; font-family: var(--font-banner); font-size: 22px; line-height: 1.25; color: #fff; flex: 1; text-align: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hero-spacer { width: 64px; flex: 0 0 64px; }
+
+    .tabs-bar { position: relative; z-index: 2; margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(247, 232, 191, 0.35); border-radius: 999px; padding: 4px; }
+    .tab-btn { border: 0; background: transparent; color: #eef5f0; border-radius: 999px; padding: 6px 4px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tab-btn.active { background: var(--surface); color: var(--green); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16); }
+
+    .body-pad { padding: 11px 11px 0; }
+
+    .date-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: var(--shadow); }
+    .nav-sq { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--gold); background: var(--green); color: #fff7df; font-size: 18px; font-weight: 700; cursor: pointer; flex: 0 0 34px; }
+    .date-mid { flex: 1; text-align: center; line-height: 1.55; min-width: 0; }
+    .date-hijri { font-size: 13.5px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+    .date-greg { font-size: 12px; color: var(--muted); font-weight: 600; overflow-wrap: anywhere; }
+    .today-wrap { display: none; justify-content: center; margin-top: 6px; }
+    .today-wrap.show { display: flex; }
+    .today-btn { border: 1px solid var(--gold); background: var(--green); color: #fff7df; border-radius: 999px; padding: 2px 14px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .note-card { margin-top: 9px; background: linear-gradient(135deg, var(--surface), var(--gold-tint)); border: 1.5px solid var(--gold); border-radius: 16px; padding: 10px 12px; box-shadow: 0 3px 10px rgba(200, 159, 65, 0.12); }
+    .note-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .note-title { font-size: 13.5px; font-weight: 700; color: var(--green); }
+    .note-body { font-size: 13px; color: var(--ink); line-height: 1.7; overflow-wrap: anywhere; }
+    .edit-pill { border: 1px solid var(--gold); background: var(--surface); color: var(--green); border-radius: 999px; padding: 2px 11px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    .tab-pane { display: none; margin-top: 10px; }
+    .tab-pane.active { display: block; }
+
+    .entry-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 17px; padding: 12px; margin-bottom: 9px; box-shadow: 0 4px 12px rgba(12, 79, 50, 0.06); overflow: hidden; }
+    .entry-card.fast-card { border: 1.5px solid var(--gold); border-bottom: 4px solid var(--gold); background: linear-gradient(180deg, var(--surface), var(--gold-tint)); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; }
+    .card-title-grp { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .card-title { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .wajib-tag { background: var(--green-tint); color: var(--green); border-radius: 999px; padding: 1px 9px; font-size: 11px; font-weight: 700; }
+    .status-pill { border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 700; background: var(--surface-soft); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
+    .status-pill.st-jamaat { background: rgba(25, 135, 84, 0.14); color: var(--st-jamaat); }
+    .status-pill.st-fard { background: rgba(13, 110, 253, 0.14); color: var(--st-fard); }
+    .status-pill.st-qada-done { background: rgba(230, 126, 34, 0.16); color: var(--st-qada-done); }
+    .status-pill.st-qada-rem { background: rgba(192, 57, 43, 0.14); color: var(--st-qada-rem); }
+
+    .choice-grid { display: grid; gap: 6px; }
+    .choice-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .choice-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choice-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .c-btn { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 12px; padding: 8px 4px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .c-btn.on-jamaat { background: var(--st-jamaat); color: #fff; border-color: var(--st-jamaat); }
+    .c-btn.on-fard { background: var(--st-fard); color: #fff; border-color: var(--st-fard); }
+    .c-btn.on-qada-done { background: var(--st-qada-done); color: #fff; border-color: var(--st-qada-done); }
+    .c-btn.on-qada-rem { background: var(--st-qada-rem); color: #fff; border-color: var(--st-qada-rem); }
+    .c-btn.on-soft { background: var(--green-tint); color: var(--green); border-color: var(--green); }
+
+    .card-divider { border: 0; border-top: 1px dashed var(--border); margin: 9px 0 8px; }
+    .extras-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .extra-btn { border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 13px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .extra-btn.on { background: var(--green); color: #fff7df; border-color: var(--gold); }
+    .extra-btn:disabled { opacity: 0.42; cursor: not-allowed; background: var(--surface-soft); color: var(--muted); }
+
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 12px 2px 8px; }
+    .sec-head h2 { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .plus-sq { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--gold); background: var(--green); color: #fff; font-size: 21px; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .check-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 11px 13px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 3px 10px rgba(12, 79, 50, 0.05); cursor: pointer; }
+    .check-card.done { background: var(--green-tint); border-color: var(--green-2); }
+    .check-info { flex: 1; min-width: 0; }
+    .check-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .check-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .check-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .mini-edit { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--green); font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .check-circle { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--muted); background: var(--surface); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 700; flex: 0 0 26px; }
+    .check-card.done .check-circle { background: var(--green); border-color: var(--green); }
+
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .q-pill { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .q-pill.active { background: var(--green); color: #fff7df; border-color: var(--gold); }
+    .counter-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 13px; font-weight: 700; flex-wrap: wrap; }
+    .stepper { display: inline-flex; align-items: center; gap: 8px; direction: ltr; }
+    .step-btn { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--green-tint); color: var(--green); font-size: 19px; font-weight: 700; cursor: pointer; }
+    .step-input { width: 64px; text-align: center; border: 1.5px solid var(--border); border-radius: 10px; padding: 6px 4px; font-family: var(--font-latin); font-size: 14px; font-weight: 700; color: var(--ink); background: var(--surface); outline: none; }
+    .tasbeeh-presets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+    .preset-btn { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 6px 2px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .preset-btn.active { background: var(--green); color: #fff7df; border-color: var(--gold); }
+
+    .bottom-bar-wrap { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; padding: 10px 12px 12px; background: linear-gradient(180deg, rgba(243, 239, 228, 0) 0%, var(--bg) 35%); pointer-events: none; z-index: 40; }
+    .save-return-btn { pointer-events: auto; width: 100%; max-width: 416px; border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 999px; padding: 12px 18px; font-family: var(--font-ui); font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(12, 79, 50, 0.28); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.56); backdrop-filter: blur(2px); z-index: 90; align-items: center; justify-content: center; padding: 12px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 400px; background: var(--surface); color: var(--ink); border: 2px solid var(--gold); border-radius: 20px; padding: 15px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .modal-head h3 { margin: 0; font-size: 16.5px; color: var(--green); }
+    .modal-field { margin-bottom: 9px; }
+    .modal-field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+    .modal-field input, .modal-field textarea { width: 100%; border: 1.5px solid var(--border); border-radius: 11px; padding: 8px 10px; font-family: var(--font-ui); font-size: 13.5px; color: var(--ink); background: var(--surface-soft); outline: none; }
+    .modal-actions { display: flex; gap: 7px; margin-top: 10px; }
+    .m-btn { flex: 1; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 11px; padding: 8px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .m-btn.primary { background: var(--green); color: #fff; border-color: var(--gold); }
+    .m-btn.danger { background: rgba(192, 57, 43, 0.12); color: var(--st-qada-rem); border-color: rgba(192, 57, 43, 0.35); flex: 0.6; }
+
+    .toast { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); padding: 6px 15px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 120; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <svg class="hero-arch" viewBox="0 0 440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M10,158 L10,66 Q220,-20 430,66 L430,158 Z" fill="none" stroke="rgba(247,232,191,0.3)" stroke-width="1.8" />
+      </svg>
+      <div class="hero-top">
+        <button class="back-btn" id="backBtn">→ واپس</button>
+        <h1 class="hero-title" id="pageTitle">نمازیں، نوافل و قرآن</h1>
+        <div class="hero-spacer"></div>
+      </div>
+      <div class="tabs-bar" id="tabsBar">
+        <button class="tab-btn active" data-tab="fard" id="tabFard">فرض و وتر</button>
+        <button class="tab-btn" data-tab="nawafil" id="tabNawafil">نوافل</button>
+        <button class="tab-btn" data-tab="quran" id="tabQuran">قرآن و تسبیح</button>
+      </div>
+    </header>
+
+    <div class="body-pad">
+      <div class="date-card">
+        <button class="nav-sq" id="prevDayBtn" title="Prev">›</button>
+        <div class="date-mid">
+          <div class="date-hijri" id="dateHijri"></div>
+          <div class="date-greg" id="dateGreg"></div>
+        </div>
+        <button class="nav-sq" id="nextDayBtn" title="Next">‹</button>
+      </div>
+      <div class="today-wrap" id="todayWrap">
+        <button class="today-btn" id="todayBtn">آج پر واپس جائیں</button>
+      </div>
+
+      <div class="note-card">
+        <div class="note-head">
+          <span class="note-title" id="noteHeading">✦ آج کا خاص عنوان</span>
+          <button class="edit-pill" id="editNoteBtn" style="display:none;">ترمیم ✏️</button>
+        </div>
+        <div class="note-body" id="dailyNoteText"></div>
+      </div>
+
+      <section class="tab-pane active" id="pane_fard"></section>
+      <section class="tab-pane" id="pane_nawafil"></section>
+      <section class="tab-pane" id="pane_quran"></section>
+    </div>
+  </div>
+
+  <div class="bottom-bar-wrap">
+    <button class="save-return-btn" id="saveReturnBtn">محفوظ کریں اور واپس جائیں</button>
+  </div>
+
+  <div class="modal-bg" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="amTitle">ترمیم</h3>
+        <button class="mini-edit" id="amCloseBtn">✕</button>
+      </div>
+      <div class="modal-field" id="amNameWrap">
+        <label for="amName" id="amNameLbl">عنوان / نام</label>
+        <input type="text" id="amName" />
+      </div>
+      <div class="modal-field" id="amSubWrap">
+        <label for="amSub" id="amSubLbl">مختصر تفصیل</label>
+        <input type="text" id="amSub" />
+      </div>
+      <div class="modal-field" id="amTextWrap" style="display:none;">
+        <label for="amText" id="amTextLbl">آج کا خاص عنوان</label>
+        <textarea id="amText" rows="3"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="m-btn primary" id="amSaveBtn">محفوظ کریں</button>
+        <button class="m-btn danger" id="amDeleteBtn" style="display:none;">حذف</button>
+        <button class="m-btn" id="amCancelBtn">منسوخ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en', 'hi', 'kn', 'ta', 'te', 'ml'];
+    const RTL = new Set(['ur', 'ar']);
+
+    const ENTRY_I18N = {
+      ur: {
+        pageTitle: 'نمازیں، نوافل و قرآن', backBtn: '→ واپس', todayBtn: 'آج پر واپس جائیں',
+        tabFard: 'فرض و وتر', tabNawafil: 'نوافل', tabQuran: 'قرآن و تسبیح',
+        noteHeading: '✦ آج کا خاص عنوان', editPill: 'ترمیم ✏️', saveReturn: 'محفوظ کریں اور واپس جائیں',
+        jamaat: 'باجماعت', fard: 'انفرادی', qadaDone: 'قضا ادا', qadaRem: 'قضا باقی', pending: 'اندراج باقی',
+        takbeer: '+ تکبیرِ اولیٰ', wajib: 'واجب', witrTitle: 'نمازِ وتر', witrSub: 'عشاء کے بعد کی واجب نماز',
+        witrDone: 'ادا کر لی', witrQada: 'قضا ہوئی', witrNone: 'نہیں پڑھی',
+        fastTitle: '🌙 روزہ', fastNone: 'روزہ نہیں',
+        fastTypes: { ramadan_fard: 'رمضان فرض', ramadan_qada: 'رمضان قضا', sunnah: 'سنت', nafl: 'نفل' },
+        quranTitle: 'آج کی تلاوتِ قرآن', qLevels: { none: 'نہیں پڑھا', few: 'چند آیات', half: 'نصف پارہ', '1': '1 پارہ', '2': '2 پارے', '3': '3 پارے' },
+        pagesLbl: 'تلاوت شدہ صفحات', zero: 'صفر', surahsTitle: 'مسنون سورتیں', tasbeehTitle: 'تسبیحات',
+        timesUnit: 'مرتبہ', manualLbl: 'تعداد:',
+        prayers: [
+          { id: 'fajr', name: 'فجر', sunnah: '+ سننِ فجر' },
+          { id: 'dhuhr', name: 'ظہر', sunnah: '+ سننِ مؤکدہ' },
+          { id: 'asr', name: 'عصر', sunnah: '+ سننِ عصر' },
+          { id: 'maghrib', name: 'مغرب', sunnah: '+ سننِ مغرب' },
+          { id: 'isha', name: 'عشاء', sunnah: '+ سننِ عشاء' }
+        ],
+        days: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
+        months: ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
+        savedToast: 'محفوظ ہو گیا', deletedToast: 'حذف کر دیا گیا', entrySavedToast: 'اندراج محفوظ ہو گیا',
+        amSave: 'محفوظ کریں', amDelete: 'حذف', amCancel: 'منسوخ'
+      },
+      ar: {
+        pageTitle: 'الصلاة والنوافل والقرآن', backBtn: '→ رجوع', todayBtn: 'العودة إلى اليوم',
+        tabFard: 'الفروض والوتر', tabNawafil: 'النوافل', tabQuran: 'القرآن والتسبيح',
+        noteHeading: '✦ عنوان اليوم', editPill: 'تعديل ✏️', saveReturn: 'حفظ والعودة',
+        jamaat: 'جماعة', fard: 'منفرد', qadaDone: 'قضاء مؤدى', qadaRem: 'قضاء متبقٍ', pending: 'بانتظار الإدخال',
+        takbeer: '+ تكبيرة الإحرام', wajib: 'واجب', witrTitle: 'صلاة الوتر', witrSub: 'بعد العشاء',
+        witrDone: 'أُديت', witrQada: 'فائتة', witrNone: 'لم تُصلَّ',
+        fastTitle: '🌙 الصيام', fastNone: 'لا يوجد صيام',
+        fastTypes: { ramadan_fard: 'رمضان فرض', ramadan_qada: 'رمضان قضاء', sunnah: 'سنة', nafl: 'نفل' },
+        quranTitle: 'تلاوة القرآن', qLevels: { none: 'لم يُقرأ', few: 'آيات', half: 'نصف جزء', '1': 'جزء', '2': 'جزءان', '3': '٣ أجزاء' },
+        pagesLbl: 'الصفحات المقروءة', zero: 'صفر', surahsTitle: 'السور المأثورة', tasbeehTitle: 'التسبيحات',
+        timesUnit: 'مرة', manualLbl: 'العدد:',
+        prayers: [
+          { id: 'fajr', name: 'الفجر', sunnah: '+ سنن الفجر' },
+          { id: 'dhuhr', name: 'الظهر', sunnah: '+ سنن مؤكدة' },
+          { id: 'asr', name: 'العصر', sunnah: '+ سنن العصر' },
+          { id: 'maghrib', name: 'المغرب', sunnah: '+ سنن المغرب' },
+          { id: 'isha', name: 'العشاء', sunnah: '+ سنن العشاء' }
+        ],
+        days: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+        months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+        savedToast: 'تم الحفظ', deletedToast: 'تم الحذف', entrySavedToast: 'تم حفظ الإدخال',
+        amSave: 'حفظ', amDelete: 'حذف', amCancel: 'إلغاء'
+      },
+      en: {
+        pageTitle: 'Salah, Nawafil & Quran', backBtn: '← Back', todayBtn: 'Back to Today',
+        tabFard: 'Fard & Witr', tabNawafil: 'Nawafil', tabQuran: 'Quran & Dhikr',
+        noteHeading: '✦ Today Note', editPill: 'Edit ✏️', saveReturn: 'Save & Return',
+        jamaat: 'Jamaat', fard: 'Individual', qadaDone: 'Qada Done', qadaRem: 'Qada Due', pending: 'Pending',
+        takbeer: '+ Takbeer', wajib: 'Wajib', witrTitle: 'Witr Salah', witrSub: 'After Isha',
+        witrDone: 'Prayed', witrQada: 'Missed', witrNone: 'Not Prayed',
+        fastTitle: '🌙 Fasting', fastNone: 'No Fast',
+        fastTypes: { ramadan_fard: 'Ramadan Fard', ramadan_qada: 'Ramadan Qada', sunnah: 'Sunnah', nafl: 'Nafl' },
+        quranTitle: 'Quran Recitation', qLevels: { none: 'None', few: 'Few Ayahs', half: 'Half Juz', '1': '1 Juz', '2': '2 Juz', '3': '3 Juz' },
+        pagesLbl: 'Pages Read', zero: '0', surahsTitle: 'Surahs', tasbeehTitle: 'Tasbeeh',
+        timesUnit: 'times', manualLbl: 'Count:',
+        prayers: [
+          { id: 'fajr', name: 'Fajr', sunnah: '+ Fajr Sunnah' },
+          { id: 'dhuhr', name: 'Dhuhr', sunnah: '+ Sunnah' },
+          { id: 'asr', name: 'Asr', sunnah: '+ Sunnah' },
+          { id: 'maghrib', name: 'Maghrib', sunnah: '+ Sunnah' },
+          { id: 'isha', name: 'Isha', sunnah: '+ Sunnah' }
+        ],
+        days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        savedToast: 'Saved', deletedToast: 'Deleted', entrySavedToast: 'Entry saved',
+        amSave: 'Save', amDelete: 'Delete', amCancel: 'Cancel'
+      },
+      hi: {
+        pageTitle: 'नमाज़, नवाफ़िल व क़ुरआन', backBtn: '← वापस', todayBtn: 'आज पर वापस',
+        tabFard: 'फ़र्ज़ व वित्र', tabNawafil: 'नवाफ़िल', tabQuran: 'क़ुरआन व तस्बीह',
+        noteHeading: '✦ आज का ख़ास उनवान', editPill: 'तरमीम ✏️', saveReturn: 'सहेजें व वापस जाएँ',
+        jamaat: 'जमाअत', fard: 'इनफ़िरादी', qadaDone: 'क़ज़ा अदा', qadaRem: 'क़ज़ा बाक़ी', pending: 'बाक़ी',
+        takbeer: '+ तकबीर', wajib: 'वाजिब', witrTitle: 'नमाज़-ए-वित्र', witrSub: 'इशा के बाद',
+        witrDone: 'अदा की', witrQada: 'क़ज़ा हुई', witrNone: 'नहीं पढ़ी',
+        fastTitle: '🌙 रोज़ा', fastNone: 'रोज़ा नहीं',
+        fastTypes: { ramadan_fard: 'रमज़ान फ़र्ज़', ramadan_qada: 'रमज़ान क़ज़ा', sunnah: 'सुन्नत', nafl: 'नफ़्ल' },
+        quranTitle: 'तिलावत-ए-क़ुरआन', qLevels: { none: 'नहीं पढ़ा', few: 'चंद आयात', half: 'आधा पारा', '1': '1 पारा', '2': '2 पारे', '3': '3 पारे' },
+        pagesLbl: 'सफ़्हें', zero: 'सिफ़र', surahsTitle: 'सूरतें', tasbeehTitle: 'तस्बीहात',
+        timesUnit: 'मर्तबा', manualLbl: 'तादाद:',
+        prayers: [
+          { id: 'fajr', name: 'फ़ज्र', sunnah: '+ सुन्नत' },
+          { id: 'dhuhr', name: 'ज़ुहर', sunnah: '+ सुन्नत' },
+          { id: 'asr', name: 'अस्र', sunnah: '+ सुन्नत' },
+          { id: 'maghrib', name: 'मग़रिब', sunnah: '+ सुन्नत' },
+          { id: 'isha', name: 'इशा', sunnah: '+ सुन्नत' }
+        ],
+        days: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],
+        months: ['जन', 'फ़र', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुला', 'अग', 'सित', 'अक्टू', 'नव', 'दिस'],
+        savedToast: 'सहेजा गया', deletedToast: 'हटाया गया', entrySavedToast: 'दर्ज सहेजा गया',
+        amSave: 'सहेजें', amDelete: 'हटाएँ', amCancel: 'रद्द करें'
+      },
+      kn: {
+        pageTitle: 'ನಮಾಝ್, ನವಾಫಿಲ್ ಮತ್ತು ಕುರ್ಆನ್', backBtn: '← ಹಿಂದೆ', todayBtn: 'ಇಂದಿಗೆ ಹಿಂತಿರುಗಿ',
+        tabFard: 'ಫರ್ಝ್ & ವಿತ್ರ್', tabNawafil: 'ನವಾಫಿಲ್', tabQuran: 'ಕುರ್ಆನ್ & ಧಿಕ್ರ್',
+        noteHeading: '✦ ಇಂದಿನ ವಿಷಯ', editPill: 'ತಿದ್ದು ✏️', saveReturn: 'ಉಳಿಸಿ ಮತ್ತು ಹಿಂತಿರುಗಿ',
+        jamaat: 'ಜಮಾಅತ್', fard: 'ವೈಯಕ್ತಿಕ', qadaDone: 'ಖಳಾ ಪೂರ್ಣ', qadaRem: 'ಖಳಾ ಬಾಕಿ', pending: 'ಬಾಕಿ',
+        takbeer: '+ ತಕ್ಬೀರ್', wajib: 'ವಾಜಿಬ್', witrTitle: 'ವಿತ್ರ್ ನಮಾಝ್', witrSub: 'ಇಶಾ ನಂತರ',
+        witrDone: 'ಪೂರ್ಣ', witrQada: 'ಖಳಾ', witrNone: 'ಓದಿಲ್ಲ',
+        fastTitle: '🌙 ಉಪವಾಸ', fastNone: 'ಇಲ್ಲ',
+        fastTypes: { ramadan_fard: 'ರಮಝಾನ್ ಫರ್ಝ್', ramadan_qada: 'ರಮಝಾನ್ ಖಳಾ', sunnah: 'ಸುನ್ನತ್', nafl: 'ನಫಲ್' },
+        quranTitle: 'ಕುರ್ಆನ್ ಪಠಣ', qLevels: { none: 'ಇಲ್ಲ', few: 'ಕೆಲವು', half: 'ಅರ್ಧ', '1': '1 ಪಾರಾ', '2': '2 ಪಾರಾ', '3': '3 ಪಾರಾ' },
+        pagesLbl: 'ಪುಟಗಳು', zero: '0', surahsTitle: 'ಸೂರಾಗಳು', tasbeehTitle: 'ತಸ್ಬೀಹ್',
+        timesUnit: 'ಬಾರಿ', manualLbl: 'ಸಂಖ್ಯೆ:',
+        prayers: [
+          { id: 'fajr', name: 'ಫಜ್ರ್', sunnah: '+ ಸುನ್ನತ್' }, { id: 'dhuhr', name: 'ಝುಹ್ರ್', sunnah: '+ ಸುನ್ನತ್' },
+          { id: 'asr', name: 'ಅಸ್ರ್', sunnah: '+ ಸುನ್ನತ್' }, { id: 'maghrib', name: 'ಮಗ್ರಿಬ್', sunnah: '+ ಸುನ್ನತ್' },
+          { id: 'isha', name: 'ಇಶಾ', sunnah: '+ ಸುನ್ನತ್' }
+        ],
+        days: ['ಭಾನು', 'ಸೋಮ', 'ಮಂಗಳ', 'ಬುಧ', 'ಗುರು', 'ಶುಕ್ರ', 'ಶನಿ'],
+        months: ['ಜನ', 'ಫೆಬ್ರ', 'ಮಾರ್ಚ್', 'ಏಪ್ರಿ', 'ಮೇ', 'ಜೂನ್', 'ಜುಲೈ', 'ಆಗ', 'ಸೆಪ್ಟೆಂ', 'ಅಕ್ಟೋ', 'ನವೆಂ', 'ಡಿಸೆಂ'],
+        savedToast: 'ಉಳಿಸಲಾಗಿದೆ', deletedToast: 'ಅಳಿಸಲಾಗಿದೆ', entrySavedToast: 'ಉಳಿಸಲಾಗಿದೆ',
+        amSave: 'ಉಳಿಸಿ', amDelete: 'ಅಳಿಸಿ', amCancel: 'ರದ್ದು'
+      },
+      ta: {
+        pageTitle: 'தொழுகை, நவாஃபில் & குர்ஆன்', backBtn: '← திரும்ப', todayBtn: 'இன்று',
+        tabFard: 'ஃபர்ழ் & வித்ர்', tabNawafil: 'நவாஃபில்', tabQuran: 'குர்ஆன் & திக்ர்',
+        noteHeading: '✦ இன்றைய குறிப்பு', editPill: 'திருத்து ✏️', saveReturn: 'சேமித்து திரும்பவும்',
+        jamaat: 'ஜமாஅத்', fard: 'தனி', qadaDone: 'கழா முடிந்தது', qadaRem: 'கழா மீதம்', pending: 'நிலுவை',
+        takbeer: '+ தக்பீர்', wajib: 'வாஜிப்', witrTitle: 'வித்ர்', witrSub: 'இஷாவுக்குப் பின்',
+        witrDone: 'முடிந்தது', witrQada: 'கழா', witrNone: 'இல்லை',
+        fastTitle: '🌙 நோன்பு', fastNone: 'இல்லை',
+        fastTypes: { ramadan_fard: 'ரமலான் ஃபர்ழ்', ramadan_qada: 'ரமலான் கழா', sunnah: 'சுன்னத்', nafl: 'நஃபில்' },
+        quranTitle: 'குர்ஆன் ஓதுதல்', qLevels: { none: 'இல்லை', few: 'சில', half: 'பாதி', '1': '1 ஜுஸ்', '2': '2 ஜுஸ்', '3': '3 ஜுஸ்' },
+        pagesLbl: 'பக்கங்கள்', zero: '0', surahsTitle: 'சூராக்கள்', tasbeehTitle: 'தஸ்பீஹ்',
+        timesUnit: 'முறை', manualLbl: 'எண்ணிக்கை:',
+        prayers: [
+          { id: 'fajr', name: 'ஃபஜ்ர்', sunnah: '+ சுன்னத்' }, { id: 'dhuhr', name: 'லுஹ்ர்', sunnah: '+ சுன்னத்' },
+          { id: 'asr', name: 'அஸ்ர்', sunnah: '+ சுன்னத்' }, { id: 'maghrib', name: 'மக்ரிப்', sunnah: '+ சுன்னத்' },
+          { id: 'isha', name: 'இஷா', sunnah: '+ சுன்னத்' }
+        ],
+        days: ['ஞாயி', 'திங்க', 'செவ்', 'புத', 'வியா', 'வெள்', 'சனி'],
+        months: ['ஜன', 'பிப்', 'மார்', 'ஏப்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆக', 'செப்', 'அக்', 'நவ', 'டிச'],
+        savedToast: 'சேமிக்கப்பட்டது', deletedToast: 'நீக்கப்பட்டது', entrySavedToast: 'சேமிக்கப்பட்டது',
+        amSave: 'சேமி', amDelete: 'நீக்கு', amCancel: 'ரத்து'
+      },
+      te: {
+        pageTitle: 'నమాజ్, నవాఫిల్ & ఖుర్ఆన్', backBtn: '← వెనక్కి', todayBtn: 'నేటికి',
+        tabFard: 'ఫర్జ్ & వితర్', tabNawafil: 'నవాఫిల్', tabQuran: 'ఖుర్ఆన్ & జిక్ర్',
+        noteHeading: '✦ నేటి అంశం', editPill: 'మార్చు ✏️', saveReturn: 'సేవ్ & తిరిగి వెళ్ళు',
+        jamaat: 'జమాఅత్', fard: 'వ్యక్తిగతం', qadaDone: 'ఖజా పూర్తి', qadaRem: 'ఖజా బాకీ', pending: 'బాకీ',
+        takbeer: '+ తక్బీర్', wajib: 'వాజిబ్', witrTitle: 'వితర్', witrSub: 'ఇషా తర్వాత',
+        witrDone: 'పూర్తి', witrQada: 'ఖజా', witrNone: 'లేదు',
+        fastTitle: '🌙 ఉపవాసం', fastNone: 'లేదు',
+        fastTypes: { ramadan_fard: 'రంజాన్ ఫర్జ్', ramadan_qada: 'రంజాన్ ఖజా', sunnah: 'సున్నత్', nafl: 'నఫ్ల్' },
+        quranTitle: 'ఖుర్ఆన్ పఠనం', qLevels: { none: 'లేదు', few: 'కొన్ని', half: 'సగం', '1': '1 పారా', '2': '2 పారా', '3': '3 పారా' },
+        pagesLbl: 'పేజీలు', zero: '0', surahsTitle: 'సూరాలు', tasbeehTitle: 'తస్బీహ్',
+        timesUnit: 'సార్లు', manualLbl: 'సంఖ్య:',
+        prayers: [
+          { id: 'fajr', name: 'ఫజర్', sunnah: '+ సున్నత్' }, { id: 'dhuhr', name: 'జుహర్', sunnah: '+ సున్నత్' },
+          { id: 'asr', name: 'అసర్', sunnah: '+ సున్నత్' }, { id: 'maghrib', name: 'మగ్రిబ్', sunnah: '+ సున్నత్' },
+          { id: 'isha', name: 'ఇషా', sunnah: '+ సున్నత్' }
+        ],
+        days: ['ఆది', 'సోమ', 'మంగళ', 'బుధ', 'గురు', 'శుక్ర', 'శని'],
+        months: ['జన', 'ఫిబ్ర', 'మార్చి', 'ఏప్రి', 'మే', 'జూన్', 'జూలై', 'ఆగ', 'సెప్టెం', 'అక్టో', 'నవెం', 'డిసెం'],
+        savedToast: 'సేవ్ చేయబడింది', deletedToast: 'తొలగించబడింది', entrySavedToast: 'సేవ్ చేయబడింది',
+        amSave: 'సేవ్', amDelete: 'తొలగించు', amCancel: 'రద్దు'
+      },
+      ml: {
+        pageTitle: 'നമസ്കാരം, നവാഫിൽ & ഖുർആൻ', backBtn: '← തിരികെ', todayBtn: 'ഇന്നത്തേക്ക്',
+        tabFard: 'ഫർള് & വിത്ർ', tabNawafil: 'നവാഫിൽ', tabQuran: 'ഖുർആൻ & ദിക്ർ',
+        noteHeading: '✦ ഇന്നത്തെ വിഷയം', editPill: 'തിരുത്തുക ✏️', saveReturn: 'സേവ് & മടങ്ങുക',
+        jamaat: 'ജമാഅത്ത്', fard: 'വ്യക്തിഗതം', qadaDone: 'ഖളാഅ് പൂർത്തി', qadaRem: 'ഖളാഅ് ബാക്കി', pending: 'ബാക്കി',
+        takbeer: '+ തക്ബീർ', wajib: 'വാജിബ്', witrTitle: 'വിത്ർ', witrSub: 'ഇശാ ശേഷം',
+        witrDone: 'പൂർത്തി', witrQada: 'ഖളാഅ്', witrNone: 'ഇല്ല',
+        fastTitle: '🌙 നോമ്പ്', fastNone: 'ഇല്ല',
+        fastTypes: { ramadan_fard: 'റമദാൻ ഫർള്', ramadan_qada: 'റമദാൻ ഖളാഅ്', sunnah: 'സുന്നത്ത്', nafl: 'നഫ്ൽ' },
+        quranTitle: 'ഖുർആൻ പാരായണം', qLevels: { none: 'ഇല്ല', few: 'കുറച്ച്', half: 'പകുതി', '1': '1 ഭാഗം', '2': '2 ഭാഗം', '3': '3 ഭാഗം' },
+        pagesLbl: 'പേജുകൾ', zero: '0', surahsTitle: 'സൂറത്തുകൾ', tasbeehTitle: 'തസ്ബീഹ്',
+        timesUnit: 'തവണ', manualLbl: 'എണ്ണം:',
+        prayers: [
+          { id: 'fajr', name: 'ഫജ്ർ', sunnah: '+ സുന്നത്ത്' }, { id: 'dhuhr', name: 'ളുഹർ', sunnah: '+ സുന്നത്ത്' },
+          { id: 'asr', name: 'അസ്ർ', sunnah: '+ സുന്നത്ത്' }, { id: 'maghrib', name: 'മഗ്‌രിബ്', sunnah: '+ സുന്നത്ത്' },
+          { id: 'isha', name: 'ഇശാ', sunnah: '+ സുന്നത്ത്' }
+        ],
+        days: ['ഞായർ', 'തിങ്കൾ', 'ചൊവ്വ', 'ബുധൻ', 'വ്യാഴം', 'വെള്ളി', 'ശനി'],
+        months: ['ജനു', 'ഫെബ്രു', 'മാർ', 'ഏപ്രി', 'മേയ്', 'ജൂൺ', 'ജൂലൈ', 'ഓഗ', 'സെപ്റ്റം', 'ഒക്ടോ', 'നവം', 'ഡിസം'],
+        savedToast: 'സേവ് ചെയ്തു', deletedToast: 'നീക്കം ചെയ്തു', entrySavedToast: 'സേവ് ചെയ്തു',
+        amSave: 'സേവ്', amDelete: 'നീക്കം', amCancel: 'റദ്ദാക്കുക'
+      }
+    };
+
+    const activeUser = JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || 'null') || { name: 'محمد سمیع اللہ سوسلی', role: 'developer' };
+    const canEditCatalog = activeUser.role === 'developer' || activeUser.role === 'special_admin';
+
+    const DEFAULT_CATALOG = {
+      dailyNote: 'پانچوں نمازیں تکبیرِ اولیٰ کے ساتھ ادا کرنے اور روزانہ تلاوت کا اہتمام کریں۔',
+      nawafil: [
+        { id: 'tahajjud', name: 'نمازِ تہجد', sub: 'رات کے آخری پہر کی نفل نماز' },
+        { id: 'ishraq', name: 'نمازِ اشراق', sub: 'طلوعِ آفتاب کے بعد ۲ یا ۴ رکعت' },
+        { id: 'chasht', name: 'نمازِ چاشت (ضحیٰ)', sub: 'صبح کے وقت ۲ سے ۸ رکعت' },
+        { id: 'awwabin', name: 'نمازِ اوابین', sub: 'مغرب کے بعد ۶ رکعت نوافل' },
+        { id: 'tahiyya', name: 'تحیۃ الوضو / المسجد', sub: 'وضو یا مسجد میں داخل ہونے کے نوافل' }
+      ],
+      surahs: [
+        { id: 'yaseen', name: 'سورہ یٰسین', sub: 'صبح کی تلاوت' },
+        { id: 'waqiah', name: 'سورہ واقعہ', sub: 'مغرب یا شام کے وقت' },
+        { id: 'mulk', name: 'سورہ ملک', sub: 'سونے سے پہلے' }
+      ],
+      tasbeehat: [
+        { id: 'kalima', name: 'کلمہ شریف', sub: 'آج کلمہ کتنی مرتبہ پڑھا؟' },
+        { id: 'durood', name: 'درود شریف', sub: 'آج درود شریف کتنی مرتبہ پڑھا؟' },
+        { id: 'istighfar', name: 'استغفار', sub: 'آج استغفار کتنی مرتبہ پڑھا؟' }
+      ]
+    };
+
+    const QURAN_LEVEL_IDS = ['none', 'few', 'half', '1', '2', '3'];
+    let catalog = JSON.parse(localStorage.getItem('muhasaba_catalog_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+    let records = JSON.parse(localStorage.getItem('muhasaba_records_v6') || '{}');
+    let qadaTotal = JSON.parse(localStorage.getItem('muhasaba_qada_v6') || '{"prayers":14,"witr":2,"fasts":3}');
+    let qadaDetail = JSON.parse(localStorage.getItem('muhasaba_qada_detail_v1') || 'null') || { fajr: 3, dhuhr: 3, asr: 3, maghrib: 0, isha: 1, witr: 1, fasts: 0 };
+
+    let dayOffset = 0, currentTab = 'fard', modalCtx = null;
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => ENTRY_I18N[getLang()] || ENTRY_I18N.ur;
+    const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800); };
+
+    function persistAll() {
+      qadaTotal.prayers = (qadaDetail.fajr || 0) + (qadaDetail.dhuhr || 0) + (qadaDetail.asr || 0) + (qadaDetail.maghrib || 0) + (qadaDetail.isha || 0);
+      qadaTotal.witr = qadaDetail.witr || 0; qadaTotal.fasts = qadaDetail.fasts || 0;
+      localStorage.setItem('muhasaba_catalog_v1', JSON.stringify(catalog));
+      localStorage.setItem('muhasaba_records_v6', JSON.stringify(records));
+      localStorage.setItem('muhasaba_qada_v6', JSON.stringify(qadaTotal));
+      localStorage.setItem('muhasaba_qada_detail_v1', JSON.stringify(qadaDetail));
+    }
+
+    function getDayKey() { const d = new Date(); d.setDate(d.getDate() + dayOffset); return d.toISOString().slice(0, 10); }
+    function getRec() {
+      const k = getDayKey();
+      if (!records[k]) records[k] = { extras: {}, nawafil: {}, surahs: {}, tasbeeh: {}, quranLevel: 'none', quranPages: 0 };
+      const r = records[k];
+      r.extras = r.extras || {}; r.nawafil = r.nawafil || {}; r.surahs = r.surahs || {}; r.tasbeeh = r.tasbeeh || {};
+      r.quranLevel = r.quranLevel || 'none'; if (typeof r.quranPages !== 'number') r.quranPages = 0;
+      return r;
+    }
+
+    function publishCurrentDayFeed() {
+      const fb = window.MuhasabaFirebase;
+      if (!fb?.publishEntryFeed) return;
+      const key = getDayKey(), rec = getRec();
+      const prayersDone = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].filter(id => rec[id] === 'jamaat' || rec[id] === 'fard').length;
+      const jamaatCount = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].filter(id => rec[id] === 'jamaat').length;
+      fb.publishEntryFeed(key, {
+        prayersDone,
+        jamaatCount,
+        quranLevel: rec.quranLevel || 'none',
+        quranPages: Number(rec.quranPages || 0),
+        fastType: rec.fastType || ''
+      });
+    }
+
+    function renderDateAndNote() {
+      const txt = L(), d = new Date(); d.setDate(d.getDate() + dayOffset);
+      $('todayWrap').classList.toggle('show', dayOffset !== 0);
+      const hijriAdj = parseInt(localStorage.getItem('muhasaba_hijri_offset_v1') || '0', 10) || 0;
+      const hd = new Date(d.getFullYear(), d.getMonth(), d.getDate() + hijriAdj);
+      let hijri = '';
+      try { hijri = new Intl.DateTimeFormat('ur-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(hd); } catch { hijri = ''; }
+      $('dateHijri').textContent = hijri ? `📅 ${toUr(hijri)}` : '';
+      $('dateGreg').textContent = `${txt.days[d.getDay()]}، ${toUr(d.getDate())} ${txt.months[d.getMonth()]} ${toUr(d.getFullYear())}`;
+      $('dailyNoteText').textContent = catalog.dailyNote;
+      $('editNoteBtn').style.display = canEditCatalog ? 'inline-block' : 'none';
+    }
+
+    function statusMeta(st) {
+      const txt = L();
+      if (st === 'jamaat') return { text: txt.jamaat, cls: 'st-jamaat' };
+      if (st === 'fard') return { text: txt.fard, cls: 'st-fard' };
+      if (st === 'qada-done') return { text: txt.qadaDone, cls: 'st-qada-done' };
+      if (st === 'qada-rem') return { text: txt.qadaRem, cls: 'st-qada-rem' };
+      return { text: txt.pending, cls: '' };
+    }
+
+    function renderFardTab() {
+      const txt = L(), rec = getRec();
+      const prayerCards = txt.prayers.map(p => {
+        const cur = rec[p.id] || '', meta = statusMeta(cur), ex = rec.extras[p.id] || {}, isJam = cur === 'jamaat';
+        return `<article class="entry-card"><div class="card-top"><span class="card-title" data-sacred="true">${p.name}</span><span class="status-pill ${meta.cls}">${meta.text}</span></div><div class="choice-grid cols-4"><button class="c-btn ${cur === 'jamaat' ? 'on-jamaat' : ''}" data-p="${p.id}" data-v="jamaat">${txt.jamaat}</button><button class="c-btn ${cur === 'fard' ? 'on-fard' : ''}" data-p="${p.id}" data-v="fard">${txt.fard}</button><button class="c-btn ${cur === 'qada-done' ? 'on-qada-done' : ''}" data-p="${p.id}" data-v="qada-done">${txt.qadaDone}</button><button class="c-btn ${cur === 'qada-rem' ? 'on-qada-rem' : ''}" data-p="${p.id}" data-v="qada-rem">${txt.qadaRem}</button></div><hr class="card-divider" /><div class="extras-row"><button class="extra-btn ${ex.takbeer && isJam ? 'on' : ''}" data-ex-p="${p.id}" data-ex-k="takbeer" ${isJam ? '' : 'disabled'} data-sacred="true">${txt.takbeer}</button><button class="extra-btn ${ex.sunnah ? 'on' : ''}" data-ex-p="${p.id}" data-ex-k="sunnah">${p.sunnah}</button></div></article>`;
+      }).join('');
+
+      const witrVal = rec.witr || '';
+      const witrLabel = witrVal === 'jamaat' ? txt.witrDone : (witrVal === 'qada-rem' ? txt.witrQada : (witrVal === 'not-read' ? txt.witrNone : txt.pending));
+      const fastVal = rec.fastType || '';
+
+      $('pane_fard').innerHTML = `${prayerCards}
+        <article class="entry-card"><div class="card-top"><div><div class="card-title-grp"><span class="card-title" data-sacred="true">${txt.witrTitle}</span><span class="wajib-tag">${txt.witr}</span></div><div class="card-sub">${txt.witrSub}</div></div><span class="status-pill ${witrVal === 'jamaat' ? 'st-jamaat' : (witrVal === 'qada-rem' ? 'st-qada-rem' : '')}">${witrLabel}</span></div><div class="choice-grid cols-3"><button class="c-btn ${witrVal === 'jamaat' ? 'on-jamaat' : ''}" data-witr="jamaat">${txt.witrDone}</button><button class="c-btn ${witrVal === 'qada-rem' ? 'on-qada-rem' : ''}" data-witr="qada-rem">${txt.witrQada}</button><button class="c-btn ${witrVal === 'not-read' ? 'on-soft' : ''}" data-witr="not-read">${txt.witrNone}</button></div></article>
+        <article class="entry-card fast-card"><div class="card-top"><span class="card-title">${txt.fastTitle}</span><span class="status-pill ${fastVal ? 'st-jamaat' : ''}">${fastVal ? txt.fastTypes[fastVal] : txt.fastNone}</span></div><div class="choice-grid cols-2"><button class="c-btn ${fastVal === 'ramadan_fard' ? 'on-jamaat' : ''}" data-fast="ramadan_fard">${txt.fastTypes.ramadan_fard}</button><button class="c-btn ${fastVal === 'ramadan_qada' ? 'on-qada-done' : ''}" data-fast="ramadan_qada">${txt.fastTypes.ramadan_qada}</button><button class="c-btn ${fastVal === 'sunnah' ? 'on-fard' : ''}" data-fast="sunnah">${txt.fastTypes.sunnah}</button><button class="c-btn ${fastVal === 'nafl' ? 'on-soft' : ''}" data-fast="nafl">${txt.fastTypes.nafl}</button></div></article>`;
+    }
+
+    function renderNawafilTab() {
+      const txt = L(), rec = getRec();
+      $('pane_nawafil').innerHTML = `<div class="sec-head"><h2>${txt.tabNawafil}</h2>${canEditCatalog ? `<button class="plus-sq" data-add-cat="nawafil">+</button>` : ''}</div>` +
+        catalog.nawafil.map(item => { const done = !!rec.nawafil[item.id]; return `<div class="check-card ${done ? 'done' : ''}" data-toggle-cat="nawafil" data-id="${item.id}"><div class="check-info"><div class="check-title">${item.name}</div><div class="check-sub">${item.sub}</div></div><div class="check-controls">${canEditCatalog ? `<button type="button" class="mini-edit" data-edit-cat="nawafil" data-id="${item.id}">✏️</button>` : ''}<div class="check-circle">${done ? '✓' : ''}</div></div></div>`; }).join('');
+    }
+
+    function renderQuranTab() {
+      const txt = L(), rec = getRec(), presets = [0, 33, 100, 200, 300];
+      $('pane_quran').innerHTML = `
+        <article class="entry-card"><div class="card-top"><span class="card-title" data-sacred="true">${txt.quranTitle}</span></div><div class="pill-wrap">${QURAN_LEVEL_IDS.map(id => `<button class="q-pill ${rec.quranLevel === id ? 'active' : ''}" data-qlevel="${id}">${txt.qLevels[id]}</button>`).join('')}</div><div class="counter-row"><span>${txt.pagesLbl}</span><div class="stepper"><button type="button" class="step-btn" id="pageMinus">-</button><span style="min-width:34px;text-align:center;">${rec.quranPages === 0 ? txt.zero : toUr(rec.quranPages)}</span><button type="button" class="step-btn" id="pagePlus">+</button></div></div></article>
+        <div class="sec-head"><h2 data-sacred="true">${txt.surahsTitle}</h2>${canEditCatalog ? `<button class="plus-sq" data-add-cat="surahs">+</button>` : ''}</div>` +
+        catalog.surahs.map(item => { const done = !!rec.surahs[item.id]; return `<div class="check-card ${done ? 'done' : ''}" data-toggle-cat="surahs" data-id="${item.id}"><div class="check-info"><div class="check-title" data-sacred="true">${item.name}</div><div class="check-sub">${item.sub}</div></div><div class="check-controls">${canEditCatalog ? `<button type="button" class="mini-edit" data-edit-cat="surahs" data-id="${item.id}">✏️</button>` : ''}<div class="check-circle">${done ? '✓' : ''}</div></div></div>`; }).join('') +
+        `<div class="sec-head"><h2>${txt.tasbeehTitle}</h2>${canEditCatalog ? `<button class="plus-sq" data-add-cat="tasbeehat">+</button>` : ''}</div>` +
+        catalog.tasbeehat.map(item => { const val = Number(rec.tasbeeh[item.id] || 0); return `<article class="entry-card"><div class="card-top" style="margin-bottom:4px;"><div class="card-title-grp"><span class="card-title" data-sacred="true">${item.name}</span>${canEditCatalog ? `<button type="button" class="mini-edit" data-edit-cat="tasbeehat" data-id="${item.id}">✏️</button>` : ''}</div><span class="status-pill ${val > 0 ? 'st-jamaat' : ''}">${toUr(val)} ${txt.timesUnit}</span></div><div class="card-sub">${item.sub}</div><div class="tasbeeh-presets">${presets.map(n => `<button type="button" class="preset-btn ${val === n ? 'active' : ''}" data-tas-set="${item.id}" data-val="${n}">${n === 0 ? txt.zero : n}</button>`).join('')}</div><div class="counter-row"><span>${txt.manualLbl}</span><div class="stepper"><button type="button" class="step-btn" data-tas-step="${item.id}" data-delta="-1">-</button><input type="number" min="0" class="step-input" data-tas-inp="${item.id}" value="${val}" /><button type="button" class="step-btn" data-tas-step="${item.id}" data-delta="1">+</button></div></div></article>`; }).join('');
+    }
+
+    function applyEntryLang() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL.has(lang), txt = L();
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('backBtn').textContent = txt.backBtn; $('pageTitle').textContent = txt.pageTitle; $('todayBtn').textContent = txt.todayBtn;
+      $('tabFard').textContent = txt.tabFard; $('tabNawafil').textContent = txt.tabNawafil; $('tabQuran').textContent = txt.tabQuran;
+      $('noteHeading').textContent = txt.noteHeading; $('editNoteBtn').textContent = txt.editPill; $('saveReturnBtn').textContent = txt.saveReturn;
+      $('amSaveBtn').textContent = txt.amSave; $('amDeleteBtn').textContent = txt.amDelete; $('amCancelBtn').textContent = txt.amCancel;
+
+      renderDateAndNote(); renderFardTab(); renderNawafilTab(); renderQuranTab();
+    }
+
+    document.body.addEventListener('click', (e) => {
+      const rec = getRec();
+      const pBtn = e.target.closest('[data-p]');
+      if (pBtn) { const pid = pBtn.dataset.p, val = pBtn.dataset.v, prev = rec[pid] || '', next = prev === val ? '' : val; if (prev === 'qada-rem' && next !== 'qada-rem') qadaDetail[pid] = Math.max(0, (qadaDetail[pid] || 0) - 1); if (prev !== 'qada-rem' && next === 'qada-rem') qadaDetail[pid] = (qadaDetail[pid] || 0) + 1; if (next !== 'jamaat' && rec.extras[pid]?.takbeer) delete rec.extras[pid].takbeer; if (next) rec[pid] = next; else delete rec[pid]; persistAll(); renderFardTab(); return; }
+      const exBtn = e.target.closest('[data-ex-p]');
+      if (exBtn && !exBtn.disabled) { const pid = exBtn.dataset.exP, k = exBtn.dataset.exK; rec.extras[pid] = rec.extras[pid] || {}; rec.extras[pid][k] = !rec.extras[pid][k]; persistAll(); renderFardTab(); return; }
+      const wBtn = e.target.closest('[data-witr]');
+      if (wBtn) { const val = wBtn.dataset.witr, prev = rec.witr || '', next = prev === val ? '' : val; if (prev === 'qada-rem' && next !== 'qada-rem') qadaDetail.witr = Math.max(0, (qadaDetail.witr || 0) - 1); if (prev !== 'qada-rem' && next === 'qada-rem') qadaDetail.witr = (qadaDetail.witr || 0) + 1; if (next) rec.witr = next; else delete rec.witr; persistAll(); renderFardTab(); return; }
+      const fBtn = e.target.closest('[data-fast]');
+      if (fBtn) { const val = fBtn.dataset.fast, next = rec.fastType === val ? '' : val; if (next) { rec.fastType = next; rec.fast = next === 'ramadan_fard' ? 'jamaat' : (next === 'ramadan_qada' ? 'qada-done' : 'fard'); } else { delete rec.fastType; delete rec.fast; } persistAll(); renderFardTab(); return; }
+      const editBtn = e.target.closest('[data-edit-cat]');
+      if (editBtn && canEditCatalog) { e.stopPropagation(); const cat = editBtn.dataset.editCat, item = catalog[cat].find(x => x.id === editBtn.dataset.id); if (item) openAdminModal({ type: 'edit', cat, id: item.id, name: item.name, sub: item.sub }); return; }
+      const addBtn = e.target.closest('[data-add-cat]');
+      if (addBtn && canEditCatalog) { openAdminModal({ type: 'add', cat: addBtn.dataset.addCat }); return; }
+      const chk = e.target.closest('[data-toggle-cat]');
+      if (chk) { const cat = chk.dataset.toggleCat, id = chk.dataset.id; rec[cat][id] = !rec[cat][id]; persistAll(); if (cat === 'nawafil') renderNawafilTab(); else renderQuranTab(); return; }
+      const qBtn = e.target.closest('[data-qlevel]');
+      if (qBtn) { rec.quranLevel = qBtn.dataset.qlevel; persistAll(); renderQuranTab(); return; }
+      if (e.target.id === 'pageMinus') { rec.quranPages = Math.max(0, (rec.quranPages || 0) - 1); persistAll(); renderQuranTab(); return; }
+      if (e.target.id === 'pagePlus') { rec.quranPages = (rec.quranPages || 0) + 1; persistAll(); renderQuranTab(); return; }
+      const tsSet = e.target.closest('[data-tas-set]');
+      if (tsSet) { rec.tasbeeh[tsSet.dataset.tasSet] = Number(tsSet.dataset.val); persistAll(); renderQuranTab(); return; }
+      const tsStep = e.target.closest('[data-tas-step]');
+      if (tsStep) { const id = tsStep.dataset.tasStep; rec.tasbeeh[id] = Math.max(0, Number(rec.tasbeeh[id] || 0) + Number(tsStep.dataset.delta)); persistAll(); renderQuranTab(); return; }
+    });
+
+    document.body.addEventListener('change', (e) => {
+      const inp = e.target.closest('[data-tas-inp]'); if (!inp) return;
+      getRec().tasbeeh[inp.dataset.tasInp] = Math.max(0, parseInt(inp.value, 10) || 0); persistAll(); renderQuranTab();
+    });
+
+    $('tabsBar').querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { currentTab = b.dataset.tab; $('tabsBar').querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x.dataset.tab === currentTab)); document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `pane_${currentTab}`)); }));
+    $('prevDayBtn').addEventListener('click', () => { dayOffset -= 1; applyEntryLang(); });
+    $('nextDayBtn').addEventListener('click', () => { dayOffset += 1; applyEntryLang(); });
+    $('todayBtn').addEventListener('click', () => { dayOffset = 0; applyEntryLang(); });
+
+    function openAdminModal(ctx) {
+      modalCtx = ctx; const isNote = ctx.type === 'note';
+      $('amNameWrap').style.display = isNote ? 'none' : 'block'; $('amSubWrap').style.display = isNote ? 'none' : 'block'; $('amTextWrap').style.display = isNote ? 'block' : 'none';
+      $('amDeleteBtn').style.display = ctx.type === 'edit' ? 'inline-block' : 'none';
+      if (isNote) $('amText').value = catalog.dailyNote; else { $('amName').value = ctx.name || ''; $('amSub').value = ctx.sub || ''; }
+      $('adminModal').classList.add('open');
+    }
+    function closeAdminModal() { $('adminModal').classList.remove('open'); modalCtx = null; }
+    $('editNoteBtn').addEventListener('click', () => { if (canEditCatalog) openAdminModal({ type: 'note' }); });
+    $('amCloseBtn').addEventListener('click', closeAdminModal); $('amCancelBtn').addEventListener('click', closeAdminModal);
+    $('amSaveBtn').addEventListener('click', () => {
+      if (!modalCtx) return;
+      if (modalCtx.type === 'note') { const t = $('amText').value.trim(); if (t) catalog.dailyNote = t; }
+      else { const name = $('amName').value.trim(), sub = $('amSub').value.trim(); if (!name) return; if (modalCtx.type === 'add') catalog[modalCtx.cat].push({ id: 'c_' + Date.now(), name, sub }); else { const it = catalog[modalCtx.cat].find(x => x.id === modalCtx.id); if (it) { it.name = name; it.sub = sub; } } }
+      persistAll(); closeAdminModal(); applyEntryLang(); toast(L().savedToast);
+    });
+    $('amDeleteBtn').addEventListener('click', () => { if (!modalCtx || modalCtx.type !== 'edit') return; catalog[modalCtx.cat] = catalog[modalCtx.cat].filter(x => x.id !== modalCtx.id); persistAll(); closeAdminModal(); applyEntryLang(); toast(L().deletedToast); });
+
+    $('backBtn').addEventListener('click', () => { window.location.href = 'index.html'; });
+    $('saveReturnBtn').addEventListener('click', () => { persistAll(); publishCurrentDayFeed(); toast(L().entrySavedToast); setTimeout(() => { window.location.href = 'index.html'; }, 350); });
+
+    applyEntryLang();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applyEntryLang(); });
+  </script>
+  <script src="date-link.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

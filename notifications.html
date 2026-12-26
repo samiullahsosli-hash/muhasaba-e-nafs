@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نوٹیفکیشن و اپ ڈیٹ — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4efe3; --surface: #fdfbf5; --surface-soft: #efe9d8; --ink: #15231c; --muted: #52645b;
+      --green: #0c4f32; --green-2: #176b45; --green-soft: #e6f5ec; --gold: #c89f41; --gold-soft: #fdf4dc;
+      --danger: #b42318; --danger-soft: #fef3f2; --border: rgba(200, 159, 65, 0.45);
+      --shadow: 0 5px 15px rgba(12, 79, 50, 0.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0c1511; --surface: #15221c; --surface-soft: #1c2c24; --ink: #eef4f0; --muted: #a6b7af;
+      --green: #125b3a; --green-2: #1c7a50; --green-soft: rgba(28, 122, 80, 0.22); --gold: #d6b25e;
+      --gold-soft: rgba(214, 178, 94, 0.2); --danger-soft: rgba(180, 35, 24, 0.25);
+      --border: rgba(214, 178, 94, 0.35); --shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.5; min-height: 100vh; overflow-x: hidden; }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+    .shell { max-width: 480px; margin: 0 auto; padding: 8px 10px 28px; }
+
+    .hero { background: linear-gradient(155deg, #083b24, #135f3d 58%, #0a432a); color: #fff; border: 2px solid var(--gold); border-radius: 0 0 22px 22px; margin: -8px -10px 12px; padding: 12px 12px 14px; box-shadow: var(--shadow); }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill { border: 1.3px solid rgba(247, 232, 191, 0.8); background: rgba(255,255,255,0.14); color: #fff7df; border-radius: 999px; padding: 4px 12px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .hero-center { text-align: center; margin-top: 6px; }
+    .hero-center h1 { margin: 0; font-family: var(--font-banner); font-size: 24px; }
+    .hero-center p { margin: 2px 0 0; font-size: 11.5px; color: #f7e8bf; }
+
+    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 13px; margin-bottom: 11px; box-shadow: var(--shadow); }
+    .ver-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .ver-badge { background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 2px 10px; font-family: var(--font-latin); font-size: 12px; font-weight: 700; }
+    .ver-badge.update { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); }
+    .btn-primary { width: 100%; border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 12px; padding: 10px; font-family: var(--font-ui); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .btn-update { width: 100%; border: 1.5px solid #9c7420; background: linear-gradient(135deg, #d9b153, #b58d34); color: #15231c; border-radius: 12px; padding: 10px; font-family: var(--font-ui); font-size: 13.5px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tag-btn { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 999px; padding: 5px 11px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .tag-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .txt-inp, .txt-area { width: 100%; border: 1.3px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 11px; padding: 9px 11px; font-family: var(--font-ui); font-size: 13px; outline: none; margin-bottom: 9px; }
+    .chk-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; cursor: pointer; }
+
+    .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+    .tab-btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 11px; padding: 6px 4px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tab-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+    .notif-item { background: var(--surface); border: 1.3px solid var(--border); border-radius: 15px; padding: 11px; margin-bottom: 8px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; cursor: pointer; }
+    .notif-item.unread { border-inline-start: 4px solid var(--green); background: var(--surface-soft); }
+    .del-btn { border: 1px solid rgba(180, 35, 24, 0.35); background: var(--danger-soft); color: var(--danger); border-radius: 9px; padding: 4px 9px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
+    .pill-new { background: #e11d48; color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 10px; font-weight: 700; margin-inline-start: 4px; }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); padding: 6px 14px; border-radius: 999px; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 90; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-top">
+        <button type="button" class="pill" id="backBtn" onclick="window.location.href='index.html'">→ واپس</button>
+        <button type="button" class="pill" id="markAllReadBtn">سب پڑھا ہوا</button>
+      </div>
+      <div class="hero-center">
+        <h1 id="pageTitle">نوٹیفکیشن و اپ ڈیٹ</h1>
+        <p id="pageSub">اطلاعات، نئی تبدیلیاں اور خودکار اپ ڈیٹ</p>
+      </div>
+    </header>
+
+    <section class="card" id="updateCard">
+      <div class="ver-row">
+        <strong id="updateTitle">✓ ایپ مکمل اپ ٹو ڈیٹ ہے</strong>
+        <span class="ver-badge" id="verBadge">v3.0.0</span>
+      </div>
+      <p id="updateDesc" style="margin:0 0 10px;font-size:12.5px;color:var(--muted);"></p>
+      <button type="button" class="btn-primary" id="checkUpdateBtn">↻ نئی اپ ڈیٹ چیک کریں</button>
+      <button type="button" class="btn-update" id="applyUpdateBtn" style="display:none;">⚡ ابھی اپ ڈیٹ کریں</button>
+    </section>
+
+    <section class="card" id="devBroadcastCard" style="display:none;">
+      <strong id="bCardTitle" style="display:block;margin-bottom:8px;">📢 اپ ڈیٹ پیغام بھیجیں</strong>
+      <div class="tag-row">
+        <button type="button" class="tag-btn active" data-btype="update" id="tag1">🆕 نیا فیچر</button>
+        <button type="button" class="tag-btn" data-btype="update" id="tag2">↻ اپ ڈیٹ</button>
+        <button type="button" class="tag-btn" data-btype="update" id="tag3">📢 اطلاع</button>
+      </div>
+      <input type="text" class="txt-inp" id="bTitle" />
+      <textarea class="txt-area" id="bBody" rows="2"></textarea>
+      <label class="chk-row"><input type="checkbox" id="bForceUpdate" checked /><span id="forceLbl">خودکار اپ ڈیٹ مطالبہ بھیجیں</span></label>
+      <button type="button" class="btn-primary" id="sendBroadcastBtn">اطلاع بھیجیں</button>
+    </section>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-filter="all" id="tabAll">سب</button>
+      <button type="button" class="tab-btn" data-filter="update" id="tabUpdate">اپ ڈیٹس</button>
+      <button type="button" class="tab-btn" data-filter="message" id="tabMessage">مسیج</button>
+      <button type="button" class="tab-btn" data-filter="article" id="tabArticle">مضامین</button>
+    </div>
+
+    <div style="font-size:13px;font-weight:700;margin-bottom:7px;" id="listHeading"></div>
+    <div id="notifList"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en', 'hi', 'kn', 'ta', 'te', 'ml'];
+    const RTL = new Set(['ur', 'ar']);
+
+    const NOTIF_I18N = {
+      ur: {
+        pageTitle: 'نوٹیفکیشن و اپ ڈیٹ', pageSub: 'اطلاعات، نئی تبدیلیاں اور خودکار اپ ڈیٹ',
+        backBtn: '→ واپس', markAll: 'سب پڑھا ہوا',
+        upToDate: '✓ ایپ مکمل اپ ٹو ڈیٹ ہے', updateAvail: '⚡ نئی اپ ڈیٹ دستیاب ہے',
+        upToDateDesc: 'نئی ترمیم آنے پر اپ ڈیٹ بٹن یہاں ظاہر ہوگا۔', updateAvailDesc: 'کیشے صاف کر کے فوراً اپ ڈیٹ کریں۔',
+        checkBtn: '↻ نئی اپ ڈیٹ چیک کریں', applyBtn: '⚡ ابھی اپ ڈیٹ کریں',
+        bCardTitle: '📢 اپ ڈیٹ پیغام بھیجیں', tag1: '🆕 نیا فیچر', tag2: '↻ اپ ڈیٹ', tag3: '📢 اطلاع',
+        titlePh: 'عنوان...', bodyPh: 'تفصیل لکھیں...', forceLbl: 'خودکار اپ ڈیٹ مطالبہ بھیجیں', sendBtn: 'اطلاع بھیجیں',
+        tabAll: 'سب', tabUpdate: 'اپ ڈیٹس', tabMessage: 'مسیج', tabArticle: 'مضامین',
+        heading: (n) => `تمام اطلاعات (${n})`, empty: 'کوئی نئی اطلاع موجود نہیں۔', delBtn: 'ڈیلیٹ کریں', newTag: 'نیا',
+        updFallback: 'ایپ اپ ڈیٹ', msgTitle: 'نیا پیغام', msgBody: 'نیا پیغام موصول ہوا ہے۔',
+        artTitle: 'نیا مضمون', artBody: 'نیا مضمون دستیاب ہے۔',
+        updatingToast: 'اپ ڈیٹ ہو رہا ہے...', checkedToast: 'حالت چیک ہو گئی', needTextToast: 'عنوان یا پیغام لکھیں',
+        sentToast: 'اطلاع محفوظ ہو گئی', allReadToast: 'تمام اطلاعات پڑھی ہو گئیں'
+      },
+      ar: {
+        pageTitle: 'الإشعارات والتحديثات', pageSub: 'التنبيهات والتحديث التلقائي',
+        backBtn: '→ رجوع', markAll: 'قراءة الكل',
+        upToDate: '✓ التطبيق محدث بالكامل', updateAvail: '⚡ تحديث جديد متاح',
+        upToDateDesc: 'سيظهر زر التحديث هنا عند توفر إصدار جديد.', updateAvailDesc: 'امسح التخزين المؤقت وحدث الآن.',
+        checkBtn: '↻ التحقق من التحديثات', applyBtn: '⚡ تحديث الآن',
+        bCardTitle: '📢 إرسال إشعار تحديث', tag1: '🆕 ميزة جديدة', tag2: '↻ تحديث', tag3: '📢 تنبيه',
+        titlePh: 'العنوان...', bodyPh: 'اكتب التفاصيل...', forceLbl: 'إرسال طلب تحديث تلقائي', sendBtn: 'إرسال الإشعار',
+        tabAll: 'الكل', tabUpdate: 'التحديثات', tabMessage: 'الرسائل', tabArticle: 'المقالات',
+        heading: (n) => `الإشعارات (${n})`, empty: 'لا توجد إشعارات جديدة.', delBtn: 'حذف', newTag: 'جديد',
+        updFallback: 'تحديث التطبيق', msgTitle: 'رسالة جديدة', msgBody: 'وصلتك رسالة جديدة.',
+        artTitle: 'مقال جديد', artBody: 'مقال جديد متاح.',
+        updatingToast: 'جاري التحديث...', checkedToast: 'تم التحقق', needTextToast: 'اكتب عنواناً أو نصاً',
+        sentToast: 'تم حفظ الإشعار', allReadToast: 'تمت قراءة الكل'
+      },
+      en: {
+        pageTitle: 'Notifications & Updates', pageSub: 'Alerts, changes & app updates',
+        backBtn: '← Back', markAll: 'Mark all read',
+        upToDate: '✓ App is up to date', updateAvail: '⚡ Update available',
+        upToDateDesc: 'Update button appears here when a release is published.', updateAvailDesc: 'Clear cache and update now.',
+        checkBtn: '↻ Check for updates', applyBtn: '⚡ Update now',
+        bCardTitle: '📢 Send Update Notice', tag1: '🆕 New Feature', tag2: '↻ Update', tag3: '📢 Notice',
+        titlePh: 'Title...', bodyPh: 'Write details...', forceLbl: 'Include forced update prompt', sendBtn: 'Send Notice',
+        tabAll: 'All', tabUpdate: 'Updates', tabMessage: 'Messages', tabArticle: 'Articles',
+        heading: (n) => `All Notifications (${n})`, empty: 'No new notifications.', delBtn: 'Delete', newTag: 'New',
+        updFallback: 'App Update', msgTitle: 'New Message', msgBody: 'You received a message.',
+        artTitle: 'New Article', artBody: 'A new article is available.',
+        updatingToast: 'Updating...', checkedToast: 'Status checked', needTextToast: 'Enter title or message',
+        sentToast: 'Notice saved', allReadToast: 'All marked read'
+      },
+      hi: {
+        pageTitle: 'नोटिफ़िकेशन व अपडेट', pageSub: 'इत्तिलाआत व ख़ुदकार अपडेट',
+        backBtn: '← वापस', markAll: 'सब पढ़ा हुआ',
+        upToDate: '✓ ऐप मुकम्मल अपडेट है', updateAvail: '⚡ नया अपडेट मौजूद है',
+        upToDateDesc: 'नया अपडेट आने पर बटन यहाँ दिखेगा।', updateAvailDesc: 'कैशे साफ़ करके अभी अपडेट करें।',
+        checkBtn: '↻ अपडेट चेक करें', applyBtn: '⚡ अभी अपडेट करें',
+        bCardTitle: '📢 अपडेट पैग़ाम भेजें', tag1: '🆕 नया फ़ीचर', tag2: '↻ अपडेट', tag3: '📢 इत्तिलाअ',
+        titlePh: 'उनवान...', bodyPh: 'तफ़सील लिखें...', forceLbl: 'ख़ुदकार अपडेट भेजें', sendBtn: 'इत्तिलाअ भेजें',
+        tabAll: 'सब', tabUpdate: 'अपडेट्स', tabMessage: 'मैसेज', tabArticle: 'लेख',
+        heading: (n) => `तमाम इत्तिलाआत (${n})`, empty: 'कोई नई इत्तिलाअ नहीं।', delBtn: 'हटाएँ', newTag: 'नया',
+        updFallback: 'ऐप अपडेट', msgTitle: 'नया पैग़ाम', msgBody: 'नया पैग़ाम आया है।',
+        artTitle: 'नया लेख', artBody: 'नया लेख मौजूद है।',
+        updatingToast: 'अपडेट हो रहा है...', checkedToast: 'चेक हो गया', needTextToast: 'उनवान या पैग़ाम लिखें',
+        sentToast: 'महफ़ूज़ हो गया', allReadToast: 'सब पढ़े हुए हुए'
+      },
+      kn: {
+        pageTitle: 'ಅಧಿಸೂಚನೆ ಮತ್ತು ಅಪ್‌ಡೇಟ್', pageSub: 'ಸೂಚನೆಗಳು ಮತ್ತು ನವೀಕರಣ',
+        backBtn: '← ಹಿಂದೆ', markAll: 'ಎಲ್ಲಾ ಓದಿದೆ',
+        upToDate: '✓ ಆ್ಯಪ್ ನವೀಕೃತವಾಗಿದೆ', updateAvail: '⚡ ಹೊಸ ಅಪ್‌ಡೇಟ್ ಲಭ್ಯ',
+        upToDateDesc: 'ಹೊಸ ಅಪ್‌ಡೇಟ್ ಬಂದಾಗ ಬಟನ್ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.', updateAvailDesc: 'ಕ್ಯಾಶ್ ತೆರವು ಮಾಡಿ ನವೀಕರಿಸಿ.',
+        checkBtn: '↻ ಅಪ್‌ಡೇಟ್ ಪರಿಶೀಲಿಸಿ', applyBtn: '⚡ ಈಗಲೇ ಅಪ್‌ಡೇಟ್',
+        bCardTitle: '📢 ಅಪ್‌ಡೇಟ್ ಕಳುಹಿಸಿ', tag1: '🆕 ಹೊಸದು', tag2: '↻ ಅಪ್‌ಡೇಟ್', tag3: '📢 ಸೂಚನೆ',
+        titlePh: 'ಶೀರ್ಷಿಕೆ...', bodyPh: 'ವಿವರ ಬರೆಯಿರಿ...', forceLbl: 'ಕಡ್ಡಾಯ ಅಪ್‌ಡೇಟ್', sendBtn: 'ಕಳುಹಿಸಿ',
+        tabAll: 'ಎಲ್ಲಾ', tabUpdate: 'ಅಪ್‌ಡೇಟ್', tabMessage: 'ಸಂದೇಶ', tabArticle: 'ಲೇಖನ',
+        heading: (n) => `ಸೂಚನೆಗಳು (${n})`, empty: 'ಹೊಸ ಸೂಚನೆಗಳಿಲ್ಲ.', delBtn: 'ಅಳಿಸಿ', newTag: 'ಹೊಸದು',
+        updFallback: 'ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್', msgTitle: 'ಹೊಸ ಸಂದೇಶ', msgBody: 'ಹೊಸ ಸಂದೇಶ ಬಂದಿದೆ.',
+        artTitle: 'ಹೊಸ ಲೇಖನ', artBody: 'ಹೊಸ ಲೇಖನ ಲಭ್ಯ.',
+        updatingToast: 'ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ...', checkedToast: 'ಪರಿಶೀಲಿಸಲಾಗಿದೆ', needTextToast: 'ಬರೆಯಿರಿ',
+        sentToast: 'ಉಳಿಸಲಾಗಿದೆ', allReadToast: 'ಎಲ್ಲಾ ಓದಲಾಗಿದೆ'
+      },
+      ta: {
+        pageTitle: 'அறிவிப்புகள் & புதுப்பிப்பு', pageSub: 'தகவல்கள் மற்றும் புதுப்பிப்பு',
+        backBtn: '← திரும்ப', markAll: 'அனைத்தும் படித்தது',
+        upToDate: '✓ செயலி புதுப்பித்த நிலையில் உள்ளது', updateAvail: '⚡ புதிய புதுப்பிப்பு உள்ளது',
+        upToDateDesc: 'புதிய பதிப்பு வரும்போது பொத்தான் இங்கு தெரியும்.', updateAvailDesc: 'இப்போது புதுப்பிக்கவும்.',
+        checkBtn: '↻ புதுப்பிப்பை சரிபார்', applyBtn: '⚡ இப்போது புதுப்பி',
+        bCardTitle: '📢 அறிவிப்பு அனுப்பு', tag1: '🆕 புதியது', tag2: '↻ புதுப்பிப்பு', tag3: '📢 அறிவிப்பு',
+        titlePh: 'தலைப்பு...', bodyPh: 'விவரம்...', forceLbl: 'புதுப்பிப்பு கோரிக்கை', sendBtn: 'அனுப்பு',
+        tabAll: 'அனைத்து', tabUpdate: 'புதுப்பிப்பு', tabMessage: 'செய்தி', tabArticle: 'கட்டுரை',
+        heading: (n) => `அறிவிப்புகள் (${n})`, empty: 'புதிய அறிவிப்புகள் இல்லை.', delBtn: 'நீக்கு', newTag: 'புதியது',
+        updFallback: 'புதுப்பிப்பு', msgTitle: 'புதிய செய்தி', msgBody: 'புதிய செய்தி வந்துள்ளது.',
+        artTitle: 'புதிய கட்டுரை', artBody: 'புதிய கட்டுரை உள்ளது.',
+        updatingToast: 'புதுப்பிக்கப்படுகிறது...', checkedToast: 'சரிபார்க்கப்பட்டது', needTextToast: 'எழுதுக',
+        sentToast: 'சேமிக்கப்பட்டது', allReadToast: 'அனைத்தும் படிக்கப்பட்டது'
+      },
+      te: {
+        pageTitle: 'నోటిఫికేషన్లు & అప్‌డేట్', pageSub: 'సమాచారం మరియు నవీకరణ',
+        backBtn: '← వెనక్కి', markAll: 'అన్నీ చదివినట్లు',
+        upToDate: '✓ యాప్ తాజాగా ఉంది', updateAvail: '⚡ కొత్త అప్‌డేట్ ఉంది',
+        upToDateDesc: 'కొత్త అప్‌డేట్ వచ్చినప్పుడు బటన్ ఇక్కడ కనిపిస్తుంది.', updateAvailDesc: 'ఇప్పుడే అప్‌డేట్ చేయండి.',
+        checkBtn: '↻ అప్‌డేట్ తనిఖీ', applyBtn: '⚡ ఇప్పుడే అప్‌డేట్',
+        bCardTitle: '📢 అప్‌డేట్ పంపండి', tag1: '🆕 కొత్తది', tag2: '↻ అప్‌డేట్', tag3: '📢 సూచన',
+        titlePh: 'శీర్షిక...', bodyPh: 'వివరాలు...', forceLbl: 'తప్పనిసరి అప్‌డేట్', sendBtn: 'పంపండి',
+        tabAll: 'అన్నీ', tabUpdate: 'అప్‌డేట్‌లు', tabMessage: 'సందేశాలు', tabArticle: 'వ్యాసాలు',
+        heading: (n) => `నోటిఫికేషన్లు (${n})`, empty: 'కొత్త నోటిఫికేషన్లు లేవు.', delBtn: 'తొలగించు', newTag: 'కొత్తది',
+        updFallback: 'యాప్ అప్‌డేట్', msgTitle: 'కొత్త సందేశం', msgBody: 'కొత్త సందేశం వచ్చింది.',
+        artTitle: 'కొత్త వ్యాసం', artBody: 'కొత్త వ్యాసం ఉంది.',
+        updatingToast: 'అప్‌డేట్ అవుతోంది...', checkedToast: 'తనిఖీ పూర్తయింది', needTextToast: 'రాయండి',
+        sentToast: 'సేవ్ చేయబడింది', allReadToast: 'అన్నీ చదవబడ్డాయి'
+      },
+      ml: {
+        pageTitle: 'അറിയിപ്പുകൾ & അപ്‌ഡേറ്റ്', pageSub: 'വിവരങ്ങളും അപ്‌ഡേറ്റുകളും',
+        backBtn: '← തിരികെ', markAll: 'എല്ലാം വായിച്ചതായി',
+        upToDate: '✓ ആപ്പ് അപ്‌ഡേറ്റഡ് ആണ്', updateAvail: '⚡ പുതിയ അപ്‌ഡേറ്റ് ലഭ്യമാണ്',
+        upToDateDesc: 'പുതിയ പതിപ്പ് വരുമ്പോൾ ബട്ടൺ ഇവിടെ കാണാം.', updateAvailDesc: 'ഇപ്പോൾ അപ്‌ഡേറ്റ് ചെയ്യുക.',
+        checkBtn: '↻ അപ്‌ഡേറ്റ് പരിശോധിക്കുക', applyBtn: '⚡ ഇപ്പോൾ അപ്‌ഡേറ്റ്',
+        bCardTitle: '📢 അപ്‌ഡേറ്റ് അയയ്ക്കുക', tag1: '🆕 പുതിയത്', tag2: '↻ അപ്‌ഡേറ്റ്', tag3: '📢 അറിയിപ്പ്',
+        titlePh: 'തലക്കെട്ട്...', bodyPh: 'വിവരങ്ങൾ...', forceLbl: 'അപ്‌ഡേറ്റ് അഭ്യർത്ഥന', sendBtn: 'അയയ്ക്കുക',
+        tabAll: 'എല്ലാം', tabUpdate: 'അപ്‌ഡേറ്റുകൾ', tabMessage: 'സന്ദേശങ്ങൾ', tabArticle: 'ലേഖനങ്ങൾ',
+        heading: (n) => `അറിയിപ്പുകൾ (${n})`, empty: 'പുതിയ അറിയിപ്പുകളില്ല.', delBtn: 'നീക്കം', newTag: 'പുതിയത്',
+        updFallback: 'ആപ്പ് അപ്‌ഡേറ്റ്', msgTitle: 'പുതിയ സന്ദേശം', msgBody: 'പുതിയ സന്ദേശം ലഭിച്ചു.',
+        artTitle: 'പുതിയ ലേഖനം', artBody: 'പുതിയ ലേഖനം ലഭ്യമാണ്.',
+        updatingToast: 'അപ്‌ഡേറ്റ് ചെയ്യുന്നു...', checkedToast: 'പരിശോധിച്ചു', needTextToast: 'എഴുതുക',
+        sentToast: 'സേവ് ചെയ്തു', allReadToast: 'എല്ലാം വായിച്ചു'
+      }
+    };
+
+    const APP_VERSION = 'v3.0.0';
+    const KEY_BROADCASTS = 'muhasaba_broadcast_updates_v1';
+    const KEY_READ = 'muhasaba_notif_read_v1';
+    const KEY_DISMISSED = 'muhasaba_notif_dismissed_v1';
+    const KEY_REMOTE_VER = 'muhasaba_latest_version_v1';
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => NOTIF_I18N[getLang()] || NOTIF_I18N.ur;
+    const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800); };
+
+    const user = JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || 'null') || { role: 'general_user', phone: 'local', circle: '12135' };
+    const isDev = user.role === 'developer';
+    const isGeneral = user.role === 'general_user';
+    if (isDev) $('devBroadcastCard').style.display = 'block';
+
+    let activeFilter = 'all', bType = 'update';
+
+    const getRead = () => new Set(JSON.parse(localStorage.getItem(KEY_READ) || '[]'));
+    const saveRead = (s) => localStorage.setItem(KEY_READ, JSON.stringify([...s]));
+    const getDismissed = () => new Set(JSON.parse(localStorage.getItem(KEY_DISMISSED) || '[]'));
+    const saveDismissed = (s) => localStorage.setItem(KEY_DISMISSED, JSON.stringify([...s]));
+
+    function collectNotifications() {
+      const txt = L(), dismissed = getDismissed(), items = [];
+      (JSON.parse(localStorage.getItem(KEY_BROADCASTS) || '[]')).forEach(b => {
+        if (!dismissed.has(b.id)) items.push({ id: b.id, type: 'update', title: b.title || txt.updFallback, body: b.body || '', time: b.time || '', target: null, requireUpdate: !!b.requireUpdate });
+      });
+      if (!isGeneral) {
+        const isAdm = ['developer', 'special_admin', 'general_admin'].includes(user.role);
+        (JSON.parse(localStorage.getItem('muhasaba_messages_v1') || '[]')).forEach((m, i) => {
+          const id = m.id || `msg_${i}`; if (dismissed.has(id)) return;
+          const fromAdm = m.senderType ? m.senderType === 'admin' : ['developer', 'special_admin', 'general_admin'].includes(m.fromRole);
+          const isUnread = isAdm ? (!fromAdm && m.readByAdmin !== true) : (fromAdm && m.toPhone === user.phone && m.readByMember !== true && m.read !== true);
+          if (isUnread) items.push({ id, type: 'message', title: txt.msgTitle, body: m.text || m.message || txt.msgBody, time: m.time || '', target: 'messages.html' });
+        });
+      }
+      const readArts = new Set(JSON.parse(localStorage.getItem(`muhasaba_articles_read_${user.phone || 'local'}`) || '[]'));
+      (JSON.parse(localStorage.getItem('muhasaba_articles_v1') || '[]')).forEach((a, i) => {
+        const id = `art_${a.id || i}`; if (dismissed.has(id) || readArts.has(a.id)) return;
+        items.push({ id, type: 'article', title: txt.artTitle, body: a.title || txt.artBody, time: a.date || '', target: 'articles.html' });
+      });
+      return items;
+    }
+
+    function syncUpdateCard(items) {
+      const txt = L(), latestVer = localStorage.getItem(KEY_REMOTE_VER) || APP_VERSION;
+      const hasPending = latestVer !== APP_VERSION || items.some(x => x.type === 'update' && x.requireUpdate);
+      $('verBadge').textContent = latestVer; $('verBadge').classList.toggle('update', hasPending);
+      $('updateTitle').textContent = hasPending ? txt.updateAvail : txt.upToDate;
+      $('updateDesc').textContent = hasPending ? txt.updateAvailDesc : txt.upToDateDesc;
+      $('applyUpdateBtn').style.display = hasPending ? 'block' : 'none';
+    }
+
+    async function runAppUpdate() {
+  toast(L().updatingToast);
+  const currentCode = 1; // موجودہ APK کا کوڈ
+  const versionUrl = "https://raw.githubusercontent.com/samiullahsosli-hash/muhasaba-e-nafs/main/version.json?t=" + Date.now();
+
+  try {
+    const res = await fetch(versionUrl, { cache: "no-store" });
+    if (res.ok) {
+      const info = await res.json();
+      if (Number(info.versionCode) > currentCode && info.apkUrl) {
+        if (info.version) localStorage.setItem(KEY_REMOTE_VER, info.version);
+        window.open(info.apkUrl, "_blank");
+        return;
+      }
+    }
+  } catch (_) {}
+
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.update()));
+    }
+  } catch (_) {}
+
+  localStorage.setItem(KEY_REMOTE_VER, APP_VERSION);
+  location.reload(true);
+}
+
+    function applyNotifLang() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL.has(lang), txt = L();
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('backBtn').textContent = txt.backBtn; $('markAllReadBtn').textContent = txt.markAll;
+      $('pageTitle').textContent = txt.pageTitle; $('pageSub').textContent = txt.pageSub;
+      $('checkUpdateBtn').textContent = txt.checkBtn; $('applyUpdateBtn').textContent = txt.applyBtn;
+      $('bCardTitle').textContent = txt.bCardTitle; $('tag1').textContent = txt.tag1; $('tag2').textContent = txt.tag2; $('tag3').textContent = txt.tag3;
+      $('bTitle').placeholder = txt.titlePh; $('bBody').placeholder = txt.bodyPh; $('forceLbl').textContent = txt.forceLbl; $('sendBroadcastBtn').textContent = txt.sendBtn;
+      $('tabAll').textContent = txt.tabAll; $('tabUpdate').textContent = txt.tabUpdate; $('tabMessage').textContent = txt.tabMessage; $('tabArticle').textContent = txt.tabArticle;
+
+      render();
+    }
+
+    function render() {
+      const txt = L(), read = getRead(), all = collectNotifications();
+      syncUpdateCard(all);
+      const list = activeFilter === 'all' ? all : all.filter(x => x.type === activeFilter);
+      $('listHeading').textContent = txt.heading(toUr(list.length));
+      const host = $('notifList');
+      if (!list.length) { host.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">${txt.empty}</div>`; return; }
+      host.innerHTML = list.map(it => `<div class="notif-item ${read.has(it.id) ? '' : 'unread'}" data-id="${it.id}" data-target="${it.target || ''}"><div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:14px;">${it.title}${read.has(it.id) ? '' : `<span class="pill-new">${txt.newTag}</span>`}</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">${it.body}</div>${it.time ? `<div style="font-size:11px;color:var(--muted);margin-top:4px;">${it.time}</div>` : ''}</div><button type="button" class="del-btn" data-del="${it.id}">${txt.delBtn}</button></div>`).join('');
+    }
+
+    $('checkUpdateBtn').addEventListener('click', () => { syncUpdateCard(collectNotifications()); toast(L().checkedToast); });
+    $('applyUpdateBtn').addEventListener('click', runAppUpdate);
+
+    document.querySelectorAll('.tag-btn').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.tag-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); bType = b.dataset.btype; }));
+
+    $('sendBroadcastBtn').addEventListener('click', () => {
+      const txt = L(), title = $('bTitle').value.trim(), body = $('bBody').value.trim();
+      if (!title && !body) return toast(txt.needTextToast);
+      const arr = JSON.parse(localStorage.getItem(KEY_BROADCASTS) || '[]'), reqUpd = $('bForceUpdate').checked;
+      const newItem = { id: 'upd_' + Date.now(), type: bType, title: title || txt.updFallback, body, requireUpdate: reqUpd, time: new Date().toLocaleString([], { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) };
+      arr.unshift(newItem);
+      localStorage.setItem(KEY_BROADCASTS, JSON.stringify(arr));
+      if (reqUpd) localStorage.setItem(KEY_REMOTE_VER, 'v3.0.1');
+      window.MuhasabaFirebase?.saveAboutRemote?.({ latestNotice: newItem, latestVersion: localStorage.getItem(KEY_REMOTE_VER) || APP_VERSION });
+      $('bTitle').value = ''; $('bBody').value = ''; toast(txt.sentToast); render();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); activeFilter = b.dataset.filter; render(); }));
+
+    $('notifList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del]');
+      if (del) { e.stopPropagation(); const d = getDismissed(); d.add(del.dataset.del); saveDismissed(d); render(); return; }
+      const row = e.target.closest('.notif-item'); if (!row) return;
+      const r = getRead(); r.add(row.dataset.id); saveRead(r);
+      if (row.dataset.target) window.location.href = row.dataset.target; else render();
+    });
+
+    $('markAllReadBtn').addEventListener('click', () => { const r = getRead(); collectNotifications().forEach(it => r.add(it.id)); saveRead(r); render(); toast(L().allReadToast); });
+
+    applyNotifLang();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applyNotifLang(); });
+  </script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

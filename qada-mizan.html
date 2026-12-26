@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>میزانِ قضا — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #ffffff; --surface-soft: #f7f3e8; --ink: #14241c; --muted: #5a6b62;
+      --green: #0c4f32; --green-2: #176b45; --green-tint: #ebf5ef; --gold: #c89f41; --gold-tint: #fcf6e4;
+      --border: rgba(200, 159, 65, 0.38); --shadow: 0 4px 12px rgba(12, 79, 50, 0.07);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1511; --surface: #15221c; --surface-soft: #1c2c24; --ink: #eef4f0; --muted: #a6b7af;
+      --green: #125b3a; --green-2: #1c7a50; --green-tint: rgba(28, 122, 80, 0.22); --gold: #d6b25e;
+      --gold-tint: rgba(214, 178, 94, 0.18); --border: rgba(214, 178, 94, 0.35); --shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.5; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+    .shell { max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 10px 11px 28px; }
+
+    .hero { position: relative; background: linear-gradient(155deg, #083b24 0%, #125c3b 55%, #0a432a 100%); color: #fff; padding: 13px 13px 15px; border: 2px solid var(--gold); border-radius: 22px; box-shadow: 0 8px 18px rgba(8, 59, 36, 0.2); overflow: hidden; }
+    .hero-arch { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill-top { border: 1.5px solid rgba(247, 232, 191, 0.7); background: rgba(255, 255, 255, 0.14); color: #fff7df; border-radius: 999px; padding: 4px 13px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pill-top.light { background: var(--surface); color: var(--green); border-color: var(--gold); }
+    .hero-center { position: relative; z-index: 2; text-align: center; margin-top: 6px; }
+    .hero-center h1 { margin: 0; font-family: var(--font-banner); font-size: 24px; line-height: 1.25; color: #fff; }
+    .hero-center p { margin: 2px 0 0; font-size: 12px; color: #f7e8bf; }
+
+    .note-card { margin-top: 10px; background: linear-gradient(135deg, var(--surface), var(--gold-tint)); border: 1.5px solid var(--gold); border-radius: 16px; padding: 10px 12px; box-shadow: var(--shadow); }
+    .note-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .note-title { font-size: 13.5px; font-weight: 700; color: var(--green); }
+    .note-body { font-size: 12.5px; color: var(--ink); line-height: 1.75; overflow-wrap: anywhere; }
+    .edit-pill { border: 1px solid var(--gold); background: var(--surface); color: var(--green); border-radius: 999px; padding: 2px 11px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    .summary-card { margin-top: 10px; background: linear-gradient(155deg, #094128, #14643f 60%, #0b4a2f); border: 1.5px solid var(--gold); border-radius: 18px; padding: 10px 10px 9px; color: #fff; box-shadow: 0 7px 16px rgba(12, 79, 50, 0.2); }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .sum-box { background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06)); border: 1px solid rgba(247, 232, 191, 0.45); border-top: 2.5px solid var(--gold); border-radius: 13px; padding: 7px 5px; text-align: center; }
+    .sum-num { font-family: var(--font-latin); font-size: 20px; font-weight: 700; line-height: 1.25; color: #fff; }
+    .sum-lbl { margin-top: 2px; font-size: 11px; font-weight: 600; color: #f7e8bf; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .summary-foot { margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(247, 232, 191, 0.38); display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 700; color: #fff7df; }
+
+    .qada-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .qada-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 15px; padding: 10px 12px; min-height: 66px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; box-shadow: var(--shadow); }
+    .qada-card.is-fast { border-color: var(--gold); background: linear-gradient(180deg, var(--surface), var(--gold-tint)); }
+    .qada-right { min-width: 0; }
+    .qada-row-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+    .qada-name-grp { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+    .qada-name { font-size: 15px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .mini-edit { width: 24px; height: 24px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--green); font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .qada-count { font-size: 11.5px; font-weight: 700; color: #8f470c; white-space: nowrap; }
+    [data-theme="dark"] .qada-count { color: #f7c78e; }
+    .qada-count.zero { color: var(--muted); }
+
+    .bar-track { width: 100%; height: 6px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--green), var(--green-2)); transition: width 0.22s ease; }
+
+    .qada-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .plus-btn { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .done-btn { width: 78px; height: 34px; border-radius: 10px; border: 1.5px solid var(--green); background: var(--green); color: #fff; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; }
+    .done-btn:disabled { background: #b6cabd; border-color: #b6cabd; color: #f6faf7; cursor: not-allowed; }
+
+    .foot-note { margin-top: 12px; text-align: center; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 24, 18, 0.56); backdrop-filter: blur(2px); z-index: 90; align-items: center; justify-content: center; padding: 12px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 400px; max-height: 88vh; overflow-y: auto; background: var(--surface); color: var(--ink); border: 2px solid var(--gold); border-radius: 20px; padding: 15px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .modal-head h3 { margin: 0; font-size: 16.5px; color: var(--green); }
+    .bulk-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 13.5px; font-weight: 700; }
+    .bulk-row input, .modal-box textarea { border: 1.5px solid var(--border); border-radius: 10px; padding: 6px 8px; font-size: 14px; outline: none; background: var(--surface-soft); color: var(--ink); }
+    .bulk-row input { width: 90px; text-align: center; font-family: var(--font-latin); font-weight: 700; }
+    .modal-box textarea { width: 100%; font-family: var(--font-ui); }
+    .modal-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .m-btn { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 11px; padding: 9px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .m-btn.primary { background: var(--green); color: #fff; border-color: var(--gold); }
+
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); padding: 6px 15px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 120; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <svg class="hero-arch" viewBox="0 0 440 140" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M10,138 L10,55 Q220,-22 430,55 L430,138 Z" fill="none" stroke="rgba(247,232,191,0.3)" stroke-width="1.8" />
+      </svg>
+      <div class="hero-top">
+        <button class="pill-top" id="backBtn">→ واپس</button>
+        <button class="pill-top light" id="bulkBtn">✏️ کل قضا</button>
+      </div>
+      <div class="hero-center">
+        <h1 id="pageTitle">میزانِ قضا</h1>
+        <p id="pageSub">قضا نمازوں اور روزوں کا خودکار حساب</p>
+      </div>
+    </header>
+
+    <section class="note-card">
+      <div class="note-head">
+        <span class="note-title" id="noteTitle">✦ قضا نمازوں اور روزوں کی اہمیت</span>
+        <button class="edit-pill" id="editNoteBtn" style="display:none;">ترمیم ✏️</button>
+      </div>
+      <div class="note-body" id="noteBody"></div>
+    </section>
+
+    <section class="summary-card">
+      <div class="summary-grid">
+        <div class="sum-box"><div class="sum-num" id="sumPrayers">0</div><div class="sum-lbl" id="lblSumPrayers">باقی قضا نمازیں</div></div>
+        <div class="sum-box"><div class="sum-num" id="sumWitr">0</div><div class="sum-lbl" id="lblSumWitr">قضا وتر باقی</div></div>
+        <div class="sum-box"><div class="sum-num" id="sumFasts">0</div><div class="sum-lbl" id="lblSumFasts">باقی قضا روزے</div></div>
+      </div>
+      <div class="summary-foot">
+        <span id="lblSumAll">مجموعی بقایا</span>
+        <span id="sumAll">0</span>
+      </div>
+    </section>
+
+    <section class="qada-list" id="qadaList"></section>
+    <div class="foot-note" id="footNote"></div>
+  </div>
+
+  <div class="modal-bg" id="bulkModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="bulkModalTitle">کل قضا درج یا تبدیل کریں</h3>
+        <button class="mini-edit" data-close="bulkModal">✕</button>
+      </div>
+      <div id="bulkFields"></div>
+      <div class="modal-actions">
+        <button class="m-btn primary" id="saveBulkBtn">محفوظ کریں</button>
+        <button class="m-btn" data-close="bulkModal" id="bulkCancelBtn">منسوخ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="noteModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="noteModalTitle">اہمیت کا متن تبدیل کریں</h3>
+        <button class="mini-edit" data-close="noteModal">✕</button>
+      </div>
+      <textarea id="noteInput" rows="4"></textarea>
+      <div class="modal-actions">
+        <button class="m-btn primary" id="saveNoteBtn">محفوظ کریں</button>
+        <button class="m-btn" data-close="noteModal" id="noteCancelBtn">منسوخ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en', 'hi', 'kn', 'ta', 'te', 'ml'];
+    const RTL = new Set(['ur', 'ar']);
+
+    const QADA_I18N = {
+      ur: {
+        pageTitle: 'میزانِ قضا', pageSub: 'قضا نمازوں اور روزوں کا خودکار حساب', backBtn: '→ واپس', bulkBtn: '✏️ کل قضا',
+        noteTitle: '✦ قضا نمازوں اور روزوں کی اہمیت', editPill: 'ترمیم ✏️',
+        sumPrayers: 'باقی قضا نمازیں', sumWitr: 'قضا وتر باقی', sumFasts: 'باقی قضا روزے', sumAllLbl: 'مجموعی بقایا',
+        totalRem: (n) => `${n} کل باقی`, zero: 'صفر', zeroRem: '0 باقی', remOf: (v, m) => `باقی ${v} / ${m}`,
+        doneBtn: '✓ ادا کی', footNote: 'نماز کے صفحے پر «قضا باقی» منتخب کرتے ہی یہاں خودکار +1 درج ہو جائے گا۔',
+        bulkTitle: 'کل قضا درج یا تبدیل کریں', noteModalTitle: 'اہمیت کا متن تبدیل کریں', saveBtn: 'محفوظ کریں', cancel: 'منسوخ',
+        items: { fajr: 'فجر', dhuhr: 'ظہر', asr: 'عصر', maghrib: 'مغرب', isha: 'عشاء', witr: 'وتر', fasts: 'روزے' },
+        incToast: '1 اضافہ ہو گیا', decToast: 'ماشاءاللہ! قضا کم ہو گئی', updatedToast: 'تعداد اپ ڈیٹ ہو گئی',
+        bulkSavedToast: 'کل قضا محفوظ ہو گئی', noteSavedToast: 'متن محفوظ ہو گیا', promptMsg: (name) => `${name} کی باقی قضا تعداد:`
+      },
+      ar: {
+        pageTitle: 'ميزان الفوائت', pageSub: 'حساب تلقائي للصلوات والصيام الفائت', backBtn: '→ رجوع', bulkBtn: '✏️ تعديل الكل',
+        noteTitle: '✦ أهمية قضاء الصلاة والصيام', editPill: 'تعديل ✏️',
+        sumPrayers: 'فوائت الصلاة', sumWitr: 'فوائت الوتر', sumFasts: 'فوائت الصيام', sumAllLbl: 'الإجمالي المتبقي',
+        totalRem: (n) => `${n} متبقٍ`, zero: 'صفر', zeroRem: '0 متبقٍ', remOf: (v, m) => `متبقٍ ${v} / ${m}`,
+        doneBtn: '✓ تم الأداء', footNote: 'يتم التحديث تلقائياً عند اختيار «قضا باقی».',
+        bulkTitle: 'تعديل إجمالي الفوائت', noteModalTitle: 'تعديل النص', saveBtn: 'حفظ', cancel: 'إلغاء',
+        items: { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء', witr: 'الوتر', fasts: 'الصيام' },
+        incToast: 'تمت الإضافة +1', decToast: 'ما شاء الله! تم الإنقاص', updatedToast: 'تم التحديث',
+        bulkSavedToast: 'تم حفظ الفوائت', noteSavedToast: 'تم حفظ النص', promptMsg: (name) => `أدخل عدد فوائت ${name}:`
+      },
+      en: {
+        pageTitle: 'Qada Balance', pageSub: 'Automatic Qada Salah & fast tracking', backBtn: '← Back', bulkBtn: '✏️ Edit All',
+        noteTitle: '✦ Importance of Qada', editPill: 'Edit ✏️',
+        sumPrayers: 'Qada Salah Due', sumWitr: 'Qada Witr Due', sumFasts: 'Qada Fasts Due', sumAllLbl: 'Total Remaining',
+        totalRem: (n) => `${n} total due`, zero: '0', zeroRem: '0 due', remOf: (v, m) => `Due ${v} / ${m}`,
+        doneBtn: '✓ Done', footNote: 'Updates automatically when Qada Due is marked.',
+        bulkTitle: 'Edit All Qada Counts', noteModalTitle: 'Edit Note', saveBtn: 'Save', cancel: 'Cancel',
+        items: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha', witr: 'Witr', fasts: 'Fasts' },
+        incToast: 'Added +1', decToast: 'MashaAllah! Reduced', updatedToast: 'Updated',
+        bulkSavedToast: 'Qada saved', noteSavedToast: 'Note saved', promptMsg: (name) => `Enter remaining ${name}:`
+      },
+      hi: {
+        pageTitle: 'मीज़ान-ए-क़ज़ा', pageSub: 'क़ज़ा नमाज़ व रोज़ों का हिसाब', backBtn: '← वापस', bulkBtn: '✏️ कुल क़ज़ा',
+        noteTitle: '✦ क़ज़ा नमाज़ व रोज़ों की अहमियत', editPill: 'तरमीम ✏️',
+        sumPrayers: 'बाक़ी क़ज़ा नमाज़', sumWitr: 'क़ज़ा वित्र बाक़ी', sumFasts: 'बाक़ी क़ज़ा रोज़े', sumAllLbl: 'मजमूई बक़ाया',
+        totalRem: (n) => `${n} कुल बाक़ी`, zero: 'सिफ़र', zeroRem: '0 बाक़ी', remOf: (v, m) => `बाक़ी ${v} / ${m}`,
+        doneBtn: '✓ अदा की', footNote: 'क़ज़ा बाक़ी चुनने पर यहाँ ख़ुदकार +1 दर्ज होगा।',
+        bulkTitle: 'कुल क़ज़ा बदलें', noteModalTitle: 'अहमियत बदलें', saveBtn: 'सहेजें', cancel: 'रद्द करें',
+        items: { fajr: 'फ़ज्र', dhuhr: 'ज़ुहर', asr: 'अस्र', maghrib: 'मग़रिब', isha: 'इशा', witr: 'वित्र', fasts: 'रोज़े' },
+        incToast: '1 इज़ाफ़ा हुआ', decToast: 'माशाअल्लाह! कम हुआ', updatedToast: 'अपडेट हुआ',
+        bulkSavedToast: 'सहेजा गया', noteSavedToast: 'मत्न सहेजा गया', promptMsg: (name) => `${name} की बाक़ी क़ज़ा:`
+      },
+      kn: {
+        pageTitle: 'ಖಳಾ ಲೆಕ್ಕ', pageSub: 'ಖಳಾ ನಮಾಝ್ ಮತ್ತು ಉಪವಾಸ ಲೆಕ್ಕ', backBtn: '← ಹಿಂದೆ', bulkBtn: '✏️ ಒಟ್ಟು',
+        noteTitle: '✦ ಖಳಾ ಮಹತ್ವ', editPill: 'ತಿದ್ದು ✏️',
+        sumPrayers: 'ಬಾಕಿ ನಮಾಝ್', sumWitr: 'ಬಾಕಿ ವಿತ್ರ್', sumFasts: 'ಬಾಕಿ ಉಪವಾಸ', sumAllLbl: 'ಒಟ್ಟು ಬಾಕಿ',
+        totalRem: (n) => `${n} ಬಾಕಿ`, zero: '0', zeroRem: '0 ಬಾಕಿ', remOf: (v, m) => `${v} / ${m}`,
+        doneBtn: '✓ ಪೂರ್ಣ', footNote: 'ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಣವಾಗುತ್ತದೆ.',
+        bulkTitle: 'ಒಟ್ಟು ಖಳಾ ತಿದ್ದು', noteModalTitle: 'ಟಿಪ್ಪಣಿ ತಿದ್ದು', saveBtn: 'ಉಳಿಸಿ', cancel: 'ರದ್ದು',
+        items: { fajr: 'ಫಜ್ರ್', dhuhr: 'ಝುಹ್ರ್', asr: 'ಅಸ್ರ್', maghrib: 'ಮಗ್ರಿಬ್', isha: 'ಇಶಾ', witr: 'ವಿತ್ರ್', fasts: 'ಉಪವಾಸ' },
+        incToast: '+1 ಸೇರಿಸಲಾಗಿದೆ', decToast: 'ಕಡಿಮೆಯಾಗಿದೆ', updatedToast: 'ನವೀಕರಿಸಲಾಗಿದೆ',
+        bulkSavedToast: 'ಉಳಿಸಲಾಗಿದೆ', noteSavedToast: 'ಉಳಿಸಲಾಗಿದೆ', promptMsg: (name) => `${name} ಬಾಕಿ:`
+      },
+      ta: {
+        pageTitle: 'கழா கணக்கு', pageSub: 'கழா தொழுகை & நோன்பு கணக்கு', backBtn: '← திரும்ப', bulkBtn: '✏️ மொத்தம்',
+        noteTitle: '✦ கழா முக்கியத்துவம்', editPill: 'திருத்து ✏️',
+        sumPrayers: 'மீதம் தொழுகை', sumWitr: 'மீதம் வித்ர்', sumFasts: 'மீதம் நோன்பு', sumAllLbl: 'மொத்த மீதம்',
+        totalRem: (n) => `${n} மீதம்`, zero: '0', zeroRem: '0 மீதம்', remOf: (v, m) => `${v} / ${m}`,
+        doneBtn: '✓ முடிந்தது', footNote: 'தானாகப் புதுப்பிக்கப்படும்.',
+        bulkTitle: 'மொத்த கழா திருத்து', noteModalTitle: 'குறிப்பு திருத்து', saveBtn: 'சேமி', cancel: 'ரத்து',
+        items: { fajr: 'ஃபஜ்ர்', dhuhr: 'லுஹ்ர்', asr: 'அஸ்ர்', maghrib: 'மக்ரிப்', isha: 'இஷா', witr: 'வித்ர்', fasts: 'நோன்பு' },
+        incToast: '+1 சேர்க்கப்பட்டது', decToast: 'குறைந்தது', updatedToast: 'புதுப்பிக்கப்பட்டது',
+        bulkSavedToast: 'சேமிக்கப்பட்டது', noteSavedToast: 'சேமிக்கப்பட்டது', promptMsg: (name) => `${name} மீதம்:`
+      },
+      te: {
+        pageTitle: 'ఖజా లెక్క', pageSub: 'ఖజా నమాజ్ & ఉపవాస లెక్క', backBtn: '← వెనక్కి', bulkBtn: '✏️ మొత్తం',
+        noteTitle: '✦ ఖజా ప్రాముఖ్యత', editPill: 'మార్చు ✏️',
+        sumPrayers: 'బాకీ నమాజ్', sumWitr: 'బాకీ వితర్', sumFasts: 'బాకీ ఉపవాసం', sumAllLbl: 'మొత్తం బాకీ',
+        totalRem: (n) => `${n} బాకీ`, zero: '0', zeroRem: '0 బాకీ', remOf: (v, m) => `${v} / ${m}`,
+        doneBtn: '✓ పూర్తి', footNote: 'స్వయంచాలకంగా అప్‌డేట్ అవుతుంది.',
+        bulkTitle: 'మొత్తం ఖజా మార్చు', noteModalTitle: 'నోట్ మార్చు', saveBtn: 'సేవ్', cancel: 'రద్దు',
+        items: { fajr: 'ఫజర్', dhuhr: 'జుహర్', asr: 'అసర్', maghrib: 'మగ్రిబ్', isha: 'ఇషా', witr: 'వితర్', fasts: 'ఉపవాసం' },
+        incToast: '+1 కలిపింది', decToast: 'తగ్గింది', updatedToast: 'అప్‌డేట్ అయింది',
+        bulkSavedToast: 'సేవ్ అయింది', noteSavedToast: 'సేవ్ అయింది', promptMsg: (name) => `${name} బాకీ:`
+      },
+      ml: {
+        pageTitle: 'ഖളാഅ് കണക്ക്', pageSub: 'ഖളാഅ് നമസ്കാര & നോമ്പ് കണക്ക്', backBtn: '← തിരികെ', bulkBtn: '✏️ ആകെ',
+        noteTitle: '✦ ഖളാഅ് പ്രാധാന്യം', editPill: 'തിരുത്തുക ✏️',
+        sumPrayers: 'ബാക്കി നമസ്കാരം', sumWitr: 'ബാക്കി വിത്ർ', sumFasts: 'ബാക്കി നോമ്പ്', sumAllLbl: 'ആകെ ബാക്കി',
+        totalRem: (n) => `${n} ബാക്കി`, zero: '0', zeroRem: '0 ബാക്കി', remOf: (v, m) => `${v} / ${m}`,
+        doneBtn: '✓ പൂർത്തി', footNote: 'സ്വയമേവ അപ്‌ഡേറ്റ് ആകും.',
+        bulkTitle: 'ആകെ ഖളാഅ് തിരുത്തുക', noteModalTitle: 'കുറിപ്പ് തിരുത്തുക', saveBtn: 'സേവ്', cancel: 'റദ്ദാക്കുക',
+        items: { fajr: 'ഫജ്ർ', dhuhr: 'ളുഹർ', asr: 'അസ്ർ', maghrib: 'മഗ്‌രിബ്', isha: 'ഇശാ', witr: 'വിത്ർ', fasts: 'നോമ്പ്' },
+        incToast: '+1 ചേർത്തു', decToast: 'കുറഞ്ഞു', updatedToast: 'അപ്‌ഡേറ്റ് ചെയ്തു',
+        bulkSavedToast: 'സേവ് ചെയ്തു', noteSavedToast: 'സേവ് ചെയ്തു', promptMsg: (name) => `${name} ബാക്കി:`
+      }
+    };
+
+    const ITEM_KEYS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'witr', 'fasts'];
+    const DEFAULT_NOTE = 'نماز کے صفحے پر کسی نماز میں «قضا باقی» نشان لگاتے ہی وہ یہاں خودکار درج ہو جائے گی۔ جب کوئی قضا ادا کر لیں تو یہاں «✓ ادا کی» دبائیں۔';
+
+    const activeUser = JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || 'null') || { role: 'developer' };
+    const canEditNote = activeUser.role === 'developer' || activeUser.role === 'special_admin';
+
+    let detail = JSON.parse(localStorage.getItem('muhasaba_qada_detail_v1') || 'null') || { fajr: 3, dhuhr: 3, asr: 3, maghrib: 0, isha: 1, witr: 1, fasts: 0 };
+    let peaks = JSON.parse(localStorage.getItem('muhasaba_qada_peak_v1') || 'null') || { ...detail };
+    let noteText = localStorage.getItem('muhasaba_qada_note_v1') || DEFAULT_NOTE;
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => QADA_I18N[getLang()] || QADA_I18N.ur;
+    const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1700); };
+
+    function persist() {
+      ITEM_KEYS.forEach(k => { detail[k] = Math.max(0, parseInt(detail[k], 10) || 0); if ((peaks[k] || 0) < detail[k]) peaks[k] = detail[k]; });
+      const fiveFard = detail.fajr + detail.dhuhr + detail.asr + detail.maghrib + detail.isha;
+      localStorage.setItem('muhasaba_qada_detail_v1', JSON.stringify(detail));
+      localStorage.setItem('muhasaba_qada_peak_v1', JSON.stringify(peaks));
+      localStorage.setItem('muhasaba_qada_v6', JSON.stringify({ prayers: fiveFard, witr: detail.witr, fasts: detail.fasts }));
+      localStorage.setItem('muhasaba_qada_note_v1', noteText);
+      const todayKey = new Date().toISOString().slice(0, 10);
+      window.MuhasabaFirebase?.publishEntryFeed?.(todayKey, { qadaPrayers: fiveFard, qadaWitr: detail.witr, qadaFasts: detail.fasts });
+    }
+
+    function applyQadaLang() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL.has(lang), txt = L();
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('backBtn').textContent = txt.backBtn; $('bulkBtn').textContent = txt.bulkBtn;
+      $('pageTitle').textContent = txt.pageTitle; $('pageSub').textContent = txt.pageSub;
+      $('noteTitle').textContent = txt.noteTitle; $('editNoteBtn').textContent = txt.editPill;
+      $('lblSumPrayers').textContent = txt.sumPrayers; $('lblSumWitr').textContent = txt.sumWitr; $('lblSumFasts').textContent = txt.sumFasts; $('lblSumAll').textContent = txt.sumAllLbl;
+      $('footNote').textContent = txt.footNote;
+      $('bulkModalTitle').textContent = txt.bulkTitle; $('saveBulkBtn').textContent = txt.saveBtn; $('bulkCancelBtn').textContent = txt.cancel;
+      $('noteModalTitle').textContent = txt.noteModalTitle; $('saveNoteBtn').textContent = txt.saveBtn; $('noteCancelBtn').textContent = txt.cancel;
+
+      render();
+    }
+
+    function render() {
+      const txt = L();
+      $('noteBody').textContent = noteText;
+      $('editNoteBtn').style.display = canEditNote ? 'inline-block' : 'none';
+
+      const fiveFard = detail.fajr + detail.dhuhr + detail.asr + detail.maghrib + detail.isha;
+      const grandTotal = fiveFard + detail.witr + detail.fasts;
+
+      $('sumPrayers').textContent = fiveFard === 0 ? txt.zero : toUr(fiveFard);
+      $('sumWitr').textContent = detail.witr === 0 ? txt.zero : toUr(detail.witr);
+      $('sumFasts').textContent = detail.fasts === 0 ? txt.zero : toUr(detail.fasts);
+      $('sumAll').textContent = txt.totalRem(toUr(grandTotal));
+
+      $('qadaList').innerHTML = ITEM_KEYS.map(k => {
+        const val = detail[k] || 0, maxRef = Math.max(peaks[k] || 0, val, 1), pct = val === 0 ? 0 : Math.min(100, Math.round((val / maxRef) * 100));
+        const countTxt = val === 0 ? txt.zeroRem : txt.remOf(toUr(val), toUr(maxRef));
+        return `<article class="qada-card ${k === 'fasts' ? 'is-fast' : ''}"><div class="qada-right"><div class="qada-row-top"><div class="qada-name-grp"><span class="qada-name" data-sacred="true">${txt.items[k]}</span><button type="button" class="mini-edit" data-edit="${k}">✏️</button></div><span class="qada-count ${val === 0 ? 'zero' : ''}">${countTxt}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div><div class="qada-actions"><button type="button" class="plus-btn" data-inc="${k}">+</button><button type="button" class="done-btn" data-dec="${k}" ${val === 0 ? 'disabled' : ''}>${txt.doneBtn}</button></div></article>`;
+      }).join('');
+    }
+
+    $('backBtn').addEventListener('click', () => { window.location.href = 'index.html'; });
+
+    $('qadaList').addEventListener('click', (e) => {
+      const inc = e.target.closest('[data-inc]'); if (inc) { const k = inc.dataset.inc; detail[k] = (detail[k] || 0) + 1; peaks[k] = Math.max(peaks[k] || 0, detail[k]); persist(); render(); toast(L().incToast); return; }
+      const dec = e.target.closest('[data-dec]'); if (dec && !dec.disabled) { const k = dec.dataset.dec; detail[k] = Math.max(0, (detail[k] || 0) - 1); persist(); render(); toast(L().decToast); return; }
+      const ed = e.target.closest('[data-edit]');
+      if (ed) { const k = ed.dataset.edit, inp = prompt(L().promptMsg(L().items[k]), detail[k]); if (inp !== null && inp.trim() !== '') { const num = Math.max(0, parseInt(inp, 10) || 0); detail[k] = num; peaks[k] = num; persist(); render(); toast(L().updatedToast); } }
+    });
+
+    $('bulkBtn').addEventListener('click', () => {
+      const labels = L().items;
+      $('bulkFields').innerHTML = ITEM_KEYS.map(k => `<div class="bulk-row"><label for="bk_${k}" data-sacred="true">${labels[k]}</label><input type="number" min="0" id="bk_${k}" value="${detail[k] || 0}" /></div>`).join('');
+      $('bulkModal').classList.add('open');
+    });
+
+    $('saveBulkBtn').addEventListener('click', () => { ITEM_KEYS.forEach(k => { const v = Math.max(0, parseInt($('bk_' + k).value, 10) || 0); detail[k] = v; peaks[k] = v; }); persist(); $('bulkModal').classList.remove('open'); render(); toast(L().bulkSavedToast); });
+    $('editNoteBtn').addEventListener('click', () => { if (!canEditNote) return; $('noteInput').value = noteText; $('noteModal').classList.add('open'); });
+    $('saveNoteBtn').addEventListener('click', () => { const v = $('noteInput').value.trim(); if (v) { noteText = v; persist(); render(); toast(L().noteSavedToast); } $('noteModal').classList.remove('open'); });
+
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).classList.remove('open')));
+    document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); }));
+
+    persist();
+    applyQadaLang();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applyQadaLang(); });
+  </script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

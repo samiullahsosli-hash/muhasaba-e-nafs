@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محاسبۃ النفس — محاسبۂ زندگی</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0c4f32" />
+  <script>
+    if (sessionStorage.getItem('muhasaba_unlocked') !== '1') {
+      window.location.replace('lock.html');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #fdfbf5; --surface-soft: #f0eadb; --ink: #15231c; --muted: #4b5d54;
+      --green: #0c4f32; --green-2: #196e48; --green-tint: rgba(12, 79, 50, 0.09);
+      --gold: #c89f41; --gold-tint: rgba(200, 159, 65, 0.17); --border: rgba(200, 159, 65, 0.48);
+      --st-jamaat: #198754; --st-fard: #0d6efd; --st-qada-done: #e67e22; --st-qada-rem: #c0392b;
+      --bg-jamaat: rgba(25, 135, 84, 0.2); --bg-fard: rgba(13, 110, 253, 0.18);
+      --bg-qada-done: rgba(230, 126, 34, 0.22); --bg-qada-rem: rgba(192, 57, 43, 0.2);
+      --shadow: 0 3px 10px rgba(12, 79, 50, 0.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-urdu: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Inter', sans-serif;
+      --font-ui: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'Noto Sans Arabic', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1511; --surface: #15221c; --surface-soft: #1c2c24; --ink: #eef4f0; --muted: #a6b7af;
+      --green: #125b3a; --green-2: #1c7a50; --green-tint: rgba(28, 122, 80, 0.18);
+      --gold: #d6b25e; --gold-tint: rgba(214, 178, 94, 0.18); --border: rgba(214, 178, 94, 0.35);
+      --bg-jamaat: rgba(25, 135, 84, 0.3); --bg-fard: rgba(13, 110, 253, 0.28);
+      --bg-qada-done: rgba(230, 126, 34, 0.3); --bg-qada-rem: rgba(192, 57, 43, 0.3);
+      --shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-urdu); font-size: 14.5px; line-height: 1.5; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+    .screen { max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 6px 8px 80px; }
+
+    .mihrab-card { position: relative; border-radius: 22px; overflow: hidden; background: linear-gradient(155deg, #094128, #14633f 55%, #0a462c); border: 2px solid var(--gold); box-shadow: var(--shadow); padding: 10px 12px 13px; color: #fff; text-align: center; }
+    .mihrab-pattern { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .mihrab-inner { position: relative; z-index: 2; }
+    .arch-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .mode-badge { background: rgba(12, 79, 50, 0.85); border: 1px solid var(--gold); color: #fff7df; border-radius: 999px; padding: 2px 10px; font-family: var(--font-ui); font-size: 12px; font-weight: 600; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn { position: relative; width: 32px; height: 32px; border-radius: 10px; border: 1.5px solid var(--gold); background: rgba(12, 79, 50, 0.88); color: #fff7df; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .notif-dot { position: absolute; top: -5px; inset-inline-end: -5px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: #e11d48; color: #fff; font-family: var(--font-latin); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; }
+    .arch-title { margin: 4px 0 2px; font-family: var(--font-banner); font-size: 24px; line-height: 1.2; }
+    .arch-sub { margin: 0; font-family: var(--font-ui); font-size: 12px; color: #f7e8bf; }
+    .arch-user-box { margin-top: 6px; padding: 4px 10px; border-radius: 12px; border: 1px solid rgba(247, 232, 191, 0.55); background: rgba(0, 0, 0, 0.22); font-family: var(--font-ui); font-size: 13px; font-weight: 700; }
+
+    .dropdown-card { display: none; position: fixed; top: 58px; left: 50%; transform: translateX(-50%); width: min(88vw, 310px); max-height: 74vh; overflow-y: auto; background: var(--surface); color: var(--ink); border: 1.5px solid var(--gold); border-radius: 16px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32); padding: 8px; z-index: 80; text-align: start; font-family: var(--font-ui); }
+    .dropdown-card.open { display: flex; flex-direction: column; gap: 5px; }
+    .menu-item, .sub-btn { width: 100%; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-family: var(--font-ui); font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; white-space: nowrap; }
+    .menu-item.active-choice { background: var(--green); color: #fff7df; border-color: var(--gold); }
+    .sub-list { display: none; gap: 5px; padding: 5px; border-radius: 10px; background: var(--bg); border: 1px dashed var(--border); }
+    .sub-list.open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sub-list .menu-item { justify-content: center; font-size: 12px; padding: 5px 4px; background: var(--surface); }
+    .sub-list .menu-item.active-choice { background: var(--green); color: #fff7df; }
+
+    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 7px 10px; margin-top: 5px; box-shadow: var(--shadow); overflow: hidden; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 2px; font-size: 13.5px; }
+    .pill-btn { border: 1px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff7df; border-radius: 999px; padding: 2px 10px; font-family: var(--font-ui); font-size: 11.5px; cursor: pointer; font-weight: 600; white-space: nowrap; }
+
+    .nasihat-card.period-morning { background: linear-gradient(135deg, #ffffff, #f3f7f5); border-color: rgba(12, 79, 50, 0.35); }
+    .nasihat-card.period-afternoon { background: linear-gradient(135deg, #e7f3fa, #f6fbfe); border-color: rgba(37, 99, 143, 0.35); }
+    .nasihat-card.period-evening { background: linear-gradient(135deg, #fae8dc, #fff7f2); border-color: rgba(186, 104, 52, 0.4); }
+    .nasihat-card.period-night { background: linear-gradient(135deg, #161d29, #222d3d); color: #eef3f8; border-color: rgba(214, 178, 94, 0.45); }
+    .nasihat-card.period-night .pill-btn { background: var(--gold-tint); color: #fff7df; }
+    #nasihatBody { font-size: 13.5px; line-height: 1.55; }
+
+    .date-card { background: linear-gradient(180deg, #fcfaf2, #f1e9d3); border-style: double; border-width: 2.5px; cursor: pointer; padding: 6px 8px; }
+    [data-theme="dark"] .date-card { background: var(--surface-soft); }
+    .date-main-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; overflow: hidden; }
+    .date-split { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; padding: 0 4px; }
+    .date-ur { font-size: 13px; font-weight: 700; color: var(--green); max-width: 100%; overflow-wrap: anywhere; line-height: 1.35; }
+    .date-en { font-family: var(--font-latin); font-size: 12.5px; font-weight: 700; color: var(--ink); direction: ltr; white-space: nowrap; }
+    [data-theme="dark"] .date-ur { color: #f7e8bf; }
+    .date-today-wrap { display: none; justify-content: center; margin-top: 4px; }
+    .date-today-wrap.show { display: flex; }
+    .nav-arrow { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--gold); background: var(--green-tint); color: var(--green); font-size: 15px; cursor: pointer; flex: 0 0 26px; }
+
+    .salah-card { cursor: pointer; }
+    .salah-meta { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 12px; margin-bottom: 5px; flex-wrap: wrap; }
+    .salah-title { font-family: var(--font-banner); font-size: 16px; color: var(--green); font-weight: 700; }
+    [data-theme="dark"] .salah-title { color: var(--gold); }
+    .salah-next-pill { background: var(--gold-tint); border: 1px solid var(--gold); border-radius: 999px; padding: 1px 8px; font-family: var(--font-ui); font-size: 11px; font-weight: 600; max-width: 100%; overflow-wrap: anywhere; }
+    .salah-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; text-align: center; }
+    .salah-slot { background: var(--green-tint); border: 1px solid var(--border); border-radius: 9px; padding: 4px 2px; font-size: 11.5px; min-width: 0; }
+    .salah-slot strong { font-size: 11px; display: block; font-family: var(--font-latin); }
+    .salah-slot.current { background: var(--green); color: #fff; border-color: var(--gold); font-weight: 700; }
+    .salah-slot.next { background: var(--gold-tint); border-color: var(--gold); font-weight: 700; }
+
+    .slim-banner { margin-top: 5px; background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border: 1.5px solid var(--gold); border-radius: 13px; padding: 5px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; }
+    .motif { width: 20px; height: 20px; flex: 0 0 20px; color: var(--gold); }
+    .slim-center { text-align: center; flex: 1; min-width: 0; }
+    .slim-banner h3 { margin: 0; font-family: var(--font-banner); font-size: 17px; line-height: 1.25; }
+    .slim-banner p { margin: 0; font-family: var(--font-ui); font-size: 11px; color: #f6e7be; }
+
+    .muhasaba-card { border-width: 2px; border-color: var(--gold); background: linear-gradient(180deg, var(--surface), #f8f3e4); }
+    [data-theme="dark"] .muhasaba-card { background: var(--surface); }
+    .row-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+    .slot-btn { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 10px; padding: 6px 2px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .slot-btn.open { outline: 2px solid var(--gold); font-weight: 700; }
+    .slot-btn.fill-jamaat { background: var(--bg-jamaat); border-color: var(--st-jamaat); color: #0b4a2b; font-weight: 700; }
+    .slot-btn.fill-fard { background: var(--bg-fard); border-color: var(--st-fard); color: #083d8c; font-weight: 700; }
+    .slot-btn.fill-qada-done { background: var(--bg-qada-done); border-color: var(--st-qada-done); color: #8c480b; font-weight: 700; }
+    .slot-btn.fill-qada-rem { background: var(--bg-qada-rem); border-color: var(--st-qada-rem); color: #7a1c14; font-weight: 700; }
+    [data-theme="dark"] .slot-btn.fill-jamaat, [data-theme="dark"] .slot-btn.fill-fard, [data-theme="dark"] .slot-btn.fill-qada-done, [data-theme="dark"] .slot-btn.fill-qada-rem { color: #fff; }
+
+    .qada-strip { margin-top: 6px; display: flex; flex-direction: column; align-items: stretch; gap: 6px; background: var(--surface-soft); border: 1px dashed var(--gold); border-radius: 10px; padding: 7px; font-family: var(--font-ui); }
+    .qada-badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; }
+    .qada-chip { text-align: center; font-size: 11px; font-weight: 600; padding: 4px 3px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .qada-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+    .qada-green-btn { border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff7df; border-radius: 10px; padding: 6px 8px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: center; }
+
+    .expand-panel { display: none; margin-top: 7px; background: var(--surface-soft); border: 1.5px solid var(--gold); border-radius: 12px; padding: 9px; }
+    .expand-panel.open { display: block; }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 13px; }
+    .status-chip { border-radius: 999px; padding: 1px 10px; font-family: var(--font-ui); font-size: 11px; border: 1px solid var(--border); background: var(--surface); }
+    .choice-row { display: grid; gap: 5px; }
+    .choice-row.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .choice-row.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choice-btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 3px; font-family: var(--font-ui); font-size: 11px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .choice-btn.active-jamaat { background: var(--st-jamaat); color: #fff; border-color: var(--st-jamaat); }
+    .choice-btn.active-fard { background: var(--st-fard); color: #fff; border-color: var(--st-fard); }
+    .choice-btn.active-qada-done { background: var(--st-qada-done); color: #fff; border-color: var(--st-qada-done); }
+    .choice-btn.active-qada-rem { background: var(--st-qada-rem); color: #fff; border-color: var(--st-qada-rem); }
+    .panel-divider { border: 0; border-top: 1px dashed var(--border); margin: 7px 0; }
+    .panel-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .extras-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .extra-pill { border: 1px solid var(--st-jamaat); background: var(--bg-jamaat); color: var(--ink); border-radius: 999px; padding: 2px 9px; font-family: var(--font-ui); font-size: 11px; cursor: pointer; }
+    .extra-pill.on { background: var(--st-jamaat); color: #fff; font-weight: 600; }
+    .extra-pill:disabled { opacity: 0.42; cursor: not-allowed; background: var(--surface); border-color: var(--border); color: var(--muted); }
+    .thin-detail-bar { margin-top: 6px; width: 100%; border: 1px dashed var(--gold); background: var(--green-tint); color: var(--green); border-radius: 9px; padding: 3px 8px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+
+    .tiles-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 5px; }
+    .tiles-grid.has-seventh { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .tiles-grid.has-seventh .tile-btn:nth-child(-n+4) { grid-column: span 3; }
+    .tiles-grid.has-seventh .tile-btn:nth-child(n+5) { grid-column: span 2; }
+    .tile-btn { position: relative; background: linear-gradient(180deg, var(--surface), var(--gold-tint)); border: 1px solid var(--border); border-radius: 11px; padding: 7px 5px; font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--ink); cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .msg-badge { position: absolute; top: 4px; left: 6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #1ea85d; color: #fff; font-family: var(--font-latin); font-size: 10.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+    .admin-strip { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 5px; }
+    .admin-strip.show { display: grid; }
+
+    .bottom-nav-wrap { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; z-index: 50; }
+    .bottom-nav { pointer-events: auto; width: 100%; max-width: 440px; background: linear-gradient(180deg, var(--green-2), var(--green)); border-top: 2.5px solid var(--gold); border-radius: 18px 18px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 7px 8px; gap: 6px; box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.16); }
+    .nav-btn { border: 1.5px solid rgba(247, 232, 191, 0.35); background: rgba(255, 255, 255, 0.08); color: #e9f5ee; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; min-height: 38px; padding: 6px 8px; border-radius: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease; }
+    .nav-btn:active { transform: scale(0.97); }
+    .nav-btn.active { background: var(--surface); color: var(--green); border-color: var(--gold); font-weight: 800; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18); }
+
+    .toast { position: fixed; bottom: 66px; left: 50%; transform: translateX(-50%); background: #15231c; color: #fff; padding: 5px 14px; border-radius: 999px; font-family: var(--font-ui); font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 90; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <section class="screen active" id="mainScreen">
+    <div id="homeTab">
+      <header class="mihrab-card">
+        <svg class="mihrab-pattern" viewBox="0 0 440 190" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M10,185 L10,85 Q220,-18 430,85 L430,185 Z" fill="none" stroke="rgba(247,232,191,0.45)" stroke-width="2" />
+        </svg>
+        <div class="mihrab-inner">
+          <div class="arch-top">
+            <span class="mode-badge" id="modeBadge">ڈیولپر</span>
+            <div class="header-actions">
+              <button class="icon-btn" id="notifBtn" title="نوٹیفیکیشن">🔔<span class="notif-dot" id="notifDot" style="display:none;">0</span></button>
+              <button class="icon-btn" id="dotsBtn" title="مینو">⋮</button>
+            </div>
+          </div>
+          <h1 class="arch-title" id="appTitle">محاسبۃ النفس</h1>
+          <p class="arch-sub" id="salaamText">السلام علیکم ورحمۃ اللہ وبرکاتہ</p>
+          <div class="arch-user-box"><span id="welcomeText">خوش آمدید</span> — <span id="userNameText">محمد سمیع اللہ سوسلی</span></div>
+        </div>
+      </header>
+
+      <div class="dropdown-card" id="dropdownCard">
+        <div id="devModeSection" style="display:flex;flex-direction:column;gap:5px;">
+          <button class="sub-btn" id="modeToggleBtn"><span id="switchModeLabel">موڈ تبدیل کریں</span><span>▾</span></button>
+          <div class="sub-list" id="modeList">
+            <button class="menu-item" data-role="developer">ڈیولپر</button>
+            <button class="menu-item" data-role="special_admin">خاص ایڈمن</button>
+            <button class="menu-item" data-role="general_admin">عام ایڈمن</button>
+            <button class="menu-item" data-role="special_user">خاص صارف</button>
+            <button class="menu-item" data-role="general_user">عام صارف</button>
+          </div>
+        </div>
+        <button class="menu-item" id="switchAccountBtn">دوسرے اکاؤنٹ میں جائیں</button>
+        <button class="menu-item" id="themeToggleBtn">ڈارک / لائٹ موڈ</button>
+        <button class="menu-item" id="lockAppBtn">ایپ لاک کریں</button>
+        <button class="sub-btn" id="langToggleBtn"><span id="changeLangLabel">زبان تبدیل کریں</span><span>▾</span></button>
+        <div class="sub-list" id="langList">
+          <button class="menu-item" data-lang="ur">اردو</button>
+          <button class="menu-item" data-lang="ar">العربية</button>
+          <button class="menu-item" data-lang="en">English</button>
+          <button class="menu-item" data-lang="hi">हिन्दी</button>
+          <button class="menu-item" data-lang="kn">ಕನ್ನಡ</button>
+          <button class="menu-item" data-lang="ta">தமிழ்</button>
+          <button class="menu-item" data-lang="te">తెలుగు</button>
+          <button class="menu-item" data-lang="ml">മലയാളം</button>
+        </div>
+      </div>
+
+      <section class="card nasihat-card" id="nasihatCard">
+        <div class="card-head"><strong id="nasihatTitle">اچھی بات</strong><button class="pill-btn" id="editNasihatBtn">ترمیم</button></div>
+        <div id="nasihatBody"></div>
+      </section>
+
+      <section class="card date-card" id="dateCard">
+        <div class="date-main-row">
+          <button class="nav-arrow" id="prevDayBtn">‹</button>
+          <div class="date-split"><span class="date-ur" id="dateUr"></span><span class="date-en" id="dateEn"></span></div>
+          <button class="nav-arrow" id="nextDayBtn">›</button>
+        </div>
+        <div class="date-today-wrap" id="todayWrap"><button class="pill-btn" id="todayBtn">واپس جائیں</button></div>
+      </section>
+
+      <section class="card salah-card" id="salahCard">
+        <div class="salah-meta">
+          <strong id="salahCityLabel">بنگلور</strong>
+          <span class="salah-title" id="salahTitleText">اوقات الصلاۃ</span>
+          <span class="salah-next-pill" id="nextSalahLabel">اگلی نماز</span>
+        </div>
+        <div class="salah-row" id="salahRow"></div>
+      </section>
+
+      <div class="slim-banner" id="quranBanner" data-sacred="true">
+        <svg class="motif" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 3 L20 12 L29 16 L20 20 L16 29 L12 20 L3 16 L12 12 Z" /><circle cx="16" cy="16" r="3" /></svg>
+        <div class="slim-center"><h3>القرآن الکریم</h3><p>تلاوت سورتیں اور پارے</p></div>
+        <svg class="motif" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 3 L20 12 L29 16 L20 20 L16 29 L12 20 L3 16 L12 12 Z" /><circle cx="16" cy="16" r="3" /></svg>
+      </div>
+
+      <section class="card muhasaba-card" id="muhasabaCard">
+        <div class="row-6" id="slotsRow"></div>
+        <div id="slotInlineHost"></div>
+        <div class="qada-strip">
+          <div class="qada-badges" id="qadaBadges"></div>
+          <div class="qada-btn-row">
+            <button type="button" class="qada-green-btn" id="dailyEntryBtn">یومیہ اندراج</button>
+            <button type="button" class="qada-green-btn" id="openQadaBtn">قضا نمازیں</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tiles-grid" id="tilesGrid"></section>
+
+      <div class="slim-banner" id="namazBanner" data-sacred="true">
+        <svg class="motif" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="16" r="10" stroke-dasharray="3 2" /><path d="M16 7 L19 16 L16 25 L13 16 Z" /></svg>
+        <div class="slim-center"><h3>آؤ نماز سیکھیں</h3><p>نماز کی تصحیح، دستخطِ معلم اور سندیں</p></div>
+        <svg class="motif" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="16" r="10" stroke-dasharray="3 2" /><path d="M16 7 L19 16 L16 25 L13 16 Z" /></svg>
+      </div>
+
+      <div class="slim-banner" id="widgetsBanner" style="background:linear-gradient(135deg,#135f3d,#8c6a1f);">
+        <div class="slim-center"><h3 id="widgetsBannerTitle">ویجٹس گیلری</h3><p id="widgetsBannerSub">ذکر کاؤنٹر، اوقاتِ صلاۃ، سحری و افطار</p></div>
+      </div>
+
+      <section class="admin-strip" id="adminStrip">
+        <button class="tile-btn" data-action="individual" id="indAhwalBtn">انفرادی احوال</button>
+        <button class="tile-btn" data-action="collective" id="colAhwalBtn">اجتماعی احوال</button>
+        <button class="tile-btn" data-action="add_member" id="addMemberBtn">نیا ساتھی جوڑیں</button>
+      </section>
+    </div>
+
+    <div class="bottom-nav-wrap">
+      <nav class="bottom-nav" id="bottomNav">
+        <button class="nav-btn active" data-tab="homeTab" id="navHome">ہوم</button>
+        <button class="nav-btn" data-tab="recordTab" id="navRecord">ریکارڈ</button>
+        <button class="nav-btn" data-tab="profileTab" id="navProfile">پروفائل</button>
+        <button class="nav-btn" data-tab="aboutTab" id="navAbout">اباؤٹ</button>
+      </nav>
+    </div>
+  </section>
+  <div class="toast" id="toast"></div>
+  <script>
+    const RTL = new Set(['ur', 'ar']);
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en', 'hi', 'kn', 'ta', 'te', 'ml'];
+    const UR_DAYS = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
+    const toUrduDigits = (s) => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+    const I18N = {
+      ur: {
+        appTitle: 'محاسبۃ النفس', salaam: 'السلام علیکم ورحمۃ اللہ وبرکاتہ', welcome: 'خوش آمدید',
+        switchMode: 'موڈ تبدیل کریں', switchAccount: 'دوسرے اکاؤنٹ میں جائیں', themeToggle: 'ڈارک / لائٹ موڈ',
+        lockApp: 'ایپ لاک کریں', changeLang: 'زبان تبدیل کریں', nasihatTitle: 'اچھی بات', edit: 'ترمیم',
+        salahTitle: 'اوقات الصلاۃ', nextSalah: 'اگلی نماز', remaining: 'باقی', dailyEntry: 'یومیہ اندراج',
+        qadaPrayers: 'قضا نمازیں', widgetsBanner: 'ویجٹس گیلری', widgetsSub: 'ذکر کاؤنٹر، اوقاتِ صلاۃ، سحری و افطار',
+        home: 'ہوم', record: 'ریکارڈ', profile: 'پروفائل', about: 'اباؤٹ',
+        individual: 'انفرادی احوال', collective: 'اجتماعی احوال', addMember: 'نیا ساتھی جوڑیں',
+        articles: 'مضامین', awzan: 'اوزانِ شرعی', personalWazaif: 'ذاتی وظائف', rights: 'واجبی حقوق',
+        notes: 'میری یادداشت', messages: 'مسیج', jamaat: 'باجماعت', fard: 'انفرادی',
+        qadaDone: 'قضا ادا', qadaRem: 'قضا باقی', fast: 'روزہ', qadaPrayer: 'قضا نماز', qadaWitr: 'قضا وتر',
+        qadaFast: 'قضا روزہ', save: 'محفوظ و واپس', saved: 'محفوظ ہو گیا', langChanged: 'زبان تبدیل ہو گئی',
+        roles: { developer: 'ڈیولپر', special_admin: 'خاص ایڈمن', general_admin: 'عام ایڈمن', special_user: 'خاص صارف', general_user: 'عام صارف' }
+      },
+      ar: {
+        appTitle: 'محاسبة النفس', salaam: 'السلام عليكم ورحمة الله وبركاته', welcome: 'أهلاً بك',
+        switchMode: 'تغيير الوضع', switchAccount: 'تبديل الحساب', themeToggle: 'الوضع الداكن / الفاتح',
+        lockApp: 'قفل التطبيق', changeLang: 'تغيير اللغة', nasihatTitle: 'كلمة طيبة', edit: 'تعديل',
+        salahTitle: 'مواقيت الصلاة', nextSalah: 'الصلاة التالية', remaining: 'متبقٍ', dailyEntry: 'الإدخال اليومي',
+        qadaPrayers: 'الفوائت', widgetsBanner: 'معرض الأدوات', widgetsSub: 'الذكر، المواقيت، السحور والإفطار',
+        home: 'الرئيسية', record: 'السجل', profile: 'الملف الشخصي', about: 'حول',
+        individual: 'الأحوال الفردية', collective: 'الأحوال الجماعية', addMember: 'إضافة عضو',
+        articles: 'المقالات', awzan: 'الأوزان الشرعية', personalWazaif: 'الأوراد الخاصة', rights: 'الحقوق الواجبة',
+        notes: 'مذكراتي', messages: 'الرسائل', jamaat: 'جماعة', fard: 'منفرد',
+        qadaDone: 'قضاء مؤدى', qadaRem: 'قضاء متبقٍ', fast: 'صيام', qadaPrayer: 'فوائت الصلاة', qadaWitr: 'فوائت الوتر',
+        qadaFast: 'فوائت الصيام', save: 'حفظ وعودة', saved: 'تم الحفظ', langChanged: 'تم تغيير اللغة',
+        roles: { developer: 'المطور', special_admin: 'مشرف خاص', general_admin: 'مشرف عام', special_user: 'مستخدم خاص', general_user: 'مستخدم عام' }
+      },
+      en: {
+        appTitle: 'Muhasaba-e-Nafs', salaam: 'Assalamu Alaikum wa Rahmatullahi wa Barakatuh', welcome: 'Welcome',
+        switchMode: 'Switch Mode', switchAccount: 'Switch Account', themeToggle: 'Dark / Light Mode',
+        lockApp: 'Lock App', changeLang: 'Change Language', nasihatTitle: 'Good Counsel', edit: 'Edit',
+        salahTitle: 'Prayer Times', nextSalah: 'Next Salah', remaining: 'left', dailyEntry: 'Daily Entry',
+        qadaPrayers: 'Qada Prayers', widgetsBanner: 'Widgets Gallery', widgetsSub: 'Dhikr, Salah times, Sehri & Iftar',
+        home: 'Home', record: 'Record', profile: 'Profile', about: 'About',
+        individual: 'Individual Reports', collective: 'Collective Reports', addMember: 'Add Member',
+        articles: 'Articles', awzan: 'Shariah Weights', personalWazaif: 'Personal Wazaif', rights: 'Due Rights',
+        notes: 'My Notes', messages: 'Messages', jamaat: 'Jamaat', fard: 'Individual',
+        qadaDone: 'Qada Done', qadaRem: 'Qada Due', fast: 'Fast', qadaPrayer: 'Qada Salah', qadaWitr: 'Qada Witr',
+        qadaFast: 'Qada Fast', save: 'Save & Back', saved: 'Saved', langChanged: 'Language updated',
+        roles: { developer: 'Developer', special_admin: 'Special Admin', general_admin: 'General Admin', special_user: 'Special User', general_user: 'General User' }
+      },
+      hi: {
+        appTitle: 'मुहासबा-ए-नफ़्स', salaam: 'अस्सलामु अलैकुम व रहमतुल्लाहि व बरकातुहू', welcome: 'स्वागत है',
+        switchMode: 'मोड बदलें', switchAccount: 'अकाउंट बदलें', themeToggle: 'डार्क / लाइट मोड',
+        lockApp: 'ऐप लॉक करें', changeLang: 'भाषा बदलें', nasihatTitle: 'अच्छी बात', edit: 'संपादित करें',
+        salahTitle: 'नमाज़ के औक़ात', nextSalah: 'अगली नमाज़', remaining: 'बाक़ी', dailyEntry: 'दैनिक दर्ज',
+        qadaPrayers: 'क़ज़ा नमाज़ें', widgetsBanner: 'विजेट गैलरी', widgetsSub: 'ज़िक्र, औक़ात, सहरी व इफ़्तार',
+        home: 'होम', record: 'रिकॉर्ड', profile: 'प्रोफ़ाइल', about: 'अबाउट',
+        individual: 'व्यक्तिगत अहवाल', collective: 'सामूहिक अहवाल', addMember: 'नया साथी जोड़ें',
+        articles: 'लेख', awzan: 'शरई अफ़ज़ान', personalWazaif: 'निजी वज़ाइफ़', rights: 'वाजिब हुक़ूक़',
+        notes: 'मेरी डायरी', messages: 'संदेश', jamaat: 'जमाअत', fard: 'इनफ़िरादी',
+        qadaDone: 'क़ज़ा अदा', qadaRem: 'क़ज़ा बाक़ी', fast: 'रोज़ा', qadaPrayer: 'क़ज़ा नमाज़', qadaWitr: 'क़ज़ा वित्र',
+        qadaFast: 'क़ज़ा रोज़ा', save: 'सहेजें व वापस', saved: 'सहेजा गया', langChanged: 'भाषा बदल गई',
+        roles: { developer: 'डेवलपर', special_admin: 'ख़ास एडमिन', general_admin: 'आम एडमिन', special_user: 'ख़ास यूज़र', general_user: 'आम यूज़र' }
+      },
+      kn: {
+        appTitle: 'ಮುಹಾಸಬಾ-ಎ-ನಫ್ಸ್', salaam: 'ಅಸ್ಸಲಾಮು ಅಲೈಕುಂ ವ ರಹಮತುಲ್ಲಾಹಿ ವ ಬರಕಾತುಹೂ', welcome: 'ಸುಸ್ವಾಗತ',
+        switchMode: 'ಮೋಡ್ ಬದಲಿಸಿ', switchAccount: 'ಖಾತೆ ಬದಲಿಸಿ', themeToggle: 'ಡಾರ್ಕ್ / ಲೈಟ್ ಮೋಡ್',
+        lockApp: 'ಆ್ಯಪ್ ಲಾಕ್', changeLang: 'ಭಾಷೆ ಬದಲಿಸಿ', nasihatTitle: 'ಒಳ್ಳೆಯ ಮಾತು', edit: 'ತಿದ್ದು',
+        salahTitle: 'ನಮಾಝ್ ಸಮಯ', nextSalah: 'ಮುಂದಿನ ನಮಾಝ್', remaining: 'ಬಾಕಿ', dailyEntry: 'ದೈನಂದಿನ ನಮೂದು',
+        qadaPrayers: 'ಖಳಾ ನಮಾಝ್', widgetsBanner: 'ವಿಜೆಟ್ ಗ್ಯಾಲರಿ', widgetsSub: 'ಝಿಕ್ರ್, ಸಮಯ, ಸಹರಿ ಮತ್ತು ಇಫ್ತಾರ್',
+        home: 'ಮುಖಪುಟ', record: 'ದಾಖಲೆ', profile: 'ಪ್ರೊಫೈಲ್', about: 'ಕುರಿತು',
+        individual: 'ವೈಯಕ್ತಿಕ ವರದಿ', collective: 'ಸಾಮೂಹಿಕ ವರದಿ', addMember: 'ಹೊಸ ಸದಸ್ಯ',
+        articles: 'ಲೇಖನಗಳು', awzan: 'ಶರೀಯತ್ ತೂಕ', personalWazaif: 'ವೈಯಕ್ತಿಕ ವಝೀಫಾ', rights: 'ಹಕ್ಕುಗಳು',
+        notes: 'ನನ್ನ ಟಿಪ್ಪಣಿ', messages: 'ಸಂದೇಶಗಳು', jamaat: 'ಜಮಾಅತ್', fard: 'ವೈಯಕ್ತಿಕ',
+        qadaDone: 'ಖಳಾ ಪೂರ್ಣ', qadaRem: 'ಖಳಾ ಬಾಕಿ', fast: 'ಉಪವಾಸ', qadaPrayer: 'ಖಳಾ ನಮಾಝ್', qadaWitr: 'ಖಳಾ ವಿತ್ರ್',
+        qadaFast: 'ಖಳಾ ಉಪವಾಸ', save: 'ಉಳಿಸಿ ಮತ್ತು ಹಿಂತಿರುಗಿ', saved: 'ಉಳಿಸಲಾಗಿದೆ', langChanged: 'ಭಾಷೆ ಬದಲಾಗಿದೆ',
+        roles: { developer: 'ಡೆವಲಪರ್', special_admin: 'ವಿಶೇಷ ನಿರ್ವಾಹಕ', general_admin: 'ಸಾಮಾನ್ಯ ನಿರ್ವಾಹಕ', special_user: 'ವಿಶೇಷ ಬಳಕೆದಾರ', general_user: 'ಸಾಮಾನ್ಯ ಬಳಕೆದಾರ' }
+      },
+      ta: {
+        appTitle: 'முஹாசபா-இ-நஃப்ஸ்', salaam: 'அஸ்ஸலாமு அலைக்கும் வரஹ்மத்துல்லாஹி வபரக்காத்துஹூ', welcome: 'வருக',
+        switchMode: 'முறை மாற்று', switchAccount: 'கணக்கு மாற்று', themeToggle: 'இருள் / வெளிச்சம்',
+        lockApp: 'பூட்டு', changeLang: 'மொழி மாற்று', nasihatTitle: 'நல்லுரை', edit: 'திருத்து',
+        salahTitle: 'தொழுகை நேரங்கள்', nextSalah: 'அடுத்த தொழுகை', remaining: 'மீதம்', dailyEntry: 'தினசரி பதிவு',
+        qadaPrayers: 'கழா தொழுகை', widgetsBanner: 'விட்ஜெட் கேலரி', widgetsSub: 'திக்ர், நேரம், சஹர் & இஃப்தார்',
+        home: 'முகப்பு', record: 'பதிவு', profile: 'சுயவிவரம்', about: 'பற்றி',
+        individual: 'தனிப்பட்ட அறிக்கை', collective: 'கூட்டு அறிக்கை', addMember: 'புதிய உறுப்பினர்',
+        articles: 'கட்டுரைகள்', awzan: 'ஷரீஆ அளவுகள்', personalWazaif: 'தனிப்பட்ட வஸாயிஃப்', rights: 'உரிமைகள்',
+        notes: 'என் குறிப்புகள்', messages: 'செய்திகள்', jamaat: 'ஜமாஅத்', fard: 'தனிப்பட்ட',
+        qadaDone: 'கழா முடிந்தது', qadaRem: 'கழா மீதம்', fast: 'நோன்பு', qadaPrayer: 'கழா தொழுகை', qadaWitr: 'கழா வித்ர்',
+        qadaFast: 'கழா நோன்பு', save: 'சேமித்து திரும்பவும்', saved: 'சேமிக்கப்பட்டது', langChanged: 'மொழி மாற்றப்பட்டது',
+        roles: { developer: 'உருவாக்குநர்', special_admin: 'சிறப்பு நிர்வாகி', general_admin: 'பொது நிர்வாகி', special_user: 'சிறப்பு பயனர்', general_user: 'பொது பயனர்' }
+      },
+      te: {
+        appTitle: 'ముహాసబా-ఎ-నఫ్స్', salaam: 'అస్సలాము అలైకుం వ రహ్మతుల్లాహి వ బరకాతుహూ', welcome: 'స్వాగతం',
+        switchMode: 'మోడ్ మార్చు', switchAccount: 'ఖాతా మార్చు', themeToggle: 'డార్క్ / లైట్ మోడ్',
+        lockApp: 'లాక్ చేయి', changeLang: 'భాష మార్చు', nasihatTitle: 'మంచి మాట', edit: 'మార్చు',
+        salahTitle: 'నమాజ్ సమయాలు', nextSalah: 'తదుపరి నమాజ్', remaining: 'మిగిలింది', dailyEntry: 'రోజువారీ నమోదు',
+        qadaPrayers: 'ఖజా నమాజ్‌లు', widgetsBanner: 'విడ్జెట్ గ్యాలరీ', widgetsSub: 'జిక్ర్, సమయం, సెహ్రీ & ఇఫ్తార్',
+        home: 'హోమ్', record: 'రికార్డ్', profile: 'ప్రొఫైల్', about: 'గురించి',
+        individual: 'వ్యక్తిగత నివేదిక', collective: 'సమిష్టి నివేదిక', addMember: 'కొత్త సభ్యుడు',
+        articles: 'వ్యాసాలు', awzan: 'షరియా కొలతలు', personalWazaif: 'వ్యక్తిగత వజాయిఫ్', rights: 'హక్కులు',
+        notes: 'నా గమనికలు', messages: 'సందేశాలు', jamaat: 'జమాఅత్', fard: 'వ్యక్తిగతం',
+        qadaDone: 'ఖజా పూర్తయింది', qadaRem: 'ఖజా బాకీ', fast: 'ఉపవాసం', qadaPrayer: 'ఖజా నమాజ్', qadaWitr: 'ఖజా వితర్',
+        qadaFast: 'ఖజా ఉపవాసం', save: 'సేవ్ & వెనక్కి', saved: 'సేవ్ చేయబడింది', langChanged: 'భాష మారింది',
+        roles: { developer: 'డెవలపర్', special_admin: 'ప్రత్యేక నిర్వాహకుడు', general_admin: 'సాధారణ నిర్వాహకుడు', special_user: 'ప్రత్యేక వినియోగదారు', general_user: 'సాధారణ వినియోగదారు' }
+      },
+      ml: {
+        appTitle: 'മുഹാസബ-എ-നഫ്സ്', salaam: 'അസ്സലാമു അലൈക്കും വ റഹ്മത്തുല്ലാഹി വ ബറകാത്തുഹൂ', welcome: 'സ്വാഗതം',
+        switchMode: 'മോഡ് മാറ്റുക', switchAccount: 'അക്കൗണ്ട് മാറ്റുക', themeToggle: 'ഡാർക്ക് / ലൈറ്റ് മോഡ്',
+        lockApp: 'ലോക്ക് ചെയ്യുക', changeLang: 'ഭാഷ മാറ്റുക', nasihatTitle: 'നല്ല വാക്ക്', edit: 'തിരുത്തുക',
+        salahTitle: 'നമസ്കാര സമയങ്ങൾ', nextSalah: 'അടുത്ത നമസ്കാരം', remaining: 'ബാക്കി', dailyEntry: 'ദൈനംദിന രേഖ',
+        qadaPrayers: 'ഖളാഅ് നമസ്കാരങ്ങൾ', widgetsBanner: 'വിജറ്റ് ഗാലറി', widgetsSub: 'ദിക്ർ, സമയം, അത്താഴം & നോമ്പുതുറ',
+        home: 'ഹോം', record: 'രേഖ', profile: 'പ്രൊഫൈൽ', about: 'കുറിച്ച്',
+        individual: 'വ്യക്തിഗത റിപ്പോർട്ട്', collective: 'കൂട്ടായ റിപ്പോർട്ട്', addMember: 'പുതിയ അംഗം',
+        articles: 'ലേഖനങ്ങൾ', awzan: 'ശരീഅത്ത് അളവുകൾ', personalWazaif: 'വ്യക്തിഗത വസായിഫ്', rights: 'അവകാശങ്ങൾ',
+        notes: 'എന്റെ കുറിപ്പുകൾ', messages: 'സന്ദേശങ്ങൾ', jamaat: 'ജമാഅത്ത്', fard: 'വ്യക്തിഗതം',
+        qadaDone: 'ഖളാഅ് പൂർത്തിയായി', qadaRem: 'ഖളാഅ് ബാക്കി', fast: 'നോമ്പ്', qadaPrayer: 'ഖളാഅ് നമസ്കാരം', qadaWitr: 'ഖളാഅ് വിത്ർ',
+        qadaFast: 'ഖളാഅ് നോമ്പ്', save: 'സേവ് & മടങ്ങുക', saved: 'സേവ് ചെയ്തു', langChanged: 'ഭാഷ മാറി',
+        roles: { developer: 'ഡെവലപ്പർ', special_admin: 'പ്രത്യേക അഡ്മിൻ', general_admin: 'പൊതു അഡ്മിൻ', special_user: 'പ്രത്യേക ഉപയോക്താവ്', general_user: 'സാധാരണ ഉപയോക്താവ്' }
+      }
+    };
+
+    const DEFAULT_SALAH = [
+      { id: 'fajr', label: 'فجر', time: '05:20' }, { id: 'sunrise', label: 'طلوع', time: '06:36' },
+      { id: 'dhuhr', label: 'ظہر', time: '12:17' }, { id: 'asr', label: 'عصر', time: '04:21' },
+      { id: 'maghrib', label: 'مغرب', time: '05:58' }, { id: 'isha', label: 'عشاء', time: '07:14' }
+    ];
+    const FIVE_PRAYERS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+    const DEFAULT_NASIHAT = 'روزانہ سونے سے پہلے اپنے اعمال کا محاسبہ کریں؛ تھوڑا مگر پابندی سے کیا جانے والا عمل اللہ کو بہت پسند ہے۔';
+    const DEV_ACCOUNT = { name: 'محمد سمیع اللہ سوسلی', city: 'میسور', role: 'developer', phone: '9606374870', circle: '12135', password: '960637', biometricAllowed: true };
+
+    const normalizeLang = (l) => SUPPORTED_LANGS.includes(l) ? l : 'ur';
+
+    const state = {
+      lang: normalizeLang(localStorage.getItem('muhasaba_lang')),
+      theme: localStorage.getItem('muhasaba_theme') || 'light',
+      dayOffset: 0,
+      activeSlot: null,
+      user: JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || 'null') || { ...DEV_ACCOUNT },
+      records: JSON.parse(localStorage.getItem('muhasaba_records_v6') || '{}'),
+      qadaDetail: JSON.parse(localStorage.getItem('muhasaba_qada_detail_v1') || 'null') || { fajr: 3, dhuhr: 3, asr: 3, maghrib: 0, isha: 1, witr: 1, fasts: 0 }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const L = () => I18N[state.lang] || I18N.ur;
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800); };
+
+    window.MuhasabaI18n = {
+      ALL_LANGS: SUPPORTED_LANGS,
+      resolveLang: () => state.lang,
+      t: (key) => L()[key] || I18N.ur[key] || key,
+      applyI18n: () => applyLangAndTheme(),
+      setLanguage: (lang) => setAppLanguage(lang, false)
+    };
+
+    function getQadaSummary() {
+      const d = state.qadaDetail;
+      return { prayers: (d.fajr || 0) + (d.dhuhr || 0) + (d.asr || 0) + (d.maghrib || 0) + (d.isha || 0), witr: d.witr || 0, fasts: d.fasts || 0 };
+    }
+
+    function persist() {
+      localStorage.setItem('muhasaba_active_user_v1', JSON.stringify(state.user));
+      localStorage.setItem('muhasaba_records_v6', JSON.stringify(state.records));
+      localStorage.setItem('muhasaba_qada_detail_v1', JSON.stringify(state.qadaDetail));
+      localStorage.setItem('muhasaba_qada_v6', JSON.stringify(getQadaSummary()));
+      localStorage.setItem('muhasaba_lang', state.lang);
+      localStorage.setItem('muhasaba_theme', state.theme);
+    }
+
+    function getUnreadMessagesCount() {
+      const u = state.user;
+      const isAdm = ['developer', 'special_admin', 'general_admin'].includes(u.role);
+      const circle = u.circle || '12135';
+      const dMsgs = JSON.parse(localStorage.getItem('muhasaba_messages_v1') || '[]');
+      const gMsgs = (JSON.parse(localStorage.getItem('muhasaba_group_messages_v1') || '{}'))[circle] || [];
+      const lastG = (JSON.parse(localStorage.getItem('muhasaba_group_last_read_v1') || '{}'))[`${circle}_${u.phone}`] || 0;
+      const indUnread = dMsgs.filter(m => {
+        const fromAdm = m.senderType ? m.senderType === 'admin' : ['developer', 'special_admin', 'general_admin'].includes(m.fromRole);
+        return isAdm ? (!fromAdm && m.readByAdmin !== true) : (fromAdm && m.toPhone === u.phone && m.readByMember !== true && m.read !== true);
+      }).length;
+      const grpUnread = gMsgs.filter(m => !m.deleted && m.senderPhone !== u.phone && new Date(m.createdAt).getTime() > lastG).length;
+      return indUnread + grpUnread;
+    }
+
+    function getBellBadgeCount() {
+      const u = state.user || {};
+      const isGeneral = u.role === 'general_user';
+      const read = new Set(JSON.parse(localStorage.getItem('muhasaba_notif_read_v1') || '[]'));
+      const dismissed = new Set(JSON.parse(localStorage.getItem('muhasaba_notif_dismissed_v1') || '[]'));
+      const broadcasts = JSON.parse(localStorage.getItem('muhasaba_broadcast_updates_v1') || '[]');
+      const updCount = broadcasts.filter(b => !dismissed.has(b.id) && !read.has(b.id)).length;
+      const msgCount = isGeneral ? 0 : getUnreadMessagesCount();
+      const arts = JSON.parse(localStorage.getItem('muhasaba_articles_v1') || '[]');
+      const readArts = new Set(JSON.parse(localStorage.getItem(`muhasaba_articles_read_${u.phone || 'local'}`) || '[]'));
+      const artCount = arts.filter((a, i) => !dismissed.has(`art_${a.id || i}`) && !readArts.has(a.id) && !read.has(`art_${a.id || i}`)).length;
+      return updCount + msgCount + artCount;
+    }
+
+    function applyStaticTranslations() {
+      const txt = L();
+      $('appTitle').textContent = txt.appTitle;
+      $('salaamText').textContent = txt.salaam;
+      $('welcomeText').textContent = txt.welcome;
+      $('switchModeLabel').textContent = txt.switchMode;
+      $('switchAccountBtn').textContent = txt.switchAccount;
+      $('themeToggleBtn').textContent = txt.themeToggle;
+      $('lockAppBtn').textContent = txt.lockApp;
+      $('changeLangLabel').textContent = txt.changeLang;
+      $('nasihatTitle').textContent = txt.nasihatTitle;
+      $('editNasihatBtn').textContent = txt.edit;
+      $('salahTitleText').textContent = txt.salahTitle;
+      $('dailyEntryBtn').textContent = txt.dailyEntry;
+      $('openQadaBtn').textContent = txt.qadaPrayers;
+      $('widgetsBannerTitle').textContent = txt.widgetsBanner;
+      $('widgetsBannerSub').textContent = txt.widgetsSub;
+      $('indAhwalBtn').textContent = txt.individual;
+      $('colAhwalBtn').textContent = txt.collective;
+      $('addMemberBtn').textContent = txt.addMember;
+      $('navHome').textContent = txt.home;
+      $('navRecord').textContent = txt.record;
+      $('navProfile').textContent = txt.profile;
+      $('navAbout').textContent = txt.about;
+      document.querySelectorAll('#langList [data-lang]').forEach(b => b.classList.toggle('active-choice', b.dataset.lang === state.lang));
+    }
+
+    function syncUserViews() {
+      const u = state.user;
+      const txt = L();
+      $('userNameText').textContent = u.name;
+      $('modeBadge').textContent = txt.roles[u.role] || u.role;
+
+      const isAdmin = ['developer', 'special_admin', 'general_admin'].includes(u.role);
+      const isGeneral = u.role === 'general_user';
+      $('devModeSection').style.display = u.role === 'developer' ? 'flex' : 'none';
+      $('editNasihatBtn').style.display = isAdmin ? 'inline-block' : 'none';
+      $('adminStrip').classList.toggle('show', isAdmin);
+
+      const msgUnread = isGeneral ? 0 : getUnreadMessagesCount();
+      const bellUnread = getBellBadgeCount();
+      $('notifDot').style.display = bellUnread > 0 ? 'flex' : 'none';
+      $('notifDot').textContent = bellUnread > 9 ? '9+' : bellUnread;
+
+      const tiles = [
+        { id: 'wazaif', label: 'وظائف', sacred: true },
+        { id: 'articles', label: txt.articles },
+        { id: 'awzan', label: txt.awzan },
+        { id: 'personal_wazaif', label: txt.personalWazaif },
+        { id: 'rights', label: txt.rights },
+        { id: 'notes', label: txt.notes }
+      ];
+      if (!isGeneral) tiles.push({ id: 'messages', label: txt.messages, badge: msgUnread });
+
+      const grid = $('tilesGrid');
+      grid.classList.toggle('has-seventh', tiles.length === 7);
+      grid.innerHTML = tiles.map(t => `<button type="button" class="tile-btn" data-tile="${t.id}" ${t.sacred ? 'data-sacred="true"' : ''}>${t.label}${t.badge ? `<span class="msg-badge">${t.badge}</span>` : ''}</button>`).join('');
+    }
+
+    function applyNasihatPeriod() {
+      $('nasihatBody').textContent = localStorage.getItem('muhasaba_nasihat_v1') || DEFAULT_NASIHAT;
+      const h = new Date().getHours();
+      const card = $('nasihatCard');
+      card.classList.remove('period-morning', 'period-afternoon', 'period-evening', 'period-night');
+      if (h >= 5 && h < 12) card.classList.add('period-morning');
+      else if (h >= 12 && h < 17) card.classList.add('period-afternoon');
+      else if (h >= 17 && h < 20) card.classList.add('period-evening');
+      else card.classList.add('period-night');
+    }
+
+    function getDayKey() {
+      const d = new Date();
+      d.setDate(d.getDate() + state.dayOffset);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function getDayRecord() {
+      const k = getDayKey();
+      if (!state.records[k]) state.records[k] = { extras: {} };
+      if (!state.records[k].extras) state.records[k].extras = {};
+      return state.records[k];
+    }
+
+    function renderDate() {
+      const d = new Date();
+      d.setDate(d.getDate() + state.dayOffset);
+      $('todayWrap').classList.toggle('show', state.dayOffset !== 0);
+      const hijriAdj = parseInt(localStorage.getItem('muhasaba_hijri_offset_v1') || '0', 10) || 0;
+      const hd = new Date(d.getFullYear(), d.getMonth(), d.getDate() + hijriAdj);
+      let hijri = 'ہجری تاریخ';
+      try { hijri = new Intl.DateTimeFormat('ur-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(hd); } catch (e) {}
+      const cleanHijri = hijri.replace(/\s*ہجری\s*$/u, '').trim();
+      $('dateUr').textContent = `${UR_DAYS[d.getDay()]}، ${toUrduDigits(cleanHijri)} ہجری`;
+      $('dateEn').textContent = d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function renderSalah() {
+      const txt = L();
+      const savedToday = JSON.parse(localStorage.getItem('muhasaba_salah_today_v1') || 'null');
+      const slots = (savedToday && Array.isArray(savedToday.slots) && savedToday.slots.length === 6) ? savedToday.slots : DEFAULT_SALAH;
+      $('salahCityLabel').textContent = savedToday?.city || 'بنگلور';
+
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const minsList = slots.map((p, idx) => {
+        if (typeof p.mins === 'number') return p.mins;
+        let [h, m] = p.time.split(':').map(Number);
+        if (idx >= 3 && h < 12) h += 12;
+        return h * 60 + m;
+      });
+
+      let currentIdx = 5;
+      for (let i = 0; i < minsList.length; i++) if (nowMins >= minsList[i]) currentIdx = i;
+      const nextIdx = (currentIdx + 1) % slots.length;
+      const diff = (minsList[nextIdx] - nowMins + 1440) % 1440;
+
+      $('nextSalahLabel').textContent = `${txt.nextSalah}: ${slots[nextIdx].label} — ${String(Math.floor(diff / 60)).padStart(2, '0')}:${String(diff % 60).padStart(2, '0')} ${txt.remaining}`;
+      $('salahRow').innerHTML = slots.map((p, idx) => `<div class="salah-slot ${idx === currentIdx ? 'current' : (idx === nextIdx ? 'next' : '')}"><div>${p.label}</div><strong>${p.time}</strong></div>`).join('');
+    }
+
+    function buildPanelHtml(slot, rec) {
+      const txt = L();
+      const cur = rec[slot] || '';
+      const ex = rec.extras[slot] || {};
+      if (slot === 'fast') {
+        const choices = [{ k: 'jamaat', l: txt.fast, c: 'active-jamaat' }, { k: 'qada-done', l: txt.qadaDone, c: 'active-qada-done' }, { k: 'qada-rem', l: txt.qadaRem, c: 'active-qada-rem' }];
+        return `<div class="expand-panel open" id="expandPanel"><div class="panel-top"><strong>${txt.fast}</strong><span class="status-chip">${cur ? '✓' : '•'}</span></div><div class="choice-row cols-3">${choices.map(x => `<button class="choice-btn ${cur === x.k ? x.c : ''}" data-choice="${x.k}">${x.l}</button>`).join('')}</div><button class="thin-detail-bar" id="fastDetailBtn">${txt.dailyEntry} ◂</button><hr class="panel-divider" /><div class="panel-foot"><span></span><button class="pill-btn" id="closePanelBtn">${txt.save}</button></div></div>`;
+      }
+      const title = DEFAULT_SALAH.find(x => x.id === slot)?.label || '';
+      const choices = [{ k: 'jamaat', l: txt.jamaat, c: 'active-jamaat' }, { k: 'fard', l: txt.fard, c: 'active-fard' }, { k: 'qada-done', l: txt.qadaDone, c: 'active-qada-done' }, { k: 'qada-rem', l: txt.qadaRem, c: 'active-qada-rem' }];
+      const isJam = cur === 'jamaat';
+      const isIsha = slot === 'isha';
+      return `<div class="expand-panel open" id="expandPanel"><div class="panel-top"><strong>${title}</strong><span class="status-chip">${cur ? '✓' : '•'}</span></div><div class="choice-row cols-4">${choices.map(x => `<button class="choice-btn ${cur === x.k ? x.c : ''}" data-choice="${x.k}">${x.l}</button>`).join('')}</div><hr class="panel-divider" /><div class="panel-foot"><div class="extras-group"><button class="extra-pill ${ex.takbeer && isJam ? 'on' : ''}" data-extra="takbeer" ${isJam ? '' : 'disabled'}>+ تکبیرِ اولیٰ</button><button class="extra-pill ${ex.sunnah ? 'on' : ''}" data-extra="sunnah">${slot === 'fajr' ? '+ سننِ فجر' : '+ سنن'}</button>${isIsha ? `<button class="extra-pill ${rec.witr === 'jamaat' ? 'on' : ''}" data-witr="jamaat">وتر: ادا کی</button><button class="extra-pill ${rec.witr === 'qada-rem' ? 'on' : ''}" data-witr="qada-rem">وتر: قضا ہوئی</button>` : ''}</div><button class="pill-btn" id="closePanelBtn">${txt.save}</button></div></div>`;
+    }
+
+    function renderMuhasaba() {
+      const txt = L();
+      const rec = getDayRecord();
+      const items = [...FIVE_PRAYERS.map(id => ({ id, label: DEFAULT_SALAH.find(x => x.id === id).label })), { id: 'fast', label: txt.fast }];
+      $('slotsRow').innerHTML = items.map(it => `<button class="slot-btn ${rec[it.id] ? `fill-${rec[it.id]}` : ''} ${state.activeSlot === it.id ? 'open' : ''}" data-slot="${it.id}">${it.label}</button>`).join('');
+      $('slotInlineHost').innerHTML = state.activeSlot ? buildPanelHtml(state.activeSlot, rec) : '';
+
+      const qSum = getQadaSummary();
+      const fmt = (n) => state.lang === 'ur' ? toUrduDigits(n) : n;
+      $('qadaBadges').innerHTML = `<span class="qada-chip">${txt.qadaPrayer}: ${fmt(qSum.prayers)}</span><span class="qada-chip">${txt.qadaWitr}: ${fmt(qSum.witr)}</span><span class="qada-chip">${txt.qadaFast}: ${fmt(qSum.fasts)}</span>`;
+
+      const panel = $('expandPanel');
+      if (!panel) return;
+      const slot = state.activeSlot;
+
+      panel.querySelectorAll('[data-choice]').forEach(btn => btn.addEventListener('click', () => {
+        const k = btn.dataset.choice;
+        const prev = rec[slot] || '';
+        const next = prev === k ? '' : k;
+        if (FIVE_PRAYERS.includes(slot)) {
+          if (prev === 'qada-rem' && next !== 'qada-rem') state.qadaDetail[slot] = Math.max(0, (state.qadaDetail[slot] || 0) - 1);
+          if (prev !== 'qada-rem' && next === 'qada-rem') state.qadaDetail[slot] = (state.qadaDetail[slot] || 0) + 1;
+          if (next !== 'jamaat' && rec.extras[slot]?.takbeer) delete rec.extras[slot].takbeer;
+        } else if (slot === 'fast') {
+          if (prev === 'qada-rem' && next !== 'qada-rem') state.qadaDetail.fasts = Math.max(0, (state.qadaDetail.fasts || 0) - 1);
+          if (prev !== 'qada-rem' && next === 'qada-rem') state.qadaDetail.fasts = (state.qadaDetail.fasts || 0) + 1;
+        }
+        if (next) rec[slot] = next; else delete rec[slot];
+        persist();
+        renderMuhasaba();
+      }));
+
+      panel.querySelectorAll('[data-extra]').forEach(btn => btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        const k = btn.dataset.extra;
+        rec.extras[slot] = rec.extras[slot] || {};
+        rec.extras[slot][k] = !rec.extras[slot][k];
+        persist();
+        renderMuhasaba();
+      }));
+
+      panel.querySelectorAll('[data-witr]').forEach(btn => btn.addEventListener('click', () => {
+        const v = btn.dataset.witr;
+        const prev = rec.witr || '';
+        const next = prev === v ? '' : v;
+        if (prev === 'qada-rem' && next !== 'qada-rem') state.qadaDetail.witr = Math.max(0, (state.qadaDetail.witr || 0) - 1);
+        if (prev !== 'qada-rem' && next === 'qada-rem') state.qadaDetail.witr = (state.qadaDetail.witr || 0) + 1;
+        if (next) rec.witr = next; else delete rec.witr;
+        persist();
+        renderMuhasaba();
+      }));
+
+      $('fastDetailBtn')?.addEventListener('click', () => { window.location.href = 'namaz-entry.html'; });
+      $('closePanelBtn').addEventListener('click', () => { state.activeSlot = null; persist(); renderMuhasaba(); toast(txt.saved); });
+    }
+
+    function applyLangAndTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const isRtl = RTL.has(state.lang);
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      applyStaticTranslations();
+      syncUserViews();
+      renderDate();
+      renderSalah();
+      renderMuhasaba();
+    }
+
+    function setAppLanguage(nextLang, showToast = true) {
+      const clean = normalizeLang(nextLang);
+      if (state.lang === clean && localStorage.getItem('muhasaba_lang') === clean) {
+        applyLangAndTheme();
+        return;
+      }
+      state.lang = clean;
+      localStorage.setItem('muhasaba_lang', clean);
+      applyLangAndTheme();
+      if (showToast) toast(L().langChanged);
+    }
+
+    $('dotsBtn').addEventListener('click', (e) => { e.stopPropagation(); $('dropdownCard').classList.toggle('open'); });
+    $('notifBtn').addEventListener('click', () => { window.location.href = 'notifications.html'; });
+    document.addEventListener('click', (e) => { if (!e.target.closest('#dropdownCard') && !e.target.closest('.header-actions')) $('dropdownCard').classList.remove('open'); });
+    $('modeToggleBtn').addEventListener('click', (e) => { e.stopPropagation(); $('modeList').classList.toggle('open'); });
+    $('langToggleBtn').addEventListener('click', (e) => { e.stopPropagation(); $('langList').classList.toggle('open'); });
+
+    $('modeList').querySelectorAll('[data-role]').forEach(b => b.addEventListener('click', () => {
+      state.user.role = b.dataset.role;
+      persist();
+      syncUserViews();
+      toast(`${L().roles[state.user.role] || state.user.role}`);
+    }));
+
+    $('themeToggleBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      persist();
+      applyLangAndTheme();
+    });
+
+    $('langList').querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+      setAppLanguage(b.dataset.lang, true);
+    }));
+
+    $('lockAppBtn').addEventListener('click', () => { sessionStorage.removeItem('muhasaba_unlocked'); window.location.replace('lock.html'); });
+    $('switchAccountBtn').addEventListener('click', () => { sessionStorage.removeItem('muhasaba_unlocked'); window.location.replace('lock.html?view=welcome'); });
+
+    $('prevDayBtn').addEventListener('click', (e) => { e.stopPropagation(); state.dayOffset -= 1; state.activeSlot = null; renderDate(); renderMuhasaba(); });
+    $('nextDayBtn').addEventListener('click', (e) => { e.stopPropagation(); state.dayOffset += 1; state.activeSlot = null; renderDate(); renderMuhasaba(); });
+    $('todayBtn').addEventListener('click', (e) => { e.stopPropagation(); state.dayOffset = 0; state.activeSlot = null; renderDate(); renderMuhasaba(); });
+
+    $('muhasabaCard').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-slot]');
+      if (!b) return;
+      state.activeSlot = state.activeSlot === b.dataset.slot ? null : b.dataset.slot;
+      renderMuhasaba();
+    });
+
+    $('editNasihatBtn').addEventListener('click', () => {
+      const v = prompt(L().nasihatTitle, $('nasihatBody').textContent.trim());
+      if (v && v.trim()) { $('nasihatBody').textContent = v.trim(); localStorage.setItem('muhasaba_nasihat_v1', v.trim()); toast(L().saved); }
+    });
+
+    $('salahCard').addEventListener('click', () => { window.location.href = 'salah-times.html'; });
+    $('dailyEntryBtn').addEventListener('click', () => { window.location.href = 'namaz-entry.html'; });
+    $('openQadaBtn').addEventListener('click', () => { window.location.href = 'qada-mizan.html'; });
+    $('quranBanner').addEventListener('click', () => { window.location.href = 'quran.html'; });
+    $('namazBanner').addEventListener('click', () => { window.location.href = 'aao-namaaz-seekhen.html'; });
+    $('widgetsBanner').addEventListener('click', () => { window.location.href = 'widgets.html'; });
+
+    $('tilesGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tile]');
+      if (!btn) return;
+      const routes = { messages: 'messages.html', personal_wazaif: 'personal-wazaif.html', articles: 'articles.html', notes: 'notes.html', rights: 'rights.html', awzan: 'awzan.html', wazaif: 'wazaif.html' };
+      if (routes[btn.dataset.tile]) window.location.href = routes[btn.dataset.tile];
+    });
+
+    $('adminStrip').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const map = { individual: 'individual-ahwal.html', collective: 'collective-ahwal.html', add_member: 'add-member.html' };
+      if (map[btn.dataset.action]) window.location.href = map[btn.dataset.action];
+    });
+
+    $('bottomNav').querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => {
+      const map = { recordTab: 'record.html', profileTab: 'profile.html', aboutTab: 'about.html' };
+      if (map[b.dataset.tab]) window.location.href = map[b.dataset.tab];
+    }));
+
+    applyNasihatPeriod();
+    applyLangAndTheme();
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'muhasaba_lang') {
+        state.lang = normalizeLang(localStorage.getItem('muhasaba_lang'));
+        applyLangAndTheme();
+      }
+    });
+  </script>
+  <script src="date-link.js"></script>
+  <script src="app-helper.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

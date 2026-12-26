@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>میرا ریکارڈ — محاسبۂ زندگی</title>
+  <script>
+    if (sessionStorage.getItem('muhasaba_unlocked') !== '1') {
+      window.location.replace('lock.html');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Inter:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Kannada:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #fdfbf5; --surface-soft: #f0eadb; --ink: #15231c; --muted: #4b5d54;
+      --green: #0c4f32; --green-2: #196e48; --green-tint: rgba(12,79,50,.09); --gold: #c89f41;
+      --border: rgba(200,159,65,.45); --jam: #198754; --fard: #0d6efd; --qada: #c0392b; --rem: #e67e22;
+      --shadow: 0 3px 10px rgba(12,79,50,.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif; --font-ui: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0c1511; --surface: #15221c; --surface-soft: #1c2c24; --ink: #eef4f0; --muted: #a6b7af;
+      --green: #125b3a; --green-2: #1c7a50; --gold: #d6b25e; --border: rgba(214,178,94,.35);
+      --shadow: 0 5px 14px rgba(0,0,0,.4);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.55; overflow-x: hidden; }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+    .screen { max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 8px 9px 78px; }
+
+    .top-head { background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; padding: 12px 12px 10px; box-shadow: var(--shadow); font-family: var(--font-ui); }
+    .head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sq-btn { width: 38px; height: 38px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--green); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .back-pill { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 12px; padding: 5px 12px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .head-center { text-align: center; flex: 1; min-width: 0; }
+    .head-center h1 { margin: 0; font-family: var(--font-banner); font-size: 24px; color: var(--green); line-height: 1.2; }
+    [data-theme="dark"] .head-center h1 { color: var(--gold); }
+    .head-center p { margin: 2px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .filter-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+    .ftab { border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 12px; padding: 6px 4px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ftab.active { background: var(--green); color: #fff; border-color: var(--gold); }
+
+    .date-panel { display: none; margin-top: 8px; padding: 9px; border-radius: 14px; background: var(--surface-soft); border: 1px dashed var(--gold); font-family: var(--font-ui); }
+    .date-panel.open { display: block; }
+    .date-mode-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+    .dmode-btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 5px 6px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .dmode-btn.active { background: var(--green-2); color: #fff; }
+    .date-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .date-inputs.single { grid-template-columns: 1fr; }
+    .date-inputs label { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+    .inp-date { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; background: var(--surface); color: var(--ink); font-family: var(--font-latin); font-size: 12.5px; }
+
+    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 12px; margin-top: 9px; box-shadow: var(--shadow); font-family: var(--font-ui); }
+    .summary-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .delta-badge { border-radius: 12px; padding: 6px 10px; font-size: 12px; font-weight: 800; white-space: nowrap; background: rgba(192,57,43,.14); color: #9b2217; border: 1px solid rgba(192,57,43,.35); }
+    [data-theme="dark"] .delta-badge { color: #fca5a5; }
+    .delta-badge.up { background: rgba(25,135,84,.16); color: #0b5a34; border-color: rgba(25,135,84,.35); }
+    [data-theme="dark"] .delta-badge.up { color: #86efac; }
+
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+    .sec-title { font-size: 14.5px; font-weight: 800; color: var(--green); }
+    [data-theme="dark"] .sec-title { color: var(--gold); }
+    .sec-hint { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .legend-row { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-inline-end: 3px; }
+
+    .pray-item { padding: 8px 0; border-bottom: 1px dashed var(--border); cursor: pointer; }
+    .pray-item:last-child { border-bottom: 0; }
+    .pray-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 13.5px; flex-wrap: wrap; }
+    .pray-stats { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .bar-track { height: 9px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; display: flex; margin-top: 5px; border: 1px solid rgba(0,0,0,.05); }
+    .bar-jam { background: var(--jam); height: 100%; }
+    .bar-fard { background: var(--fard); height: 100%; }
+    .bar-qada { background: var(--qada); height: 100%; }
+    .bar-rem { background: var(--rem); height: 100%; }
+    .pray-detail { display: none; margin-top: 6px; font-size: 12px; color: var(--muted); background: var(--surface-soft); padding: 6px 8px; border-radius: 10px; }
+    .pray-item.open .pray-detail { display: block; }
+
+    .mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 9px; }
+    .mini-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 10px 6px; text-align: center; box-shadow: var(--shadow); font-family: var(--font-ui); }
+    .mini-card strong { display: block; font-size: 12.5px; color: var(--green); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    [data-theme="dark"] .mini-card strong { color: var(--gold); }
+    .mini-val { font-family: var(--font-latin); font-size: 18px; font-weight: 800; margin: 4px 0; }
+    .mini-sub { display: inline-block; background: var(--surface-soft); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+    .review-card { background: var(--surface-soft); border: 1.5px solid var(--gold); border-radius: 16px; padding: 12px; margin-top: 9px; font-family: var(--font-ui); }
+    .empty-note { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 6px; font-weight: 600; }
+
+    .toast { position: fixed; bottom: 58px; left: 50%; transform: translateX(-50%); background: #15231c; color: #fff7df; border: 1px solid var(--gold); padding: 5px 14px; border-radius: 999px; font-size: 12px; opacity: 0; transition: opacity .2s; z-index: 150; pointer-events: none; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+
+    .bottom-nav-wrap { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; z-index: 50; }
+    .bottom-nav { width: 100%; max-width: 440px; background: var(--green); border-top: 2px solid var(--gold); border-radius: 14px 14px 0 0; display: flex; justify-content: space-around; padding: 4px 6px; gap: 2px; }
+    .nav-btn { border: 0; background: transparent; color: #d9ece2; font-family: var(--font-ui); font-size: 12px; cursor: pointer; padding: 2px 6px; border-radius: 9px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-btn.active { background: rgba(255,255,255,.18); color: #fff7df; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <section class="screen">
+    <header class="top-head">
+      <div class="head-row">
+        <button type="button" class="sq-btn" id="copyBtn" title="Copy">📋</button>
+        <div class="head-center">
+          <h1 id="pageTitle">میرا ریکارڈ</h1>
+          <p id="subMeta"></p>
+        </div>
+        <button type="button" class="back-pill" id="homeBtn" onclick="location.href='index.html'">← ہوم</button>
+      </div>
+
+      <div class="filter-tabs">
+        <button type="button" class="ftab active" data-range="today" id="tabToday">آج</button>
+        <button type="button" class="ftab" data-range="week" id="tabWeek">ہفتہ</button>
+        <button type="button" class="ftab" data-range="month" id="tabMonth">مہینہ</button>
+        <button type="button" class="ftab" data-range="custom" id="tabCustom">متعین تاریخ</button>
+      </div>
+
+      <div class="date-panel" id="customPanel">
+        <div class="date-mode-row">
+          <button type="button" class="dmode-btn active" data-dmode="single" id="modeSingle">صرف متعین تاریخ</button>
+          <button type="button" class="dmode-btn" data-dmode="range" id="modeRange">تاریخ سے تاریخ تک</button>
+        </div>
+        <div class="date-inputs single" id="dateInputsWrap">
+          <div>
+            <label id="fromLbl" for="fromDate">تاریخ منتخب کریں</label>
+            <input type="date" id="fromDate" class="inp-date" />
+          </div>
+          <div id="toDateWrap" style="display:none;">
+            <label for="toDate" id="toLbl">تا تاریخ</label>
+            <input type="date" id="toDate" class="inp-date" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="card summary-card">
+      <div>
+        <strong id="summaryTitle"></strong>
+        <div id="summarySub" style="font-size:12px;color:var(--muted);font-weight:700;"></div>
+      </div>
+      <span class="delta-badge" id="deltaBadge"></span>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <strong class="sec-title" id="secPrayersTitle">🕌 نمازوں کی ذاتی کیفیت</strong>
+        <span class="sec-hint" id="secPrayersHint">تفصیل کے لیے لکیر دبائیں</span>
+      </div>
+      <div class="legend-row">
+        <span><i class="dot" style="background:var(--jam)"></i><span id="legJam">جماعت</span></span>
+        <span><i class="dot" style="background:var(--fard)"></i><span id="legFard">انفرادی</span></span>
+        <span><i class="dot" style="background:var(--qada)"></i><span id="legQada">قضا</span></span>
+        <span><i class="dot" style="background:var(--rem)"></i><span id="legRem">باقی</span></span>
+      </div>
+      <div id="prayersList"></div>
+    </section>
+
+    <section class="mini-grid">
+      <div class="mini-card">
+        <strong id="miniQadaTitle">قضا ادائیگی</strong>
+        <div class="mini-val" id="qadaVal">0</div>
+        <span class="mini-sub" id="qadaSub"></span>
+      </div>
+      <div class="mini-card">
+        <strong id="miniDhikrTitle">اذکار و وظائف</strong>
+        <div class="mini-val" id="dhikrVal">0/0</div>
+        <span class="mini-sub" id="dhikrSub">24h</span>
+      </div>
+      <div class="mini-card">
+        <strong id="miniQuranTitle" data-sacred="true">تلاوتِ قرآن</strong>
+        <div class="mini-val" id="quranVal">0/0</div>
+        <span class="mini-sub" id="quranSub"></span>
+      </div>
+    </section>
+
+    <section class="review-card">
+      <strong id="reviewTitle"></strong>
+      <p id="reviewText" style="margin:4px 0 0;font-size:13px;font-weight:600;"></p>
+      <div class="empty-note" id="emptyNote" style="display:none;"></div>
+    </section>
+
+    <div class="bottom-nav-wrap">
+      <nav class="bottom-nav">
+        <button type="button" class="nav-btn" id="navHome" onclick="location.href='index.html'">ہوم</button>
+        <button type="button" class="nav-btn active" id="navRecord" onclick="location.href='record.html'">ریکارڈ</button>
+        <button type="button" class="nav-btn" id="navProfile" onclick="location.href='profile.html'">پروفائل</button>
+        <button type="button" class="nav-btn" id="navAbout" onclick="location.href='about.html'">اباؤٹ</button>
+      </nav>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en', 'hi', 'kn', 'ta', 'te', 'ml'];
+    const RTL = new Set(['ur', 'ar']);
+
+    const REC_I18N = {
+      ur: {
+        pageTitle: 'میرا ریکارڈ', home: 'ہوم', subSuffix: 'ذاتی کارکردگی اور موازنہ',
+        today: 'آج', week: 'ہفتہ', month: 'مہینہ', custom: 'متعین تاریخ',
+        single: 'صرف متعین تاریخ', range: 'تاریخ سے تاریخ تک', fromLbl: 'تاریخ منتخب کریں', toLbl: 'تا تاریخ',
+        secPrayers: '🕌 نمازوں کی ذاتی کیفیت', hint: 'تفصیل کے لیے لکیر دبائیں',
+        leg: ['جماعت', 'انفرادی', 'قضا', 'باقی'],
+        prayers: [['fajr', 'فجر'], ['dhuhr', 'ظہر'], ['asr', 'عصر'], ['maghrib', 'مغرب'], ['isha', 'عشاء'], ['witr', 'وتر']],
+        days: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
+        welcomePrefix: 'خوش آمدید', rangeWeek: 'گزشتہ ۷ دن', rangeMonth: 'گزشتہ ۳۰ دن',
+        rangeDate: (d) => `تاریخ: ${d}`, rangeSpan: (a, b) => `از ${a} تا ${b}`,
+        upDelta: (n) => `↑ ${n}٪ بہتری`, downDelta: (n) => `↓ ${n}٪ کمی`,
+        recitation: 'تلاوت', daysUnit: 'دن', dhikrUnit: 'اذکار', qadaPaid: 'قضا ادا',
+        detailLine: (d, qd, qr) => `ایام: ${d} | قضا ادا: ${qd} | باقی: ${qr}`,
+        miniQada: 'قضا ادائیگی', remPrefix: 'باقی', miniDhikr: 'اذکار', dhikrSub: '۲۴ گھنٹے', miniQuran: 'تلاوتِ قرآن', quranSub: 'پارے',
+        reviewTitle: 'ذاتی جائزہ', reviewBody: 'نمازوں کی پابندی اور باجماعت اہتمام پر توجہ رکھیں۔',
+        emptyNote: 'اس مدت میں کوئی اندراج نہیں ہوا۔', copiedToast: 'خلاصہ کاپی ہو گیا',
+        nav: { home: 'ہوم', record: 'ریکارڈ', profile: 'پروفائل', about: 'اباؤٹ' },
+        roles: { developer: 'ڈیولپر', special_admin: 'خاص ایڈمن', general_admin: 'عام ایڈمن', special_user: 'خاص صارف', general_user: 'عام صارف' }
+      },
+      ar: {
+        pageTitle: 'سجلي', home: 'الرئيسية', subSuffix: 'الأداء الشخصي والمقارنة',
+        today: 'اليوم', week: 'الأسبوع', month: 'الشهر', custom: 'تاريخ محدد',
+        single: 'تاريخ واحد', range: 'من تاريخ إلى تاريخ', fromLbl: 'اختر التاريخ', toLbl: 'إلى التاريخ',
+        secPrayers: '🕌 الحالة الشخصية للصلوات', hint: 'اضغط للتفاصيل',
+        leg: ['جماعة', 'منفرد', 'قضاء', 'متبقٍ'],
+        prayers: [['fajr', 'الفجر'], ['dhuhr', 'الظهر'], ['asr', 'العصر'], ['maghrib', 'المغرب'], ['isha', 'العشاء'], ['witr', 'الوتر']],
+        days: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+        welcomePrefix: 'أهلاً', rangeWeek: 'آخر ٧ أيام', rangeMonth: 'آخر ٣٠ يوماً',
+        rangeDate: (d) => `التاريخ: ${d}`, rangeSpan: (a, b) => `من ${a} إلى ${b}`,
+        upDelta: (n) => `↑ ${n}٪ تحسن`, downDelta: (n) => `↓ ${n}٪ تراجع`,
+        recitation: 'تلاوة', daysUnit: 'أيام', dhikrUnit: 'أذكار', qadaPaid: 'قضاء مؤدى',
+        detailLine: (d, qd, qr) => `أيام: ${d} | مؤدى: ${qd} | متبقٍ: ${qr}`,
+        miniQada: 'قضاء مؤدى', remPrefix: 'متبقٍ', miniDhikr: 'الأذكار', dhikrSub: '٢٤ ساعة', miniQuran: 'القرآن', quranSub: 'أجزاء',
+        reviewTitle: 'مراجعة شخصية', reviewBody: 'حافظ على الجماعة والانتظام اليومي.',
+        emptyNote: 'لا توجد سجلات في هذه الفترة.', copiedToast: 'تم النسخ',
+        nav: { home: 'الرئيسية', record: 'السجل', profile: 'الملف الشخصي', about: 'حول' },
+        roles: { developer: 'المطور', special_admin: 'مشرف خاص', general_admin: 'مشرف عام', special_user: 'مستخدم خاص', general_user: 'مستخدم عام' }
+      },
+      en: {
+        pageTitle: 'My Record', home: 'Home', subSuffix: 'Personal performance & comparison',
+        today: 'Today', week: 'Week', month: 'Month', custom: 'Custom',
+        single: 'Single date', range: 'Date range', fromLbl: 'Select date', toLbl: 'To date',
+        secPrayers: '🕌 Personal Salah Overview', hint: 'Tap a row for details',
+        leg: ['Jamaat', 'Fard', 'Qada', 'Pending'],
+        prayers: [['fajr', 'Fajr'], ['dhuhr', 'Dhuhr'], ['asr', 'Asr'], ['maghrib', 'Maghrib'], ['isha', 'Isha'], ['witr', 'Witr']],
+        days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        welcomePrefix: 'Welcome', rangeWeek: 'Last 7 days', rangeMonth: 'Last 30 days',
+        rangeDate: (d) => `Date: ${d}`, rangeSpan: (a, b) => `${a} to ${b}`,
+        upDelta: (n) => `↑ ${n}% up`, downDelta: (n) => `↓ ${n}% down`,
+        recitation: 'Quran', daysUnit: 'days', dhikrUnit: 'Dhikr', qadaPaid: 'Qada paid',
+        detailLine: (d, qd, qr) => `Days: ${d} | Paid: ${qd} | Due: ${qr}`,
+        miniQada: 'Qada Paid', remPrefix: 'Due', miniDhikr: 'Dhikr', dhikrSub: '24h', miniQuran: 'Quran', quranSub: 'Paras',
+        reviewTitle: 'Personal Review', reviewBody: 'Keep consistency in congregational prayer.',
+        emptyNote: 'No entries for this period.', copiedToast: 'Summary copied',
+        nav: { home: 'Home', record: 'Record', profile: 'Profile', about: 'About' },
+        roles: { developer: 'Developer', special_admin: 'Special Admin', general_admin: 'General Admin', special_user: 'Special User', general_user: 'General User' }
+      },
+      hi: {
+        pageTitle: 'मेरा रिकॉर्ड', home: 'होम', subSuffix: 'ज़ाती कारकर्दगी व मुवाज़ना',
+        today: 'आज', week: 'हफ़्ता', month: 'महीना', custom: 'तय तारीख़',
+        single: 'सिर्फ़ तय तारीख़', range: 'तारीख़ से तारीख़ तक', fromLbl: 'तारीख़ चुनें', toLbl: 'तक',
+        secPrayers: '🕌 नमाज़ों की ज़ाती कैफ़ियत', hint: 'तफ़सील के लिए दबाएँ',
+        leg: ['जमाअत', 'इनफ़िरादी', 'क़ज़ा', 'बाक़ी'],
+        prayers: [['fajr', 'फ़ज्र'], ['dhuhr', 'ज़ुहर'], ['asr', 'अस्र'], ['maghrib', 'मग़रिब'], ['isha', 'इशा'], ['witr', 'वित्र']],
+        days: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],
+        welcomePrefix: 'ख़ुश आमदीद', rangeWeek: 'गुज़िश्ता ७ दिन', rangeMonth: 'गुज़िश्ता ३० दिन',
+        rangeDate: (d) => `तारीख़: ${d}`, rangeSpan: (a, b) => `अज़ ${a} ता ${b}`,
+        upDelta: (n) => `↑ ${n}٪ बेहतरी`, downDelta: (n) => `↓ ${n}٪ कमी`,
+        recitation: 'तिलावत', daysUnit: 'दिन', dhikrUnit: 'अज़कार', qadaPaid: 'क़ज़ा अदा',
+        detailLine: (d, qd, qr) => `दिन: ${d} | अदा: ${qd} | बाक़ी: ${qr}`,
+        miniQada: 'क़ज़ा अदा', remPrefix: 'बाक़ी', miniDhikr: 'अज़कार', dhikrSub: '२४ घंटे', miniQuran: 'क़ुरआन', quranSub: 'पारे',
+        reviewTitle: 'ज़ाती जाइज़ा', reviewBody: 'नमाज़ों की पाबंदी पर तवज्जोह रखें।',
+        emptyNote: 'कोई दर्ज नहीं हुआ।', copiedToast: 'कॉपी हो गया',
+        nav: { home: 'होम', record: 'रिकॉर्ड', profile: 'प्रोफ़ाइल', about: 'अबाउट' },
+        roles: { developer: 'डेवलपर', special_admin: 'ख़ास एडमिन', general_admin: 'आम एडमिन', special_user: 'ख़ास यूज़र', general_user: 'आम यूज़र' }
+      },
+      kn: {
+        pageTitle: 'ನನ್ನ ದಾಖಲೆ', home: 'ಮುಖಪುಟ', subSuffix: 'ವೈಯಕ್ತಿಕ ಸಾಧನೆ',
+        today: 'ಇಂದು', week: 'ವಾರ', month: 'ತಿಂಗಳು', custom: 'ದಿನಾಂಕ',
+        single: 'ಒಂದು ದಿನ', range: 'ವ್ಯಾಪ್ತಿ', fromLbl: 'ದಿನಾಂಕ', toLbl: 'ವರೆಗೆ',
+        secPrayers: '🕌 ನಮಾಝ್ ಸ್ಥಿತಿ', hint: 'ವಿವರಕ್ಕೆ ಒತ್ತಿ',
+        leg: ['ಜಮಾಅತ್', 'ವೈಯಕ್ತಿಕ', 'ಖಳಾ', 'ಬಾಕಿ'],
+        prayers: [['fajr', 'ಫಜ್ರ್'], ['dhuhr', 'ಝುಹ್ರ್'], ['asr', 'ಅಸ್ರ್'], ['maghrib', 'ಮಗ್ರಿಬ್'], ['isha', 'ಇಶಾ'], ['witr', 'ವಿತ್ರ್']],
+        days: ['ಭಾನು', 'ಸೋಮ', 'ಮಂಗಳ', 'ಬುಧ', 'ಗುರು', 'ಶುಕ್ರ', 'ಶನಿ'],
+        welcomePrefix: 'ಸುಸ್ವಾಗತ', rangeWeek: 'ಕಳೆದ 7 ದಿನ', rangeMonth: 'ಕಳೆದ 30 ದಿನ',
+        rangeDate: (d) => d, rangeSpan: (a, b) => `${a} - ${b}`,
+        upDelta: (n) => `↑ ${n}%`, downDelta: (n) => `↓ ${n}%`,
+        recitation: 'ಪಠಣ', daysUnit: 'ದಿನ', dhikrUnit: 'ಧಿಕ್ರ್', qadaPaid: 'ಖಳಾ',
+        detailLine: (d, qd, qr) => `${d} | ${qd} | ${qr}`,
+        miniQada: 'ಖಳಾ', remPrefix: 'ಬಾಕಿ', miniDhikr: 'ಧಿಕ್ರ್', dhikrSub: '24h', miniQuran: 'ಕುರ್ಆನ್', quranSub: 'ಪಾರಾ',
+        reviewTitle: 'ವಿಮರ್ಶೆ', reviewBody: 'ನಿಯಮಿತವಾಗಿ ಮುಂದುವರಿಸಿ.',
+        emptyNote: 'ದಾಖಲೆ ಇಲ್ಲ.', copiedToast: 'ನಕಲಾಗಿದೆ',
+        nav: { home: 'ಮುಖಪುಟ', record: 'ದಾಖಲೆ', profile: 'ಪ್ರೊಫೈಲ್', about: 'ಕುರಿತು' },
+        roles: { developer: 'ಡೆವಲಪರ್', special_admin: 'ವಿಶೇಷ', general_admin: 'ಸಾಮಾನ್ಯ', special_user: 'ಬಳಕೆದಾರ', general_user: 'ಸಾಮಾನ್ಯ' }
+      },
+      ta: {
+        pageTitle: 'என் பதிவு', home: 'முகப்பு', subSuffix: 'தனிப்பட்ட நிலை',
+        today: 'இன்று', week: 'வாரம்', month: 'மாதம்', custom: 'தேதி',
+        single: 'ஒரு தேதி', range: 'வரம்பு', fromLbl: 'தேதி', toLbl: 'வரை',
+        secPrayers: '🕌 தொழுகை நிலை', hint: 'விவரத்திற்கு தட்டுக',
+        leg: ['ஜமாஅத்', 'தனி', 'கழா', 'மீதம்'],
+        prayers: [['fajr', 'ஃபஜ்ர்'], ['dhuhr', 'லுஹ்ர்'], ['asr', 'அஸ்ர்'], ['maghrib', 'மக்ரிப்'], ['isha', 'இஷா'], ['witr', 'வித்ர்']],
+        days: ['ஞாயி', 'திங்க', 'செவ்', 'புத', 'வியா', 'வெள்', 'சனி'],
+        welcomePrefix: 'வருக', rangeWeek: '7 நாட்கள்', rangeMonth: '30 நாட்கள்',
+        rangeDate: (d) => d, rangeSpan: (a, b) => `${a} - ${b}`,
+        upDelta: (n) => `↑ ${n}%`, downDelta: (n) => `↓ ${n}%`,
+        recitation: 'ஓதுதல்', daysUnit: 'நாள்', dhikrUnit: 'திக்ர்', qadaPaid: 'கழா',
+        detailLine: (d, qd, qr) => `${d} | ${qd} | ${qr}`,
+        miniQada: 'கழா', remPrefix: 'மீதம்', miniDhikr: 'திக்ர்', dhikrSub: '24h', miniQuran: 'குர்ஆன்', quranSub: 'பாகம்',
+        reviewTitle: 'ஆய்வு', reviewBody: 'தொடர்ந்து முயற்சிக்கவும்.',
+        emptyNote: 'பதிவில்லை.', copiedToast: 'நகலெடுக்கப்பட்டது',
+        nav: { home: 'முகப்பு', record: 'பதிவு', profile: 'சுயவிவரம்', about: 'பற்றி' },
+        roles: { developer: 'உருவாக்குநர்', special_admin: 'சிறப்பு', general_admin: 'பொது', special_user: 'பயனர்', general_user: 'பொது' }
+      },
+      te: {
+        pageTitle: 'నా రికార్డ్', home: 'హోమ్', subSuffix: 'వ్యక్తిగత పనితీరు',
+        today: 'నేడు', week: 'వారం', month: 'నెల', custom: 'తేదీ',
+        single: 'ఒకే తేదీ', range: 'పరిధి', fromLbl: 'తేదీ', toLbl: 'వరకు',
+        secPrayers: '🕌 నమాజ్ స్థితి', hint: 'వివరాల కోసం నొక్కండి',
+        leg: ['జమాఅత్', 'వ్యక్తిగతం', 'ఖజా', 'బాకీ'],
+        prayers: [['fajr', 'ఫజర్'], ['dhuhr', 'జుహర్'], ['asr', 'అసర్'], ['maghrib', 'మగ్రిబ్'], ['isha', 'ఇషా'], ['witr', 'వితర్']],
+        days: ['ఆది', 'సోమ', 'మంగళ', 'బుధ', 'గురు', 'శుక్ర', 'శని'],
+        welcomePrefix: 'స్వాగతం', rangeWeek: '7 రోజులు', rangeMonth: '30 రోజులు',
+        rangeDate: (d) => d, rangeSpan: (a, b) => `${a} - ${b}`,
+        upDelta: (n) => `↑ ${n}%`, downDelta: (n) => `↓ ${n}%`,
+        recitation: 'పఠనం', daysUnit: 'రోజులు', dhikrUnit: 'జిక్ర్', qadaPaid: 'ఖజా',
+        detailLine: (d, qd, qr) => `${d} | ${qd} | ${qr}`,
+        miniQada: 'ఖజా', remPrefix: 'బాకీ', miniDhikr: 'జిక్ర్', dhikrSub: '24h', miniQuran: 'ఖుర్ఆన్', quranSub: 'పారాలు',
+        reviewTitle: 'సమీక్ష', reviewBody: 'నిలకడగా కొనసాగించండి.',
+        emptyNote: 'నమోదు లేదు.', copiedToast: 'కాపీ అయింది',
+        nav: { home: 'హోమ్', record: 'రికార్డ్', profile: 'ప్రొఫైల్', about: 'గురించి' },
+        roles: { developer: 'డెవలపర్', special_admin: 'ప్రత్యేక', general_admin: 'సాధారణ', special_user: 'వినియోగదారు', general_user: 'సాధారణ' }
+      },
+      ml: {
+        pageTitle: 'എന്റെ രേഖ', home: 'ഹോം', subSuffix: 'വ്യക്തിഗത പ്രകടനം',
+        today: 'ഇന്ന്', week: 'ആഴ്ച', month: 'മാസം', custom: 'തീയതി',
+        single: 'ഒരു തീയതി', range: 'പരിധി', fromLbl: 'തീയതി', toLbl: 'വരെ',
+        secPrayers: '🕌 നമസ്കാര നില', hint: 'വിവരങ്ങൾക്ക് അമർത്തുക',
+        leg: ['ജമാഅത്ത്', 'വ്യക്തിഗതം', 'ഖളാഅ്', 'ബാക്കി'],
+        prayers: [['fajr', 'ഫജ്ർ'], ['dhuhr', 'ളുഹർ'], ['asr', 'അസ്ർ'], ['maghrib', 'മഗ്‌രിബ്'], ['isha', 'ഇശാ'], ['witr', 'വിത്ർ']],
+        days: ['ഞായർ', 'തിങ്കൾ', 'ചൊവ്വ', 'ബുധൻ', 'വ്യാഴം', 'വെള്ളി', 'ശനി'],
+        welcomePrefix: 'സ്വാഗതം', rangeWeek: '7 ദിവസം', rangeMonth: '30 ദിവസം',
+        rangeDate: (d) => d, rangeSpan: (a, b) => `${a} - ${b}`,
+        upDelta: (n) => `↑ ${n}%`, downDelta: (n) => `↓ ${n}%`,
+        recitation: 'പാരായണം', daysUnit: 'ദിവസം', dhikrUnit: 'ദിക്ർ', qadaPaid: 'ഖളാഅ്',
+        detailLine: (d, qd, qr) => `${d} | ${qd} | ${qr}`,
+        miniQada: 'ഖളാഅ്', remPrefix: 'ബാക്കി', miniDhikr: 'ദിക്ർ', dhikrSub: '24h', miniQuran: 'ഖുർആൻ', quranSub: 'ഭാഗങ്ങൾ',
+        reviewTitle: 'അവലോകനം', reviewBody: 'തുടർച്ച നിലനിർത്തുക.',
+        emptyNote: 'രേഖകളില്ല.', copiedToast: 'പകർത്തി',
+        nav: { home: 'ഹോം', record: 'രേഖ', profile: 'പ്രൊഫൈൽ', about: 'കുറിച്ച്' },
+        roles: { developer: 'ഡെവലപ്പർ', special_admin: 'പ്രത്യേകം', general_admin: 'പൊതു', special_user: 'ഉപയോക്താവ്', general_user: 'സാധാരണ' }
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => REC_I18N[getLang()] || REC_I18N.ur;
+    const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1700); };
+
+    const user = JSON.parse(localStorage.getItem('muhasaba_active_user_v1') || '{"name":"ڈیولپر","role":"developer"}');
+    const records = JSON.parse(localStorage.getItem('muhasaba_records_v6') || '{}');
+    const qd = JSON.parse(localStorage.getItem('muhasaba_qada_detail_v1') || '{"fajr":0,"dhuhr":0,"asr":0,"maghrib":0,"isha":0,"witr":0,"fasts":0}');
+    const dkRaw = JSON.parse(localStorage.getItem('muhasaba_dhikr_24h_v1') || '{"kalima":0,"darood":0,"istighfar":0}');
+
+    const todayStr = new Date().toISOString().slice(0, 10);
+    let rangeMode = 'today', customMode = 'single';
+    const fromDate = $('fromDate'), toDate = $('toDate');
+    fromDate.value = todayStr; toDate.value = todayStr;
+
+    function getFilteredEntries() {
+      const entries = Object.entries(records).sort((a, b) => b[0].localeCompare(a[0]));
+      if (rangeMode === 'today') return entries.filter(([d]) => d === todayStr);
+      if (rangeMode === 'week') { const c = new Date(); c.setDate(c.getDate() - 6); const s = c.toISOString().slice(0, 10); return entries.filter(([d]) => d >= s && d <= todayStr); }
+      if (rangeMode === 'month') { const c = new Date(); c.setDate(c.getDate() - 29); const s = c.toISOString().slice(0, 10); return entries.filter(([d]) => d >= s && d <= todayStr); }
+      const f = fromDate.value; if (!f) return [];
+      if (customMode === 'single') return entries.filter(([d]) => d === f);
+      const t = toDate.value || f, [a, b] = f <= t ? [f, t] : [t, f];
+      return entries.filter(([d]) => d >= a && d <= b);
+    }
+
+    function calcScore(list) {
+      const pKeys = L().prayers;
+      let ok = 0, total = 0;
+      list.forEach(([, r]) => pKeys.forEach(([k]) => { total++; if (r[k] === 'jamaat' || r[k] === 'fard' || r[k] === 'qada-done') ok++; }));
+      return total ? Math.round((ok / total) * 100) : 0;
+    }
+
+    function render() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL.has(lang), txt = L();
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('pageTitle').textContent = txt.pageTitle; $('homeBtn').textContent = `← ${txt.home}`;
+      $('subMeta').textContent = `${user.name || ''} • ${txt.roles[user.role] || ''} • ${txt.subSuffix}`;
+      $('tabToday').textContent = txt.today; $('tabWeek').textContent = txt.week; $('tabMonth').textContent = txt.month; $('tabCustom').textContent = txt.custom;
+      $('modeSingle').textContent = txt.single; $('modeRange').textContent = txt.range;
+      $('fromLbl').textContent = customMode === 'range' ? txt.rangeSpan(toUr(fromDate.value), toUr(toDate.value || fromDate.value)).split(' ')[0] : txt.fromLbl;
+      $('toLbl').textContent = txt.toLbl;
+
+      $('secPrayersTitle').textContent = txt.secPrayers; $('secPrayersHint').textContent = txt.hint;
+      [$('legJam').textContent, $('legFard').textContent, $('legQada').textContent, $('legRem').textContent] = txt.leg;
+      $('miniQadaTitle').textContent = txt.miniQada; $('miniDhikrTitle').textContent = txt.miniDhikr; $('dhikrSub').textContent = txt.dhikrSub;
+      $('miniQuranTitle').textContent = txt.miniQuran; $('quranSub').textContent = txt.quranSub;
+      $('navHome').textContent = txt.nav.home; $('navRecord').textContent = txt.nav.record; $('navProfile').textContent = txt.nav.profile; $('navAbout').textContent = txt.nav.about;
+
+      const list = getFilteredEntries(), now = new Date();
+      const labelMap = {
+        today: `${txt.today} (${txt.days[now.getDay()]})`, week: txt.rangeWeek, month: txt.rangeMonth,
+        custom: customMode === 'single' ? txt.rangeDate(toUr(fromDate.value)) : txt.rangeSpan(toUr(fromDate.value), toUr(toDate.value || fromDate.value))
+      };
+      $('summaryTitle').textContent = `${txt.welcomePrefix} • ${labelMap[rangeMode]}`;
+
+      const curPct = calcScore(list), allEntries = Object.entries(records).sort((a, b) => b[0].localeCompare(a[0]));
+      const prevPct = calcScore(allEntries.slice(list.length || 1, (list.length || 1) * 2)), diff = curPct - prevPct;
+      const badge = $('deltaBadge'); badge.classList.toggle('up', diff >= 0);
+      badge.textContent = diff >= 0 ? txt.upDelta(toUr(diff)) : txt.downDelta(toUr(Math.abs(diff)));
+
+      let totalQuran = 0, quranDays = 0;
+      list.forEach(([, r]) => { const q = Number(r.quranParas || 0); if (q > 0) { totalQuran += q; quranDays++; } });
+      const dhikrTotal = (dkRaw.kalima || 0) + (dkRaw.darood || 0) + (dkRaw.istighfar || 0);
+      const qadaRem = (qd.fajr || 0) + (qd.dhuhr || 0) + (qd.asr || 0) + (qd.maghrib || 0) + (qd.isha || 0) + (qd.witr || 0);
+      const qadaDone = list.reduce((acc, [, r]) => acc + txt.prayers.filter(([k]) => r[k] === 'qada-done').length, 0);
+
+      $('summarySub').textContent = `${txt.recitation} ${toUr(quranDays)} ${txt.daysUnit} • ${txt.dhikrUnit} ${toUr(list.length)} ${txt.daysUnit} • ${txt.qadaPaid} ${toUr(qadaDone)}`;
+
+      $('prayersList').innerHTML = txt.prayers.map(([key, label]) => {
+        let jam = 0, fard = 0, qDone = 0, qRem = 0;
+        list.forEach(([, r]) => { const v = r[key]; if (v === 'jamaat') jam++; else if (v === 'fard') fard++; else if (v === 'qada-done') qDone++; else if (v === 'qada-rem') qRem++; });
+        const sum = jam + fard + qDone + qRem || 1, jamPct = Math.round((jam / sum) * 100);
+        return `<div class="pray-item" onclick="this.classList.toggle('open')"><div class="pray-top"><strong data-sacred="true">${label} (${toUr(jamPct)}٪)</strong><span class="pray-stats">${toUr(jam)} • ${toUr(fard)} • ${toUr(qDone + qRem)}</span></div><div class="bar-track"><div class="bar-jam" style="width:${(jam/sum)*100}%"></div><div class="bar-fard" style="width:${(fard/sum)*100}%"></div><div class="bar-qada" style="width:${(qDone/sum)*100}%"></div><div class="bar-rem" style="width:${(qRem/sum)*100}%"></div></div><div class="pray-detail">${txt.detailLine(toUr(list.length), toUr(qDone), toUr(qRem))}</div></div>`;
+      }).join('');
+
+      $('qadaVal').textContent = toUr(qadaDone); $('qadaSub').textContent = `${txt.remPrefix} • ${toUr(qadaRem)}`;
+      $('dhikrVal').textContent = `${toUr(dhikrTotal)}/${toUr(list.length)}`; $('quranVal').textContent = `${toUr(totalQuran)}/${toUr(quranDays)}`;
+      $('reviewTitle').textContent = `${txt.reviewTitle} (${labelMap[rangeMode]}):`; $('reviewText').textContent = txt.reviewBody;
+      $('emptyNote').textContent = txt.emptyNote; $('emptyNote').style.display = list.length ? 'none' : 'block';
+    }
+
+    document.querySelectorAll('.ftab').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active')); btn.classList.add('active'); rangeMode = btn.dataset.range; $('customPanel').classList.toggle('open', rangeMode === 'custom'); render(); }));
+    document.querySelectorAll('.dmode-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.dmode-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); customMode = btn.dataset.dmode; const isRange = customMode === 'range'; $('toDateWrap').style.display = isRange ? 'block' : 'none'; $('dateInputsWrap').classList.toggle('single', !isRange); render(); }));
+    fromDate.addEventListener('change', render); toDate.addEventListener('change', render);
+    $('copyBtn').addEventListener('click', async () => { try { await navigator.clipboard?.writeText(`${$('summaryTitle').textContent} — ${$('summarySub').textContent}`); } catch {} toast(L().copiedToast); });
+
+    render();
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') render(); });
+  </script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>

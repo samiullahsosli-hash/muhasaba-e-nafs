@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اوقاتِ صلاۃ — محاسبۂ زندگی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe4; --surface: #ffffff; --surface-soft: #f7f3e8; --ink: #14241c; --muted: #5a6b62;
+      --green: #0c4f32; --green-2: #176b45; --green-tint: #ebf5ef; --gold: #c89f41; --gold-dark: #9a741f;
+      --gold-tint: #fcf6e4; --warn-bg: #fff6db; --warn-border: #d9a72e; --border: rgba(200, 159, 65, 0.42);
+      --shadow: 0 5px 16px rgba(12, 79, 50, 0.08);
+      --font-banner: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ui: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      --font-latin: 'Inter', 'Noto Naskh Arabic', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1511; --surface: #15221c; --surface-soft: #1c2c24; --ink: #eef4f0; --muted: #a6b7af;
+      --green: #125b3a; --green-2: #1c7a50; --green-tint: rgba(28, 122, 80, 0.22); --gold: #d6b25e;
+      --gold-dark: #f7e8bf; --gold-tint: rgba(214, 178, 94, 0.18); --warn-bg: rgba(217, 167, 46, 0.16);
+      --border: rgba(214, 178, 94, 0.35); --shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.5; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    body.ltr-mode { font-family: var(--font-latin); line-height: 1.45; }
+    .shell { max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 0 0 26px; }
+
+    .hero { position: relative; background: linear-gradient(155deg, #083b24 0%, #125c3b 55%, #0a432a 100%); color: #fff; padding: 14px 14px 18px; border-bottom: 2.5px solid var(--gold); border-radius: 0 0 26px 26px; box-shadow: 0 8px 20px rgba(8, 59, 36, 0.22); overflow: hidden; }
+    .hero-arch { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill-top { border: 1.5px solid rgba(247, 232, 191, 0.75); background: rgba(255, 255, 255, 0.92); color: var(--green); border-radius: 999px; padding: 4px 13px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .hero-title { margin: 0; font-family: var(--font-banner); font-size: 24px; line-height: 1.2; color: #fff; text-align: center; }
+
+    .hero-info-card { position: relative; z-index: 2; margin-top: 14px; background: rgba(6, 38, 23, 0.42); border: 1px solid rgba(247, 232, 191, 0.45); border-radius: 18px; padding: 12px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .city-side { text-align: start; min-width: 0; }
+    .city-name { font-size: 17px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 4px; overflow-wrap: anywhere; }
+    .change-loc-btn { margin-top: 5px; border: 1px solid #e7c25f; background: linear-gradient(180deg, #f3da8a, #d7af4c); color: #16261e; border-radius: 999px; padding: 3px 12px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .next-side { text-align: end; min-width: 0; }
+    .next-title { font-size: 13px; font-weight: 700; color: #fff7df; overflow-wrap: anywhere; }
+    .next-countdown { margin-top: 5px; display: inline-block; background: #ffffff; color: var(--green); border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+    .body-pad { padding: 12px 12px 0; }
+
+    .controls-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .madhab-toggle { display: inline-flex; background: var(--surface); border: 1.5px solid var(--border); border-radius: 999px; padding: 3px; }
+    .madhab-btn { border: 0; background: transparent; color: var(--ink); border-radius: 999px; padding: 4px 15px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .madhab-btn.active { background: var(--green); color: #fff7df; }
+    .tool-btns { display: flex; gap: 6px; }
+    .tool-pill { border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+
+    .date-bar { margin-top: 10px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 7px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px; box-shadow: 0 2px 8px rgba(12, 79, 50, 0.05); }
+    .nav-sq { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--green); font-size: 18px; font-weight: 700; cursor: pointer; flex: 0 0 32px; }
+    .date-mid { flex: 1; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+    .date-sep { color: var(--gold); margin: 0 5px; }
+    .today-wrap { display: none; justify-content: center; margin-top: 6px; }
+    .today-wrap.show { display: flex; }
+    .today-btn { border: 1px solid var(--gold); background: var(--green); color: #fff7df; border-radius: 999px; padding: 2px 14px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .cards-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .time-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 3px 10px rgba(12, 79, 50, 0.05); }
+    .time-card.is-current { background: var(--green-tint); border: 2px solid var(--green-2); border-inline-start: 5px solid var(--green); }
+    .time-card.is-next { background: var(--green-tint); border: 2px solid var(--green); }
+    .time-card.is-forbidden { background: var(--warn-bg); border: 1.5px solid var(--warn-border); }
+
+    .card-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .time-icon { width: 38px; height: 38px; border-radius: 12px; background: var(--gold-tint); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 19px; flex: 0 0 38px; }
+    .card-text { min-width: 0; }
+    .card-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .card-name { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .tag-pill { border-radius: 999px; padding: 1px 9px; font-size: 11px; font-weight: 700; }
+    .tag-current { background: var(--green-tint); color: var(--green); border: 1px solid var(--green-2); }
+    .tag-next { background: var(--green); color: #fff7df; }
+    .tag-warn { background: #b5841d; color: #fff; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+    .time-val { font-family: var(--font-latin); font-size: 15px; font-weight: 700; color: var(--ink); direction: ltr; white-space: nowrap; }
+    .time-card.is-next .time-val, .time-card.is-current .time-val { color: var(--green); }
+
+    .footer-meta { margin-top: 14px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.8; }
+    .footer-links { display: flex; justify-content: center; gap: 10px; margin-top: 3px; flex-wrap: wrap; }
+    .link-btn { border: 0; background: transparent; color: var(--green); font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+    [data-theme="dark"] .link-btn { color: var(--gold); }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10, 25, 18, 0.58); backdrop-filter: blur(2px); z-index: 80; align-items: center; justify-content: center; padding: 12px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 416px; max-height: 88vh; overflow-y: auto; background: var(--surface); color: var(--ink); border: 2px solid var(--gold); border-radius: 22px; padding: 15px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .modal-head h2 { margin: 0; font-family: var(--font-banner); font-size: 21px; color: var(--green); }
+    [data-theme="dark"] .modal-head h2 { color: var(--gold); }
+    .x-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 16px; cursor: pointer; }
+
+    .gps-btn { width: 100%; border: 1.5px solid var(--gold); background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; border-radius: 14px; padding: 10px 12px; font-family: var(--font-ui); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .search-row { display: flex; gap: 6px; margin-top: 10px; }
+    .search-row input { flex: 1; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 12px; padding: 8px 10px; font-family: var(--font-ui); font-size: 13.5px; outline: none; }
+    .search-row button { border: 1.5px solid var(--green); background: var(--green-tint); color: var(--green); border-radius: 12px; padding: 0 14px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .gps-msg { margin-top: 8px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; font-size: 12px; color: var(--muted); }
+    .list-label { margin: 12px 0 6px; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .city-list { display: flex; flex-direction: column; gap: 7px; max-height: 250px; overflow-y: auto; }
+    .city-item { border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 14px; padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: start; }
+    .city-item.selected { background: var(--green-tint); border-color: var(--green); }
+    .city-item strong { display: block; font-size: 14px; color: var(--ink); }
+    .city-item span { font-size: 11.5px; color: var(--muted); }
+    .offline-pill { border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 700; background: var(--green-tint); color: var(--green); white-space: nowrap; }
+
+    .manual-toggle { width: 100%; margin-top: 10px; border: 1.5px solid var(--gold); background: var(--gold-tint); color: var(--ink); border-radius: 12px; padding: 8px 11px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; }
+    .manual-box { display: none; margin-top: 8px; padding: 10px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); }
+    .manual-box.open { display: block; }
+    .coord-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .coord-grid input, .manual-box .name-inp { width: 100%; border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 7px 9px; font-size: 13px; font-family: var(--font-latin); }
+    .manual-box .name-inp { font-family: var(--font-ui); margin-bottom: 6px; }
+
+    .set-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 13.5px; }
+    .stepper { display: inline-flex; align-items: center; gap: 6px; direction: ltr; }
+    .stepper button { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 16px; font-weight: 700; cursor: pointer; }
+    .stepper span { min-width: 34px; text-align: center; font-family: var(--font-latin); font-weight: 700; }
+    .method-select { width: 100%; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); border-radius: 11px; padding: 8px 10px; font-family: var(--font-ui); font-size: 13.5px; margin-top: 4px; margin-bottom: 10px; }
+
+    .qibla-wrap { text-align: center; padding: 8px 0; }
+    .compass-ring { position: relative; width: 190px; height: 190px; margin: 10px auto 12px; border-radius: 50%; border: 3px solid var(--gold); background: radial-gradient(circle, var(--surface), var(--surface-soft)); }
+    .dir-n { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); font-weight: 700; font-size: 13px; color: var(--green); }
+    .dir-s { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--muted); }
+    .dir-e { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--muted); }
+    .dir-w { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--muted); }
+    .qibla-needle { position: absolute; inset: 0; transition: transform 0.35s ease; }
+    .needle-arrow { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 66px solid var(--green); }
+    .kaaba-dot { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: #14241c; border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 17px; }
+
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #14241c; color: #fff7df; border: 1px solid var(--gold); padding: 6px 15px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 120; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <svg class="hero-arch" viewBox="0 0 440 190" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M10,188 L10,80 Q220,-18 430,80 L430,188 Z" fill="none" stroke="rgba(247,232,191,0.3)" stroke-width="1.8" />
+      </svg>
+      <div class="hero-top">
+        <button class="pill-top" id="backBtn">→ واپس</button>
+        <h1 class="hero-title" id="pageTitle">اوقاتِ صلاۃ</h1>
+        <button class="pill-top" id="quickGpsBtn">↻ لوکیشن</button>
+      </div>
+
+      <div class="hero-info-card">
+        <div class="city-side">
+          <div class="city-name">📍 <span id="hdrCity">بنگلور</span></div>
+          <button class="change-loc-btn" id="openLocBtn">لوکیشن بدلیں</button>
+        </div>
+        <div class="next-side">
+          <div class="next-title" id="hdrNextTitle"></div>
+          <div class="next-countdown" id="hdrCountdown"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="body-pad">
+      <div class="controls-row">
+        <div class="madhab-toggle">
+          <button class="madhab-btn active" data-madhab="hanafi" id="btnHanafi">حنفی</button>
+          <button class="madhab-btn" data-madhab="shafi" id="btnShafi">شافعی</button>
+        </div>
+        <div class="tool-btns">
+          <button class="tool-pill" id="openQiblaBtn">🧭 قبلہ نما</button>
+          <button class="tool-pill" id="openSettingsBtn">⚙️ ترتیبات</button>
+        </div>
+      </div>
+
+      <div class="date-bar">
+        <button class="nav-sq" id="prevDayBtn">›</button>
+        <div class="date-mid"><span id="hijriText"></span><span class="date-sep">|</span><span id="gregText"></span></div>
+        <button class="nav-sq" id="nextDayBtn">‹</button>
+      </div>
+      <div class="today-wrap" id="todayWrap">
+        <button class="today-btn" id="todayBtn">آج پر واپس جائیں</button>
+      </div>
+
+      <div class="cards-stack" id="cardsStack"></div>
+
+      <div class="footer-meta">
+        <div id="footerMethod"></div>
+        <div class="footer-links">
+          <button class="link-btn" id="footerLocBtn"></button>
+          <span>•</span>
+          <button class="link-btn" id="footerOffsetBtn"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="locModal">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="locModalTitle">📍 شہر منتخب کریں</h2><button class="x-btn" data-close="locModal">✕</button></div>
+      <button class="gps-btn" id="modalGpsBtn">📍 موجودہ لوکیشن لیں (GPS)</button>
+      <div class="search-row"><input type="text" id="citySearchInput" /><button id="citySearchBtn"></button></div>
+      <div class="gps-msg" id="gpsStatusMsg"></div>
+      <div class="list-label" id="offlineListLbl"></div>
+      <div class="city-list" id="cityList"></div>
+      <button class="manual-toggle" id="manualToggleBtn"><span id="manualToggleLbl"></span><span>▾</span></button>
+      <div class="manual-box" id="manualBox">
+        <input type="text" id="manName" class="name-inp" />
+        <div class="coord-grid"><input type="number" step="any" id="manLat" placeholder="Latitude (12.97)" /><input type="number" step="any" id="manLon" placeholder="Longitude (77.59)" /></div>
+        <button class="gps-btn" id="saveManualCoordBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="settingsModal">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="setModalTitle">⚙️ ترتیبات</h2><button class="x-btn" data-close="settingsModal">✕</button></div>
+      <label id="methodLbl" style="font-size:13px;font-weight:700;"></label>
+      <select id="methodSelect" class="method-select"></select>
+      <div id="offsetsHost"></div>
+      <div class="set-row">
+        <strong id="hijriAdjLbl"></strong>
+        <div class="stepper"><button type="button" id="hijriMinus">-</button><span id="hijriAdjVal">0</span><button type="button" id="hijriPlus">+</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+        <button class="gps-btn" id="saveSettingsBtn"></button>
+        <button class="tool-pill" style="justify-content:center;" id="resetSettingsBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="qiblaModal">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="qiblaModalTitle">🧭 قبلہ نما</h2><button class="x-btn" data-close="qiblaModal">✕</button></div>
+      <div class="qibla-wrap">
+        <div style="font-size:13.5px;color:var(--muted);"><span id="qiblaLocLbl"></span>: <strong id="qiblaCity" style="color:var(--ink);"></strong></div>
+        <div class="compass-ring"><span class="dir-n">N</span><span class="dir-s">S</span><span class="dir-e">E</span><span class="dir-w">W</span><div class="qibla-needle" id="qiblaNeedle"><div class="needle-arrow"></div></div><div class="kaaba-dot">🕋</div></div>
+        <div style="font-size:16px;font-weight:700;color:var(--green);"><span id="qiblaDegLbl"></span>: <span id="qiblaDeg" style="font-family:var(--font-latin);direction:ltr;display:inline-block;">285°</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPPORTED_LANGS = ['ur', 'ar', 'en'];
+    const RTL = new Set(['ur', 'ar']);
+
+    const SALAH_I18N = {
+      ur: {
+        pageTitle: 'اوقاتِ صلاۃ', backBtn: '→ واپس', gpsBtn: '↻ لوکیشن', changeLoc: 'لوکیشن بدلیں',
+        hanafi: 'حنفی', shafi: 'شافعی', qiblaBtn: '🧭 قبلہ نما', settingsBtn: '⚙️ ترتیبات',
+        todayBtn: 'آج پر واپس جائیں', nextLbl: 'اگلی نماز', curTag: 'موجودہ وقت', warnTag: 'ممنوعہ وقت',
+        remHM: (h, m) => `${h} گھنٹے ${m} منٹ باقی`, remM: (m) => `${m} منٹ باقی`,
+        footerLoc: 'گاؤں یا شہر تبدیل کریں', footerOff: '± منٹ تصحیح',
+        names: { fajr: 'فجر', sunrise: 'طلوعِ آفتاب', ishraq: 'اشراق و چاشت', dahwa: 'ضحوۂ کبریٰ', zawal: 'زوال (ممنوعہ)', dhuhr: 'ظہر', asr: 'عصر', maghrib: 'مغرب (افطار)', isha: 'عشاء' },
+        slotsShort: { fajr: 'فجر', sunrise: 'طلوع', dhuhr: 'ظہر', asr: 'عصر', maghrib: 'مغرب', isha: 'عشاء' },
+        subs: { fajr: 'انتہائے سحری', sunrise: 'اختتامِ فجر', ishraq: 'طلوع کے ۱۵ منٹ بعد', dahwa: 'نصف النہار شرعی', zawal: 'نماز مکروہ ہے', dhuhr: 'زوال کے بعد', asrH: 'مسلکِ حنفی', asrS: 'مسلکِ شافعی', maghrib: 'غروبِ آفتاب', ishaMid: 'نصف شب', ishaTah: 'تہجد' },
+        days: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
+        months: ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
+        locTitle: '📍 شہر منتخب کریں', modalGps: '📍 موجودہ لوکیشن (GPS)', searchPh: 'شہر تلاش کریں...', searchBtn: 'تلاش',
+        offlineLbl: 'آف لائن فہرست', curCity: '✓ موجودہ', offlineTag: 'آف لائن', manualLbl: '🧭 دستی Coordinates',
+        setTitle: '⚙️ ترتیبات', methodLbl: 'طریقۂ حساب', hijriAdj: 'ہجری تصحیح (دن)', save: 'محفوظ کریں', reset: 'ڈیفالٹ',
+        qiblaTitle: '🧭 قبلہ نما', qiblaLoc: 'مقام', qiblaDeg: 'قبلہ زاویہ',
+        methods: { karachi: 'ہندوستان / کراچی (°18)', mwl: 'رابطہ عالمِ اسلامی (°18 / °17)', makkah: 'ام القریٰ مکہ' },
+        savedToast: 'ترتیبات محفوظ ہو گئیں', resetToast: 'ڈیفالٹ بحال ہو گیا'
+      },
+      ar: {
+        pageTitle: 'مواقيت الصلاة', backBtn: '→ رجوع', gpsBtn: '↻ الموقع', changeLoc: 'تغيير الموقع',
+        hanafi: 'حنفي', shafi: 'شافعي', qiblaBtn: '🧭 القبلة', settingsBtn: '⚙️ الإعدادات',
+        todayBtn: 'العودة إلى اليوم', nextLbl: 'الصلاة التالية', curTag: 'الوقت الحالي', warnTag: 'وقت نهي',
+        remHM: (h, m) => `متبقٍ ${h}س ${m}د`, remM: (m) => `متبقٍ ${m}د`,
+        footerLoc: 'تغيير المدينة', footerOff: '± تعديل الدقائق',
+        names: { fajr: 'الفجر', sunrise: 'الشروق', ishraq: 'الإشراق والضحى', dahwa: 'الضحى الكبرى', zawal: 'الزوال', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' },
+        slotsShort: { fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' },
+        subs: { fajr: 'نهاية السحور', sunrise: 'نهاية الفجر', ishraq: 'بعد الشروق بـ ١٥د', dahwa: 'نصف النهار', zawal: 'تُكره الصلاة', dhuhr: 'بعد الزوال', asrH: 'المذهب الحنفي', asrS: 'المذهب الشافعي', maghrib: 'الغروب', ishaMid: 'منتصف الليل', ishaTah: 'التهجد' },
+        days: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+        months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+        locTitle: '📍 اختر المدينة', modalGps: '📍 الموقع الحالي (GPS)', searchPh: 'ابحث عن مدينة...', searchBtn: 'بحث',
+        offlineLbl: 'القائمة المحلية', curCity: '✓ الحالي', offlineTag: 'أوفلاين', manualLbl: '🧭 إحداثيات يدوية',
+        setTitle: '⚙️ الإعدادات', methodLbl: 'طريقة الحساب', hijriAdj: 'تعديل الهجري (أيام)', save: 'حفظ', reset: 'افتراضي',
+        qiblaTitle: '🧭 اتجاه القبلة', qiblaLoc: 'الموقع', qiblaDeg: 'زاوية القبلة',
+        methods: { karachi: 'كراتشي / الهند (18°)', mwl: 'رابطة العالم الإسلامي', makkah: 'أم القرى' },
+        savedToast: 'تم الحفظ', resetToast: 'تمت الاستعادة'
+      },
+      en: {
+        pageTitle: 'Prayer Times', backBtn: '← Back', gpsBtn: '↻ Location', changeLoc: 'Change City',
+        hanafi: 'Hanafi', shafi: 'Shafi', qiblaBtn: '🧭 Qibla', settingsBtn: '⚙️ Settings',
+        todayBtn: 'Back to Today', nextLbl: 'Next Salah', curTag: 'Current', warnTag: 'Forbidden',
+        remHM: (h, m) => `${h}h ${m}m left`, remM: (m) => `${m}m left`,
+        footerLoc: 'Change city', footerOff: '± Minute adjustments',
+        names: { fajr: 'Fajr', sunrise: 'Sunrise', ishraq: 'Ishraq', dahwa: 'Dahwa Kubra', zawal: 'Zawal', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },
+        slotsShort: { fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },
+        subs: { fajr: 'Sehri ends', sunrise: 'Fajr ends', ishraq: '15m after sunrise', dahwa: 'Solar mid-day', zawal: 'No Salah', dhuhr: 'After zawal', asrH: 'Hanafi', asrS: 'Shafi', maghrib: 'Sunset / Iftar', ishaMid: 'Midnight', ishaTah: 'Tahajjud' },
+        days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        locTitle: '📍 Select City', modalGps: '📍 Use GPS Location', searchPh: 'Search city...', searchBtn: 'Search',
+        offlineLbl: 'Offline Cities', curCity: '✓ Active', offlineTag: 'Offline', manualLbl: '🧭 Manual Coordinates',
+        setTitle: '⚙️ Settings', methodLbl: 'Calculation Method', hijriAdj: 'Hijri Adjust (days)', save: 'Save', reset: 'Reset',
+        qiblaTitle: '🧭 Qibla Compass', qiblaLoc: 'Location', qiblaDeg: 'Qibla Angle',
+        methods: { karachi: 'India / Karachi (18°)', mwl: 'Muslim World League', makkah: 'Umm al-Qura' },
+        savedToast: 'Settings saved', resetToast: 'Defaults restored'
+      }
+    };
+
+    const OFFLINE_CITIES = [
+      { name: 'بنگلور', en: 'Bengaluru Bangalore', sub: 'کرناٹک، ہندوستان', lat: 12.9716, lon: 77.5946, tz: 5.5 },
+      { name: 'میسور', en: 'Mysuru Mysore', sub: 'کرناٹک، ہندوستان', lat: 12.2958, lon: 76.6394, tz: 5.5 },
+      { name: 'ٹی نرس پور / سوسلی', en: 'T Narasipura Sosale', sub: 'میسور، کرناٹک', lat: 12.2121, lon: 76.9037, tz: 5.5 },
+      { name: 'منڈیا', en: 'Mandya', sub: 'کرناٹک، ہندوستان', lat: 12.5218, lon: 76.8951, tz: 5.5 },
+      { name: 'ہبلی / دھارواڑ', en: 'Hubli Hubballi Dharwad', sub: 'کرناٹک، ہندوستان', lat: 15.3647, lon: 75.1240, tz: 5.5 },
+      { name: 'گلبرگہ (کلبرگی)', en: 'Gulbarga Kalaburagi', sub: 'کرناٹک، ہندوستان', lat: 17.3297, lon: 76.8343, tz: 5.5 },
+      { name: 'بیدر', en: 'Bidar', sub: 'کرناٹک، ہندوستان', lat: 17.9104, lon: 77.5199, tz: 5.5 },
+      { name: 'بیجاپور (وجے پورہ)', en: 'Bijapur Vijayapura', sub: 'کرناٹک، ہندوستان', lat: 16.8302, lon: 75.7100, tz: 5.5 },
+      { name: 'رائچور', en: 'Raichur', sub: 'کرناٹک، ہندوستان', lat: 16.2120, lon: 77.3439, tz: 5.5 },
+      { name: 'دیوبند', en: 'Deoband', sub: 'اتر پردیش، ہندوستان', lat: 29.6948, lon: 77.6780, tz: 5.5 },
+      { name: 'دہلی', en: 'Delhi New Delhi', sub: 'ہندوستان', lat: 28.6139, lon: 77.2090, tz: 5.5 },
+      { name: 'ممبئی', en: 'Mumbai', sub: 'مہاراشٹر، ہندوستان', lat: 19.0760, lon: 72.8777, tz: 5.5 },
+      { name: 'حیدرآباد', en: 'Hyderabad', sub: 'تلنگانہ، ہندوستان', lat: 17.3850, lon: 78.4867, tz: 5.5 },
+      { name: 'چنئی', en: 'Chennai', sub: 'تمل ناڈو، ہندوستان', lat: 13.0827, lon: 80.2707, tz: 5.5 }
+    ];
+
+    const DEFAULT_SETTINGS = { city: OFFLINE_CITIES[0], madhab: 'hanafi', method: 'karachi', hijriAdj: 0, offsets: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 } };
+    let settings = JSON.parse(localStorage.getItem('muhasaba_salah_settings_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+    if (!settings.offsets) settings.offsets = { ...DEFAULT_SETTINGS.offsets };
+    let dayOffset = 0, tempOffsets = {}, tempHijri = 0;
+
+    const $ = (id) => document.getElementById(id);
+    const getLang = () => { const l = localStorage.getItem('muhasaba_lang') || 'ur'; return SUPPORTED_LANGS.includes(l) ? l : 'ur'; };
+    const L = () => SALAH_I18N[getLang()] || SALAH_I18N.ur;
+    const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
+    const showToast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1900); };
+    const saveSettings = () => {
+      localStorage.setItem('muhasaba_salah_settings_v1', JSON.stringify(settings));
+      window.MuhasabaFirebase?.saveAboutRemote?.({ salahSettings: settings });
+    };
+
+    const d2r = (d) => (d * Math.PI) / 180, r2d = (r) => (r * 180) / Math.PI, fixAngle = (a) => a - 360 * Math.floor(a / 360);
+    function julianDate(year, month, day) { if (month <= 2) { year -= 1; month += 12; } const A = Math.floor(year / 100), B = 2 - A + Math.floor(A / 4); return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + B - 1524.5; }
+    function sunPosition(jd) { const D = jd - 2451545.0, g = fixAngle(357.529 + 0.98560028 * D), q = fixAngle(280.459 + 0.98564736 * D), L = fixAngle(q + 1.915 * Math.sin(d2r(g)) + 0.020 * Math.sin(d2r(2 * g))), e = 23.439 - 0.00000036 * D, RA = r2d(Math.atan2(Math.cos(d2r(e)) * Math.sin(d2r(L)), Math.cos(d2r(L)))) / 15, decl = r2d(Math.asin(Math.sin(d2r(e)) * Math.sin(d2r(L)))), eqt = q / 15 - (RA - 24 * Math.floor(RA / 24)); return { decl, eqt: eqt > 12 ? eqt - 24 : (eqt < -12 ? eqt + 24 : eqt) }; }
+    function computeHourAngle(lat, decl, angleDeg) { const val = (Math.sin(d2r(angleDeg)) - Math.sin(d2r(lat)) * Math.sin(d2r(decl))) / (Math.cos(d2r(lat)) * Math.cos(d2r(decl))); return (val < -1 || val > 1) ? NaN : r2d(Math.acos(val)) / 15; }
+    function calculatePrayers(date, cfg) {
+      const { lat, lon, tz } = cfg.city, jd = julianDate(date.getFullYear(), date.getMonth() + 1, date.getDate()) - lon / (15 * 24), sp = sunPosition(jd + 0.5), noon = 12 + tz - lon / 15 - sp.eqt;
+      const sunriseHA = computeHourAngle(lat, sp.decl, -0.833), fajrHA = computeHourAngle(lat, sp.decl, cfg.method === 'makkah' ? -18.5 : -18), ishaHA = computeHourAngle(lat, sp.decl, cfg.method === 'mwl' ? -17 : -18);
+      const asrHA = computeHourAngle(lat, sp.decl, r2d(Math.atan(1 / ((cfg.madhab === 'hanafi' ? 2 : 1) + Math.tan(d2r(Math.abs(lat - sp.decl)))))));
+      const off = cfg.offsets || {}, toMins = (hrs, addMin = 0) => Math.round(hrs * 60 + addMin);
+      const fajr = toMins(noon - fajrHA, off.fajr || 0), sunrise = toMins(noon - sunriseHA, off.sunrise || 0), zawalEnd = toMins(noon, off.dhuhr || 0), asr = toMins(noon + asrHA, off.asr || 0), maghrib = toMins(noon + sunriseHA, off.maghrib || 0);
+      const isha = cfg.method === 'makkah' ? maghrib + 90 + (off.isha || 0) : toMins(noon + ishaHA, off.isha || 0), nightLen = (fajr + 1440) - maghrib;
+      return { fajr, sehriEnd: fajr - 5, sunrise, ishraq: sunrise + 15, dahwa: Math.round((fajr + maghrib) / 2), zawalStart: zawalEnd - 5, zawalEnd, dhuhr: zawalEnd, asr, maghrib, isha, midnight: (maghrib + Math.round(nightLen / 2)) % 1440, tahajjud: (maghrib + Math.round((nightLen * 2) / 3)) % 1440 };
+    }
+    const fmt12 = (tm) => { const m = ((tm % 1440) + 1440) % 1440, h24 = Math.floor(m / 60); return `${h24 % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h24 >= 12 ? 'PM' : 'AM'}`; };
+    const fmtShort = (tm) => { const m = ((tm % 1440) + 1440) % 1440; return `${String((Math.floor(m / 60) % 12) || 12).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+    const calcQiblaBearing = (lat, lon) => (r2d(Math.atan2(Math.sin(d2r(39.8262) - d2r(lon)), Math.cos(d2r(lat)) * Math.tan(d2r(21.4225)) - Math.sin(d2r(lat)) * Math.cos(d2r(39.8262) - d2r(lon)))) + 360) % 360;
+
+    function applySalahLang() {
+      const lang = getLang(), theme = localStorage.getItem('muhasaba_theme') || 'light', isRtl = RTL.has(lang), txt = L();
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang; document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr-mode', !isRtl);
+      document.title = `${txt.pageTitle} — محاسبۂ زندگی`;
+
+      $('backBtn').textContent = txt.backBtn; $('pageTitle').textContent = txt.pageTitle; $('quickGpsBtn').textContent = txt.gpsBtn;
+      $('openLocBtn').textContent = txt.changeLoc; $('btnHanafi').textContent = txt.hanafi; $('btnShafi').textContent = txt.shafi;
+      $('openQiblaBtn').textContent = txt.qiblaBtn; $('openSettingsBtn').textContent = txt.settingsBtn; $('todayBtn').textContent = txt.todayBtn;
+      $('footerLocBtn').textContent = txt.footerLoc; $('footerOffsetBtn').textContent = txt.footerOff;
+      $('locModalTitle').textContent = txt.locTitle; $('modalGpsBtn').textContent = txt.modalGps; $('citySearchInput').placeholder = txt.searchPh; $('citySearchBtn').textContent = txt.searchBtn;
+      $('offlineListLbl').textContent = txt.offlineLbl; $('manualToggleLbl').textContent = txt.manualLbl; $('saveManualCoordBtn').textContent = txt.save;
+      $('setModalTitle').textContent = txt.setTitle; $('methodLbl').textContent = txt.methodLbl; $('hijriAdjLbl').textContent = txt.hijriAdj; $('saveSettingsBtn').textContent = txt.save; $('resetSettingsBtn').textContent = txt.reset;
+      $('qiblaModalTitle').textContent = txt.qiblaTitle; $('qiblaLocLbl').textContent = txt.qiblaLoc; $('qiblaDegLbl').textContent = txt.qiblaDeg;
+      $('methodSelect').innerHTML = Object.entries(txt.methods).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+
+      renderAll();
+    }
+
+    function renderAll() {
+      const txt = L(), targetDate = new Date(); targetDate.setDate(targetDate.getDate() + dayOffset);
+      const times = calculatePrayers(targetDate, settings);
+      $('hdrCity').textContent = settings.city.name; $('todayWrap').classList.toggle('show', dayOffset !== 0);
+
+      const hijriDate = new Date(targetDate); hijriDate.setDate(hijriDate.getDate() + (settings.hijriAdj || 0));
+      let hijriStr = ''; try { hijriStr = new Intl.DateTimeFormat('ur-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(hijriDate); } catch {}
+      $('hijriText').textContent = toUr(hijriStr);
+      $('gregText').textContent = `${txt.days[targetDate.getDay()]}، ${toUr(targetDate.getDate())} ${txt.months[targetDate.getMonth()]} ${toUr(targetDate.getFullYear())}`;
+
+      document.querySelectorAll('.madhab-btn').forEach(b => b.classList.toggle('active', b.dataset.madhab === settings.madhab));
+      $('footerMethod').textContent = `IST • ${txt.methods[settings.method] || txt.methods.karachi} • ${settings.madhab === 'hanafi' ? txt.hanafi : txt.shafi}`;
+
+      const now = new Date(), nowMins = now.getHours() * 60 + now.getMinutes(), isToday = dayOffset === 0;
+      const mainPrayers = [{ id: 'fajr', name: txt.names.fajr, time: times.fajr }, { id: 'dhuhr', name: txt.names.dhuhr, time: times.dhuhr }, { id: 'asr', name: txt.names.asr, time: times.asr }, { id: 'maghrib', name: txt.names.maghrib, time: times.maghrib }, { id: 'isha', name: txt.names.isha, time: times.isha }];
+      let nextPrayer = mainPrayers.find(p => p.time > nowMins) || { ...mainPrayers[0], time: mainPrayers[0].time + 1440 };
+      const remMins = nextPrayer.time - nowMins, remH = Math.floor(remMins / 60), remM = remMins % 60;
+      $('hdrNextTitle').textContent = `${txt.nextLbl}: ${nextPrayer.name} • ${fmt12(nextPrayer.time)}`;
+      $('hdrCountdown').textContent = remH > 0 ? txt.remHM(toUr(remH), toUr(remM)) : txt.remM(toUr(remM));
+
+      if (isToday) {
+        localStorage.setItem('muhasaba_salah_today_v1', JSON.stringify({
+          city: settings.city.name,
+          slots: ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'].map(id => ({ id, label: txt.slotsShort[id], time: fmtShort(times[id]), mins: times[id] }))
+        }));
+      }
+
+      let currentId = '';
+      if (isToday) {
+        if (nowMins >= times.fajr && nowMins < times.sunrise) currentId = 'fajr';
+        else if (nowMins >= times.sunrise && nowMins < times.ishraq) currentId = 'sunrise';
+        else if (nowMins >= times.ishraq && nowMins < times.zawalStart) currentId = 'ishraq';
+        else if (nowMins >= times.zawalStart && nowMins < times.zawalEnd) currentId = 'zawal';
+        else if (nowMins >= times.dhuhr && nowMins < times.asr) currentId = 'dhuhr';
+        else if (nowMins >= times.asr && nowMins < times.maghrib) currentId = 'asr';
+        else if (nowMins >= times.maghrib && nowMins < times.isha) currentId = 'maghrib';
+        else currentId = 'isha';
+      }
+
+      const cards = [
+        { id: 'fajr', icon: '🌅', name: txt.names.fajr, sub: `${txt.subs.fajr}: ${fmt12(times.sehriEnd)}`, val: fmt12(times.fajr) },
+        { id: 'sunrise', icon: '☀️', name: txt.names.sunrise, sub: txt.subs.sunrise, val: fmt12(times.sunrise) },
+        { id: 'ishraq', icon: '🌤️', name: txt.names.ishraq, sub: txt.subs.ishraq, val: fmt12(times.ishraq) },
+        { id: 'dahwa', icon: '🕛', name: txt.names.dahwa, sub: txt.subs.dahwa, val: fmt12(times.dahwa) },
+        { id: 'zawal', icon: '⚠️', name: txt.names.zawal, sub: txt.subs.zawal, val: `${fmt12(times.zawalStart).replace(' PM','').replace(' AM','')} – ${fmt12(times.zawalEnd)}`, forbidden: true },
+        { id: 'dhuhr', icon: '☀️', name: txt.names.dhuhr, sub: txt.subs.dhuhr, val: fmt12(times.dhuhr) },
+        { id: 'asr', icon: '🌤️', name: txt.names.asr, sub: settings.madhab === 'hanafi' ? txt.subs.asrH : txt.subs.asrS, val: fmt12(times.asr) },
+        { id: 'maghrib', icon: '🌇', name: txt.names.maghrib, sub: txt.subs.maghrib, val: fmt12(times.maghrib) },
+        { id: 'isha', icon: '🌙', name: txt.names.isha, sub: `${txt.subs.ishaMid}: ${fmt12(times.midnight)} • ${txt.subs.ishaTah}: ${fmt12(times.tahajjud)}`, val: fmt12(times.isha) }
+      ];
+
+      $('cardsStack').innerHTML = cards.map(c => {
+        const isCur = isToday && c.id === currentId && !c.forbidden, isNext = isToday && c.id === nextPrayer.id && !isCur;
+        const cls = c.forbidden ? 'is-forbidden' : (isCur ? 'is-current' : (isNext ? 'is-next' : ''));
+        const badge = c.forbidden ? `<span class="tag-pill tag-warn">${txt.warnTag}</span>` : (isCur ? `<span class="tag-pill tag-current">${txt.curTag}</span>` : (isNext ? `<span class="tag-pill tag-next">${txt.nextLbl}</span>` : ''));
+        return `<div class="time-card ${cls}"><div class="card-right"><div class="time-icon">${c.icon}</div><div class="card-text"><div class="card-title-row"><span class="card-name" data-sacred="true">${c.name}</span>${badge}</div><div class="card-sub">${c.sub}</div></div></div><div class="time-val">${c.val}</div></div>`;
+      }).join('');
+    }
+
+    function renderCityList(filterText = '') {
+      const txt = L(), q = filterText.trim().toLowerCase();
+      const filtered = OFFLINE_CITIES.filter(c => !q || c.name.includes(q) || c.en.toLowerCase().includes(q) || c.sub.includes(q));
+      $('cityList').innerHTML = filtered.map(c => { const isSel = c.name === settings.city.name; return `<button type="button" class="city-item ${isSel ? 'selected' : ''}" data-city="${c.name}"><div><strong>${c.name}</strong><span>${c.sub}</span></div><span class="offline-pill">${isSel ? txt.curCity : txt.offlineTag}</span></button>`; }).join('');
+      $('cityList').querySelectorAll('[data-city]').forEach(btn => btn.addEventListener('click', () => { const found = OFFLINE_CITIES.find(x => x.name === btn.dataset.city); if (!found) return; settings.city = { ...found }; saveSettings(); $('locModal').classList.remove('open'); renderAll(); showToast(found.name); }));
+    }
+
+    function fetchGPS() {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition((pos) => {
+        const lat = pos.coords.latitude, lon = pos.coords.longitude; let nearest = null, minD = 0.25;
+        for (const c of OFFLINE_CITIES) { const d = Math.hypot(c.lat - lat, c.lon - lon); if (d < minD) { minD = d; nearest = c; } }
+        settings.city = { name: nearest ? nearest.name : `${lat.toFixed(2)}, ${lon.toFixed(2)}`, sub: nearest ? nearest.sub : 'GPS', lat, lon, tz: -new Date().getTimezoneOffset() / 60 };
+        saveSettings(); $('locModal').classList.remove('open'); renderAll(); showToast(settings.city.name);
+      }, () => $('locModal').classList.add('open'), { timeout: 7000 });
+    }
+
+    function openSettings() {
+      const txt = L(); tempOffsets = { ...settings.offsets }; tempHijri = settings.hijriAdj || 0;
+      $('methodSelect').value = settings.method || 'karachi'; $('hijriAdjVal').textContent = tempHijri;
+      $('offsetsHost').innerHTML = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'].map(k => `<div class="set-row"><span>${txt.slotsShort[k]}</span><div class="stepper"><button type="button" data-off-dec="${k}">-</button><span id="off_${k}">${tempOffsets[k] || 0}</span><button type="button" data-off-inc="${k}">+</button></div></div>`).join('');
+      $('offsetsHost').querySelectorAll('[data-off-dec]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.offDec; tempOffsets[k] = (tempOffsets[k] || 0) - 1; $('off_' + k).textContent = tempOffsets[k]; }));
+      $('offsetsHost').querySelectorAll('[data-off-inc]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.offInc; tempOffsets[k] = (tempOffsets[k] || 0) + 1; $('off_' + k).textContent = tempOffsets[k]; }));
+      $('settingsModal').classList.add('open');
+    }
+
+    $('backBtn').addEventListener('click', () => { window.location.href = 'index.html'; });
+    $('quickGpsBtn').addEventListener('click', fetchGPS); $('modalGpsBtn').addEventListener('click', fetchGPS);
+    $('openLocBtn').addEventListener('click', () => { renderCityList(''); $('locModal').classList.add('open'); });
+    $('footerLocBtn').addEventListener('click', () => { renderCityList(''); $('locModal').classList.add('open'); });
+    $('openSettingsBtn').addEventListener('click', openSettings); $('footerOffsetBtn').addEventListener('click', openSettings);
+    $('openQiblaBtn').addEventListener('click', () => { const deg = calcQiblaBearing(settings.city.lat, settings.city.lon); $('qiblaCity').textContent = settings.city.name; $('qiblaDeg').textContent = `${deg.toFixed(1)}°`; $('qiblaNeedle').style.transform = `rotate(${deg}deg)`; $('qiblaModal').classList.add('open'); });
+    $('hijriMinus').addEventListener('click', () => { tempHijri = Math.max(-2, tempHijri - 1); $('hijriAdjVal').textContent = tempHijri; });
+    $('hijriPlus').addEventListener('click', () => { tempHijri = Math.min(2, tempHijri + 1); $('hijriAdjVal').textContent = tempHijri; });
+    $('saveSettingsBtn').addEventListener('click', () => { settings.method = $('methodSelect').value; settings.offsets = { ...tempOffsets }; settings.hijriAdj = tempHijri; saveSettings(); $('settingsModal').classList.remove('open'); renderAll(); showToast(L().savedToast); });
+    $('resetSettingsBtn').addEventListener('click', () => { settings.method = 'karachi'; settings.hijriAdj = 0; settings.offsets = { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 }; saveSettings(); $('settingsModal').classList.remove('open'); renderAll(); showToast(L().resetToast); });
+    $('manualToggleBtn').addEventListener('click', () => $('manualBox').classList.toggle('open'));
+    $('saveManualCoordBtn').addEventListener('click', () => { const lat = parseFloat($('manLat').value), lon = parseFloat($('manLon').value); if (isNaN(lat) || isNaN(lon)) return; settings.city = { name: $('manName').value.trim() || `${lat.toFixed(2)}, ${lon.toFixed(2)}`, sub: `${lat.toFixed(2)}, ${lon.toFixed(2)}`, lat, lon, tz: 5.5 }; saveSettings(); $('locModal').classList.remove('open'); renderAll(); });
+    $('citySearchInput').addEventListener('input', (e) => renderCityList(e.target.value));
+    document.querySelectorAll('.madhab-btn').forEach(b => b.addEventListener('click', () => { settings.madhab = b.dataset.madhab; saveSettings(); renderAll(); }));
+    $('prevDayBtn').addEventListener('click', () => { dayOffset -= 1; renderAll(); }); $('nextDayBtn').addEventListener('click', () => { dayOffset += 1; renderAll(); }); $('todayBtn').addEventListener('click', () => { dayOffset = 0; renderAll(); });
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).classList.remove('open')));
+    document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); }));
+
+    applySalahLang();
+    setInterval(renderAll, 60000);
+    window.addEventListener('storage', (e) => { if (e.key === 'muhasaba_lang' || e.key === 'muhasaba_theme') applySalahLang(); });
+  </script>
+  <script src="date-link.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>
