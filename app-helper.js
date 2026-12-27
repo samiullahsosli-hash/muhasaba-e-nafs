@@ -30,32 +30,27 @@
   const toUr = (s) => getLang() === 'ur' ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
   const toAsc = (s) => String(s).replace(/[۰-۹٠-٩]/g, c => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(c) > -1 ? '۰۱۲۳۴۵۶۷۸۹'.indexOf(c) : '٠١٢٣٤٥٦٧٨٩'.indexOf(c)]);
 
-  /* ==================== 0. نرم منتقلی + چاروں صفحات پر یکساں نیچے والا بار ==================== */
+  /* ==================== 0. فوری اور بغیر سفید جھپک منتقلی + یکساں نیچے والا بار ==================== */
   const smoothStyle = document.createElement('style');
   smoothStyle.textContent = `
     @view-transition { navigation: auto; }
-    ::view-transition-old(root) { animation: appVtOut 0.18s ease-out both; }
-    ::view-transition-new(root) { animation: appVtIn 0.24s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
-    @keyframes appVtOut { from { opacity: 1; } to { opacity: 0; } }
-    @keyframes appVtIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    ::view-transition-old(root) { animation: appVtOut 0.12s ease-out both; }
+    ::view-transition-new(root) { animation: appVtIn 0.14s ease-out both; }
+    @keyframes appVtOut { from { opacity: 1; } to { opacity: 0.92; } }
+    @keyframes appVtIn { from { opacity: 0.92; } to { opacity: 1; } }
 
-    html { -webkit-text-size-adjust: 100%; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      background: #f3efe4;
+    }
+    html[data-theme="dark"] {
+      background: #0c1511;
+    }
     button, a { touch-action: manipulation; }
     body {
-      transition: opacity 0.16s ease-out, background-color 0.2s ease, color 0.2s ease;
-    }
-    body.app-enter { animation: appPageSmoothIn 0.24s cubic-bezier(0.22, 0.61, 0.36, 1); }
-    body.app-leaving, body.leaving { opacity: 0 !important; pointer-events: none; }
-    @keyframes appPageSmoothIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .screen.active, .view.active {
-      animation: appViewSmoothIn 0.26s cubic-bezier(0.22, 0.61, 0.36, 1);
-    }
-    @keyframes appViewSmoothIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      animation: none !important;
+      opacity: 1 !important;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* ہوم، ریکارڈ، پروفائل اور اباؤٹ پر بالکل یکساں Bottom Bar */
@@ -103,7 +98,7 @@
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
-      transition: background 0.16s ease, border-color 0.16s ease, transform 0.13s ease !important;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease !important;
     }
     .bottom-nav .nav-btn:active,
     .bottom-nav a:active,
@@ -128,35 +123,11 @@
     }
   `;
   document.head.appendChild(smoothStyle);
-  document.body.classList.add('app-enter');
 
-  window.addEventListener('pageshow', () => {
-    document.body.classList.remove('app-leaving', 'leaving');
-  });
-
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href]');
-    if (!link) return;
-    if (link.target === '_blank' || link.hasAttribute('download')) return;
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
-    const rawHref = link.getAttribute('href') || '';
-    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) return;
-    try {
-      const dest = new URL(link.href, location.href);
-      if (dest.origin !== location.origin) return;
-      if (dest.pathname === location.pathname && dest.search === location.search) return;
-      e.preventDefault();
-      document.body.classList.add('app-leaving');
-      setTimeout(() => { location.href = dest.href; }, 135);
-    } catch {}
-  });
-
+  // فوری نیویگیشن بغیر کسی تاخیر یا سفید جھپک کے
   window.muhasabaNavigate = (url, replace = false) => {
-    document.body.classList.add('app-leaving');
-    setTimeout(() => {
-      if (replace) location.replace(url);
-      else location.href = url;
-    }, 135);
+    if (replace) location.replace(url);
+    else location.href = url;
   };
 
   /* ==================== 1. بغیر جھٹکے اسکرول پوزیشن محفوظ اور بحال رکھنا ==================== */
